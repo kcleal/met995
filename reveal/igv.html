@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trio Read Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fbfaf7; --ink: #1d2b36; --muted: #5b6b77; --teal: #2a8c8c; --line: #e3e0d8; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  header { padding: 14px 20px 8px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-bottom: 1px solid var(--line); background: white; }
+  h1 { font-size: 18px; margin: 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .jumps { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; font-size: 13px; border: 1px solid var(--teal); color: var(--teal); background: white; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  button:hover, button.on { background: var(--teal); color: white; }
+  label { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  #igv { padding: 8px 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trio Read Explorer</h1>
+  <span class="muted">1000 Genomes 30× CRAMs · GRCh38 · CEU trio NA12878 / NA12891 / NA12892</span>
+  <div class="jumps" id="jumps"></div>
+  <label><input type="checkbox" id="blind"> Hide sample identities</label>
+</header>
+<div id="igv"></div>
+<script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script>
+  const S3 = "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/";
+  const SAMPLES = {
+    NA12878: { path: "data/ERR3239334/NA12878.final.cram", role: "daughter", blind: "Sample A" },
+    NA12891: { path: "additional_698_related/data/ERR3989341/NA12891.final.cram", role: "father", blind: "Sample B" },
+    NA12892: { path: "additional_698_related/data/ERR3989342/NA12892.final.cram", role: "mother", blind: "Sample C" },
+  };
+  const JUMPS = [
+    ["HBB codon 3 SNP", "chr11:5,226,990-5,227,035"],
+    ["HBB sickle site (c.20)", "chr11:5,226,982-5,227,022"],
+    ["LCT −13910 (rs4988235)", "chr2:135,851,056-135,851,096"],
+    ["APOE ε4 / ε2 SNPs", "chr19:44,908,674-44,908,694 chr19:44,908,812-44,908,832"],
+    ["GSTM1 region", "chr1:109,680,000-109,700,000"],
+    ["SMN1 (paralogue trouble)", "chr5:70,948,000-70,953,000"],
+  ];
+  const params = new URLSearchParams(location.search);
+  const ids = (params.get("samples") || "NA12878,NA12891,NA12892").split(",");
+  const blindBox = document.getElementById("blind");
+  blindBox.checked = params.get("blind") === "1";
+  let browser;
+
+  function tracks(blind) {
+    return ids.map((id) => ({
+      name: blind ? SAMPLES[id].blind : `${id} (${SAMPLES[id].role})`,
+      type: "alignment", format: "cram", url: S3 + SAMPLES[id].path, indexURL: S3 + SAMPLES[id].path + ".crai",
+      height: ids.length > 1 ? 210 : 500, displayMode: "SQUISHED",
+    }));
+  }
+  async function start() {
+    document.getElementById("igv").innerHTML = "";
+    browser = await igv.createBrowser(document.getElementById("igv"), {
+      genome: "hg38", locus: params.get("locus") || JUMPS[0][1], tracks: tracks(blindBox.checked), showCenterGuide: true,
+    });
+  }
+  const jumps = document.getElementById("jumps");
+  JUMPS.forEach(([name, locus]) => {
+    const b = document.createElement("button"); b.textContent = name;
+    b.onclick = () => browser && browser.search(locus);
+    jumps.appendChild(b);
+  });
+  blindBox.onchange = () => { params.set("locus", browser ? browser.currentLoci().join(" ") : ""); start(); };
+  start();
+</script>
+</body>
+</html>

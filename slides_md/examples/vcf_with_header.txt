@@ -1,0 +1,11 @@
+##fileformat=VCFv4.2
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=TAC,Number=A,Type=Integer,Description="Assembly copies (HG008-T: contig alignments; HG008-N: called haplotypes) carrying the ALT allele at this site -- see VAF.">
+##FORMAT=<ID=TCN,Number=A,Type=Integer,Description="Total assembly copies (HG008-T: contig alignments; HG008-N: called haplotypes), i.e. copy number, at this site -- see VAF.">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N	HG008-T
+chr12	25241845	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25244129	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25245350	.	C	A	2	.	HG008Nv63SOMATICVARIANT=chr12_hap1:25162328-C-A	GT:GTHAP1:GTHAP2:VAF:TAC:TCN	0|0:./.:./.:0:0:2	1|0:1/1:./.:0.666667:2:3
+chr12	25246187	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25246540	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25249591	.	C	CAAAAAAAAAAAAA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1

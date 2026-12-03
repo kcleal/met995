@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview of NGS and NGS Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=1796319264">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796319264">
+</head>
+<body>
+<div class="reveal">
+<div class="deck-footer">MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS Workflow</div>
+<div class="slides">
+<section class="title">
+<div class="cols wide-left middle">
+<div>
+<div class="kicker">MET995 · Day 4 of 4</div>
+<h1>Overview of NGS and the NGS Workflow</h1>
+<p class="sub">From reads to variants: the file at every step, what is inside it, and the decisions in between.</p>
+<div class="chips"><span class="chip">FASTQ</span><span class="chip">SAM · BAM · CRAM</span><span class="chip">BED · GFF · VCF</span><span class="chip">samtools</span><span class="chip">GW · IGV</span></div>
+<p class="links">Before we start: <a href="downloads/met995_day4_practical.zip" download>Download today's data (8 MB zip)</a> <a href="https://kcleal.github.io/gw/install.html" target="_blank">Install GW</a> <a href="https://igv.org/doc/desktop/#DownloadPage/" target="_blank">Install IGV</a> <a href="index.html#data" target="_blank">All course data</a></p>
+</div>
+<figure><img src="img/bioart/ngs_sequencer.jpeg" alt="Next-generation sequencer"></figure>
+</div>
+</section>
+<section>
+<h2>Warm-up: three questions from Day 3</h2>
+<div class="tasks">
+<div class="task">
+<p>A variant has allele frequency 4% in one ancestry group and 0.01% overall. Safe to discard? <span class="fragment">→ not without thinking: the sickle-cell allele looks like this</span></p>
+</div>
+<div class="task">
+<p>Two reads of a pair align 20 kb apart instead of ~400 bp. What might that mean? <span class="fragment">→ a deletion between them in this sample</span></p>
+</div>
+<div class="task">
+<p>Which technology reads DNA methylation without any chemical conversion? <span class="fragment">→ PacBio and Nanopore long reads</span></p>
+</div>
+</div>
+</section>
+<section>
+<h2>Today</h2>
+<div class="cols">
+<div class="card teal">
+<h3>Session 1</h3>
+<p><strong>File formats, read carefully</strong></p>
+<ul>
+<li>The workflow as a chain of files</li>
+<li>FASTA, FASTQ and base quality</li>
+<li>samtools; SAM, BAM, CRAM: header, records, FLAG, CIGAR</li>
+<li>BED, GFF and VCF</li>
+<li>Practical: <em>samtools in your browser</em></li>
+</ul>
+</div>
+<div class="card coral">
+<h3>Session 2</h3>
+<p><strong>The NGS workflow</strong></p>
+<ul>
+<li>QC, alignment, duplicates</li>
+<li>Depth; SNVs and indels in real reads</li>
+<li>Structural variants: how reads give them away</li>
+<li>How variant callers think; benchmarks</li>
+<li>Reproducibility, Nextflow</li>
+<li>Practical: <em>Read the evidence</em></li>
+</ul>
+</div>
+</div>
+<div class="why">
+<p>Today is the <strong>bridge</strong> into the alignment (5–8), exome (9–10), variant calling (11–12) and Nextflow (13–14) blocks. Every file you open today, you will make yourself in those lectures.</p>
+</div>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 1 · Lecture</div>
+
+<h2>File formats, read carefully</h2>
+<p>Every step of a pipeline reads one file and writes another. Know what is in them and most errors explain themselves.</p>
+</section>
+<section>
+<h2>The workflow as a chain of files</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1220" height="330" class="diagram" viewBox="0 0 1220 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g font-size="17" font-weight="600" text-anchor="middle">
+<rect x="10" y="40" width="140" height="64" rx="12" fill="#173a3b" stroke="#2a8c8c" stroke-width="2"/><text x="80" y="68">Sample →</text><text x="80" y="90">library</text>
+<rect x="175" y="40" width="140" height="64" rx="12" fill="#173a3b" stroke="#2a8c8c" stroke-width="2"/><text x="245" y="68">Sequencer</text><text x="245" y="90">BCL → FASTQ</text>
+<rect x="340" y="40" width="140" height="64" rx="12" fill="#3a3020" stroke="#e9a23b" stroke-width="2"/><text x="410" y="68">QC + trim</text><text x="410" y="90">FastQC, fastp</text>
+<rect x="505" y="40" width="140" height="64" rx="12" fill="#2a2540" stroke="#6d5ba8" stroke-width="2"/><text x="575" y="68">Align</text><text x="575" y="90">BWA-MEM</text>
+<rect x="670" y="40" width="160" height="64" rx="12" fill="#2a2540" stroke="#6d5ba8" stroke-width="2"/><text x="750" y="68">Sort, dedup, BQSR</text><text x="750" y="90">SAMtools, GATK</text>
+<rect x="855" y="40" width="160" height="64" rx="12" fill="#3a2420" stroke="#e76f51" stroke-width="2"/><text x="935" y="68">Call variants</text><text x="935" y="90">GATK HC, bcftools</text>
+<rect x="1040" y="40" width="170" height="64" rx="12" fill="#3a2420" stroke="#e76f51" stroke-width="2"/><text x="1125" y="68">Filter + annotate</text><text x="1125" y="90">VEP → interpret</text>
+</g>
+<g stroke="#8fb0bf" stroke-width="3"><line x1="150" y1="72" x2="175" y2="72"/><line x1="315" y1="72" x2="340" y2="72"/><line x1="480" y1="72" x2="505" y2="72"/><line x1="645" y1="72" x2="670" y2="72"/><line x1="830" y1="72" x2="855" y2="72"/><line x1="1015" y1="72" x2="1040" y2="72"/></g>
+<g font-size="16" font-family="JetBrains Mono, monospace" fill="#9aa8b2" text-anchor="middle">
+<text x="245" y="135">.fastq.gz</text><text x="575" y="135">.sam/.bam</text><text x="750" y="135">.bam/.cram + .bai</text><text x="935" y="135">.vcf / .g.vcf</text><text x="1125" y="135">annotated .vcf</text>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<rect x="10" y="180" width="305" height="44" rx="10" fill="#2a8c8c"/><text x="162" y="208" fill="white">Day 4 (today)</text>
+<rect x="340" y="180" width="490" height="44" rx="10" fill="#6d5ba8"/><text x="585" y="208" fill="white">Alignment 5–8 · Exome 9–10</text>
+<rect x="855" y="180" width="355" height="44" rx="10" fill="#e76f51"/><text x="1032" y="208" fill="white">Variant calling 11–12</text>
+<rect x="10" y="244" width="1200" height="44" rx="10" fill="#264653"/><text x="610" y="272" fill="white">Wrap the whole thing in Nextflow (13–14): reproducible, scalable, version-controlled</text>
+</g>
+<text x="610" y="318" font-size="16" fill="#9aa8b2" text-anchor="middle">A QC checkpoint belongs after every arrow.</text>
+</svg></div>
+<aside class="notes"><p>This is the map for the day: session 1 opens each file in turn, session 2 covers the steps between them. BCL is the sequencer's own per-cycle format; you normally receive FASTQ.</p></aside>
+</section>
+<section>
+<h2>FASTA: the reference sequence</h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">kras_exon2.fa</div><pre class="filebox short" tabindex="0">&gt;chr12:25245251-25245450 GRCh38 (KRAS exon 2 and flanks, + strand)
+ATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTC
+TGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCACCAGCTCCAACTACCACAAGT
+TTATATTCAGTCATTTTCAGCAGGCCTTATAATAAAAATAATGAAAATGTGACTATATTA
+GAACATGTCACACATAAGGT</pre></div>
+<ul>
+<li>A <code>&gt;</code> line names the sequence; the lines after it are the sequence, wrapped at a fixed width</li>
+<li>A genome FASTA has one record per chromosome, plus unplaced pieces: ~3 GB</li>
+<li><strong>Lower-case</strong> bases are repeats (soft-masked, Day 1); <strong>N</strong> is unknown sequence</li>
+</ul>
+</div>
+<div>
+<div class="filebox-wrap"><div class="filebox-label">kras_exon2.fa.fai  (made by: samtools faidx kras_exon2.fa)</div><pre class="filebox short" tabindex="0">chr12:25245251-25245450	200	67	60	61</pre></div>
+<ul>
+<li>The <strong>index</strong> (<code>.fai</code>) lists each sequence's name, length and where it starts in the file</li>
+<li>With it, a tool jumps straight to any region instead of reading 3 GB</li>
+</ul>
+<div class="why small">
+<p>Everything downstream is measured against this file. Use <strong>exactly</strong> the reference the reads were aligned to: same build, same chromosome names (Day 2).</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>.fai columns: name, length, byte offset of the first base, bases per line, bytes per line. Aligners need their own, larger indexes of the same FASTA (BWA: .bwt, .sa, …), built once per reference.</p></aside>
+</section>
+<section>
+<h2>FASTQ: reads plus confidence</h2>
+<div class="filebox-wrap"><div class="filebox-label">sample_R1.fastq  (first 4 reads)</div><pre class="filebox xs" tabindex="0">@A00529:715:HM2CNDSX7:2:2672:20464:27696
+TAGAACAACTTGATTTTAAGATAAAAGAACTGTCTATGTAGCATTTATGCATTTTTCTTAAGCGTCGATGGAGGAGTTTGTAAATGAAGTACAGTTCATTACGATACACGTCTGCAGTCAACTGGAATTTTCATGATTGAATTTTGTAAGG
++
+FFFF:FF,FFFFFFFFFFF:FFF:FF:FFFFFFFFFFFFFF:F,FFFFFFF:,F:F:FFFF,F:FFFFFFFFFFFFFFFF:FFFF::,FFF:FF:FFFFFFFFFF:FFFF,:FFFFFFFFFFFFF::FFFFF::FFFFFF:FF:FFFFFFF
+@A00433:815:HM22JDSX7:2:2506:24406:18364
+TTTTTCTGTAGCTGTTGCATATTGACTTCTAACACTTAGAGGTGGGGGTCCACTAGGAAAACTGTAACAATAAGAGTGGAGATAGCTGTCAGCAACTTTTGTGAGGGTGTGCTACAGGGTGTAGAGCACTGTGAAGTCTCTACATGAGTGA
++
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:F:FFFFFFFFFFFFFFFFFFFFFFF,F:FFFFFFFFFFFFFFFFFFFFFFFFFFF:F:FF:FFFFFFFFFFFFFFFFFFFF:
+@A00433:815:HM22JDSX7:2:1254:24406:16391
+GTATTAACCTTATGTGTGACATGTTCTAATATAGTCACATTTTCATTATTTTTATTATAAGGCCTGCTGAAAATGACTGAATATAAACTTGTGGTAGTTGGAGCTGTTGGCGTAGGCAAGATTGCCTTGACGATACAGCTAATTCAGAATC
++
+FFF:FFF,:,FFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFF:FF:FFFFF:F:FF,F:FF:FFFFFFF,FFFFFFFFFFFF::F:FFFFFFFFFFFFF,F,,FF,F,FF::FFFF:FFFFFFFFFFFFFF
+@A00593:751:HVWWFDSX7:2:2665:8712:32612
+TCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCACCAGCTCCAACTACCACAAGTTTATA
++
+FFFFFFFFFFFFFFFFFFFFFFFF,FFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFF</pre></div>
+
+<div class="cols">
+<div class="small">
+<p>Four lines per read:</p>
+<ol>
+<li><strong><code>@</code> name</strong>: instrument : run : flow cell : lane : tile : x : y</li>
+<li><strong>Sequence</strong></li>
+<li><strong><code>+</code></strong> separator</li>
+<li><strong>Quality</strong>: one character per base</li>
+</ol>
+</div>
+<div>
+<div class="q small">
+<p>Reads 2 and 3 share an instrument, flow cell and lane. Which part of the name differs?
+<span class="fragment"><br>→ only the tile and x:y: where the cluster sat. Read 1 came from another machine: one sample, several runs</span></p>
+</div>
+<div class="why small">
+<p>No positions, no genome: just what the machine saw. Gzipped, <strong>no index</strong>.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>These reads are from the HG008 tumour (Illumina NovaSeq 6000, instrument A00529 etc.). Files straight from the sequencer also carry a comment after the name, e.g. <code>1:N:0:ACGTACGT</code> = read 1, not filtered, sample index ACGTACGT. Counting reads: lines ÷ 4.</p></aside>
+</section>
+<section>
+<h2>Base quality: the Phred scale</h2>
+<div class="cols">
+<div class="chart short" data-chart="phred">
+<canvas></canvas>
+</div>
+<div>
+<p><strong>Q = −10 log₁₀(P<sub>error</sub>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Error rate</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>1 in 13</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>1 in 100</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td>1 in 316</td>
+<td><code>:</code></td>
+</tr>
+<tr>
+<td><strong>30</strong></td>
+<td><strong>1 in 1,000</strong></td>
+<td><code>?</code></td>
+</tr>
+<tr>
+<td>37</td>
+<td>1 in 5,000</td>
+<td><code>F</code></td>
+</tr>
+</tbody>
+</table>
+<p>Character = the symbol with ASCII code <strong>Q + 33</strong>.</p>
+</div>
+</div>
+<div class="why">
+<p>Modern Illumina machines report only a few quality values (here <code>F</code>, <code>:</code> and <code>,</code>), which makes files smaller. "% of bases ≥ Q30" is the headline quality figure for a run.</p>
+</div>
+<aside class="notes"><p>In the FASTQ on the previous slide a comma means Q11: about a 1 in 13 chance the base is wrong. Variant callers use these values directly: a mismatch at Q11 counts for much less than one at Q37.</p></aside>
+</section>
+<section>
+<h2>Paired reads: two files, same order</h2>
+<div class="cols">
+<div class="filebox-wrap"><div class="filebox-label">sample_R1.fastq</div><pre class="filebox short" tabindex="0">@A00529:715:HM2CNDSX7:2:2672:20464:27696
+TAGAACAACTTGATTTTAAGATAAAAGAACTGTCTATGTAGCATTTATGCATTTTTCTTAAGCGTCGATGGAGGAGTTTGTAAATGAAGTACAGTTCATTACGATACACGTCTGCAGTCAACTGGAATTTTCATGATTGAATTTTGTAAGG
++
+FFFF:FF,FFFFFFFFFFF:FFF:FF:FFFFFFFFFFFFFF:F,FFFFFFF:,F:F:FFFF,F:FFFFFFFFFFFFFFFF:FFFF::,FFF:FF:FFFFFFFFFF:FFFF,:FFFFFFFFFFFFF::FFFFF::FFFFFF:FF:FFFFFFF
+@A00433:815:HM22JDSX7:2:2506:24406:18364
+TTTTTCTGTAGCTGTTGCATATTGACTTCTAACACTTAGAGGTGGGGGTCCACTAGGAAAACTGTAACAATAAGAGTGGAGATAGCTGTCAGCAACTTTTGTGAGGGTGTGCTACAGGGTGTAGAGCACTGTGAAGTCTCTACATGAGTGA
++
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:F:FFFFFFFFFFFFFFFFFFFFFFF,F:FFFFFFFFFFFFFFFFFFFFFFFFFFF:F:FF:FFFFFFFFFFFFFFFFFFFF:
+@A00433:815:HM22JDSX7:2:1254:24406:16391
+GTATTAACCTTATGTGTGACATGTTCTAATATAGTCACATTTTCATTATTTTTATTATAAGGCCTGCTGAAAATGACTGAATATAAACTTGTGGTAGTTGGAGCTGTTGGCGTAGGCAAGATTGCCTTGACGATACAGCTAATTCAGAATC
++
+FFF:FFF,:,FFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFF:FF:FFFFF:F:FF,F:FF:FFFFFFF,FFFFFFFFFFFF::F:FFFFFFFFFFFFF,F,,FF,F,FF::FFFF:FFFFFFFFFFFFFF
+@A00593:751:HVWWFDSX7:2:2665:8712:32612
+TCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCACCAGCTCCAACTACCACAAGTTTATA
++
+FFFFFFFFFFFFFFFFFFFFFFFF,FFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFF</pre></div>
+<div class="filebox-wrap"><div class="filebox-label">sample_R2.fastq</div><pre class="filebox short" tabindex="0">@A00529:715:HM2CNDSX7:2:2672:20464:27696
+GCCTTATAATAAAAATAATGAAAATGTGACTATATTAGAACATGTCACACATAAGGTTAATACACTATCAAATACTCCACCAGTACCTTTTAATACAAACTCACCTTTATATGAAAAATTATTTCAAAATACCTTACAAAATTCAATCATG
++
+F:FF,FF:FFFFFFFFFFFFFFFF:F:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFF:FFFFFFFFF:FFF:FFF,F,FFFFFFFFFF:FFFF:FFFFFFFFFFFFFFFFFFFFFFFFFF
+@A00433:815:HM22JDSX7:2:2506:24406:18364
+AATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCAACTACCACAAGTTTATATTCAGTCATTTTCAGCAGGCCTTATAATAAAAATAATGAAAATGTGACTATATTAGAACATGTCACACATAAGGTTAATACACTATCA
++
+FFFFFFFFFFFFFFFFFFFFFFFF:FF,FFFFFFFFFFFFFFFFFF,FFFFFFF,FFFFFFFFFFFFFFF:FFFFFFFFFF,F:FFFFF,::,:FFFF:FFFFFFFFFFFFFFFFFFFFFFFF:FFFF:F:,FFFFFF:FFF:,FFFF:FF</pre></div>
+</div>
+<div class="cols">
+<div class="small">
+<ul>
+<li>Read 1 and read 2 of each fragment (Day 3) arrive in <strong>two files</strong>; the <em>n</em>th record in R1 pairs with the <em>n</em>th in R2</li>
+<li>The two names match. Many files mark the mate at the end of the name: <strong><code>/1</code></strong> and <strong><code>/2</code></strong>, or <code>1:N:0:…</code> and <code>2:N:0:…</code> after a space</li>
+<li>One sample is often split over several lanes: several R1/R2 pairs per sample</li>
+</ul>
+</div>
+<div class="why small">
+<p>Never filter, sort or trim one file without the other. If the files fall out of step, every pair is wrong, and the aligner may not complain.</p>
+</div>
+</div>
+<aside class="notes"><p>Our practice files were written by <code>samtools fastq -n</code>, which leaves the names bare, so R1 and R2 names are identical. Without <code>-n</code> samtools adds /1 and /2. Older Illumina pipelines and many SRA/ENA downloads use <code>@name/1</code> and <code>@name/2</code>; Illumina since 2011 (CASAVA 1.8) writes <code>@name 1:N:0:ACGTACGT</code> and <code>@name 2:N:0:ACGTACGT</code> (read number : filtered? : control bits : sample index). Aligners strip these so both mates share one QNAME in the BAM, and the FLAG (bits 64 and 128) records which mate is which.</p></aside>
+</section>
+<section>
+<h2>samtools: the toolkit for these files</h2>
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Sub-command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>samtools view</code></td>
+<td>read, convert and <strong>filter</strong> SAM / BAM / CRAM; <code>-H</code> header, <code>-c</code> count</td>
+</tr>
+<tr>
+<td><code>samtools sort</code></td>
+<td>order reads by coordinate (or by name)</td>
+</tr>
+<tr>
+<td><code>samtools index</code></td>
+<td>build the <code>.bai</code> so a region can be fetched</td>
+</tr>
+<tr>
+<td><code>samtools flagstat</code>, <code>stats</code></td>
+<td>summarise a file: mapped, paired, duplicates</td>
+</tr>
+<tr>
+<td><code>samtools depth</code>, <code>coverage</code></td>
+<td>reads per base; coverage per chromosome</td>
+</tr>
+<tr>
+<td><code>samtools faidx</code>, <code>fastq</code></td>
+<td>index a FASTA; turn alignments back into FASTQ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<ul>
+<li>One program, many <strong>sub-commands</strong>: <code>samtools &lt;command&gt; [options] &lt;file&gt;</code></li>
+<li>Written with the SAM format itself (Li et al. 2009); in almost every pipeline</li>
+<li><strong><code>bcftools</code></strong> is its sibling for VCF</li>
+<li>Typed alone, <code>samtools</code> and <code>samtools view</code> <strong>print their own help</strong></li>
+</ul>
+<div class="why small">
+<p>A BAM is binary: no text editor will open it. samtools is how you look inside.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>The file-box labels on the next slides are samtools commands: <code>samtools view -H tumour.bam</code> printed the header you are about to read. You run all of these in the practical. Documentation: www.htslib.org/doc/samtools.html. Li H. et al. (2009) Bioinformatics 25:2078 is among the most cited papers in genomics.</p></aside>
+</section>
+<section>
+<h2>SAM: the header</h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">samtools view -H tumour.bam</div><pre class="filebox tall t12" tabindex="0"><span class="k">@HD</span>	VN:1.6	SO:coordinate
+<span class="k">@SQ</span>	SN:chr1	LN:248956422
+<span class="k">@SQ</span>	SN:chr2	LN:242193529
+<span class="k">@SQ</span>	SN:chr3	LN:198295559
+<span class="k">@SQ</span>	SN:chr4	LN:190214555
+<span class="k">@SQ</span>	SN:chr5	LN:181538259
+<span class="k">@SQ</span>	SN:chr6	LN:170805979
+<span class="k">@SQ</span>	SN:chr7	LN:159345973
+<span class="k">@SQ</span>	SN:chr8	LN:145138636
+<span class="k">@SQ</span>	SN:chr9	LN:138394717
+<span class="k">@SQ</span>	SN:chr10	LN:133797422
+<span class="k">@SQ</span>	SN:chr11	LN:135086622
+<span class="k">@SQ</span>	SN:chr12	LN:133275309
+<span class="k">@SQ</span>	SN:chr13	LN:114364328
+<span class="k">@SQ</span>	SN:chr14	LN:107043718
+<span class="k">@SQ</span>	SN:chr15	LN:101991189
+<span class="k">@SQ</span>	SN:chr16	LN:90338345
+<span class="k">@SQ</span>	SN:chr17	LN:83257441
+<span class="k">@SQ</span>	SN:chr18	LN:80373285
+<span class="k">@SQ</span>	SN:chr19	LN:58617616
+<span class="k">@SQ</span>	SN:chr20	LN:64444167
+<span class="k">@SQ</span>	SN:chr21	LN:46709983
+<span class="k">@SQ</span>	SN:chr22	LN:50818468
+<span class="k">@SQ</span>	SN:chrX	LN:156040895
+<span class="k">@SQ</span>	SN:chrY	LN:57227415
+<span class="k">@SQ</span>	SN:chrM	LN:16569
+[ ... 191 more @SQ lines: unplaced contigs, decoys, EBV ... ]
+<span class="k">@SQ</span>	SN:KMT2C_chr22_11126384_11167180	LN:40796
+<span class="k">@SQ</span>	SN:KMT2C_chr22_11157169_11189815	LN:32646
+<span class="k">@RG</span>	ID:HJVHNDSX7-1	CN:BCM	PU:HJVHNDSX7-1-IDUDI0031	SM:HG008-T	PL:Illumina
+<span class="k">@RG</span>	ID:HM22JDSX7-2	CN:BCM	PU:HM22JDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+<span class="k">@RG</span>	ID:HM2CNDSX7-2	CN:BCM	PU:HM2CNDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+<span class="k">@RG</span>	ID:HVWWFDSX7-2	CN:BCM	PU:HVWWFDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+<span class="k">@PG</span>	ID:bwa	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HJVHNDSX7-1\tCN:BCM\tPU:HJVHNDSX7-1-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HJVHNDSX7-1-IDUDI0031_S12_L001_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HJVHNDSX7-1-IDUDI0031_S12_L001_R2_001.fastq.gz
+<span class="k">@PG</span>	ID:samtools	PN:samtools	PP:bwa	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmph4v7_y0w
+<span class="k">@PG</span>	ID:bwa-2586E868	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HM22JDSX7-2\tCN:BCM\tPU:HM22JDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM22JDSX7-2-IDUDI0031_S12_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM22JDSX7-2-IDUDI0031_S12_L002_R2_001.fastq.gz
+<span class="k">@PG</span>	ID:samtools-CE5CE32	PN:samtools	PP:bwa-2586E868	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmpw1yeqny2
+<span class="k">@PG</span>	ID:bwa-7AA33894	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HM2CNDSX7-2\tCN:BCM\tPU:HM2CNDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM2CNDSX7-2-IDUDI0031_S26_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM2CNDSX7-2-IDUDI0031_S26_L002_R2_001.fastq.gz
+<span class="k">@PG</span>	ID:samtools-47EAAE53	PN:samtools	PP:bwa-7AA33894	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmpbzqy87f5
+<span class="k">@PG</span>	ID:bwa-4880816A	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HVWWFDSX7-2\tCN:BCM\tPU:HVWWFDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HVWWFDSX7-2-IDUDI0031_S138_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HVWWFDSX7-2-IDUDI0031_S138_L002_R2_001.fastq.gz
+<span class="k">@PG</span>	ID:samtools-1A4CAB84	PN:samtools	PP:bwa-4880816A	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmplmmbrrtu
+<span class="k">@PG</span>	ID:samtools.1	PN:samtools	PP:samtools	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+<span class="k">@PG</span>	ID:samtools.2	PN:samtools	PP:samtools-CE5CE32	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+<span class="k">@PG</span>	ID:samtools.3	PN:samtools	PP:samtools-47EAAE53	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+<span class="k">@PG</span>	ID:samtools.4	PN:samtools	PP:samtools-1A4CAB84	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+<span class="k">@PG</span>	ID:samtools.5	PN:samtools	PP:samtools.1	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+<span class="k">@PG</span>	ID:samtools.6	PN:samtools	PP:samtools.2	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+<span class="k">@PG</span>	ID:samtools.7	PN:samtools	PP:samtools.3	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+<span class="k">@PG</span>	ID:samtools.8	PN:samtools	PP:samtools.4	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+<span class="k">@PG</span>	ID:samtools.9	PN:samtools	PP:samtools.5	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+<span class="k">@PG</span>	ID:samtools.10	PN:samtools	PP:samtools.6	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+<span class="k">@PG</span>	ID:samtools.11	PN:samtools	PP:samtools.7	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+<span class="k">@PG</span>	ID:samtools.12	PN:samtools	PP:samtools.8	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+<span class="k">@PG</span>	ID:samtools.13	PN:samtools	PP:samtools.9	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+<span class="k">@PG</span>	ID:samtools.14	PN:samtools	PP:samtools.10	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+<span class="k">@PG</span>	ID:samtools.15	PN:samtools	PP:samtools.11	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+<span class="k">@PG</span>	ID:samtools.16	PN:samtools	PP:samtools.12	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam</pre></div>
+<p class="scroll-hint">Scroll down past the @SQ lines, and sideways along the @PG lines.</p>
+</div>
+<div class="small">
+<p>Aligned reads live in <strong>SAM</strong> (text) or its compressed forms. The file starts with a header:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@HD</code></td>
+<td>format version; <strong><code>SO:</code></strong> how the reads are sorted</td>
+</tr>
+<tr>
+<td><code>@SQ</code></td>
+<td>one per reference sequence: name and length. A fingerprint of the reference used</td>
+</tr>
+<tr>
+<td><code>@RG</code></td>
+<td><strong>read group</strong>: one batch of reads (a lane of a flow cell). <code>SM:</code> names the <strong>sample</strong></td>
+</tr>
+<tr>
+<td><code>@PG</code></td>
+<td>every <strong>program</strong> that touched the file, with its full command line</td>
+</tr>
+</tbody>
+</table>
+<div class="q">
+<p>Which aligner and version made this file? Over how many lanes was the sample sequenced?
+<span class="fragment"><br>→ <code>bwa mem</code> 0.7.17; four read groups, so four lanes, later merged</span></p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>This is the real header of the practice file: BCM's pipeline (bwa mem → samtools sort, per lane → samtools merge), then our own slicing commands. Three things to notice: (1) chr12 LN:133275309 identifies GRCh38; a GRCh37 file would say 133851895. (2) Callers group reads by the SM field, so a wrong or missing @RG breaks multi-sample calling. (3) @PG is free provenance: when you inherit a BAM, read it before asking how it was made.</p></aside>
+</section>
+<section>
+<h2>SAM: one alignment per line</h2>
+<div class="filebox-wrap"><div class="filebox-label">samtools view tumour.bam chr12:25245350-25245350</div><pre class="filebox xs" tabindex="0">A00900:594:HJVHNDSX7:1:2367:24731:26694	163	chr12	25245202	60	151M	=	25245451	400	GGTCAGAGAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACA	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:148C2	MC:Z:151M	AS:i:148	XS:i:56	RG:Z:HJVHNDSX7-1
+A00433:815:HM22JDSX7:2:2367:10700:31328	163	chr12	25245206	60	151M	=	25245489	434	AGAGAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTC	FFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF,FFFFFFFFFFFFF:FF:,FFFFFFFF:FFFFFFFFFF:F:,FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:144C6	MC:Z:151M	AS:i:146	XS:i:58	RG:Z:HM22JDSX7-2
+A00529:715:HM2CNDSX7:2:2342:7220:10363	83	chr12	25245207	60	151M	=	25244846	-512	GAGAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCC	,FFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFF:FFFFFF:FFFFFFFFFFF:FF:F:FFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:143C7	MC:Z:151M	AS:i:146	XS:i:59	RG:Z:HM2CNDSX7-2
+A00529:715:HM2CNDSX7:2:2342:7120:10379	83	chr12	25245207	60	151M	=	25244846	-512	GAGAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCC	FFFFFF,FFF:FFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFF:FF:FFFFFFFFFF:FF,FFFFFFF,FFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:143C7	MC:Z:151M	AS:i:146	XS:i:59	RG:Z:HM2CNDSX7-2
+A00433:815:HM22JDSX7:2:2356:19569:10426	83	chr12	25245208	60	151M	=	25244952	-407	AGAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCA	FFFFF:F:FFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:142C8	MC:Z:151M	AS:i:146	XS:i:60	RG:Z:HM22JDSX7-2
+A00433:815:HM22JDSX7:2:2421:16884:30514	83	chr12	25245209	60	151M	=	25244976	-384	GAAACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCAA	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:141C9	MC:Z:151M	AS:i:146	XS:i:61	RG:Z:HM22JDSX7-2
+A00433:815:HM22JDSX7:2:1313:20654:19914	99	chr12	25245210	60	151M	=	25245578	502	AAACCTTTATCTGGATCAAAGAATGGTCCTGCACCAGTAATATGCATAATAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCAAC	::FFFFFF:,F:F,:,F:FFFF,FF:,:FF,:FFFF,,:F:F,:FFFF,FF:F,:FFFF,FFFF:,FFF,:,,F:,F,,F,FF:FF,:F:FFFFFFFFFF,FFF,F:F,,FFFF:FF,::F::F:FFFFFFFF,FF:FF,,F,:,FFFFF,	NM:i:3	MD:Z:13T34T91C10	MC:Z:17S134M	AS:i:136	XS:i:62	RG:Z:HM22JDSX7-2
+A00433:815:HM22JDSX7:2:1369:20844:12884	163	chr12	25245212	60	151M	=	25245751	690	ACCTTTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCACCAGCTCCAACTA	FFFFFF:FFFFFFFFFF::FFFFFFFF:FFFFFFFFFFFFFFFF:FFFFFFFF:FF,FFF::,:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF,FF,FFFFF:FFFFFFFFFFF:FF:FFFFF:FFF,FFFF:FFFFFF:FFFFFFFFF:	NM:i:0	MD:Z:151	MC:Z:151M	AS:i:151	XS:i:69	RG:Z:HM22JDSX7-2
+A00433:815:HM22JDSX7:2:2339:24786:2300	99	chr12	25245216	60	151M	=	25245459	394	TTATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCAACTACCAC	F:FFFFFF:F:FFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:134C16	MC:Z:151M	AS:i:146	XS:i:66	RG:Z:HM22JDSX7-2
+A00593:751:HVWWFDSX7:2:1673:31259:25911	83	chr12	25245217	60	151M	=	25245024	-344	TATCTGTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCACCAGCTCCAACTACCACA	FFF,FFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFF:F:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:0	MD:Z:151	MC:Z:151M	AS:i:151	XS:i:71	RG:Z:HVWWFDSX7-2
+A00433:815:HM22JDSX7:2:1475:32560:4773	163	chr12	25245222	60	151M	=	25245463	392	GTATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCTAGGCACTCTTGCCTACGCCAACAGCTCCAACTACCACAAGTTT	FFFF,FFFFFFFFFF,:,FFFFFFFFFFFFFFFFFFFFF:F:FFFFFFFFFFFFFF,FFFFFFFFF:FFF:FFFFFFFFFFFFFF:,F,FFFFFFFFFFFF:FFFFF,,F,FFFFFFF:F,FFFFFFF,FFFFFFFFFFF,FFFFFFF::F	NM:i:2	MD:Z:107A20C22	MC:Z:151M	AS:i:141	XS:i:64	RG:Z:HM22JDSX7-2
+A00433:815:HM22JDSX7:2:2410:1732:18082	147	chr12	25245224	60	151M	=	25244862	-513	ATCAAAGAATGGTCCTGCACCAGTAATATGCATATTAAAACAAGATTTACCTCTATTGTTGGATCATATTCGTCCACAAAATGATTCTGAATTAGCTGTATCGTCAAGGCACTCTTGCCTACGCCAACAGCTCCAACTACCACAAGTTTAT	FFFF:FF,FFFFFFF:FFFFFFFFFFFFFFFFFFFFFF,FF:FFFFFFFFFF::FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFF:FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF	NM:i:1	MD:Z:126C24	MC:Z:151M	AS:i:146	XS:i:71	RG:Z:HM22JDSX7-2</pre></div>
+
+<div class="cols">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>First line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>QNAME</td>
+<td>A00900:…:26694</td>
+<td>read name, as in the FASTQ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>FLAG</strong></td>
+<td>163</td>
+<td>yes/no facts about the read (next slide)</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>RNAME, POS</td>
+<td>chr12, 25245202</td>
+<td>where its leftmost base aligns (1-based)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>MAPQ</strong></td>
+<td>60</td>
+<td>confidence in that placement</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>CIGAR</strong></td>
+<td>151M</td>
+<td>how the read lines up</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>First line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7, 8</td>
+<td>RNEXT, PNEXT</td>
+<td>=, 25245451</td>
+<td>where the <strong>mate</strong> aligned (<code>=</code> same chromosome)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TLEN</td>
+<td>400</td>
+<td>length of the whole fragment</td>
+</tr>
+<tr>
+<td>10, 11</td>
+<td>SEQ, QUAL</td>
+<td>…</td>
+<td>bases and qualities from the FASTQ</td>
+</tr>
+<tr>
+<td>12+</td>
+<td>tags</td>
+<td><code>NM:i:1</code> …</td>
+<td>optional extras</td>
+</tr>
+</tbody>
+</table>
+<p>Eleven fixed columns, tab-separated, then tags. The sequence is always written as the <strong>forward reference strand</strong>.</p>
+</div>
+</div>
+<aside class="notes"><p>The paired-end picture from Day 3 is now three columns: the mate is 249 bases downstream and the fragment is 400 bp. MAPQ is on the Phred scale: 60 means about a 1 in a million chance the placement is wrong; 0 means the read fits equally well elsewhere. A read that aligned to the reverse strand is stored reverse-complemented, with FLAG bit 16 set.</p></aside>
+</section>
+<section>
+<h2>FLAG: twelve yes/no answers in one number</h2>
+<div class="cols wide-left">
+<div class="widget widget-flag" data-flag="163"></div>
+<div class="small">
+<ul>
+<li>Each fact about a read is one <strong>bit</strong>: 0 = no, 1 = yes. The FLAG is the bits read as one number</li>
+<li>A normal pair is <strong>99 + 147</strong> or <strong>83 + 163</strong></li>
+<li><code>samtools view -f 16</code> keeps reads with that bit set; <code>-F 1024</code> drops them</li>
+</ul>
+<div class="q">
+<p>The boxes show 163. Click the <strong>1024</strong> box. What is the FLAG now, and what changed?
+<span class="fragment"><br>→ 1187 = 163 + 1024: the same read, now marked as a duplicate</span></p>
+</div>
+<p class="links"><a href="https://broadinstitute.github.io/picard/explain-flags.html" target="_blank">Explain SAM Flags (Broad Institute)</a></p>
+</div>
+</div>
+<aside class="notes"><p>If binary numbers are new to you: start from all zeros, click 1, then 2, then both (3). Every combination gives a different total, so one number can store twelve independent answers. Then type 99 and 147. <code>-f 16</code> keeps reverse-strand reads; <code>-F 1024</code> drops duplicates. 163 = 128 + 32 + 2 + 1. "Properly paired" is the aligner's judgement that orientation and distance fit the library. Supplementary (2048) marks the second piece of a split read: the signature of a structural variant breakpoint in session 2. The Broad page does the same decoding online and is worth bookmarking.</p></aside>
+</section>
+<section>
+<h2>CIGAR and tags</h2>
+<div class="cols">
+<div class="small">
+<p><strong>CIGAR</strong>: runs of operations, read left to right.</p>
+<table>
+<thead>
+<tr>
+<th>Op</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M</code></td>
+<td>aligned (match <strong>or</strong> mismatch)</td>
+<td><code>151M</code></td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>insertion in the read</td>
+<td><code>60M2I89M</code></td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>deletion from the read</td>
+<td><code>70M3D81M</code></td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td><strong>soft clip</strong>: bases present but not aligned</td>
+<td><code>30S121M</code></td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>skipped reference (introns in RNA-seq)</td>
+<td><code>50M900N101M</code></td>
+</tr>
+<tr>
+<td><code>=</code> <code>X</code></td>
+<td>match, mismatch (some long-read aligners)</td>
+<td><code>42=1X31=</code></td>
+</tr>
+</tbody>
+</table>
+<p>A soft clip often marks the edge of a structural variant, or leftover adapter.</p>
+</div>
+<div class="small">
+<p><strong>Tags</strong> (<code>name:type:value</code>) carry everything else. One PacBio read, one field per line:</p>
+<div class="filebox-wrap"><div class="filebox-label">samtools view hifi.bam | head -1</div><pre class="filebox mid" tabindex="0">m84101_240226_212100_s2/211026619/ccs
+16
+chr12
+25215414
+60
+11S42=1I31=1I5=1D15=1D151=1I25=1I58=1I139=1I33=1I43=1I5=1D30=1D22=1D75...[960 chars]
+*
+0
+32891
+TGAGTGGAGTATAATGTGCTGAACTTAAACTTACCAGATTACATTATAATGCATTTTTTT...[32881 bases]
+IIIDII&lt;IDIIIIIIDII7IDIDDI+7D+DI2II+IDIIDIDIIIIIIDDDDIIIIIII+...
+ac:B:i,7,0,5,0
+ec:f:5.86044
+ma:i:0
+np:i:5
+rq:f:0.997501
+sn:B:f,12.6341,18.3195,4.78878,8.45732
+we:i:10797008
+ws:i:73908
+zm:i:211026619
+MM:Z:C+m?,3,7,8,2,16,5,1,11,0,5,9,69,1,12,2,1,5,58,2,5,1,6,5,15,2,4,2,1,2,8,7,6,3,2,23,12,...
+ML:B:C,173,84,255,255,93,215,244,119,253,126,24,235,192,68,159,107,214,182,108,216,187,182...
+mg:f:99.4775
+NM:i:214
+RG:Z:95862d69
+PS:i:23288504
+HP:i:2</pre></div>
+<p><code>NM</code> edit distance · <code>RG</code> read group · <code>SA</code> where the rest of a split read aligned · <code>MM</code>/<code>ML</code> modified bases and their probabilities (Day 3) · <code>HP</code> haplotype</p>
+</div>
+</div>
+<aside class="notes"><p>The PacBio record is one 32,891-base read; its CIGAR alone is 960 characters, using = and X. MM says "C+m": 5mC on cytosines, then how many Cs to skip between calls; ML gives each call's probability on a 0–255 scale. HP:i:2 = haplotype 2, PS = the phase block.</p></aside>
+</section>
+<section>
+<h2>BAM, CRAM and the index</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>SAM</strong>: text. Readable, huge</li>
+<li><strong>BAM</strong>: the same records, binary and compressed in small blocks</li>
+<li><strong>CRAM</strong>: stores only each read's <strong>differences from the reference</strong>. Smallest, but unreadable without that exact reference</li>
+<li><strong>Sorted by coordinate + index</strong> (<code>.bai</code>, <code>.crai</code>): a tool can fetch the reads over one gene from a 100 GB file in a moment. That is how a browser streams reads over the internet</li>
+</ul>
+</div>
+<div>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>One 30× genome</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FASTQ (gzipped)</td>
+<td>~50–100 GB</td>
+</tr>
+<tr>
+<td>BAM</td>
+<td>~50–100 GB</td>
+</tr>
+<tr>
+<td>CRAM</td>
+<td>~15–30 GB</td>
+</tr>
+<tr>
+<td>VCF (gzipped)</td>
+<td>~0.1–1 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="why small">
+<p>Reads leave the aligner in FASTQ order, not genome order. <strong>Sort, then index</strong> before anything can look up a region: you will do exactly that in the practical.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>BAM blocks are BGZF: gzip in 64 kb chunks, so the index can point at a chunk and decompress only that. The same trick (bgzip + tabix) indexes VCF, BED and GFF. Storage and compute now cost more than sequencing in many projects, hence CRAM.</p></aside>
+</section>
+<section>
+<h2>BED and GFF: intervals and gene models</h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">kras_exons.bed</div><pre class="filebox short" tabindex="0">chr12	25205245	25209911	KRAS_exon5	0	-
+chr12	25225613	25225773	KRAS_exon4	0	-
+chr12	25227233	25227412	KRAS_exon3	0	-
+chr12	25245273	25245395	KRAS_exon2	0	-
+chr12	25250750	25250929	KRAS_exon1	0	-</pre></div>
+<div class="small">
+<p><strong>BED</strong>: chromosome, start, end, then optional name, score, strand. <strong>0-based, end excluded</strong> (Day 2). Exome target lists and "regions to analyse" are BED files.</p>
+</div>
+</div>
+<div>
+<div class="filebox-wrap"><div class="filebox-label">kras.gff3  (MANE Select transcript)</div><pre class="filebox short" tabindex="0"><span class="k">##gff-version</span> 3
+chr12	ensembl_havana	mRNA	25205246	25250929	.	-	.	ID=transcript:ENST00000311936;Name=KRAS-202;Parent=gene:ENSG00000133703;assembly_name=GRCh38;biotype=protein_coding;ccdsid=CCDS8702.1;logic_name=ensembl_havana_transcript_homo_sapiens;tag=gencode_basic,Ensembl_canonical,gencode_primary,MANE_Select;transcript_id=ENST00000311936;transcript_support_level=1 (assigned to previous version 7);version=8
+chr12	ensembl_havana	exon	25250751	25250929	.	-	.	Name=ENSE00003903543;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=-1;ensembl_phase=-1;exon_id=ENSE00003903543;rank=1;version=1
+chr12	ensembl_havana	exon	25245274	25245395	.	-	.	Name=ENSE00000936617;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=0;ensembl_phase=-1;exon_id=ENSE00000936617;rank=2;version=1
+chr12	ensembl_havana	exon	25227234	25227412	.	-	.	Name=ENSE00001719809;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=2;ensembl_phase=0;exon_id=ENSE00001719809;rank=3;version=1
+chr12	ensembl_havana	exon	25225614	25225773	.	-	.	Name=ENSE00001644818;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=0;ensembl_phase=2;exon_id=ENSE00001644818;rank=4;version=1
+chr12	ensembl_havana	exon	25205246	25209911	.	-	.	Name=ENSE00002456976;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=-1;ensembl_phase=0;exon_id=ENSE00002456976;rank=5;version=2
+chr12	ensembl_havana	CDS	25245274	25245384	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25227234	25227412	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25225614	25225773	.	-	1	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25209795	25209911	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3</pre></div>
+<div class="small">
+<p><strong>GFF3 / GTF</strong>: nine columns: sequence, source, <strong>type</strong>, start, end, score, strand, phase, <strong>attributes</strong>. <strong>1-based, end included</strong>. The <code>Parent=</code> attribute links exons to their transcript.</p>
+</div>
+</div>
+</div>
+<div class="q small">
+<p>Find <em>KRAS</em> exon 2 in both boxes. What are its start coordinates?
+<span class="fragment">→ BED 25245273, GFF 25245274: the same exon. The off-by-one from Day 2, in real files.</span></p>
+</div>
+<aside class="notes"><p>KRAS is on the minus strand, so exon 1 has the highest coordinates. GTF is an older dialect of GFF with a different attribute syntax (gene_id "…"; transcript_id "…";); most tools read both. Phase (column 8) says where the first complete codon starts in a CDS feature.</p></aside>
+</section>
+<section>
+<h2>VCF: the header</h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">bcftools view -h variants.vcf</div><pre class="filebox tall" tabindex="0"><span class="k">##fileformat</span>=VCFv4.2
+<span class="k">##FILTER</span>=&lt;ID=PASS,Description="All filters passed"&gt;
+<span class="k">##source</span>=htsbox-pileup-r345
+<span class="k">##reference</span>=/lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta
+<span class="k">##CL</span>=vcfeval -b /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008N_curatedv6_250714/dipHG8Nv6.3vGRCh38z200k.pair.vcf.gz -c /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008T_curatedv3_250715/dipHG8Tv3.4chr19fixvGRCh38z200k.pair.vcf.gz -t /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38.sdf -o vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1 --ref-overlap --all-records --sample dipHG8Nv6.3vGRCh38z200k.hap1.bam,dipHG8Tv3.4chr19fixvGRCh38z200k.hap1.bam
+<span class="k">##contig</span>=&lt;ID=chr1,length=248956422&gt;
+<span class="k">##contig</span>=&lt;ID=chr2,length=242193529&gt;
+<span class="k">##contig</span>=&lt;ID=chr3,length=198295559&gt;
+<span class="k">##contig</span>=&lt;ID=chr4,length=190214555&gt;
+<span class="k">##contig</span>=&lt;ID=chr5,length=181538259&gt;
+[ ... more ##contig lines, one per sequence in the reference ... ]
+<span class="k">##FORMAT</span>=&lt;ID=GT,Number=1,Type=String,Description="Genotype"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=AD,Number=R,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed"&gt;
+<span class="k">##bcftools_mergeVersion</span>=1.22+htslib-1.22.1
+<span class="k">##bcftools_mergeCommand</span>=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fn_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fn_somatic.vcf.gz; Date=Tue Sep 15 11:30:18 2026
+<span class="k">##INFO</span>=&lt;ID=HG008Nv63SOMATICVARIANT,Number=.,Type=String,Description="Coordinates and REF/ALT alleles of somatic variant calls on the HG008N v6.3 assembly overlapping this variant."&gt;
+<span class="k">##bcftools_annotateVersion</span>=1.22+htslib-1.22.1
+<span class="k">##bcftools_annotateCommand</span>=annotate -a merged_unified_noEDexcept0_somatic_variants_v6.3_GRCh38_forannotation.bed.gz -h header_annotate_v63_GRCh38.txt -c CHROM,FROM,TO,+HG008Nv63SOMATICVARIANT:=4 -l HG008Nv63SOMATICVARIANT:unique merged_unified_noEDexcept0_somatic_variants_slop50_GRCh38_inHG8Ndip_homopolTRexpanded_HG8Tv34hap12FP_HG8Nv6.3hap12FN.vcf; Date=Wed Sep 16 15:47:18 2026
+<span class="k">##bcftools_mergeCommand</span>=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp-baseline.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp-baseline.vcf.gz; Date=Wed Sep 16 15:48:07 2026
+<span class="k">##FORMAT</span>=&lt;ID=GTHAP1,Number=1,Type=String,Description="Raw genotype from haplotype 1 vcfeval comparison (fp/fn_somatic_hap1)."&gt;
+<span class="k">##FORMAT</span>=&lt;ID=GTHAP2,Number=1,Type=String,Description="Raw genotype from haplotype 2 vcfeval comparison (fp/fn_somatic_hap2)."&gt;
+<span class="k">##bcftools_normVersion</span>=1.22+htslib-1.22.1
+<span class="k">##bcftools_normCommand</span>=norm -f /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz -m -any /tmp/tmp40glvxrz.vcf; Date=Wed Sep 16 15:49:46 2026
+<span class="k">##bcftools_normCommand</span>=norm -m +any -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prenorm.vcf.gz; Date=Wed Sep 16 15:50:15 2026
+<span class="k">##bcftools_viewVersion</span>=1.22+htslib-1.22.1
+<span class="k">##bcftools_viewCommand</span>=view -e ALT="*" -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz; Date=Wed Sep 16 15:50:28 2026
+<span class="k">#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N	HG008-T</span></pre></div>
+</div>
+<div class="small">
+<p>Variants live in <strong>VCF</strong>. As with SAM, read the header first:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>##fileformat</code></td>
+<td>VCF version</td>
+</tr>
+<tr>
+<td><code>##reference</code>, <code>##contig</code></td>
+<td>which genome, which sequences</td>
+</tr>
+<tr>
+<td><code>##INFO</code></td>
+<td>fields describing the <strong>site</strong></td>
+</tr>
+<tr>
+<td><code>##FORMAT</code></td>
+<td>fields describing each <strong>sample</strong> at that site</td>
+</tr>
+<tr>
+<td><code>##FILTER</code></td>
+<td>names of the filters applied</td>
+</tr>
+<tr>
+<td><code>##…Command</code></td>
+<td>how the file was made</td>
+</tr>
+<tr>
+<td><code>#CHROM …</code></td>
+<td>column names; <strong>sample names</strong> come last</td>
+</tr>
+</tbody>
+</table>
+<div class="why">
+<p>Every abbreviation in the body is <strong>defined here</strong>: ID, how many values, type, description. Two tools can use the same letters for different things, so check before you trust a field.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Real header from the NIST HG008 somatic benchmark (draft v0.4), two sample columns: HG008-N (normal) and HG008-T (tumour). Good example of "read the definition": scroll to FORMAT VAF, which here is the <em>expected</em> allele fraction from assembly copy numbers, not a measured read fraction as in most callers' output.</p></aside>
+</section>
+<section>
+<h2>VCF: one variant per line</h2>
+<div class="filebox-wrap"><div class="filebox-label">variants near KRAS: part of the header, then the records  (normal and tumour columns)</div><pre class="filebox short t12" tabindex="0"><span class="k">##fileformat</span>=VCFv4.2
+<span class="k">##FORMAT</span>=&lt;ID=GT,Number=1,Type=String,Description="Genotype"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=TAC,Number=A,Type=Integer,Description="Assembly copies (HG008-T: contig alignments; HG008-N: called haplotypes) carrying the ALT allele at this site -- see VAF."&gt;
+<span class="k">##FORMAT</span>=&lt;ID=TCN,Number=A,Type=Integer,Description="Total assembly copies (HG008-T: contig alignments; HG008-N: called haplotypes), i.e. copy number, at this site -- see VAF."&gt;
+<span class="k">#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N	HG008-T</span>
+chr12	25241845	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25244129	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25245350	.	C	A	2	.	HG008Nv63SOMATICVARIANT=chr12_hap1:25162328-C-A	GT:GTHAP1:GTHAP2:VAF:TAC:TCN	0|0:./.:./.:0:0:2	1|0:1/1:./.:0.666667:2:3
+chr12	25246187	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25246540	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25249591	.	C	CAAAAAAAAAAAAA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1</pre></div>
+
+<div class="cols">
+<div class="small">
+<ul>
+<li><code>##</code> lines define the fields; <code>#CHROM</code> names the columns: eight fixed, then <strong>FORMAT</strong> (the keys) and one column per sample</li>
+<li><strong>GT</strong>: <code>0</code> = REF, <code>1</code> = ALT (<code>2…</code> for multiallelics), <code>.</code> = unknown; <code>/</code> unphased, <code>|</code> phased</li>
+</ul>
+</div>
+<div>
+<div class="q small">
+<p>Which line is the <strong>somatic</strong> variant, and how do you know?
+<span class="fragment"><br>→ chr12:25245350 C&gt;A (<em>KRAS</em> G12V): <code>0|0</code> in the normal, <code>1|0</code> in the tumour.</span></p>
+</div>
+<div class="why small">
+<p><strong>TCN 3, TAC 2</strong> (defined in the header): three copies in the tumour, two mutated.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Indels are written with the base before them: <code>C → CAAAAAAAAAAAAA</code> inserts thirteen A's after that C. Fixed columns: CHROM POS ID REF ALT QUAL FILTER INFO. Scroll right for the sample columns. Phased genotypes say which haplotype (Day 1) carries the ALT allele. chr12:25249591 C→CAAAAAAAAAAAAA is a 13-base insertion in a homopolymer, homozygous in both: germline, and exactly the kind of site where indel calls are least reliable. The trio view of genotypes (child, mother, father columns) works the same way: one column per sample.</p></aside>
+</section>
+<section>
+<h2>Formats at a glance</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Holds</th>
+<th>Text or binary</th>
+<th>Index</th>
+<th>Coordinates</th>
+<th>Open it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FASTA</strong></td>
+<td>reference sequence</td>
+<td>text</td>
+<td><code>.fai</code></td>
+<td>—</td>
+<td><code>samtools faidx</code></td>
+</tr>
+<tr>
+<td><strong>FASTQ</strong></td>
+<td>reads + qualities</td>
+<td>text, gzipped</td>
+<td>none</td>
+<td>—</td>
+<td><code>zcat</code>, FastQC</td>
+</tr>
+<tr>
+<td><strong>SAM / BAM / CRAM</strong></td>
+<td>aligned reads</td>
+<td>text / binary / binary</td>
+<td><code>.bai</code> <code>.csi</code> / <code>.crai</code></td>
+<td>1-based</td>
+<td><code>samtools view</code></td>
+</tr>
+<tr>
+<td><strong>BED</strong></td>
+<td>intervals</td>
+<td>text</td>
+<td><code>.tbi</code> if bgzipped</td>
+<td>0-based, end excluded</td>
+<td>any text tool, <code>bedtools</code></td>
+</tr>
+<tr>
+<td><strong>GFF3 / GTF</strong></td>
+<td>gene models</td>
+<td>text</td>
+<td><code>.tbi</code> if bgzipped</td>
+<td>1-based</td>
+<td>any text tool</td>
+</tr>
+<tr>
+<td><strong>VCF / BCF</strong></td>
+<td>variants</td>
+<td>text / binary</td>
+<td><code>.tbi</code> <code>.csi</code></td>
+<td>1-based</td>
+<td><code>bcftools view</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="why">
+<p>Three habits: <strong>read the header</strong>, <strong>check the reference and chromosome names match</strong> across files, and <strong>keep the index next to the file</strong>.</p>
+</div>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>A FASTQ has 2,060 lines. How many reads? <span class="fragment">→ 515</span></p>
+</div>
+<div class="task fragment">
+<p>A read has FLAG 99 and CIGAR <code>30S121M</code>. Describe it. <span class="fragment">→ read 1 of a proper pair, forward strand; its first 30 bases did not align (soft clip)</span></p>
+</div>
+<div class="task fragment">
+<p><code>samtools view reads.bam chr12:25245350-25245350</code> fails with "random alignment retrieval only works for indexed files". Fix? <span class="fragment">→ sort by coordinate if needed, then <code>samtools index</code></span></p>
+</div>
+<div class="task fragment">
+<p>Three samples have genotypes <code>0/0</code>, <code>0/1</code> and <code>1/1</code> at one site. Who carries the ALT allele, and on how many chromosomes? <span class="fragment">→ nobody (homozygous REF); one copy (heterozygous); both copies (homozygous ALT)</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 1 · Practical · 30 min</div>
+
+<h2>samtools in your browser</h2>
+<p>Real HG008 reads around <em>KRAS</em>. Read headers, count, filter, sort, index and convert.</p>
+<p><a class="btn ghost" style="color:white !important;border-color:white" href="samtools.html" target="_blank">Open the samtools sandbox</a></p>
+</section>
+<section>
+<h2>Your turn <span class="timer" data-min="25"></span></h2>
+<div class="cols wide-left">
+<div class="tasks" style="font-size:0.74em">
+<div class="task">
+<p><strong>Help first.</strong> Type <code>samtools</code>, then <code>samtools view</code>, on their own. Which options select by FLAG?</p>
+</div>
+<div class="task">
+<p><strong>Header.</strong> Which aligner, which sample, and how is <code>tumour.bam</code> sorted?</p>
+</div>
+<div class="task">
+<p><strong>Count.</strong> How many reads? How many on the reverse strand?</p>
+</div>
+<div class="task">
+<p><strong>Region.</strong> Print the reads covering chr12:25245350. Depth in tumour and normal?</p>
+</div>
+<div class="task">
+<p><strong>Sort and index.</strong> Try to index <code>unsorted.bam</code>. Why does it fail? Fix it.</p>
+</div>
+<div class="task">
+<p><strong>Filter.</strong> Make a BAM of reverse-strand reads only. Check it with <code>flagstat</code>.</p>
+</div>
+<div class="task">
+<p><strong>Convert.</strong> Turn <code>tumour.bam</code> back into FASTQ. How many lines per read?</p>
+</div>
+<div class="task">
+<p><strong>Variants.</strong> In <code>somatic.vcf</code>, what are the tumour and normal genotypes?</p>
+</div>
+</div>
+<div>
+<p><a class="btn" href="samtools.html" target="_blank">Open the sandbox</a></p>
+<div class="card gold small">
+<h3>In the sandbox</h3>
+<ul>
+<li><strong>Tasks</strong> lists these steps with commands to click</li>
+<li><code>help</code> says what works here</li>
+<li>It is a teaching shell: pipes and <code>&gt;</code> work, loops do not</li>
+</ul>
+</div>
+<p class="small"><strong>Extension:</strong> find the <code>MM</code>, <code>ML</code> and <code>HP</code> tags of a read in <code>hifi.bam</code>.</p>
+</div>
+</div>
+<aside class="notes"><p>The sandbox opens in a new tab. samtools and bcftools run inside the browser (WebAssembly); nothing is installed or uploaded. Files made in the sandbox appear in the Files strip in orange. The sandbox is samtools and bcftools only: you look at these reads in GW in Session 2.
+Answers (try the tasks first): (1) <code>-f</code> requires bits, <code>-F</code> excludes them (and <code>-G</code>, <code>--rf</code> in newer versions). (2) bwa mem 0.7.17; SM:HG008-T; SO:coordinate. (3) 515 reads; 258 reverse (<code>samtools view -c -f 16</code>). (4) <code>samtools depth -r chr12:25245350-25245350 tumour.bam normal.bam</code> → 72 and 43. (5) index fails: "Unsorted positions", because an index needs reads in coordinate order; <code>samtools sort -o sorted.bam unsorted.bam</code>, then <code>samtools index sorted.bam</code>. (6) <code>samtools view -b -f 16 -o reverse.bam tumour.bam</code>; flagstat shows 258 reads. (7) <code>samtools fastq tumour.bam | head -8</code>: four lines per read. (8) <code>bcftools view -H somatic.vcf</code>: normal 0|0, tumour 1|0. Extension: <code>samtools view hifi.bam | head -1 | cut -f 12- | tr '\t' '\n'</code>.</p></aside>
+</section>
+<section class="divider" data-background-color="#264653">
+<div class="kicker">Break · 15 min</div>
+
+<h2>Coffee break</h2>
+<p>Back at <strong>10:45</strong> for Session 2: <em>The NGS workflow</em>.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 2 · Lecture</div>
+
+<h2>The NGS workflow</h2>
+<p>You know the files. Now the steps that turn one into the next, and how to check each.</p>
+</section>
+<section>
+<h2>Quality control</h2>
+<div class="cols wide-left">
+<div class="chart short" data-chart="qualbyposition">
+<canvas></canvas>
+</div>
+<div class="small">
+<p><strong>FastQC</strong> reports on one FASTQ; <strong>MultiQC</strong> gathers many reports into one page:</p>
+<ul>
+<li>Per-base <strong>quality</strong> (drops at read ends)</li>
+<li><strong>Adapter</strong> content (insert shorter than read)</li>
+<li><strong>GC</strong> distribution (contamination, bias)</li>
+<li><strong>Duplication</strong> level (low input, over-amplified)</li>
+</ul>
+<p><strong>fastp / Trimmomatic</strong> trim adapters and low-quality tails.</p>
+</div>
+</div>
+<p class="links">Real reports, HG008 tumour and normal: <a href="reports/multiqc_report.html" target="_blank">MultiQC (all four files)</a> <a href="reports/HG008-T_R1_fastqc.html" target="_blank">FastQC tumour R1</a> <a href="reports/HG008-T_R2_fastqc.html" target="_blank">tumour R2</a> <a href="reports/HG008-N_R1_fastqc.html" target="_blank">normal R1</a> <a href="reports/HG008-N_R2_fastqc.html" target="_blank">normal R2</a></p>
+
+<div class="why small">
+<p>QC failures should trigger <strong>explanation</strong>, not just trimming. Over-trimming throws away real signal; under-trimming leaves adapters that misalign.</p>
+</div>
+<aside class="notes"><p>The chart is an illustrative per-position quality profile. In the MultiQC report, look at: General Statistics (reads, %GC, % duplicates), Sequence Quality Histograms (R2 is a little worse than R1, as usual), Per Sequence GC Content, Adapter Content. Read the four FastQC reports in your own time: each module has a pass / warn / fail mark, and a "fail" is a prompt to think, not a verdict.
+A caveat: these reports are made from the read pairs in our teaching bundle (about 200,000 tumour and 350,000 normal pairs from the teaching loci), not from the whole 195x and 169x runs, and only from reads that aligned. Quality, GC and adapter plots are representative; duplication and over-represented-sequence figures are not, because we sampled a few regions.</p></aside>
+</section>
+<section>
+<h2>Alignment: finding each read's home</h2>
+<div class="cols">
+<div>
+<ul>
+<li>~600 million reads, each searched against 3.1 Gb: brute force is hopeless</li>
+<li><strong>Index</strong> the reference once, then <em>seed and extend</em>: find short exact matches, then extend them into a full alignment that allows gaps</li>
+<li><strong>BWA-MEM</strong> for short-read DNA, <strong>minimap2</strong> for long reads, <strong>STAR</strong> for RNA (it must jump introns)</li>
+<li>For each read: position, strand, <strong>CIGAR</strong> and <strong>MAPQ</strong>, written as SAM</li>
+</ul>
+</div>
+<div>
+<div class="why">
+<p><strong>MAPQ 0</strong> = the read fits equally well in several places: repeats (Day 1) and near-identical genes such as <em>SMN1/SMN2</em>. Most callers ignore such reads, so those regions go dark.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>After alignment: sort, mark duplicates, check</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Sort</strong> by coordinate and <strong>index</strong> (the practical you just did)</li>
+<li><strong>Mark duplicates</strong>: PCR copies of one fragment align to the <strong>same start and end</strong>. They are flagged (FLAG 1024), not deleted; callers skip them</li>
+</ul>
+<p>Then check the BAM before calling anything:</p>
+<ul>
+<li>% of reads <strong>mapped</strong> and <strong>properly paired</strong>; <strong>duplication</strong> rate</li>
+<li><strong>Mean depth</strong>, and % of the target above 20×</li>
+<li>Does the sample's <strong>sex</strong> match the paperwork?</li>
+</ul>
+</div>
+<div>
+<div class="filebox-wrap"><div class="filebox-label">samtools flagstat tumour.bam</div><pre class="filebox mid" tabindex="0">515 + 0 in total (QC-passed reads + QC-failed reads)
+515 + 0 primary
+0 + 0 secondary
+0 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+515 + 0 mapped (100.00% : N/A)
+515 + 0 primary mapped (100.00% : N/A)
+515 + 0 paired in sequencing
+252 + 0 read1
+263 + 0 read2
+508 + 0 properly paired (98.64% : N/A)
+514 + 0 with itself and mate mapped
+1 + 0 singletons (0.19% : N/A)
+5 + 0 with mate mapped to a different chr
+5 + 0 with mate mapped to a different chr (mapQ&gt;=5)</pre></div>
+<div class="why small">
+<p>A duplicate is one molecule counted twice. Without marking, ten copies of one PCR error look like ten reads supporting a variant.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>GATK pipelines add base quality score recalibration (BQSR) here, correcting systematic errors in reported qualities (exome block). Tools: samtools sort/index/markdup, Picard or GATK MarkDuplicates, GATK BaseRecalibrator; mosdepth for coverage; MultiQC to gather it all. UMIs (Day 3, ctDNA) are the stronger way to recognise copies of one molecule. Sample swaps are common enough that sex and genotype-fingerprint checks are standard in clinical pipelines.</p></aside>
+</section>
+<section>
+<h2>Why depth matters: sampling a heterozygote</h2>
+<div class="widget widget-depth" data-depth="10"></div>
+
+<p class="small muted">Each read samples one of the two chromosome copies at random, like a coin flip. At low depth, a real heterozygote can easily show too few ALT reads to call. Drag the sliders.</p>
+<aside class="notes"><p>At 10× with a 3-read minimum, ~5.5% of true hets would be missed; at 30× it's negligible. This is the statistical reason behind Day 3's depth targets. Callers use genotype likelihoods rather than a hard cut-off, but the intuition is the same.</p></aside>
+</section>
+<section>
+<h2>Our data: one tumour, one normal</h2>
+<div class="cols">
+<div>
+<p><strong>GIAB HG008</strong>, your coursework dataset. <strong>What is this sample?</strong></p>
+<ul>
+<li>The <strong>tumour</strong> is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture</li>
+<li>The <strong>normal</strong> is duodenal tissue from the same patient: a mixture of cell types</li>
+<li>Both were sequenced with Illumina (short reads) and PacBio HiFi (long reads)</li>
+</ul>
+</div>
+<div>
+<div class="card teal">
+<h3>Reading the next slides</h3>
+<ul>
+<li>In <strong>both</strong> samples: <strong>germline</strong>, inherited</li>
+<li>In the tumour only: <strong>somatic</strong>, it arose in the cancer</li>
+<li>A real variant is a <strong>column</strong> of reads that disagree with the reference; a single odd base is an error</li>
+</ul>
+</div>
+<div class="why small">
+<p>Expect allele fractions other than 50% and 100% in the tumour: its chromosomes are gained and lost (Day 1).</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Variants come from the NIST HG008-T somatic draft benchmarks (small variants v0.4, SVs v0.6). Reads are downsampled to ~40× (Illumina) and ~30× (HiFi). You have already looked at these reads in the sandbox, so this is only the framing for the GW views.</p></aside>
+</section>
+<section>
+<h2>SNVs and indels: tumour vs normal</h2>
+<div class="gw-embed" data-views="kras,tp53,smad4"></div>
+<aside class="notes"><p>Three of the four classic pancreatic cancer genes, all somatic (none in the normal):</p>
+<ul>
+<li>KRAS c.35G&gt;T p.Gly12Val: chr12:25,245,350 C&gt;A on the + strand because KRAS is on the − strand. ~70% of tumour reads (more mutant copies than wild-type).</li>
+<li>TP53 c.395A&gt;C p.Lys132Thr: 100% of tumour reads, and tumour depth is half the normal's: one copy mutated, the other lost (loss of heterozygosity, LOH).</li>
+<li>SMAD4 c.153dup p.Asp52ArgfsTer2: a 1 bp insertion (GW draws insertions as purple I); frameshift, again ~100% with LOH.</li>
+</ul>
+<p>The fourth gene, CDKN2A, is on the next slide: deleted outright. "Two hits" (Knudson) for each tumour suppressor.</p></aside>
+</section>
+<section>
+<h2>Structural variants: the sample is rearranged</h2>
+<div><svg class="diagram" viewBox="0 0 1220 200" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="120.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e76f51">Deletion</text>
+<polygon points="6,92 82,92 120,150 44,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="158,92 234,92 196,150 120,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="6" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="44.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="82" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="120.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="158" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="196.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="44" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="82.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="120" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="158.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="364.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#b3a4e6">Insertion</text>
+<polygon points="288,92 364,92 326,150 250,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="364,92 440,92 478,150 402,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="288" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="326.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="364" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="402.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="250" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="288.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="326" y="150" width="76" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="364.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X</text>
+<rect x="402" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="440.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="608.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#5cc4be">Duplication</text>
+<polygon points="522,92 579,92 551,150 494,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="579,92 636,92 608,150 551,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="579,92 636,92 665,150 608,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="636,92 693,92 722,150 665,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="522" y="68" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="550.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="579" y="68" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="607.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="636" y="68" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="664.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="494" y="150" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="522.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="551" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="579.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="608" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="636.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="665" y="150" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="693.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="852.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e9a23b">Inversion</text>
+<polygon points="738,92 814,92 814,150 738,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="814,92 890,92 814,150 890,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="890,92 966,92 966,150 890,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="738" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="776.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="814" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="852.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="890" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="928.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="738" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="776.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="814" y="150" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="852.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
+<rect x="890" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="928.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="1096.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#cfe3ea">Translocation</text>
+<polygon points="982,92 1036,92 1036,150 982,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="1036,92 1090,92 1210,150 1156,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="1102,92 1156,92 1156,150 1102,150" fill="#d5cdee" fill-opacity="0.55"/>
+<polygon points="1156,92 1210,92 1090,150 1036,150" fill="#f7c9bc" fill-opacity="0.55"/>
+<rect x="982" y="68" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1009.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="1036" y="68" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1063.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="1102" y="68" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1129.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="1156" y="68" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1183.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<rect x="982" y="150" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1009.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="1036" y="150" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1063.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<rect x="1102" y="150" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1129.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="1156" y="150" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1183.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<text x="1036" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr12</text><text x="1156" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr15</text>
+<text x="6" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="6" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="250" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="250" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="494" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="494" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="738" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="738" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="982" y="46" font-size="13" fill="#9aa8b2"></text>
+<text x="982" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+</svg></div>
+
+<div class="cols">
+<div class="small">
+<ul>
+<li>A <strong>structural variant (SV)</strong> changes 50 bp or more: a block of sequence is lost, gained, copied, flipped or moved</li>
+<li>The reads come from the <strong>sample's</strong> chromosome, but the aligner can only place them on the <strong>reference</strong></li>
+</ul>
+</div>
+<div class="why small">
+<p>So an SV never appears as a neat picture. It appears as reads that <strong>do not fit</strong>: pairs in the wrong place, reads that stop matching half-way, depth that changes. The next slides take one type at a time.</p>
+</div>
+</div>
+<aside class="notes"><p>Read each panel top to bottom: reference above, this sample's chromosome below, ribbons joining the blocks they share. Deletion: B is gone and A now touches C. Insertion: new sequence X sits between A and C. Duplication (tandem): B is there twice in a row. Inversion: B is present but back to front. Translocation: chr12 and chr15 have swapped ends. The new joins (A next to C, B next to B, and so on) are the breakpoints, and reads that cross a breakpoint are the evidence.</p></aside>
+</section>
+<section>
+<h2>How reads give an SV away</h2>
+<div class="cols wide-left">
+<div><svg class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="20" y="20" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start">A proper pair</text>
+<line x1="250" y1="43" x2="370" y2="43" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="180.0,36.0 243.0,36.0 250.0,43.0 243.0,50.0 180.0,50.0" fill="#cfe3ea" />
+<polygon points="440.0,36.0 377.0,36.0 370.0,43.0 377.0,50.0 440.0,50.0" fill="#cfe3ea" />
+<rect x="20" y="58" width="580" height="8" fill="#3d4d59"/>
+<text x="310" y="32" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle">~400 bp</text>
+<text x="460" y="48" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">facing each other, the expected distance apart</text>
+<text x="20" y="98" font-size="17" font-weight="700" fill="#e76f51" text-anchor="start">Discordant pairs</text>
+<line x1="130" y1="121" x2="470" y2="121" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="60.0,114.0 123.0,114.0 130.0,121.0 123.0,128.0 60.0,128.0" fill="#e76f51" />
+<polygon points="540.0,114.0 477.0,114.0 470.0,121.0 477.0,128.0 540.0,128.0" fill="#e76f51" />
+<rect x="20" y="136" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="126" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">too far apart</text>
+<line x1="250" y1="163" x2="370" y2="163" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="180.0,156.0 243.0,156.0 250.0,163.0 243.0,170.0 180.0,170.0" fill="#e76f51" />
+<polygon points="370.0,156.0 433.0,156.0 440.0,163.0 433.0,170.0 370.0,170.0" fill="#e76f51" />
+<rect x="20" y="178" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="168" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">same direction, or facing outwards</text>
+<polygon points="180.0,198.0 243.0,198.0 250.0,205.0 243.0,212.0 180.0,212.0" fill="#e76f51" />
+<line x1="250" y1="205" x2="300" y2="205" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="308" y="210" font-size="14" font-weight="700" fill="#e76f51" text-anchor="start">chr15</text>
+<rect x="20" y="220" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="210" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">mate on another chromosome</text>
+<text x="20" y="262" font-size="17" font-weight="700" fill="#b3a4e6" text-anchor="start">A soft-clipped (split) read</text>
+<polygon points="180.0,278.0 293.0,278.0 300.0,285.0 293.0,292.0 180.0,292.0" fill="#cfe3ea" />
+<rect x="300" y="278" width="80" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<line x1="300" y1="270" x2="300" y2="312" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="20" y="300" width="580" height="8" fill="#3d4d59"/>
+<text x="240" y="332" font-size="14" font-weight="400" fill="#cfe3ea" text-anchor="middle">90 bases aligned</text>
+<text x="340" y="332" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle">61 clipped</text>
+<text x="620" y="284" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">CIGAR 90M61S: the read fits the reference</text>
+<text x="620" y="304" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">up to a point, then stops matching.</text>
+<text x="620" y="330" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">The clipped bases are still in the BAM.</text>
+</svg></div>
+<div class="small">
+<p>Three kinds of evidence:</p>
+<ol>
+<li><strong>Discordant pairs</strong>: the two mates align at a distance or in an orientation the library cannot produce</li>
+<li><strong>Soft-clipped (split) reads</strong>: a read crosses a breakpoint, so only part of it matches here. The aligner <strong>clips</strong> the rest (<code>S</code> in the CIGAR). If the clipped part matches elsewhere, that is stored as a <strong>supplementary</strong> alignment (FLAG 2048), and the <code>SA</code> tag points to it</li>
+<li><strong>Depth</strong>: more or fewer reads than the neighbours</li>
+</ol>
+<div class="why">
+<p>Long reads usually cross the whole event, so one read shows it directly.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement.</p></aside>
+</section>
+<section>
+<h2>Deletion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="270" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="445.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="620" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="835.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="570" y1="53" x2="680" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="500.0,46.0 563.0,46.0 570.0,53.0 563.0,60.0 500.0,60.0" fill="#cfe3ea" />
+<polygon points="750.0,46.0 687.0,46.0 680.0,53.0 687.0,60.0 750.0,60.0" fill="#cfe3ea" />
+<polygon points="560.0,68.0 643.0,68.0 650.0,75.0 643.0,82.0 560.0,82.0" fill="#cfe3ea" />
+<polygon points="360.0,90.0 893.0,90.0 900.0,97.0 893.0,104.0 360.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="430" y1="155" x2="820" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="360.0,148.0 423.0,148.0 430.0,155.0 423.0,162.0 360.0,162.0" fill="#e76f51" />
+<polygon points="890.0,148.0 827.0,148.0 820.0,155.0 827.0,162.0 890.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="420.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 420.0,188.0" fill="#cfe3ea" />
+<rect x="480" y="174" width="30" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="516" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="760.0,174.0 783.0,174.0 790.0,181.0 783.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="796" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="220.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 220.0,214.0" fill="#b3a4e6" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 1033.0,200.0 1040.0,207.0 1033.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="130,330 130,304 480,304 480,317 760,317 760,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> straddling the join align <strong>too far apart</strong>: by the length of the deleted block.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped exactly at the edge of B; the clipped part aligns at the far edge.</p>
+</div>
+<div>
+<p><strong>Depth</strong> over B falls: by half if one chromosome copy has the deletion, to zero if both do. A <strong>long read</strong> aligns in two pieces with B missing.</p>
+</div>
+</div>
+<aside class="notes"><p>Top: the sample's chromosome, with A joined directly to C. Middle: where each of those reads lands on the reference. The pair was ~250 bp apart in the sample; on the reference B is still there, so the mates end up 250 bp plus the length of B apart. A long read is often written as one alignment with a large D in its CIGAR instead of two pieces.</p></aside>
+</section>
+<section>
+<h2>Insertion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="170" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="345.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="520" y="10" width="180" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="610.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X (new)</text>
+<rect x="700" y="10" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="875.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="470" y1="53" x2="570" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="400.0,46.0 463.0,46.0 470.0,53.0 463.0,60.0 400.0,60.0" fill="#cfe3ea" />
+<polygon points="640.0,46.0 577.0,46.0 570.0,53.0 577.0,60.0 640.0,60.0" fill="#cfe3ea" />
+<polygon points="465.0,68.0 548.0,68.0 555.0,75.0 548.0,82.0 465.0,82.0" fill="#cfe3ea" />
+<polygon points="250.0,90.0 943.0,90.0 950.0,97.0 943.0,104.0 250.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="600" y1="140" x2="600" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="480.0,148.0 543.0,148.0 550.0,155.0 543.0,162.0 480.0,162.0" fill="#e76f51" />
+<rect x="576" y="148" width="70" height="14" fill="none" stroke="#e76f51" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="654" y="160" font-size="14" fill="#e76f51">mate does not align</text>
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="545.0,174.0 593.0,174.0 600.0,181.0 593.0,188.0 545.0,188.0" fill="#cfe3ea" />
+<rect x="600" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="641" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="330.0,200.0 593.0,200.0 600.0,207.0 593.0,214.0 330.0,214.0" fill="#b3a4e6" />
+<path d="M591,197 L600,217 L609,197 Z" fill="#b3a4e6"/>
+<text x="610" y="231" font-size="14" fill="#b3a4e6">extra bases inside the read (I in the CIGAR)</text>
+<polygon points="600.0,200.0 843.0,200.0 850.0,207.0 843.0,214.0 600.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="250" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="425.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="600" y="246" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="775.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="250,330 250,304 950,304 950,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong>: a mate that falls inside the new sequence has nowhere to align (or aligns to another copy of it, if X is a repeat such as an Alu).</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at one position, from both sides. The clipped bases are the start and end of X.</p>
+</div>
+<div>
+<p><strong>Depth</strong> barely changes. A <strong>long read</strong> carries all of X inside it: an <code>I</code> in the CIGAR. Short reads often miss insertions longer than a read.</p>
+</div>
+</div>
+<aside class="notes"><p>Insertions are the SV type short reads are worst at, because the new sequence is not in the reference for anything to align to. Most insertions in a human genome are mobile elements (Alu, L1) or expansions of tandem repeats (Day 1); long reads roughly doubled the number of SVs found per genome, mostly insertions.</p></aside>
+</section>
+<section>
+<h2>Tandem duplication</h2>
+<div><svg class="diagram" viewBox="0 0 1220 360" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="130" y="10" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="265.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="400" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="520.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="640" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="760.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="880" y="10" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1015.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="630" y1="53" x2="650" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="560.0,46.0 623.0,46.0 630.0,53.0 623.0,60.0 560.0,60.0" fill="#cfe3ea" />
+<polygon points="720.0,46.0 657.0,46.0 650.0,53.0 657.0,60.0 720.0,60.0" fill="#cfe3ea" />
+<polygon points="585.0,68.0 668.0,68.0 675.0,75.0 668.0,82.0 585.0,82.0" fill="#cfe3ea" />
+<polygon points="300.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 300.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="520" y1="140" x2="520" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="600" y1="155" x2="680" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="680.0,148.0 743.0,148.0 750.0,155.0 743.0,162.0 680.0,162.0" fill="#e76f51" />
+<polygon points="600.0,148.0 537.0,148.0 530.0,155.0 537.0,162.0 600.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="705.0,174.0 753.0,174.0 760.0,181.0 753.0,188.0 705.0,188.0" fill="#cfe3ea" />
+<rect x="760" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="801" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="520.0,174.0 548.0,174.0 555.0,181.0 548.0,188.0 520.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="514" y="186" text-anchor="end" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="420.0,200.0 513.0,200.0 520.0,207.0 513.0,214.0 420.0,214.0" fill="#b3a4e6" />
+<polygon points="520.0,200.0 753.0,200.0 760.0,207.0 753.0,214.0 520.0,214.0" fill="#b3a4e6" />
+<line x1="760" y1="214" x2="520" y2="226" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="520.0,226.0 753.0,226.0 760.0,233.0 753.0,240.0 520.0,240.0" fill="#b3a4e6" />
+<line x1="760" y1="226" x2="760" y2="214" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 873.0,200.0 880.0,207.0 873.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="250" y="246" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="385.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="520" y="246" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="640.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="895.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="250,330 250,304 520,304 520,291 760,291 760,304 1030,304 1030,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> crossing the join between the two copies align <strong>facing outwards</strong> (← →) instead of inwards.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> run off the end of B and continue at the <strong>start</strong> of B.</p>
+</div>
+<div>
+<p><strong>Depth</strong> over B rises by half (three copies instead of two). A <strong>long read</strong> aligns across B, then again across B.</p>
+</div>
+</div>
+<aside class="notes"><p>The only new join in the sample is "end of B next to start of B". A pair across it has its forward read near the end of B and its reverse read near the start of the next copy; the reference has only one B, so the reverse read lands to the left of the forward read. That everted orientation is the duplication signature.</p></aside>
+</section>
+<section>
+<h2>Inversion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="130" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="10" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
+<rect x="760" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="440" y1="53" x2="540" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="370.0,46.0 433.0,46.0 440.0,53.0 433.0,60.0 370.0,60.0" fill="#cfe3ea" />
+<polygon points="610.0,46.0 547.0,46.0 540.0,53.0 547.0,60.0 610.0,60.0" fill="#cfe3ea" />
+<polygon points="430.0,68.0 513.0,68.0 520.0,75.0 513.0,82.0 430.0,82.0" fill="#cfe3ea" />
+<polygon points="250.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 250.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="440" y1="155" x2="630" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="370.0,148.0 433.0,148.0 440.0,155.0 433.0,162.0 370.0,162.0" fill="#e76f51" />
+<polygon points="630.0,148.0 693.0,148.0 700.0,155.0 693.0,162.0 630.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="430.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 430.0,188.0" fill="#cfe3ea" />
+<rect x="480" y="174" width="40" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="526" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="760.0,174.0 727.0,174.0 720.0,181.0 727.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="766" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="250.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 250.0,214.0" fill="#b3a4e6" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 487.0,200.0 480.0,207.0 487.0,214.0 760.0,214.0" fill="#8474c9" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 993.0,200.0 1000.0,207.0 993.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="130,330 130,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> crossing either breakpoint align on the <strong>same strand</strong> (→ → or ← ←), with the mate far away inside B.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns at the other end of B, on the opposite strand.</p>
+</div>
+<div>
+<p><strong>Depth</strong> is flat: nothing is gained or lost. A <strong>long read</strong> aligns forward, reversed, then forward again.</p>
+</div>
+</div>
+<aside class="notes"><p>Depth-based (copy number) methods cannot see an inversion at all, which is why pairs and split reads matter. In the long read, the middle piece is drawn paler: it aligns to the reverse strand.</p></aside>
+</section>
+<section>
+<h2>Translocation</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="340" y="10" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="470.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="600" y="10" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="740.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<line x1="540" y1="53" x2="660" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="470.0,46.0 533.0,46.0 540.0,53.0 533.0,60.0 470.0,60.0" fill="#cfe3ea" />
+<polygon points="730.0,46.0 667.0,46.0 660.0,53.0 667.0,60.0 730.0,60.0" fill="#cfe3ea" />
+<polygon points="545.0,68.0 628.0,68.0 635.0,75.0 628.0,82.0 545.0,82.0" fill="#cfe3ea" />
+<polygon points="400.0,90.0 813.0,90.0 820.0,97.0 813.0,104.0 400.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="390" y1="140" x2="390" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="910" y1="140" x2="910" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="330" y1="155" x2="970" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="260.0,148.0 323.0,148.0 330.0,155.0 323.0,162.0 260.0,162.0" fill="#e76f51" />
+<polygon points="1040.0,148.0 977.0,148.0 970.0,155.0 977.0,162.0 1040.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="335.0,174.0 383.0,174.0 390.0,181.0 383.0,188.0 335.0,188.0" fill="#cfe3ea" />
+<rect x="390" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="431" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="910.0,174.0 938.0,174.0 945.0,181.0 938.0,188.0 910.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="951" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="190.0,200.0 383.0,200.0 390.0,207.0 383.0,214.0 190.0,214.0" fill="#b3a4e6" />
+<path d="M390,200 Q650.0,178 910,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="910.0,200.0 1123.0,200.0 1130.0,207.0 1123.0,214.0 910.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="260.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="390" y="246" width="210" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="495.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="700" y="246" width="210" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="805.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="910" y="246" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1050.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<polygon points="130,330 130,304 600,304 700,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+<text x="365" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr12</text><text x="945" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr15</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong>: one mate on chr12, the other on <strong>chr15</strong>.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns on the other chromosome.</p>
+</div>
+<div>
+<p><strong>Depth</strong> is flat if the exchange is balanced. A <strong>long read</strong> starts on one chromosome and finishes on the other.</p>
+</div>
+</div>
+<aside class="notes"><p>Only one of the two rearranged chromosomes is drawn; in a balanced translocation the reciprocal join (C next to B) exists too, with the mirror-image evidence. A few pairs with mates on other chromosomes are normal noise (chimeric library molecules, repeats): a real translocation has many, with clips at one shared position.</p></aside>
+</section>
+<section>
+<h2>SV signals at a glance</h2>
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Depth</th>
+<th>Read pairs</th>
+<th>Split / clipped reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNV, small indel</td>
+<td>flat</td>
+<td>normal</td>
+<td>mismatch / I / D inside the read</td>
+</tr>
+<tr>
+<td><strong>Deletion</strong></td>
+<td>↓</td>
+<td>too far apart</td>
+<td>clipped at both edges</td>
+</tr>
+<tr>
+<td><strong>Insertion</strong></td>
+<td>flat</td>
+<td>mate unaligned</td>
+<td>clipped at one position, both sides</td>
+</tr>
+<tr>
+<td><strong>Duplication</strong></td>
+<td>↑</td>
+<td>facing outwards</td>
+<td>clipped, continue at the start of the copy</td>
+</tr>
+<tr>
+<td><strong>Inversion</strong></td>
+<td>flat</td>
+<td>same strand (→→ / ←←)</td>
+<td>clipped, rest on the other strand</td>
+</tr>
+<tr>
+<td><strong>Translocation</strong></td>
+<td>flat</td>
+<td>mate on another chromosome</td>
+<td>rest on another chromosome</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<div class="why">
+<p>Short reads see SVs only indirectly, through these signals. Long reads usually <strong>span</strong> them, which is why SV calling is where long reads shine.</p>
+</div>
+<div class="q small">
+<p>Which of these would a method that only measures depth miss?
+<span class="fragment"><br>→ insertions, inversions and balanced translocations</span></p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Keep this slide in mind for the next two: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.</p></aside>
+</section>
+<section>
+<h2>Structural variants in paired-end reads</h2>
+<div class="gw-embed" data-views="del,del-bp,dup,inv,tra"></div>
+<aside class="notes"><p>What each button shows:</p>
+<ul>
+<li>Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.</li>
+<li>Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.</li>
+<li>Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.</li>
+<li>Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.</li>
+</ul>
+<p>A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.</p></aside>
+</section>
+<section>
+<h2>The same variants in long reads</h2>
+<div class="gw-embed" data-views="kras-hifi,smad4-hifi,del-hifi,dup-hifi,inv-hifi,tra-hifi"></div>
+<aside class="notes"><p>You met short and long reads side by side on Day 3; now with the SV signals in mind. PacBio HiFi reads are 15–25 kb at &gt;99.9% accuracy. SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.</p></aside>
+</section>
+<section>
+<h2>Hard places for short reads</h2>
+<div class="gw-embed" data-set="tricky"></div>
+<aside class="notes"><p>Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina reads in the chr1 subtelomere and ~80% across SMN1/SMN2 have MAPQ 0; no HiFi reads do. GW draws MAPQ-0 reads pale. Callers skip them by default, so variants here are invisible to a standard short-read pipeline: the near-identical genes from Day 1 (SMN1/SMN2; also PMS2, GBA1, CYP2D6). Repeat expansions (HTT, FMR1, C9orf72) need reads, or methods, longer than the repeat.</p></aside>
+</section>
+<section>
+<h2>How a variant caller thinks</h2>
+<div class="cols">
+<div>
+<p>At each position, weigh the <strong>evidence</strong>:</p>
+<ul>
+<li>How many reads support REF and ALT (<strong>allele depth</strong>, <code>AD</code>)?</li>
+<li><strong>Base qualities</strong> of those bases</li>
+<li><strong>Mapping qualities</strong> of those reads</li>
+<li>Both <strong>strands</strong>? Spread along the reads, or only at their ends?</li>
+<li>What fractions does the <strong>sample</strong> predict? 0, 50, 100% for a diploid germline; anything for a tumour (Day 1)</li>
+</ul>
+<p>→ a likelihood for each genotype → the best genotype and its confidence (<strong>GQ</strong>), written to the VCF</p>
+</div>
+<div>
+<div class="card coral">
+<h3>Classic artefacts</h3>
+<ul>
+<li><strong>Strand bias</strong>: ALT only on forward reads</li>
+<li><strong>Low MAPQ</strong>: repeats and near-identical genes</li>
+<li><strong>Homopolymers</strong> and short repeats: indel errors</li>
+<li><strong>Fixation / oxidation damage</strong>: C&gt;T, G&gt;T</li>
+<li><strong>PCR duplicates</strong> inflating support</li>
+</ul>
+</div>
+<div class="why small">
+<p><strong>Somatic</strong> callers compare tumour with normal and must call variants at a few percent. <strong>Germline</strong> callers assume a ploidy. Choosing the right kind of caller is a "what is this sample?" decision.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, Sniffles) use the depth, pair and split-read signals from the previous slides.</p></aside>
+</section>
+<section>
+<h2>Benchmarks: how do we know a pipeline works?</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Genome in a Bottle (GIAB, NIST)</strong>: reference samples with high-confidence "truth" variant sets</li>
+<li><strong>HG001</strong> = NA12878 (our trio daughter!)</li>
+<li><strong>HG002</strong> = Ashkenazi son (+ parents HG003/HG004)</li>
+<li><strong>HG008</strong>: a <strong>tumour–normal</strong> pair (pancreatic cancer), the data behind this module's later practicals</li>
+<li>Compare your calls to the truth: <strong>precision</strong> (how many calls are right) and <strong>recall</strong> (how many true variants you found), with tools like <code>hap.py</code></li>
+</ul>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>Precision</b><span>TP / (TP + FP): "when I call a variant, am I right?"</span></div>
+<div class="stat coral"><b>Recall</b><span>TP / (TP + FN): "did I find them all?"</span></div>
+</div>
+<div class="why small">
+<p>Your coursework asks you to <strong>evaluate</strong> a pipeline. Benchmarking against GIAB truth sets is exactly how professional labs validate.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Reproducibility and workflows</h2>
+<div class="cols">
+<div>
+<p>A result is only as good as your ability to <strong>re-run</strong> it:</p>
+<ul>
+<li>Record <strong>tool versions</strong>, <strong>parameters</strong>, <strong>reference build</strong> and <strong>annotation versions</strong></li>
+<li><strong>Containers</strong> (Docker / Singularity / Apptainer) freeze software environments</li>
+<li><strong>Workflow managers</strong> chain steps, resume after failures, and scale to HPC/cloud</li>
+<li><strong>Nextflow</strong> + <strong>nf-core</strong> community pipelines, e.g. <code>nf-core/sarek</code> for germline &amp; somatic variant calling</li>
+</ul>
+</div>
+<div>
+<pre><code class="language-groovy">process ALIGN {
+  container 'biocontainers/bwa:0.7.17'
+  input:  tuple val(id), path(reads)
+  output: path &quot;${id}.bam&quot;
+  script:
+  &quot;&quot;&quot;
+  bwa mem ref.fa ${reads} | samtools sort -o ${id}.bam
+  &quot;&quot;&quot;
+}
+</code></pre>
+<p class="tiny">A taste of Lectures 13–14 (simplified).</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Data governance and the future</h2>
+<div class="cols">
+<div>
+<p><strong>Governance</strong></p>
+<ul>
+<li>Genomes are <strong>identifiable</strong> and <strong>special category</strong> data (UK GDPR)</li>
+<li>Consent covers specific uses; secondary findings need policy</li>
+<li>Large datasets live in <strong>Trusted Research Environments</strong> (Genomics England, UK Biobank RAP): you bring the code to the data</li>
+</ul>
+</div>
+<div>
+<p><strong>Where it's heading</strong></p>
+<ul>
+<li>Routine <strong>WGS</strong> in healthcare; newborn genomes (Generation Study)</li>
+<li><strong>Long reads</strong> and <strong>pangenome</strong> references entering clinical use</li>
+<li>AI predictors (AlphaMissense, SpliceAI) inside annotation</li>
+<li>Multi-omics: genome + transcriptome + methylome + records</li>
+<li><strong>Equity</strong>: diverse reference data so tools work for everyone</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>Paired-end reads across a locus have normal depth, but mates align on the <strong>same strand</strong> (<code>→ →</code> or <code>← ←</code>). What SV is this? <span class="fragment">→ an <strong>inversion</strong></span></p>
+</div>
+<div class="task fragment">
+<p>Why might a variant call marked <code>PASS</code> with <code>QUAL 50</code> still be a false positive? <span class="fragment">→ misalignment near an indel, homopolymer slippage, strand bias, or very low depth: always inspect the reads</span></p>
+</div>
+<div class="task fragment">
+<p>What is the difference between <strong>precision</strong> and <strong>recall</strong> when benchmarking against a GIAB truth set? <span class="fragment">→ precision = fraction of your calls that are true; recall = fraction of true variants that you found</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 2 · Practical · 30 min</div>
+
+<h2>Read the evidence</h2>
+<p>A variant call is a claim. Check it against the reads.</p>
+<p><a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?view=challenge" target="_blank">Open the reads in GW</a></p>
+</section>
+<section>
+<h2>Part A · Decode the files <span class="timer" data-min="4"></span></h2>
+<div class="cols">
+<div class="small">
+<pre><code class="language-text">@A00123:8:H5KVYDSXX:2:2207:15013:3317 2:N:0:TTAGGCAT
+GGCAGGTTGGTATCAAGGTTACAAGACAGGTTTAAGGAGACCAATAGAAACTGGG
++
+FFFF:FFFF,FFFFFFFFFF:FFFFFFFF,FFFF:FFFFFFFFFFFFFFF:FFFF
+</code></pre>
+<ol>
+<li>Which <strong>read of the pair</strong> is this, and how many bases are below <strong>Q20</strong>?</li>
+</ol>
+</div>
+<div class="small">
+<pre><code class="language-text">##FILTER=&lt;ID=LowQual,Description=&quot;QUAL &lt; 30&quot;&gt;
+##FORMAT=&lt;ID=AD,Number=R,Type=Integer,Description=&quot;Allelic depths&quot;&gt;
+#CHROM POS       ID  REF ALT QUAL FILTER   INFO  FORMAT    S1
+chr2   135851076 .   G   A   25   LowQual  DP=6  GT:AD:GQ  0/1:5,1:12
+</code></pre>
+<ol start="2">
+<li>What is the genotype, and what does <code>AD</code> say?</li>
+<li>Why was the call <strong>filtered</strong>? Would you trust it?</li>
+</ol>
+</div>
+</div>
+<aside class="notes"><p>Answers (try the questions first). 1. Read 2 (the <code>2:</code> after the space); the two commas (<code>,</code> = Q11) are below Q20, the colons are Q25. 2. 0/1, heterozygous; AD is defined in the ##FORMAT header line: allelic depths, 5 reads REF and 1 ALT, very unbalanced for a het. 3. QUAL 25 is below the LowQual threshold of 30 defined in the ##FILTER line; depth 6, one ALT read, GQ 12: possibly a sequencing error or an under-sampled het. Get more depth before trusting it.</p></aside>
+</section>
+<section>
+<h2>Part B · True or false? <span class="timer" data-min="26"></span></h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">challenge.vcf  (bcftools calls, HG008 normal and tumour)</div><pre class="filebox tall t12" tabindex="0"><span class="k">##fileformat</span>=VCFv4.2
+<span class="k">##reference</span>=GRCh38 (hg38.fa)
+<span class="k">##contig</span>=&lt;ID=chr12,length=133275309&gt;
+<span class="k">##INFO</span>=&lt;ID=DP,Number=1,Type=Integer,Description="Raw read depth"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=DP,Number=1,Type=Integer,Description="Number of high-quality bases"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=AD,Number=R,Type=Integer,Description="Allelic depths (high-quality bases)"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=GT,Number=1,Type=String,Description="Genotype"&gt;
+<span class="k">##INFO</span>=&lt;ID=MQ,Number=1,Type=Integer,Description="Average mapping quality"&gt;
+<span class="k">##FILTER</span>=&lt;ID=LowQual,Description="Set if true: QUAL&lt;30"&gt;
+<span class="k">##source</span>=bcftools mpileup -a AD,DP -q 0 -Q 13 normal.bam tumour.bam | bcftools call -mv -P 0.01 | bcftools filter -s LowQual -e QUAL&lt;30
+<span class="k">#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N-D	HG008-T</span>
+chr12	25202389	.	TGAGGAGG	TGAGG	496	PASS	DP=95;MQ=60	GT:DP:AD	1/1:34:2,32	1/1:60:2,58
+chr12	25204642	.	A	C	50	PASS	DP=5;MQ=60	GT:DP:AD	./.:0:0,0	1/1:2:0,2
+chr12	25221028	.	A	C	27	LowQual	DP=43;MQ=60	GT:DP:AD	0/0:9:8,1	0/1:5:2,3
+chr12	25231092	.	CTTTTTTTTTTTTTTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTTTTTTTTTTT	14	LowQual	DP=69;MQ=58	GT:DP:AD	0/0:23:20,3	0/1:27:19,8
+chr12	25244129	.	G	A	486	PASS	DP=116;MQ=60	GT:DP:AD	0/1:46:28,18	0/1:66:41,25
+chr12	25245350	.	C	A	231	PASS	DP=115;MQ=60	GT:DP:AD	0/0:43:43,0	0/1:66:22,44
+chr12	25246540	.	G	A	486	PASS	DP=114;MQ=60	GT:DP:AD	0/1:34:15,19	0/1:69:23,46
+chr12	25249591	.	CAAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA	152	PASS	DP=45;MQ=54	GT:DP:AD	0/1:15:11,4	0/1:26:21,4</pre></div>
+<p><a class="btn" href="genome-explorer.html?view=challenge" target="_blank">Open the reads in GW</a> <a class="btn ghost" href="bundle/practice/challenge.vcf" download>challenge.vcf</a></p>
+</div>
+<div class="small">
+<p>Eight calls from a variant caller run with loose settings. Some are real, some are not.</p>
+<div class="tasks">
+<div class="task">
+<p><strong>Go there.</strong> Click the viewer, type <code>/</code> then the position, e.g. <code>chr12:25245350</code>, and press Enter. Zoom until you can see single bases.</p>
+</div>
+<div class="task">
+<p><strong>Judge each call</strong>: real germline, real somatic, or false? Use depth, the number of ALT reads, both strands, and what the sequence around it looks like.</p>
+</div>
+<div class="task">
+<p><strong>Compare</strong> with <code>FILTER</code> and <code>QUAL</code>. Does <code>PASS</code> always mean real?</p>
+</div>
+</div>
+<div class="why">
+<p>Prefer IGV or desktop GW? The same reads are in today's download (<code>kras_region_tumour.bam</code>, <code>kras_region_normal.bam</code>).</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>The VCF box scrolls: header first, then eight records; the columns after FORMAT are normal (HG008-N-D) then tumour (HG008-T), each GT:DP:AD. In GW, <code>/</code> opens the command box; a position or region typed there moves the view. Answers, against the NIST benchmark (judge the calls yourself first):</p>
+<ul>
+<li>25202389 TGAGGAGG&gt;TGAGG: real, germline, homozygous 3 bp deletion (32/34 and 58/60 reads).</li>
+<li>25204642 A&gt;C: FALSE, although it says PASS with QUAL 50. Only 2 reads cover the base, because it sits inside a real homozygous 2 bp deletion (chr12:25204640 CAA&gt;C); the two reads are misaligned around it. Depth 2 is the giveaway.</li>
+<li>25221028 A&gt;C: false. LowQual; 3 ALT reads in the tumour, all on one strand, inside a run of A's.</li>
+<li>25231092 T deletion in a run of 27 T's: false (not in the benchmark). LowQual; a few reads of every length is what polymerase slippage in a homopolymer looks like.</li>
+<li>25244129 G&gt;A: real, germline heterozygote in both (18/46 and 25/66).</li>
+<li>25245350 C&gt;A: real, somatic: KRAS G12V. 0 of 43 normal reads, 44 of 66 tumour reads.</li>
+<li>25246540 G&gt;A: real, germline heterozygote. Normal 19/34 (about half) but tumour 46/69 (two thirds): the tumour has three copies of this region, two of them carrying A. Same 2:1 ratio as KRAS G12V next door.</li>
+<li>25249591 13 bp insertion in a run of A's: a real variant, but the call is wrong. The caller says heterozygous with 4 supporting reads; the benchmark (from long-read assemblies) says homozygous in both samples. Short reads rarely span a 30-base homopolymer cleanly.</li>
+</ul>
+<p>Take-home: FILTER is a hint, not a verdict; one false call passed, and the hardest sites are homopolymers.</p></aside>
+</section>
+<section>
+<h2>Coursework part 1: read the evidence</h2>
+<div class="cols three">
+<div class="card teal">
+<h3>What you get</h3>
+<ul>
+<li>A <strong>VCF</strong> of candidate calls from a caller run with loose settings</li>
+<li><strong>BAM</strong> files for HG008: tumour and matched normal</li>
+<li>The reference and gene annotation for those regions</li>
+</ul>
+</div>
+<div class="card gold">
+<h3>What you hand in</h3>
+<p>For <strong>each call</strong>:</p>
+<ul>
+<li>A verdict: <strong>germline</strong>, <strong>somatic</strong> or <strong>false</strong>, and how sure you are</li>
+<li>A <strong>genome browser view</strong> (GW or IGV) of tumour and normal at the site</li>
+<li>A short discussion of what that view shows</li>
+</ul>
+</div>
+<div class="card coral">
+<h3>What to discuss</h3>
+<ul>
+<li><strong>Context</strong>: homopolymer, repeat, a nearby indel, the gene and exon</li>
+<li><strong>Read evidence</strong>: depth, ALT reads in each sample, both strands, base and mapping quality</li>
+<li><strong>Read pairs</strong>: orientation, insert size, soft clips, mates mapped elsewhere</li>
+</ul>
+</div>
+</div>
+<div class="card plum small">
+<p><strong>Marks go to the reasoning</strong>, not the verdict alone: point at what you see in the browser, back the numbers with <code>samtools</code> or <code>bcftools</code> commands, and say what extra data would settle a call you are unsure of. You did this for eight calls in Part B; these are calls you have not seen. Be ready to open any of them at your presentation on <strong>Fri 5 Feb</strong>. Report and slides are due <strong>Thu 4 Feb 2027, 1 pm</strong>.</p>
+</div>
+<aside class="notes"><p>This is part 1 of the single module report, worth 20% of the module. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
+The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. For structural calls the read-pair signals from the SV slides apply: discordant orientation, unexpected insert size, split and soft-clipped reads.
+FILTER and QUAL are hints, as Part B showed. A wrong verdict with careful, checkable reasoning scores better than a right one with none. Expect to be asked about one of your calls on the Friday.
+Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are briefed in their own blocks and go into the same report.</p></aside>
+</section>
+<section>
+<h2>Four-day recap</h2>
+<div class="cols four">
+<div class="card teal">
+<h3>Day 1</h3>
+<p>What a sample is: cells, tissues, mixtures. The genome as molecule and map; genes to proteins.</p>
+</div>
+<div class="card gold">
+<h3>Day 2</h3>
+<p>Builds and coordinates. Variant classes, consequences, HGVS. VEP, IGV.</p>
+</div>
+<div class="card coral">
+<h3>Day 3</h3>
+<p>Allele frequency and ACMG evidence. How reads are made: short, long, modified bases, single-cell, spatial, ctDNA.</p>
+</div>
+<div class="card plum">
+<h3>Day 4</h3>
+<p>The files, opened: FASTQ, BAM, VCF. samtools. How reads reveal SNVs and structural variants; callers and benchmarks.</p>
+</div>
+</div>
+<div class="why">
+<p>Next: <strong>NGS Sequence Alignment</strong> with Rob Andrews. You'll run BWA and SAMtools on real data, and every FLAG, CIGAR and MAPQ you see will already mean something.</p>
+</div>
+<div class="card small">
+<p><strong>Reading:</strong> Goodwin, McPherson &amp; McCombie (2016) <em>Nat Rev Genet</em> 17:333 · Li et al. (2009) <em>Bioinformatics</em> 25:2078 (SAM and samtools) · Danecek et al. (2011) <em>Bioinformatics</em> 27:2156 (VCF) · the SAM and VCF specifications at <em>samtools.github.io/hts-specs</em></p>
+</div>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/zoom/zoom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script src="assets/deck.js?v=1796319264"></script>
+<script type="module" src="assets/gw-views.js?v=1796319264"></script>
+</body>
+</html>

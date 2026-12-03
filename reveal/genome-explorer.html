@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genome Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gw-views.css">
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1d2b36; --muted: #5b6b77; --line: #e3e0d8;
+    --teal: #2a8c8c; --teal-dark: #1f6468; --teal-soft: #e3f3f2; --coral: #e76f51; --navy: #264653;
+    --sans: "Inter", system-ui, sans-serif; --display: "Space Grotesk", "Inter", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; }
+  }
+  :root[data-theme="dark"] { --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.4 var(--sans); }
+  body { display: flex; flex-direction: column; padding: 10px 16px 12px; box-sizing: border-box; }
+  header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 8px; }
+  header a { color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+  header h1 { font: 600 20px var(--display); color: var(--navy); margin: 0; }
+  header nav { display: flex; gap: 12px; margin-left: auto; }
+  header nav a[aria-current] { text-decoration: underline; }
+  #gw { flex: 1 1 0; min-height: 0; height: auto; }
+  .hint { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← MET995</a>
+  <h1 id="title">Genome explorer</h1>
+  <nav>
+    <a href="?set=genome">Genome landscape</a>
+    <a href="?set=short">Short reads</a>
+    <a href="?set=long">Long reads</a>
+    <a href="?set=versus">Short vs long</a>
+    <a href="?set=tricky">Hard regions</a>
+  </nav>
+</header>
+<div id="gw" class="gw-embed"></div>
+<script>
+  if (location.protocol === "file:") {
+    var page = location.pathname.split("/").pop() + location.search;
+    document.getElementById("gw").innerHTML = '<div class="gw-file-notice"><b>GW needs this site to be served, not opened as a file.</b> ' +
+      'Run <code>python3 lectures_kez/src/serve.py</code> and open <a href="http://localhost:8765/' + page + '">http://localhost:8765/' + page + '</a>, or use the course website.</div>';
+  }
+</script>
+<div class="hint">Click the viewer, then: arrow keys pan and zoom, scroll to zoom, click a read or feature for details, type <code>/</code> for GW commands (e.g. <code>chr4:3,074,800-3,075,100</code>, <code>sort hap</code>, <code>mods</code>).</div>
+<script type="module">
+import { loadViews, mountGw } from "./assets/gw-views.js";
+const params = new URLSearchParams(location.search);
+const config = await loadViews();
+const view = params.get("view");
+let set = params.get("set") || Object.keys(config.sets).find((s) => config.sets[s].includes(view)) || "genome";
+if (!config.sets[set]) set = "genome";
+document.querySelectorAll("header nav a").forEach((a) => { if (a.getAttribute("href") === "?set=" + set) a.setAttribute("aria-current", "page"); });
+document.getElementById("title").textContent = { genome: "Genome landscape", short: "Variants in short reads", long: "Variants in long reads", tricky: "Hard regions for short reads", versus: "Short and long reads, side by side", challenge: "True or false? Check the calls against the reads" }[set];
+const el = document.getElementById("gw");
+mountGw(el, { views: config.sets[set], initial: view });
+// The full-screen link is for slides; here it would open this page again
+new MutationObserver(() => el.querySelector(".gw-open")?.remove()).observe(el, { childList: true, subtree: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# id	slice regions (GRCh38, comma separated; ~±100 kb around each site)	what it shows	source	datasets (default: all)
+kras	chr12:25145350-25345350	SNV: KRAS c.35G>T p.Gly12Val, somatic (tumour only)	NIST HG008-T somatic smvar draft benchmark v0.4
+tp53	chr17:7575217-7775217	SNV: TP53 c.395A>C p.Lys132Thr, somatic	NIST HG008-T somatic smvar draft benchmark v0.4
+smad4	chr18:50947193-51147193	Indel: SMAD4 c.153dup p.Asp52ArgfsTer2, somatic frameshift	NIST HG008-T somatic smvar draft benchmark v0.4
+del	chr9:21852492-22072343	Deletion: ~19.9 kb homozygous loss over CDKN2A/CDKN2B-AS1	NIST HG008-T somatic stvar draft benchmark v0.6 (DEL chr9:21952492-21972343)
+dup	chr12:106603367-106818427	Duplication: 15 kb tandem duplication	NIST HG008-T somatic stvar draft benchmark v0.6 (DUP chr12:106703367-106718427)
+inv	chr3:184614592-184817315	Inversion: ~2.7 kb inversion with four breakends	NIST HG008-T somatic stvar draft benchmark v0.6 (INV chr3:184714592-184717315)
+tra	chr12:121342781-121542781,chr15:40350789-40550789	Translocation: balanced t(12;15)	NIST HG008-T somatic stvar draft benchmark v0.6 (TRA chr12:121442781 / chr15:40450789)
+h19	chr11:1900000-2100000	Modified bases: 5mC at the H19/IGF2 imprinting control region	PacBio Revio MM/ML tags
+telomere	chr1:10000-210000	Tricky: chr1 telomere and subtelomere (repeats, segmental duplications, low MAPQ)	GRCh38 chr1 p-terminus	illumina.N,hifi.N
+smn	chr5:69949523-70177595,chr5:70824941-71053015	Tricky: SMN2 and SMN1, near-identical paralogues (MAPQ 0 for short reads)	GRCh38 SMN1/SMN2	illumina.N,hifi.N
+htt	chr4:2974876-3174876	Tricky: HTT exon 1 (CAG)n short tandem repeat	GRCh38 HTT	illumina.N,hifi.N

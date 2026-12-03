@@ -1,0 +1,27 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##source=htsbox-pileup-r345
+##reference=/lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta
+##CL=vcfeval -b /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008N_curatedv6_250714/dipHG8Nv6.3vGRCh38z200k.pair.vcf.gz -c /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008T_curatedv3_250715/dipHG8Tv3.4chr19fixvGRCh38z200k.pair.vcf.gz -t /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38.sdf -o vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1 --ref-overlap --all-records --sample dipHG8Nv6.3vGRCh38z200k.hap1.bam,dipHG8Tv3.4chr19fixvGRCh38z200k.hap1.bam
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr2,length=242193529>
+##contig=<ID=chr3,length=198295559>
+##contig=<ID=chr4,length=190214555>
+##contig=<ID=chr5,length=181538259>
+[ ... more ##contig lines, one per sequence in the reference ... ]
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">
+##bcftools_mergeVersion=1.22+htslib-1.22.1
+##bcftools_mergeCommand=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fn_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fn_somatic.vcf.gz; Date=Tue Sep 15 11:30:18 2026
+##INFO=<ID=HG008Nv63SOMATICVARIANT,Number=.,Type=String,Description="Coordinates and REF/ALT alleles of somatic variant calls on the HG008N v6.3 assembly overlapping this variant.">
+##bcftools_annotateVersion=1.22+htslib-1.22.1
+##bcftools_annotateCommand=annotate -a merged_unified_noEDexcept0_somatic_variants_v6.3_GRCh38_forannotation.bed.gz -h header_annotate_v63_GRCh38.txt -c CHROM,FROM,TO,+HG008Nv63SOMATICVARIANT:=4 -l HG008Nv63SOMATICVARIANT:unique merged_unified_noEDexcept0_somatic_variants_slop50_GRCh38_inHG8Ndip_homopolTRexpanded_HG8Tv34hap12FP_HG8Nv6.3hap12FN.vcf; Date=Wed Sep 16 15:47:18 2026
+##bcftools_mergeCommand=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp-baseline.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp-baseline.vcf.gz; Date=Wed Sep 16 15:48:07 2026
+##FORMAT=<ID=GTHAP1,Number=1,Type=String,Description="Raw genotype from haplotype 1 vcfeval comparison (fp/fn_somatic_hap1).">
+##FORMAT=<ID=GTHAP2,Number=1,Type=String,Description="Raw genotype from haplotype 2 vcfeval comparison (fp/fn_somatic_hap2).">
+##bcftools_normVersion=1.22+htslib-1.22.1
+##bcftools_normCommand=norm -f /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz -m -any /tmp/tmp40glvxrz.vcf; Date=Wed Sep 16 15:49:46 2026
+##bcftools_normCommand=norm -m +any -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prenorm.vcf.gz; Date=Wed Sep 16 15:50:15 2026
+##bcftools_viewVersion=1.22+htslib-1.22.1
+##bcftools_viewCommand=view -e ALT="*" -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz; Date=Wed Sep 16 15:50:28 2026
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N	HG008-T

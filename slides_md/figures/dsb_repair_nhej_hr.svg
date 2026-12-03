@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Double-strand breaks: two ways to mend them (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="330" class="diagram" viewBox="0 0 760 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="dsa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker></defs>
+<line x1="380" y1="10" x2="380" y2="322" stroke="#3a4650" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="20" y="24" font-size="17" font-weight="700" fill="#f0c478">End joining (NHEJ)</text>
+<text x="20" y="44" font-size="14" fill="#9aa8b2">any time · fast · leaves a scar</text>
+<line x1="20" y1="78" x2="160" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="20" y1="90" x2="160" y2="90" stroke="#a9bcc7" stroke-width="4"/><line x1="200" y1="78" x2="350" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="200" y1="90" x2="350" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<g fill="none" stroke="#e9a23b" stroke-width="6"><ellipse cx="146" cy="84" rx="12" ry="20"/><ellipse cx="214" cy="84" rx="12" ry="20"/></g>
+<text x="180" y="124" text-anchor="middle" font-size="14" fill="#f0c478" font-weight="700">Ku rings grab both ends</text>
+<path d="M180,136 v30" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<text x="196" y="158" font-size="14" fill="#9aa8b2">trim, fill, ligate</text>
+<line x1="20" y1="190" x2="350" y2="190" stroke="#a9bcc7" stroke-width="4"/><line x1="20" y1="202" x2="350" y2="202" stroke="#a9bcc7" stroke-width="4"/>
+<rect x="170" y="184" width="20" height="24" fill="#e05a5a"/>
+<text x="180" y="232" text-anchor="middle" font-size="14" fill="#e05a5a" font-weight="700">a few bases lost or added: a small indel</text>
+<text x="20" y="276" font-size="14" fill="#9aa8b2">Back-up route (Pol θ) joins at short matching</text>
+<text x="20" y="294" font-size="14" fill="#9aa8b2">sequences: deletions with microhomology</text>
+<text x="404" y="24" font-size="17" font-weight="700" fill="#5cc4be">Homologous recombination (HR)</text>
+<text x="404" y="44" font-size="14" fill="#9aa8b2">after DNA is copied · slow · accurate</text>
+<line x1="404" y1="78" x2="540" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="404" y1="90" x2="500" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<line x1="640" y1="78" x2="740" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="600" y1="90" x2="740" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<text x="572" y="68" text-anchor="middle" font-size="14" fill="#9aa8b2">ends chewed back</text>
+<path d="M572,100 v24" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<text x="588" y="118" font-size="14" fill="#f0a08b" font-weight="700">BRCA2 loads RAD51</text>
+<line x1="404" y1="150" x2="500" y2="150" stroke="#a9bcc7" stroke-width="4"/><path d="M404,138 H500 C530,138 540,176 566,176 H620" fill="none" stroke="#a9bcc7" stroke-width="4"/>
+<g fill="#e76f51"><circle cx="520" cy="150" r="6"/><circle cx="534" cy="162" r="6"/><circle cx="550" cy="172" r="6"/><circle cx="568" cy="176" r="6"/><circle cx="586" cy="176" r="6"/><circle cx="604" cy="176" r="6"/></g>
+<line x1="440" y1="188" x2="740" y2="188" stroke="#3fc1b6" stroke-width="4"/><line x1="440" y1="200" x2="740" y2="200" stroke="#3fc1b6" stroke-width="4"/>
+<text x="750" y="216" text-anchor="end" font-size="14" fill="#5cc4be" font-weight="700">sister chromatid: the template</text>
+<path d="M572,222 v22" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<line x1="404" y1="258" x2="740" y2="258" stroke="#a9bcc7" stroke-width="4"/><line x1="404" y1="270" x2="740" y2="270" stroke="#a9bcc7" stroke-width="4"/>
+<rect x="540" y="254" width="70" height="20" fill="#3fc1b6" opacity="0.55"/>
+<text x="572" y="298" text-anchor="middle" font-size="14" fill="#5cc4be" font-weight="700">missing sequence copied back: no scar</text>
+</svg>

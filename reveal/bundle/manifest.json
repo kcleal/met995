@@ -1,0 +1,521 @@
+{
+ "version": "b6d69f60df85",
+ "total": 199870291,
+ "files": [
+  {
+   "path": "gw/embed.js",
+   "size": 5577,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/gw.data",
+   "size": 412083,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/gw.js",
+   "size": 276517,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/gw.wasm",
+   "size": 13950491,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/index.html",
+   "size": 36830,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/local-files.js",
+   "size": 4139,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "gw/online-files.js",
+   "size": 18008,
+   "group": "GW genome viewer"
+  },
+  {
+   "path": "bundle/annotations/hg38_mane.bed.gz",
+   "size": 1495021,
+   "group": "Annotation tracks"
+  },
+  {
+   "path": "bundle/annotations/hg38_mane.bed.gz.tbi",
+   "size": 81036,
+   "group": "Annotation tracks"
+  },
+  {
+   "path": "bundle/annotations/hg38_rmsk.bed.gz",
+   "size": 64975326,
+   "group": "Annotation tracks"
+  },
+  {
+   "path": "bundle/annotations/hg38_rmsk.bed.gz.tbi",
+   "size": 510870,
+   "group": "Annotation tracks"
+  },
+  {
+   "path": "bundle/reads/del.illumina.N.bam",
+   "size": 3062539,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.illumina.N.bam.bai",
+   "size": 13152,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.illumina.T.bam",
+   "size": 1680976,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.illumina.T.bam.bai",
+   "size": 13112,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.illumina.N.bam",
+   "size": 2930614,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.illumina.N.bam.bai",
+   "size": 54528,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.illumina.T.bam",
+   "size": 1836883,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.illumina.T.bam.bai",
+   "size": 54504,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.illumina.N.bam",
+   "size": 3201803,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.illumina.N.bam.bai",
+   "size": 3376,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.illumina.T.bam",
+   "size": 3518624,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.illumina.T.bam.bai",
+   "size": 3376,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/htt.illumina.N.bam",
+   "size": 2801800,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/htt.illumina.N.bam.bai",
+   "size": 3888,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.illumina.N.bam",
+   "size": 2992726,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.illumina.N.bam.bai",
+   "size": 92592,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.illumina.T.bam",
+   "size": 3366001,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.illumina.T.bam.bai",
+   "size": 92592,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.illumina.N.bam",
+   "size": 2750325,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.illumina.N.bam.bai",
+   "size": 14696,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.illumina.T.bam",
+   "size": 4661593,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.illumina.T.bam.bai",
+   "size": 14720,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.illumina.N.bam",
+   "size": 2908832,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.illumina.N.bam.bai",
+   "size": 27304,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.illumina.T.bam",
+   "size": 1636773,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.illumina.T.bam.bai",
+   "size": 27280,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smn.illumina.N.bam",
+   "size": 6791431,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smn.illumina.N.bam.bai",
+   "size": 37696,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/telomere.illumina.N.bam",
+   "size": 2630187,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/telomere.illumina.N.bam.bai",
+   "size": 2432,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.illumina.N.bam",
+   "size": 2971829,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.illumina.N.bam.bai",
+   "size": 6128,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.illumina.T.bam",
+   "size": 1849626,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.illumina.T.bam.bai",
+   "size": 6128,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.illumina.N.bam",
+   "size": 5854110,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.illumina.N.bam.bai",
+   "size": 82048,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.illumina.T.bam",
+   "size": 5162275,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.illumina.T.bam.bai",
+   "size": 82064,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.hifi.N.bam",
+   "size": 3124312,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.hifi.N.bam.bai",
+   "size": 12816,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.hifi.T.bam",
+   "size": 1522142,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/del.hifi.T.bam.bai",
+   "size": 12832,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.hifi.N.bam",
+   "size": 3314882,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.hifi.N.bam.bai",
+   "size": 54656,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.hifi.T.bam",
+   "size": 1560395,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/dup.hifi.T.bam.bai",
+   "size": 54200,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.hifi.N.bam",
+   "size": 2986066,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.hifi.N.bam.bai",
+   "size": 3368,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.hifi.T.bam",
+   "size": 2909765,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/h19.hifi.T.bam.bai",
+   "size": 3480,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/htt.hifi.N.bam",
+   "size": 2466549,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/htt.hifi.N.bam.bai",
+   "size": 3920,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.hifi.N.bam",
+   "size": 2485382,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.hifi.N.bam.bai",
+   "size": 92472,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.hifi.T.bam",
+   "size": 2612194,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/inv.hifi.T.bam.bai",
+   "size": 92464,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.hifi.N.bam",
+   "size": 2696909,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.hifi.N.bam.bai",
+   "size": 14672,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.hifi.T.bam",
+   "size": 3805334,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/kras.hifi.T.bam.bai",
+   "size": 14760,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.hifi.N.bam",
+   "size": 2928993,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.hifi.N.bam.bai",
+   "size": 27224,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.hifi.T.bam",
+   "size": 1254356,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smad4.hifi.T.bam.bai",
+   "size": 27072,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smn.hifi.N.bam",
+   "size": 5229371,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/smn.hifi.N.bam.bai",
+   "size": 37504,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/telomere.hifi.N.bam",
+   "size": 1944303,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/telomere.hifi.N.bam.bai",
+   "size": 2440,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.hifi.N.bam",
+   "size": 2230121,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.hifi.N.bam.bai",
+   "size": 6280,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.hifi.T.bam",
+   "size": 1373933,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tp53.hifi.T.bam.bai",
+   "size": 5808,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.hifi.N.bam",
+   "size": 4795460,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.hifi.N.bam.bai",
+   "size": 81896,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.hifi.T.bam",
+   "size": 4253330,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/tra.hifi.T.bam.bai",
+   "size": 82096,
+   "group": "Long reads (PacBio HiFi, GIAB HG008)"
+  },
+  {
+   "path": "bundle/practice/challenge.vcf",
+   "size": 1430,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/hifi.bam",
+   "size": 395392,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/hifi.bam.bai",
+   "size": 14168,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/kras.gff3",
+   "size": 2205,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/kras_exon2.fa",
+   "size": 271,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/kras_exons.bed",
+   "size": 195,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/normal.bam",
+   "size": 17270,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/normal.bam.bai",
+   "size": 14152,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/sample_R1.fastq",
+   "size": 69998,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/sample_R2.fastq",
+   "size": 69998,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/somatic.vcf",
+   "size": 14627,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/tumour.bam",
+   "size": 31427,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/tumour.bam.bai",
+   "size": 14152,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/unsorted.bam",
+   "size": 37868,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/practice/variants.vcf",
+   "size": 40996,
+   "group": "samtools sandbox practice files"
+  },
+  {
+   "path": "bundle/views.json",
+   "size": 15924,
+   "group": "View definitions"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The spliceosome: cutting to the exact base (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="380" class="diagram" viewBox="0 0 760 380" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<g font-size="16" font-weight="700"><text x="0" y="22">1 · Recognise</text><text x="0" y="170">2 · Assemble, cut</text><text x="0" y="300">3 · Join</text></g>
+<line x1="150" y1="74" x2="610" y2="74" stroke="#9aa5ad" stroke-width="4"/>
+<rect x="30" y="56" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="610" y="56" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<g font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="90" y="80">exon 1</text><text x="670" y="80">exon 2</text></g>
+<g font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" text-anchor="middle"><text x="170" y="68" fill="#f0c478">GU</text><text x="468" y="68" fill="#f0a08b">A</text><text x="538" y="68" fill="#9aa8b2">YYYYY</text><text x="594" y="68" fill="#f0c478">AG</text></g>
+<g font-size="13" fill="#9aa8b2" text-anchor="middle"><text x="172" y="112">5′ splice site</text><text x="460" y="112">branch point</text><text x="538" y="112">pyrimidines</text><text x="610" y="112">3′ site</text></g>
+<circle cx="172" cy="36" r="19" fill="#e9a23b"/><circle cx="468" cy="36" r="19" fill="#8f7fd0"/><ellipse cx="556" cy="36" rx="36" ry="15" fill="#6b7a85"/>
+<g font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="172" y="41">U1</text><text x="468" y="41">U2</text><text x="556" y="41">U2AF</text></g>
+<rect x="150" y="212" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="430" y="212" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<path d="M270,230 C300,120 420,120 428,222" fill="none" stroke="#9aa5ad" stroke-width="4"/>
+<path d="M270,230 L386,172" stroke="#e76f51" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle cx="330" cy="180" r="19" fill="#3fa7a0"/><circle cx="366" cy="158" r="19" fill="#8f7fd0"/><circle cx="350" cy="214" r="19" fill="#ff5fa2"/>
+<g font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="330" y="185">U6</text><text x="366" y="163">U2</text><text x="350" y="219">U5</text></g>
+<text x="566" y="176" font-size="14" fill="#9aa8b2">U4/U6·U5 join; U1 and U4 leave.</text>
+<text x="566" y="194" font-size="14" fill="#9aa8b2">Branch A attacks the 5′ site:</text>
+<text x="566" y="212" font-size="14" fill="#f0a08b" font-weight="700">the intron becomes a lariat</text>
+<rect x="150" y="318" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="270" y="318" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<g font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="210" y="342">exon 1</text><text x="330" y="342">exon 2</text></g>
+<path d="M520,352 C470,352 470,304 510,304 C550,304 548,340 528,348 M520,352 H600" fill="none" stroke="#9aa5ad" stroke-width="4"/>
+<text x="612" y="334" font-size="14" fill="#9aa8b2">lariat: degraded</text><text x="612" y="352" font-size="14" fill="#9aa8b2">snRNPs: reused</text>
+<text x="150" y="374" font-size="14" fill="#5cc4be" font-weight="700">joined to the exact base</text>
+</svg>

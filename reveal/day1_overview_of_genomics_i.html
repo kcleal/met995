@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomics I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=1796319264">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796319264">
+</head>
+<body>
+<div class="reveal">
+<div class="deck-footer">MET995 Next Generation Sequencing I · Day 1 · Overview of Genomics I</div>
+<div class="slides">
+<section class="title">
+<div class="cols wide-left middle">
+<div>
+<div class="kicker">MET995 · Day 1 of 4</div>
+<h1>Overview of Genomics I</h1>
+<p class="sub">DNA, chromosomes, genes.</p>
+<div class="chips"><span class="chip">UCSC Genome Browser</span><span class="chip">BLAT</span><span class="chip">NCBI BLAST</span><span class="chip">Ensembl</span></div>
+</div>
+<figure><img src="img/bioart/dna_a.jpeg" alt="DNA double helix illustration"></figure>
+</div>
+<div>Dr Kez Cleal: <strong>clealk@cardiff.ac.uk</strong></div>
+<aside class="notes"><p>The aim of these first four days is to build up a shared understanding of basic principles of genomics, and experiment with core tools such as samtools and genome browsers.</p></aside>
+</section>
+<section>
+<h2>Module overview</h2>
+<div class="cols wide-left">
+<div>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Lectures</th>
+<th>What you'll do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview of Genomics</strong></td>
+<td>1–3</td>
+<td>The biology behind the data + how sequencing works</td>
+</tr>
+<tr>
+<td><strong>NGS &amp; workflow</strong></td>
+<td>4</td>
+<td>File formats, the workflow</td>
+</tr>
+<tr>
+<td>NGS sequence alignment</td>
+<td>5–8</td>
+<td>BWA, SAMtools, SAM/BAM/CRAM</td>
+</tr>
+<tr>
+<td>Exome sequencing</td>
+<td>9–10</td>
+<td>QC, duplicates, BQSR (GATK)</td>
+</tr>
+<tr>
+<td>Variant calling</td>
+<td>11–12</td>
+<td>GATK, bcftools, VEP</td>
+</tr>
+<tr>
+<td>Pipelines in Nextflow</td>
+<td>13–14</td>
+<td>Reproducible workflows</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<div class="why">
+<p>To ask the right questions, you need to think like a biologist <strong>and</strong> a data scientist!</p>
+</div>
+<div class="card gold">
+<h3>Assessment link</h3>
+<p>One report, built up in three parts as the module goes on. Part 1 comes from these four days.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Genetics studies one gene or a few loci at a time; genomics all of the DNA at once (sequence, annotation, variation, function). With modern sequencing technologies, the bottleneck has moved from generating data to interpreting it.</p></aside>
+</section>
+<section>
+<h2>How you will be assessed</h2>
+<div class="cols wide-left">
+<div>
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>What you do</th>
+<th>Taught in</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part&nbsp;1</strong></td>
+<td><strong>Read the evidence</strong>: decide which variant calls are real and justify each one from the reads using a genome browser</td>
+<td>Lectures&nbsp;1–4</td>
+<td>20%</td>
+</tr>
+<tr>
+<td><strong>Part&nbsp;2</strong></td>
+<td>Read alignment</td>
+<td>Lectures&nbsp;5–8</td>
+<td>30%</td>
+</tr>
+<tr>
+<td><strong>Part&nbsp;3</strong></td>
+<td>Exome pre-processing, variant calling and annotation</td>
+<td>Lectures&nbsp;9–12</td>
+<td>30%</td>
+</tr>
+<tr>
+<td><strong>Talk</strong></td>
+<td>Presentation: 10 min + 5 min of questions, one-to-one</td>
+<td>Whole module</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of 4,000 words</strong> on one analysis workflow.</div>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>Thu 4 Feb</b><span>2027, 1 pm. Report and presentation slides, both on Learning Central</span></div>
+<div class="stat coral"><b>Fri 5 Feb</b><span>2027. Presentations, in person</span></div>
+</div>
+<div class="card plum small">
+<p><strong>Nextflow</strong> is taught last, so it is not expected in the report. However, you may still be questioned on it during the presentation.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>One report, three aligned parts, one deadline. Each part is set by the people teaching that block, so you can finish part 1 while these four days are fresh and before the alignment block starts. The full brief for part 1 is the last content slide of Day 4, after you have practised the same task in class.
+The module description still applies: the report documents the design, implementation and critical evaluation of a complete NGS workflow. Part 1 is the "can you read the data and judge a result" end of that. Parts 2 and 3 are briefed in their own blocks.
+Presentation: slides go in with the report on the Thursday; you present them one-to-one on the Friday.</p></aside>
+</section>
+<section>
+<h2>Today</h2>
+<div class="cols">
+<div class="card teal">
+<h3>Session 1 · 09:00–10:30</h3>
+<p><strong>DNA, chromosomes and the genome</strong></p>
+<ul>
+<li>60 min: the cell → what a sample is → DNA, replication, damage and repair → chromosomes → genomes</li>
+<li>30 min practical: <em>Genome GPS</em> with the UCSC Genome Browser and BLAT</li>
+</ul>
+</div>
+<div class="card coral">
+<h3>Session 2 · 10:45–12:15</h3>
+<p><strong>From genes to proteins</strong></p>
+<ul>
+<li>60 min: how transcription is regulated (factors, chromatin, enhancers, 3D folding) → splicing → the genetic code → proteins</li>
+<li>30 min practical: <em>Sequence detectives</em> with BLAST and Ensembl</li>
+</ul>
+</div>
+</div>
+<p class="small muted">By the end of today you should be able to: use a genome browser such as UCSC browser · explain strand, exon, intron, UTR, CDS · reverse-complement and translate a sequence · use BLAST/BLAT to identify an unknown sequence.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 1 · Lecture</div>
+
+<h2>What are we actually sequencing?</h2>
+<p>From one cell to a tube of DNA: a zoom through the scales of a human body</p>
+<aside class="notes"><p>The thread for the whole module: every dataset is a slice through a living, layered, changing system. Before any coordinates or file formats, you should be able to ask "what <em>is</em> this sample?".</p></aside>
+</section>
+<section>
+<h2>Domains of life and genomics</h2>
+<p>Three domains of cellular life, plus the viruses:</p>
+<div class="cols four small">
+<div class="card teal">
+<figure class="struct"><img src="img/photo/ecoli_sem.jpg" alt="Scanning electron micrograph of E. coli" style="height:105px;width:100%;object-fit:cover;border-radius:6px"></figure>
+<h3>Bacteria</h3>
+<p>No nucleus, ~1 µm. One small, usually circular chromosome: <em>E. coli</em> has <strong>4.6 Mb, ~4,300 genes</strong>, packed end to end.</p>
+</div>
+<div class="card gold">
+<figure class="struct"><img src="img/photo/archaea_halobacterium.jpg" alt="Scanning electron micrograph of Halobacterium salinarum" style="height:105px;width:100%;object-fit:cover;border-radius:6px"></figure>
+<h3>Archaea</h3>
+<p>Look like bacteria, but copy and read DNA with machinery more like <strong>ours</strong>. Hot springs, salt lakes, your gut.</p>
+</div>
+<div class="card coral">
+<figure class="struct"><img src="img/photo/cells_fluorescent.jpg" alt="Fluorescence micrograph of endothelial cells: nuclei blue, microtubules green, actin red" style="height:105px;width:100%;object-fit:cover;border-radius:6px"></figure>
+<h3>Eukaryotes</h3>
+<p>A <strong>nucleus</strong> and internal compartments. 10–100 µm, <strong>~1,000× the volume</strong> of a bacterium. Animals, plants, fungi, protists.</p>
+</div>
+<div class="card plum">
+<figure class="struct"><img src="img/photo/sarscov2_tem.jpg" alt="Transmission electron micrograph of SARS-CoV-2 particles" style="height:105px;width:100%;object-fit:cover;border-radius:6px"></figure>
+<h3>Viruses</h3>
+<p><strong>Not cells</strong>: a genome (DNA <em>or</em> RNA, ~2 kb to 2.5 Mb) in a protein coat. They can only copy themselves <strong>inside</strong> a cell.</p>
+</div>
+</div>
+<aside class="notes"><p>Bacteria and archaea are "prokaryotes" (no nucleus), but they are as different from each other as either is from us (Woese's three domains, 1977–1990). The older "kingdoms" (animals, plants, fungi, protists) all sit inside the eukaryotes. Viruses: SARS-CoV-2 is 30 kb of RNA; the largest giant viruses (pandoraviruses) reach ~2.5 Mb, bigger than some bacteria. Sequencing them is the same chemistry (RNA viruses via cDNA), and viral reads turn up in human samples (EBV in the 1000 Genomes cell lines, HPV in cervical tumours). Endogenous retroviruses (HERVs) make up ~8% of the human genome; you will see them as LTR elements in the repeat track. A stool sample is mostly bacterial DNA. Sender, Fuchs &amp; Milo 2016: ~3.8 × 10^13 bacteria vs ~3.0 × 10^13 human cells. Gene density: E. coli ~1 gene per kb; human ~1 per 150 kb.</p></aside>
+</section>
+<section>
+<h2>Two copies of everything: haplotypes and ploidy</h2>
+<div class="cols wide-left">
+<div>
+<div><svg style="max-height:175px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="640" height="204" class="diagram" viewBox="0 0 640 204" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g font-size="15" fill="#9aa8b2"><text x="0" y="52">from mum</text><text x="0" y="122">from dad</text></g>
+<rect x="85" y="34" width="420" height="26" rx="13" fill="#3a2420" stroke="#e76f51" stroke-width="2.5"/>
+<rect x="85" y="104" width="420" height="26" rx="13" fill="#173a3b" stroke="#2a8c8c" stroke-width="2.5"/>
+<g font-size="20" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">
+<text x="150" y="54" fill="#f0a08b">A</text><text x="270" y="54" fill="#cfe3ea">C</text><text x="380" y="54" fill="#f0a08b">T</text><text x="460" y="54" fill="#cfe3ea">G</text>
+<text x="150" y="124" fill="#8fd3cf">G</text><text x="270" y="124" fill="#cfe3ea">C</text><text x="380" y="124" fill="#8fd3cf">A</text><text x="460" y="124" fill="#cfe3ea">G</text>
+</g>
+<g stroke="#9aa5ad" stroke-width="1.5" stroke-dasharray="4 4"><line x1="150" y1="62" x2="150" y2="102"/><line x1="380" y1="62" x2="380" y2="102"/></g>
+<g font-size="15" fill="#cfe3ea"><text x="520" y="52" font-weight="700" fill="#f0a08b">haplotype 1</text><text x="520" y="122" font-weight="700" fill="#8fd3cf">haplotype 2</text>
+<text x="150" y="158" text-anchor="middle">A/G: het</text><text x="270" y="158" text-anchor="middle">C/C: hom</text><text x="380" y="158" text-anchor="middle">T/A: het</text></g>
+<g font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace" fill="#cfe3ea"><text x="150" y="182">0|1</text><text x="270" y="182">1|1</text><text x="380" y="182">1|0</text><text x="460" y="182">0|0</text></g>
+<text x="520" y="182" font-size="14" fill="#9aa8b2">if the reference</text><text x="520" y="198" font-size="14" fill="#9aa8b2">reads A T A G</text>
+</svg></div>
+<div class="small">
+<ul>
+<li>Autosomes come in <strong>homologous pairs</strong> (one maternal, one paternal) carrying <strong>alleles</strong>: <strong>homozygous</strong> (A/A) or <strong>heterozygous</strong> (A/G)</li>
+<li>A <strong>haplotype</strong> is the run of alleles sitting together on <strong>one</strong> copy, inherited as a block; separating them is <strong>phasing</strong> (Day 3)</li>
+<li>Files code genotypes as <strong>0</strong> = reference, <strong>1</strong> = alternative: <code>0/1</code> het, <code>1/1</code> hom; <code>/</code> = <em>unphased</em>, <code>|</code> = <em>phased</em></li>
+</ul>
+</div>
+</div>
+<div class="small">
+<p><strong>Ploidy</strong> = how many chromosome sets a cell carries:</p>
+<table>
+<thead>
+<tr>
+<th>Ploidy</th>
+<th>Sets</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Haploid</strong> (n)</td>
+<td>1</td>
+<td>eggs, sperm; male honeybees</td>
+</tr>
+<tr>
+<td><strong>Diploid</strong> (2n)</td>
+<td>2</td>
+<td>your body cells; most animals</td>
+</tr>
+<tr>
+<td><strong>Triploid</strong> (3n)</td>
+<td>3</td>
+<td>bananas, seedless watermelons</td>
+</tr>
+<tr>
+<td><strong>Tetraploid</strong> (4n)</td>
+<td>4</td>
+<td>potato, pasta wheat</td>
+</tr>
+<tr>
+<td><strong>Hexaploid</strong> (6n)</td>
+<td>6</td>
+<td>bread wheat (a ~17 Gb genome)</td>
+</tr>
+</tbody>
+</table>
+<div class="card coral">
+<p><strong>Aneuploidy</strong>: wrong count of <em>one</em> chromosome. <strong>Trisomy</strong> 21 (Down), 18, 13; <strong>monosomy</strong> X (Turner); common in cancers.</p>
+</div>
+</div>
+</div>
+<div class="why">
+<p>Variant callers <strong>assume a ploidy</strong>. Diploid means reads split roughly <strong>0%, 50% or 100%</strong>; anything else hints at a mixture, copy-number change, or tumour.</p>
+</div>
+<aside class="notes"><p>Polyploid crops: banana (Cavendish) 3n = 33, sterile, hence no seeds; potato 4n = 48; durum wheat 4n, bread wheat 6n = 42 with three sub-genomes (A, B, D); garden strawberry 8n = 56. Many plants, some fish and frogs are polyploid; mammals essentially never. In humans a whole extra set (triploidy, 69 chromosomes) happens in ~1–3% of conceptions and almost always miscarries; only trisomies 21, 18 and 13 and sex-chromosome aneuploidies (45,X; 47,XXY; 47,XXX; 47,XYY) reach birth with any frequency. Our liver cells and megakaryocytes are naturally polyploid: "diploid" is a statement about the germline.
+In VCF files, <code>|</code> marks phased genotypes within a phase set (which alleles sit on the same haplotype); it does not universally mean maternal-first unless phased with parental genotypes (a trio).
+The haplotype idea returns as: long reads that phase variants, and maternal/paternal methylation at H19 (Day 3); phased genotypes in VCF and haplotype tags on reads (Day 4).</p></aside>
+</section>
+<section>
+<h2>Development: one genome, many programmes</h2>
+<div class="cols wide-left middle">
+<div>
+<ul>
+<li>Cells divide, signal to each other and switch on different <strong>gene-regulatory programmes</strong></li>
+<li>Same DNA in a neuron and a liver cell; different genes <strong>expressed</strong></li>
+<li><strong>Environment</strong> steers the trajectory: nutrition, infection, UV, smoking, age</li>
+<li>Every division copies 6.2 billion bases imperfectly: <strong>somatic mutations</strong> accumulate, roughly <strong>20–40 per cell per year</strong> in adult tissues</li>
+</ul>
+</div>
+<figure class="struct"><img src="img/photo/blastocyst_photo.jpg" alt="Light micrograph of a human blastocyst" style="max-height:320px;border-radius:6px"><figcaption>A human <b>blastocyst</b>, day 5, about 0.2 mm across: the inner cell mass becomes you. Ekem (RWJMS IVF Program), public domain</figcaption></figure>
+</div>
+<div class="why">
+<p>No two of your cells have <em>exactly</em> the same genome: a sample is a <strong>population</strong> of genomes.</p>
+</div>
+<aside class="notes"><p>Rates: Ju et al. 2017 (Nature) for early embryonic divisions; Mitchell et al. 2022 (Nature) ~17–20 SNVs per year in haematopoietic stem cells; Lee-Six et al. 2019 (Nature) ~40–50 per year in colonic crypts. Mutations from the first divisions are shared by large fractions of the body (mosaic variants, Day 2); late ones by tiny clones.</p></aside>
+</section>
+<section>
+<h2>Zoom out: what is a sample?</h2>
+<div class="zoom" style="--n:5">
+<div class="step"><img src="img/bioart/human_anatomy.jpeg" alt="Human body with organs"><b>A person</b><span>~36 trillion cells, a few hundred cell types</span></div>
+<div class="step"><img src="img/bioart/ftu_renal_corpuscle.jpeg" alt="Kidney renal corpuscle"><b>Organ → tissue</b><span>built from repeating <b>functional tissue units</b></span></div>
+<div class="step"><img src="img/bioart/neutrophil.jpeg" alt="A neutrophil"><b>A cell</b><span>one nucleus: 2 × 3.1 Gb, ~6.6 pg of DNA</span></div>
+<div class="step"><img src="img/bioart/chromatin.jpeg" alt="Chromatin"><b>Chromosomes</b><span>46, packed as chromatin</span></div>
+<div class="step hl"><img src="img/bioart/dna_b.jpeg" alt="DNA double helix"><b>The tube</b><span>1 µg of DNA ≈ <b>150,000 genomes</b>, sheared into fragments</span></div>
+</div>
+
+<p>Every sequencing experiment starts by <strong>choosing a slice</strong> (a tissue, a biopsy, a blood draw, one cell) and then <strong>averaging</strong> over whatever is in it.</p>
+<aside class="notes"><p>1 µg / 6.6 pg per diploid genome ≈ 150,000 genome copies: a typical WGS library input is a population, not "a genome". Think about a buccal swab, a tumour biopsy and a blood sample: which cells are those 150,000 genomes from in each?
+Useful numbers: 3.1 billion bp per haploid genome, 6.2 billion in a diploid cell; ~2 m of DNA per nucleus in a space ~6 µm across; ~98 years to read one haploid genome aloud at one base per second. ~84% of cells are red blood cells with no nucleus (Sender et al. 2016), so 'your DNA would reach the Sun' claims are overstated.</p></aside>
+</section>
+<section>
+<h2>Blood: the mixture you'll sample most</h2>
+<div class="cols wide-right middle">
+<figure class="struct"><img src="img/photo/blood_sem.jpg" alt="Scanning electron micrograph of human blood cells" style="max-height:270px;border-radius:6px"><figcaption>Human blood (scanning electron micrograph): disc-shaped <b>red cells</b>, knobbly <b>white cells</b>, small <b>platelets</b>. B. Wetzel and H. Schaefer, National Cancer Institute, public domain</figcaption></figure>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Per µL of blood</th>
+<th>Count</th>
+<th>DNA?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red blood cells</td>
+<td>~5,000,000</td>
+<td><strong>none</strong> (no nucleus or mitochondria)</td>
+</tr>
+<tr>
+<td>Platelets</td>
+<td>~250,000</td>
+<td><strong>no nuclear DNA</strong> (carry mtDNA)</td>
+</tr>
+<tr>
+<td>White blood cells</td>
+<td>~7,000</td>
+<td>yes: neutrophils 40–70%, lymphocytes 20–40%, monocytes, eosinophils…</td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td></td>
+<td><strong>cell-free DNA</strong>: ~167 bp fragments from dying cells</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="small">
+<ul>
+<li>"Germline DNA from blood" is really the DNA of <strong>neutrophils and lymphocytes</strong>. Usually the same germline genome, but <strong>clonal haematopoiesis</strong> (Day 2) can sneak in</li>
+<li>Plasma <strong>cfDNA</strong> mixes fragments from all over the body: ~10% from the placenta in pregnancy (prenatal testing), often <strong>&lt;1% from a tumour</strong> (liquid biopsy)</li>
+</ul>
+</div>
+<aside class="notes"><p>Typical adult ranges: RBC 4–6 million/µL, WBC 4,000–11,000/µL, platelets 150–400 × 10^3/µL. cfDNA comes mostly from blood-cell turnover (Moss et al. 2018). Fetal fraction in maternal plasma ~10% at 10–20 weeks.</p></aside>
+</section>
+<section>
+<h2>Every assay is a slice through this complexity</h2>
+<div class="cols three">
+<div class="card teal">
+<h3>Bulk DNA / RNA</h3>
+<p>Thousands to millions of cells <strong>averaged</strong>. Cheap, deep, standard.</p>
+<p>A variant's <strong>allele fraction</strong> tells you what <em>fraction</em> of the mixture carries it.</p>
+</div>
+<div class="card plum">
+<h3>Single-cell</h3>
+<p>Each cell profiled separately: <strong>cell types, states, clones</strong>.</p>
+<p>But cells are pulled out of the tissue: the <strong>architecture is lost</strong>, and fragile cells drop out.</p>
+</div>
+<div class="card gold">
+<h3>Spatial</h3>
+<p>Measurements <strong>stay on the tissue section</strong>, keeping who sits next to whom.</p>
+<p>Fewer molecules per spot, and one thin slice of a 3D organ.</p>
+</div>
+</div>
+<div class="cols">
+<div class="card coral">
+<h3>Cell-free DNA</h3>
+<p>Fragments from the whole body in one blood draw. Dilute, short, non-invasive.</p>
+</div>
+<div class="card">
+<h3>Long single molecules</h3>
+<p>One DNA molecule per read: <strong>haplotypes</strong> and <strong>methylation</strong> together.</p>
+</div>
+</div>
+<aside class="notes"><p>Here the point is the sampling trade-off. Day 3 covers how each of these datasets is made (single-cell and single-nucleus RNA-seq, spatial, cell-free tumour DNA, long reads); MET998 covers single-cell and spatial analysis. A question to try: which of these could tell you that a mutation is in the epithelium but not the immune cells next to it?</p></aside>
+</section>
+<section>
+<h2>Cancer: where you cut matters</h2>
+<div class="cols wide-left">
+<div>
+<p>A solid tumour is a <strong>mixture</strong>: cancer cells, normal stroma, immune cells, blood vessels, and the cancer cells themselves form <strong>subclones</strong>.</p>
+<ul>
+<li><strong>Purity</strong>: the fraction of cells that are cancer</li>
+<li><strong>Heterogeneity</strong>: different regions carry different mutations; a biopsy samples one region</li>
+<li>Multi-region sequencing (e.g. TRACERx, lung cancer) found many drivers in only <em>some</em> regions</li>
+</ul>
+<div class="small">
+<p><strong>Expected allele fraction</strong> of a somatic heterozygous mutation in a diploid region:
+VAF ≈ purity × fraction of cancer cells carrying it ÷ 2</p>
+</div>
+</div>
+<div>
+<div class="q">
+<p>A mutation sits on one copy in <strong>every</strong> cancer cell. The biopsy is <strong>60%</strong> cancer cells. What fraction of reads should carry it?
+<span class="fragment">→ 0.6 × 1 ÷ 2 = <strong>30%</strong>. In a 20%-pure sample, just 10%: easy to dismiss as noise</span></p>
+</div>
+<div class="why">
+<p>On Day 4 you'll look at <strong>HG008</strong>, a pancreatic tumour cell line, beside normal tissue from the same patient: your coursework dataset.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Copy-number changes and loss of heterozygosity move VAFs away from purity/2 (e.g. TP53 on Day 4 is ~100% in the tumour because the other copy is lost). Jamal-Hanjani et al. 2017 (NEJM) TRACERx.</p></aside>
+</section>
+<section>
+<h2>The question to ask of every dataset</h2>
+<div class="cols wide-left middle">
+<div class="tasks">
+<div class="task">
+<p><strong>Whose</strong> genome? One person, a family, a tumour and its host, a pathogen inside a host?</p>
+</div>
+<div class="task">
+<p><strong>Which tissue, which cells</strong>, and in what proportions?</p>
+</div>
+<div class="task">
+<p><strong>Which molecules</strong>: genomic DNA, RNA, cell-free DNA? Fragmented how?</p>
+</div>
+<div class="task">
+<p><strong>Averaged or resolved</strong>: bulk, single cell, spatial, single molecule?</p>
+</div>
+<div class="task">
+<p>So what <strong>allele fractions</strong> and artefacts should I expect?</p>
+</div>
+</div>
+<div class="why">
+<p><strong>What is this sample?</strong> comes before every pipeline choice: aligner settings, caller ploidy, filters, and how you interpret a 12% variant.</p>
+</div>
+</div>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 1 · Lecture</div>
+
+<h2>Zooming in: DNA, chromosomes and the genome</h2>
+<p>What is the genome physically, how big is it, and how is it organised?</p>
+</section>
+<section>
+<h2>DNA: the molecule</h2>
+<div class="cols wide-left middle">
+<div>
+<ul>
+<li>A polymer of <strong>nucleotides</strong>: sugar + phosphate + base</li>
+<li>Four bases: <strong>A</strong>, <strong>C</strong>, <strong>G</strong>, <strong>T</strong> (RNA uses <strong>U</strong> instead of T)</li>
+<li>Two strands, held together by base pairing: <strong>A–T</strong> (2 hydrogen bonds) and <strong>G–C</strong> (3)</li>
+<li>Strands are <strong>antiparallel</strong>: one runs 5'→3', its partner 3'→5'</li>
+<li>By convention we always <strong>write sequence 5'→3'</strong></li>
+<li>The helix has a wide <strong>major groove</strong> and a narrow <strong>minor groove</strong>; proteins read the bases mostly through the major groove</li>
+</ul>
+<div class="why">
+<p>G–C pairs are "stickier". <strong>GC-rich</strong> and <strong>AT-rich</strong> regions amplify and sequence less evenly, so you will meet <em>GC bias</em> in your QC reports.</p>
+</div>
+</div>
+<figure class="struct" data-pdb="1BNA" data-style="dna"><img src="img/structures/dna_bform_grooves.png" alt="Space-filling model of B-form DNA with the major and minor grooves labelled" style="max-height:440px"><figcaption>24 base pairs of B-form DNA, every atom drawn. Backbone grey; <b style="color:#8fd3a0">A</b> <b style="color:#f0a08b">T</b> <b style="color:#f0c478">G</b> <b style="color:#9db7e8">C</b></figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Strands, and why bioinformaticians obsess over them</h2>
+<div class="cols">
+<div>
+<div class="seq">5'-GAATTCAATAAACT-3'<br>3'-CTTAAGTTATTTGA-5'</div>
+<ul>
+<li>The bottom strand, read 5'→3', is the <strong>reverse complement</strong>: <code>AGTTTATTGAATTC</code></li>
+<li>A reference genome stores only <strong>one strand</strong> (the "+" or forward strand)</li>
+<li>Genes sit on <strong>either</strong> strand: about half are on "−"</li>
+<li>A gene on "−" looks <em>backwards and complemented</em> in the browser</li>
+</ul>
+</div>
+<div>
+<div class="q">
+<p>Write the reverse complement of <code>ATGGTGCATCTG</code>.
+<span class="fragment">→ <code>CAGATGCACCAT</code></span></p>
+</div>
+<div class="why">
+<p>Sequencing reads come from <strong>both</strong> strands at random, so software that places reads on the genome must try each read <em>and</em> its reverse complement, and record which one fitted.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p><code>ATGGTGCATCTG</code> is the start of the HBB coding sequence: we'll meet it again in the practical, where HBB is on the minus strand.</p></aside>
+</section>
+<section>
+<h2>Try it: reverse complement and translate</h2>
+<div class="widget widget-seq" data-seq="ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCC"></div>
+
+<p class="small muted">Edit the sequence live. The default is the first 33 bases of the human β-globin (<em>HBB</em>) coding sequence. Spot the protein's first residues: <span class="mono">M V H L T P E E K S A</span>.</p>
+<aside class="notes"><p>Try: change position 20 (the A in GAG at codon 7) to T → GTG = Val. That is the sickle-cell mutation, which we'll revisit on Day 2. Then delete one base to see a frameshift.</p></aside>
+</section>
+<section>
+<h2>Packing 2 m of DNA into a nucleus</h2>
+<div class="cols wide-right middle">
+<figure class="struct" data-cif="6HKT"><img src="img/structures/chromatin_fibre_6hkt.png" alt="Six nucleosomes stacked in a chromatin fibre, seen end on"><figcaption>Six <b>nucleosomes</b> in a chromatin fibre, seen end on: DNA (orange) wound around histones (blue), in two stacks of three. Cryo-EM, PDB 6HKT</figcaption></figure>
+<div>
+<ul>
+<li>DNA wraps ~1.7 times around <strong>histone</strong> octamers: the <strong>nucleosome</strong> (~147 bp each)</li>
+<li>Nucleosomes fold into <strong>chromatin</strong></li>
+<li><strong>Euchromatin</strong>: open, genes active</li>
+<li><strong>Heterochromatin</strong>: compact, mostly silent</li>
+<li>Chemical tags on histones and DNA (e.g. <strong>5-methylcytosine</strong>) mark regulatory state: the <em>epigenome</em></li>
+</ul>
+<div class="why">
+<p>Open chromatin is what ATAC-seq measures (your MET998 module). Nucleosome spacing even leaves a ~167 bp signature in <strong>cell-free DNA</strong> fragment lengths, which is the basis of non-invasive prenatal testing and liquid biopsy.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Copying the genome: DNA replication</h2>
+<div class="widget-repl"></div>
+
+<div class="cols wide-left small">
+<div>
+<ul>
+<li>Before a cell divides, all <strong>6.2 billion base pairs</strong> are copied, in about 8 hours</li>
+<li>Each strand is a template for a new partner (<em>semi-conservative</em>), starting at tens of thousands of <strong>origins</strong></li>
+<li>DNA polymerases only <strong>add to a 3′ end</strong>: they need a <strong>primer</strong> to start and build <strong>5′→3′</strong> — continuous on the leading strand, backwards in <strong>Okazaki fragments</strong> on the lagging strand</li>
+</ul>
+</div>
+<div class="why">
+<p>Those two rules — a primer and 5′→3′ extension — are also how <strong>PCR</strong> and <strong>sequencing by synthesis</strong> work (Day 3). Sequencing borrows the cell's own copying chemistry.</p>
+</div>
+</div>
+<aside class="notes"><p>Human cells license roughly 250,000 possible origins and fire 30,000–50,000 of them in each S phase; forks travel at about 1–2 kb per minute. The helicase (the CMG complex: Cdc45, MCM2–7, GINS) is loaded onto origins in G1 and switched on in S phase, which is how the cell makes sure each origin fires only once per cycle. Regions that replicate early are gene-rich and open; late-replicating regions pick up more mutations, one reason mutation density varies along a tumour genome. Semi-conservative replication was shown by Meselson and Stahl in 1958. See the <strong>Extras</strong> at the end of this deck for leading/lagging strand mechanics (Okazaki fragments, <em>POLE</em> strand bias) and the end-replication problem.</p></aside>
+</section>
+<section>
+<h2>DNA is damaged all the time</h2>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><b>~70,000</b><span>lesions in the DNA of one cell, every day</span></div>
+<div class="stat coral"><b>10–50</b><span>of them are double-strand breaks</span></div>
+<div class="stat plum"><b>~1 per billion</b><span>bases copied wrongly, after proofreading and mismatch repair. The polymerase alone: 1 per 100,000</span></div>
+</div>
+
+<div><svg style="max-height:215px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<line x1="50" y1="72" x2="50" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="70" y1="72" x2="70" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="90" y1="72" x2="90" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="130" y1="72" x2="130" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="150" y1="72" x2="150" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="170" y1="72" x2="170" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="246" y1="72" x2="246" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="266" y1="72" x2="266" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="286" y1="72" x2="286" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="306" y1="72" x2="306" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="326" y1="72" x2="326" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="346" y1="72" x2="346" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="366" y1="72" x2="366" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="442" y1="72" x2="442" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="462" y1="72" x2="462" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="482" y1="72" x2="482" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="502" y1="72" x2="502" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="522" y1="72" x2="522" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="542" y1="72" x2="542" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="562" y1="72" x2="562" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="638" y1="72" x2="638" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="658" y1="72" x2="658" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="678" y1="72" x2="678" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="698" y1="72" x2="698" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="718" y1="72" x2="718" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="738" y1="72" x2="738" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="758" y1="72" x2="758" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="834" y1="72" x2="834" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="854" y1="72" x2="854" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="874" y1="72" x2="874" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="914" y1="72" x2="914" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="934" y1="72" x2="934" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="954" y1="72" x2="954" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1030" y1="72" x2="1030" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1050" y1="72" x2="1050" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1070" y1="72" x2="1070" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1090" y1="72" x2="1090" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1110" y1="72" x2="1110" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1130" y1="72" x2="1130" y2="104" stroke="#4d5f6b" stroke-width="3"/><line x1="1150" y1="72" x2="1150" y2="104" stroke="#4d5f6b" stroke-width="3"/>
+<line x1="34" y1="70" x2="186" y2="70" stroke="#a9bcc7" stroke-width="4"/><line x1="34" y1="106" x2="186" y2="106" stroke="#a9bcc7" stroke-width="4"/><line x1="230" y1="70" x2="382" y2="70" stroke="#a9bcc7" stroke-width="4"/><line x1="230" y1="106" x2="382" y2="106" stroke="#a9bcc7" stroke-width="4"/><line x1="426" y1="70" x2="578" y2="70" stroke="#a9bcc7" stroke-width="4"/><line x1="426" y1="106" x2="578" y2="106" stroke="#a9bcc7" stroke-width="4"/><path d="M622,70 H688 M708,70 H774" stroke="#a9bcc7" stroke-width="4" fill="none"/><line x1="622" y1="106" x2="774" y2="106" stroke="#a9bcc7" stroke-width="4"/><path d="M818,70 H884 M904,70 H970" stroke="#a9bcc7" stroke-width="4" fill="none"/><path d="M818,106 H884 M904,106 H970" stroke="#a9bcc7" stroke-width="4" fill="none"/><line x1="1014" y1="70" x2="1166" y2="70" stroke="#a9bcc7" stroke-width="4"/><line x1="1014" y1="106" x2="1166" y2="106" stroke="#a9bcc7" stroke-width="4"/>
+<g font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#e76f51"><text x="110" y="87">G</text><text x="110" y="103">T</text></g>
+<path d="M306,60 l5,11 l12,2 l-9,8 l2,12 l-10,-6 l-10,6 l2,-12 l-9,-8 l12,-2 z" fill="#e9a23b"/>
+<path d="M492,66 q10,-22 20,0" fill="none" stroke="#8f7fd0" stroke-width="5"/><g stroke="#8f7fd0" stroke-width="4"><line x1="482" y1="72" x2="482" y2="104"/><line x1="522" y1="72" x2="522" y2="104"/></g>
+<line x1="1090" y1="68" x2="1090" y2="108" stroke="#e05a5a" stroke-width="8"/>
+<g font-size="16" font-weight="700" text-anchor="middle">
+<text x="110" y="40">Mismatch</text><text x="306" y="40">Damaged base</text><text x="502" y="40">Bulky lesion</text><text x="698" y="40">One strand cut</text><text x="894" y="40">Both strands cut</text><text x="1090" y="40">Strands cross-linked</text></g>
+<g font-size="14" fill="#9aa8b2" text-anchor="middle">
+<text x="110" y="138">copying error</text><text x="306" y="138">oxidation, deamination</text><text x="502" y="138">UV light, tobacco smoke</text><text x="698" y="138">oxidation, failed repair</text><text x="894" y="138">radiation, stalled forks</text><text x="1090" y="138">cisplatin, aldehydes</text></g>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<text x="110" y="176" fill="#f0a08b">Mismatch repair</text><text x="306" y="176" fill="#f0c478">Base excision repair</text><text x="502" y="176" fill="#b3a4e6">Nucleotide excision</text><text x="698" y="176" fill="#5cc4be">Strand-break repair</text><text x="894" y="176" fill="#5cc4be">End joining or HR</text><text x="1090" y="176" fill="#e05a5a">Fanconi pathway</text></g>
+<g font-size="14" font-style="italic" text-anchor="middle">
+<text x="110" y="200">MSH2, MSH6, MLH1</text><text x="306" y="200">OGG1, MUTYH</text><text x="502" y="200">XPA to XPG</text><text x="698" y="200">PARP1, XRCC1</text><text x="894" y="200">Ku, BRCA1, BRCA2</text><text x="1090" y="200">FANCA, FANCD2</text></g>
+<g stroke="#3a4650" stroke-width="1.5"><line x1="208" y1="26" x2="208" y2="206"/><line x1="404" y1="26" x2="404" y2="206"/><line x1="600" y1="26" x2="600" y2="206"/><line x1="796" y1="26" x2="796" y2="206"/><line x1="992" y1="26" x2="992" y2="206"/></g>
+<text x="600" y="240" text-anchor="middle" font-size="15" fill="#9aa8b2">kind of damage · what causes it · the pathway that fixes it · some of its genes</text>
+</svg></div>
+
+<div class="why">
+<p>Each pathway fixes one kind of damage. Lose a pathway and <strong>its</strong> damage builds up as a recognisable pattern of mutations: a <em>mutational signature</em> (Day 2).</p>
+</div>
+<aside class="notes"><p>Lesion counts: Lindahl 1993 (Nature); Tubbs &amp; Nussenzweig 2017 (Cell): ~70,000 per cell per day, three quarters of them single-strand breaks; depurination alone ~10,000. Nobel Prize in Chemistry 2015 (Lindahl, Modrich, Sancar) for base excision, mismatch and nucleotide excision repair. Fidelity ladder: polymerase selectivity ~10^-5, 3′→5′ proofreading exonuclease ×100, mismatch repair ×100–1,000.
+Not on the diagram: direct reversal. MGMT simply removes the methyl group from O6-methylguanine; in glioblastoma a methylated (silenced) <em>MGMT</em> promoter predicts response to temozolomide.
+Base excision: a glycosylase cuts out the damaged base (UNG for uracil, OGG1 for 8-oxoguanine), APE1 nicks the backbone, Pol β fills one nucleotide, ligase seals. Nucleotide excision removes a ~30-nt stretch around the lesion; on transcribed strands a stalled Pol II calls it in (transcription-coupled repair), which is why tumours carry fewer UV or smoking mutations on the transcribed strand of expressed genes. Double-strand break repair (NHEJ vs HR, <em>BRCA1/2</em>, CRISPR) is covered on Day 2 alongside where variants come from.</p></aside>
+</section>
+<section>
+<h2>When repair fails: what you see in the data</h2>
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Pathway lost</th>
+<th>Genes</th>
+<th>Condition</th>
+<th>In the sequence data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mismatch repair</strong></td>
+<td><em>MLH1, MSH2, MSH6, PMS2</em></td>
+<td>Lynch syndrome: bowel, womb cancer</td>
+<td>thousands of indels in short repeats: <strong>microsatellite instability</strong></td>
+</tr>
+<tr>
+<td><strong>Homologous recombination</strong></td>
+<td><em>BRCA1, BRCA2, PALB2</em></td>
+<td>hereditary breast, ovarian, prostate cancer</td>
+<td>deletions with microhomology, many rearrangements</td>
+</tr>
+<tr>
+<td><strong>Nucleotide excision</strong></td>
+<td><em>XPA</em> to <em>XPG</em></td>
+<td>xeroderma pigmentosum</td>
+<td>C&gt;T at CC and TC from UV; skin cancer in childhood</td>
+</tr>
+<tr>
+<td><strong>Base excision</strong></td>
+<td><em>MUTYH</em></td>
+<td>bowel polyps and cancer</td>
+<td>C&gt;A changes</td>
+</tr>
+<tr>
+<td><strong>Proofreading</strong></td>
+<td><em>POLE</em>, <em>POLD1</em></td>
+<td>bowel, womb cancer</td>
+<td>"ultramutated": over 100 mutations per Mb</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<figure class="struct" data-pdb="2O8B"><img src="img/structures/muts_2o8b.png" alt="MutS alpha bound to a DNA mismatch" style="max-height:200px"><figcaption><b>MSH2–MSH6</b> clamped around DNA (orange) at a G·T mismatch. PDB 2O8B</figcaption></figure>
+</div>
+</div>
+<div class="why small">
+<p>The fingerprint chooses the treatment: mismatch-repair-deficient tumours respond to <strong>immune checkpoint inhibitors</strong>; HR-deficient tumours to <strong>PARP inhibitors</strong> such as olaparib.</p>
+</div>
+<aside class="notes"><p>These are among the most-tested genes in clinical genomics. Lynch syndrome is ~1 in 300 people; NICE recommends testing every colorectal and endometrial cancer for mismatch-repair deficiency. <em>PMS2</em> has a near-identical pseudogene (<em>PMS2CL</em>), so it returns on the "dark regions" slide later in this session. PARP inhibitors are the textbook case of synthetic lethality: block single-strand break repair, the breaks become double-strand breaks at replication, and a cell without HR cannot mend them. HR deficiency is scored from the genome itself (signature SBS3, microhomology deletions, large-scale rearrangement "scars"; e.g. HRDetect). Xeroderma pigmentosum: more than 1,000-fold raised skin cancer risk. Proofreading: <em>POLE</em> exonuclease-domain mutations. Signatures are defined on Day 2.
+Image: PDB 2O8B (Warren et al. 2007, Mol Cell), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Chromosomes and the karyotype</h2>
+<div class="cols wide-left">
+<div>
+<ul>
+<li>Humans: <strong>22 pairs of autosomes + 2 sex chromosomes = 46</strong></li>
+<li>Numbered (roughly) by size, chr1 largest (~248 Mb)</li>
+<li>Body cells are <strong>diploid</strong> (two sets); cancer cells are often <strong>aneuploid</strong>: HeLa cells carry ~76–80 chromosomes</li>
+</ul>
+<div class="why">
+<p>Chromosome names are the first column of nearly every genomics file. <strong>Size matters clinically</strong>: trisomy 21 is survivable partly because chr21 is the smallest autosome, with the fewest genes.</p>
+</div>
+</div>
+<figure><img src="img/photo/karyotype.png" alt="Karyotype of a human male" style="max-height:330px"><figcaption>A human <b>karyotype</b> (46,XY): chromosomes photographed at metaphase and sorted by size. National Human Genome Research Institute, public domain</figcaption></figure>
+</div>
+<aside class="notes"><p>GRCh38 lengths: chr21 ≈ 46.7 Mb, chr22 ≈ 50.8 Mb (chr21 is smaller than chr22: the numbering was fixed from microscope images).</p></aside>
+</section>
+<section>
+<h2>Chromosome landmarks: centromeres and telomeres</h2>
+<div><svg style="max-height:150px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="190" class="diagram" viewBox="0 0 1200 190" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g stroke="#8fb0bf" stroke-width="2">
+<rect x="60" y="70" width="330" height="54" rx="27" fill="#173a3b"/>
+<rect x="430" y="70" width="700" height="54" rx="27" fill="#173a3b"/>
+<path d="M390,70 Q410,97 430,70 M390,124 Q410,97 430,124" fill="none"/>
+</g>
+<g fill="#2a8c8c" opacity="0.55"><rect x="120" y="70" width="40" height="54"/><rect x="230" y="70" width="55" height="54"/><rect x="520" y="70" width="70" height="54"/><rect x="700" y="70" width="45" height="54"/><rect x="860" y="70" width="80" height="54"/><rect x="1020" y="70" width="40" height="54"/></g>
+<rect x="395" y="72" width="30" height="50" fill="#e76f51"/>
+<rect x="56" y="70" width="14" height="54" rx="7" fill="#e9a23b"/><rect x="1120" y="70" width="14" height="54" rx="7" fill="#e9a23b"/>
+<g font-size="18" fill="#cfe3ea">
+<text x="200" y="55" text-anchor="middle" font-weight="700">p arm (short)</text>
+<text x="780" y="55" text-anchor="middle" font-weight="700">q arm (long)</text>
+<text x="410" y="160" text-anchor="middle" fill="#e76f51" font-weight="700">centromere</text>
+<text x="63" y="160" text-anchor="middle" fill="#f0c478" font-weight="700">telomere</text>
+<text x="1127" y="160" text-anchor="middle" fill="#f0c478" font-weight="700">telomere</text>
+<text x="252" y="182" text-anchor="middle" font-size="15" fill="#9aa8b2">Giemsa bands → names like 11p15.4 (where HBB lives)</text>
+</g>
+</svg></div>
+
+<div class="cols">
+<div class="card coral">
+<h3>Centromere</h3>
+<ul>
+<li>Where the spindle attaches when the cell divides</li>
+<li>Made of <strong>α-satellite</strong>: a 171 bp unit repeated for <strong>millions of bases</strong></li>
+</ul>
+</div>
+<div class="card gold">
+<h3>Telomeres</h3>
+<ul>
+<li>Caps on each end: <code>TTAGGG</code> repeated for <strong>~5–15 kb</strong>, bound by protective proteins</li>
+<li>They <strong>shorten</strong> with each division (the end-replication problem); <strong>telomerase</strong> rebuilds them in stem cells and most cancers</li>
+</ul>
+</div>
+</div>
+<div class="why">
+<p>Short reads <strong>can't be placed</strong> in near-identical repeats: until 2022, centromeres were gaps or modelled placeholders in the reference.</p>
+</div>
+<aside class="notes"><p>p = petite. Five chromosomes (13, 14, 15, 21, 22) are acrocentric: the p arm is tiny and carries the ribosomal RNA gene arrays. Centromere identity is epigenetic (the histone variant CENP-A), not the sequence alone. Telomere shortening is one of the "hallmarks of ageing" and the basis of the Hayflick limit. You will see both landmarks in GW shortly.</p></aside>
+</section>
+<section>
+<h2>Sex chromosomes: special cases everywhere</h2>
+<div class="cols wide-left">
+<div>
+<ul>
+<li>XX or XY (plus variations: XXY, 45,X, XYY, mosaics); genes on chrX in XY males are <strong>hemizygous</strong> (one copy only)</li>
+<li><strong>X-inactivation</strong>: one X in each female cell is silenced into a <strong>Barr body</strong>, chosen at random early in development</li>
+<li><strong>Pseudoautosomal regions (PAR1/PAR2)</strong>: identical stretches at the tips of X and Y that pair and recombine like autosomes</li>
+</ul>
+<div class="why">
+<p>Reference genomes often <strong>mask the Y-chromosome PARs</strong> so reads don't split between two identical copies. Calling variants on chrX in XY samples needs <strong>ploidy = 1</strong>: GATK has to be told.</p>
+</div>
+</div>
+<div>
+<figure class="img-sm"><img src="img/bioart/barr_body.jpeg" alt="Nucleus showing a Barr body"><figcaption>Barr body. NIAID BioArt</figcaption></figure>
+</div>
+</div>
+</section>
+<section>
+<h2>The other genome: mitochondria</h2>
+<div class="cols wide-left middle">
+<div>
+<ul>
+<li>Descended from an engulfed bacterium (~2 billion years ago): a circular genome of <strong>16,569 bp</strong> (chrM / MT) with <strong>37 genes</strong> (13 proteins, 22 tRNAs, 2 rRNAs)</li>
+<li><strong>Hundreds to thousands of copies per cell</strong>, inherited <strong>maternally</strong> (from the egg)</li>
+<li><strong>Heteroplasmy</strong>: mutant and normal copies mixed inside one cell</li>
+<li>Uses a slightly <strong>altered genetic code</strong> (e.g. <code>UGA</code> codes for Trp, not Stop)</li>
+</ul>
+<div class="why">
+<p>Because mtDNA is so abundant, WGS gives it thousands-fold coverage for free. Heteroplasmy calling needs <strong>allele-fraction</strong> thinking, not 0/50/100%.</p>
+</div>
+</div>
+<figure class="struct"><img src="img/photo/mitochondria_tem.jpg" alt="Electron micrograph of two mitochondria" style="max-height:300px;border-radius:6px"><figcaption>Two <b>mitochondria</b> in a lung cell (~0.5 µm across; EM). The stripes are <b>cristae</b>, where ATP is made. Louisa Howard, public domain</figcaption></figure>
+</div>
+<aside class="notes"><p>Endosymbiosis: Lynn Margulis (1967); the host was probably an Asgard archaeon, the guest an alphaproteobacterium. Most mitochondrial proteins (~1,136 in MitoCarta 3.0) are now encoded in the nucleus and imported; only 13 are still made from mtDNA. Nuclear copies of mitochondrial DNA (NUMTs) are a mapping trap you meet in the practical. Vertebrate mitochondrial code differences: UGA = Trp (not Stop), AUA = Met (not Ile), AGA/AGG = Stop (not Arg).</p></aside>
+</section>
+<section>
+<h2>What is actually in the genome?</h2>
+<div class="cols wide-left middle">
+<div class="chart" data-chart="composition">
+<canvas></canvas>
+</div>
+<div>
+<ul>
+<li>Only <strong>~1.5%</strong> codes for protein</li>
+<li><strong>~45%</strong> is derived from <strong>transposable elements</strong>: "jumping genes" and their fossils</li>
+<li><em>Alu</em> alone: <strong>~1.1 million copies</strong>, ~10% of the genome</li>
+<li>The rest: introns, regulatory elements, non-coding RNA genes, centromeric satellites…</li>
+</ul>
+<p class="tiny">Approximate; categories overlap (Lander et al. 2001; Nurk et al. 2022).</p>
+</div>
+</div>
+<aside class="notes"><p>Is non-coding DNA "junk"? This is still debated. ENCODE (2012) claimed biochemical function for ~80% of the genome; evolutionary biologists pushed back hard because only ~8–15% shows signs of selective constraint. Both camps agree regulation lives in the non-coding genome.</p></aside>
+</section>
+<section>
+<h2>A gene in one slide</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<line x1="40" y1="105" x2="1160" y2="105" stroke="#9aa5ad" stroke-width="3"/>
+<g fill="#173a3b" stroke="#2a8c8c" stroke-width="2">
+<rect x="160" y="92" width="70" height="26"/>
+<rect x="1000" y="92" width="110" height="26"/>
+</g>
+<g fill="#2a8c8c"><rect x="230" y="80" width="90" height="50"/><rect x="480" y="80" width="140" height="50"/><rect x="780" y="80" width="110" height="50"/><rect x="890" y="80" width="110" height="50" fill="#2a8c8c"/></g>
+<g stroke="#8fb0bf" stroke-width="2" fill="none"><path d="M330,100 l8,5 l-8,5"/><path d="M400,100 l8,5 l-8,5"/><path d="M680,100 l8,5 l-8,5"/><path d="M740,100 l8,5 l-8,5"/><path d="M940,100 l0,0"/></g>
+<path d="M120,105 v-45 h40" stroke="#e76f51" stroke-width="3" fill="none"/><path d="M160,60 l-10,-6 v12 z" fill="#e76f51"/>
+<g font-size="17" fill="#cfe3ea">
+<text x="60" y="45" fill="#e76f51" font-weight="700">promoter → start of transcription</text>
+<text x="160" y="160">5′ UTR</text><text x="260" y="160">exon 1</text><text x="360" y="85" fill="#9aa8b2">intron</text><text x="520" y="160">exon 2</text>
+<text x="800" y="160">exon 3</text><text x="1015" y="160">3′ UTR</text>
+<text x="232" y="190" font-size="15" fill="#5cc4be">ATG: coding starts</text><text x="930" y="190" font-size="15" fill="#5cc4be">stop codon</text>
+</g>
+<g font-size="15" fill="#9aa8b2">
+<text x="40" y="235">Browsers draw: <tspan font-weight="700" fill="#5cc4be">tall boxes</tspan> = coding exons · <tspan font-weight="700" fill="#5cc4be">short boxes</tspan> = UTRs (untranslated) · <tspan font-weight="700">lines</tspan> = introns · <tspan font-weight="700">arrows</tspan> = strand (here +, left to right)</text>
+</g>
+</svg></div>
+
+<div class="cols">
+<div>
+<ul>
+<li>A <strong>gene</strong> is a stretch of DNA transcribed into RNA; ~20,000 code for proteins</li>
+<li><strong>Exons</strong> are kept in the mature RNA; <strong>introns</strong> are cut out (splicing)</li>
+<li>Only the <strong>coding sequence (CDS)</strong>, from ATG to the stop codon, is translated</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>About half of genes sit on the <strong>− strand</strong>: drawn right to left, read as the reverse complement</li>
+<li>One gene can make several <strong>transcripts</strong>; browsers often show one representative, <strong>MANE Select</strong></li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>Repeats: the aligner's nemesis</h2>
+<div class="cols">
+<div>
+<p>A 150 bp read that falls entirely inside an <em>Alu</em> could have come from thousands of places.</p>
+<ul>
+<li>The aligner can't decide → <strong>mapping quality (MAPQ) ≈ 0</strong></li>
+<li>Variants there are hard or impossible to call with short reads</li>
+<li>Longer reads (Day 3) span the repeat and anchor in unique sequence</li>
+</ul>
+</div>
+<div>
+<div class="card coral">
+<h3>Genes that live in "dark" regions</h3>
+<ul>
+<li><em>SMN1</em> / <em>SMN2</em> (spinal muscular atrophy): nearly identical copies</li>
+<li><em>PMS2</em> / <em>PMS2CL</em> (Lynch syndrome)</li>
+<li><em>GBA1</em> / <em>GBAP1</em> (Gaucher, Parkinson's risk)</li>
+<li><em>CYP2D6</em> / <em>CYP2D7</em> (drug metabolism)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="why">
+<p>You'll see this in real data from Day 2: browsers draw reads the aligner couldn't place confidently as pale or white.</p>
+</div>
+</section>
+<section>
+<h2>A walk along the genome: repeats in GW</h2>
+<div class="gw-embed" data-set="genome" data-view="telomere"></div>
+<aside class="notes"><p>GW is the genome browser your lecturer develops (also a desktop app); here it runs inside the slide (click it to take control; click outside it, e.g. on the title, to get the arrow keys back for the slides).
+The buttons take you to: telomere repeat (TAACCC)n at the very start of chr1 (the reference starts at 10,001: the first 10 kb are N); the chr1 centromere, ~3.4 Mb of ALR/Alpha satellite (in hg38 a modelled sequence; T2T-CHM13 sequenced it); chrY SRY then the q12 satellite; the HTT CAG repeat (Huntington's: 36+ repeats); the β-globin cluster with ~80 LINEs/SINEs in 100 kb.
+Click any repeat to see its class, family and divergence (older copies are more diverged: compare AluY with AluJ).
+You repeat the tour yourself in Practical Part C.</p></aside>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>A gene is on the "−" strand. The browser shows <code>...CAT...</code> at its start. What does the coding strand say? <span class="fragment">→ <code>ATG</code>, the start codon</span></p>
+</div>
+<div class="task fragment">
+<p>A heterozygous SNP in a 40× diploid sample: how many reads should carry each allele? <span class="fragment">→ ~20 / ~20, give or take sampling noise</span></p>
+</div>
+<div class="task fragment">
+<p>Why might a variant in <em>SMN1</em> be missed by short-read sequencing? <span class="fragment">→ near-identical paralogue <em>SMN2</em>, so reads get low MAPQ</span></p>
+</div>
+<div class="task fragment">
+<p>Which genome is inherited only from your mother? <span class="fragment">→ mitochondrial</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 1 · Practical · 30 min</div>
+
+<h2>Genome GPS</h2>
+<p>Navigating the human genome with the <strong>UCSC Genome Browser</strong> and <strong>BLAT</strong></p>
+<p><a class="btn ghost" style="color:white !important;border-color:white" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">Open UCSC at HBB (hg38)</a></p>
+</section>
+<section>
+<h2>Part A · Find your way to a gene <span class="timer" data-min="12"></span></h2>
+<div class="cols wide-left">
+<div class="tasks">
+<div class="task">
+<p>Open the UCSC Genome Browser, choose <strong>Human GRCh38/hg38</strong>, search for <strong>HBB</strong>. Write down the <strong>assembly</strong>, <strong>chromosome</strong> and <strong>start–end coordinates</strong>.</p>
+</div>
+<div class="task">
+<p>Which <strong>strand</strong> is HBB on? (Look at the arrows on the gene model.)</p>
+</div>
+<div class="task">
+<p>How many <strong>exons</strong>? Which parts are <strong>UTR</strong> (thin) and which are <strong>coding</strong> (thick)?</p>
+</div>
+<div class="task">
+<p>Zoom in to base level at the <strong>start</strong> of the coding sequence. Find the ATG. Why does it look like <code>CAT</code>? (Tip: <em>View → DNA</em> or click "↔" to show the reverse strand.)</p>
+</div>
+<div class="task">
+<p>Turn on <strong>RepeatMasker</strong>, <strong>Conservation (100 vertebrates)</strong> and <strong>dbSNP Common</strong>. Zoom out to 2 Mb. What do you notice about the β-globin cluster?</p>
+</div>
+</div>
+<div>
+<div class="card teal">
+<h3>Browser survival kit</h3>
+<ul>
+<li>Track settings: <strong>hide / dense / squish / pack / full</strong></li>
+<li>Click a feature for details</li>
+<li>Drag on the ruler to zoom</li>
+<li><code>Ctrl/⌘ + click</code> a track name for options</li>
+<li><em>View → In other genomes</em> and <em>Tools → BLAT</em></li>
+</ul>
+</div>
+<p><a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">UCSC: HBB</a>
+<a class="btn ghost" href="https://genome.ucsc.edu/training/" target="_blank">UCSC tutorials</a></p>
+</div>
+</div>
+<aside class="notes"><p>Answers (try the task first): hg38 <code>chr11:5,225,464–5,227,071</code> (~1.6 kb, MANE Select <code>ENST00000335295.4</code> / <code>NM_000518.5</code>; extended GENCODE readthrough transcripts reach <code>5,229,395</code>), minus strand, 3 exons. The β-globin cluster (HBE1, HBG2, HBG1, HBD, HBB) is arranged in the order of developmental expression: embryonic → fetal → adult. Conservation peaks over the exons and the locus control region upstream.</p></aside>
+</section>
+<section>
+<h2>Part B · Mystery sequences (groups) <span class="timer" data-min="15"></span></h2>
+<p>Each group takes one sequence → <strong>UCSC Tools → BLAT</strong> (genome: Human hg38). Where does it land? Which gene, exon, strand? If BLAT finds nothing in human, try <strong>NCBI BLASTn</strong> against <em>nt</em>.</p>
+<div class="small">
+<p><strong>Group 1</strong></p>
+<div class="seq">TTTTCCGTTCTGGTGATTCGTCTAAGAAGTTTAAGATTGCTGAGGGTCAGTGGTATCGTTATGCGCCTTCGTATGTTTCTCCTGCTTATCACCTTCTTGAAGGCTTCCCATTCATTCAGGAACCGCCTTCTGGTGATTTGCAAGAACGCG</div>
+<p><strong>Group 2</strong></p>
+<div class="seq">AACTACGCAAAGGCCCCAACGTTGTAGGCCCCTACGGGCTACTACAACCCTTCGCTGACGCCATAAAACTCTTCACCAAAGAGCCCCTAAAACCCGCCACATCTACCATCACCCTCTACATCACCGCCCCGACCTTAGCTCTCACCATCG</div>
+<p><strong>Group 3</strong></p>
+<div class="seq">TTGTCCAGCTGCTGCAGCACCGCAGCCCGGGCCACCAGTGCACCGGCCTCCAGCAGGAGGATGACGGCCGTCTCCAGCACGTTGCTCCCGCTCACCAGCAGGTCCGACAAGGCCAGGCAGCAGATGAAGCAGTACATGGGTGAGTGCAGG</div>
+<p><strong>Group 4</strong></p>
+<div class="seq">GTAATGGTGTTGAAGGTTTTAATTGTTACTTTCCTTTACAATCATATGGTTTCCAACCCACTAATGGTGTTGGTTACCAACCATACAGAGTAGTAGTACTTTCTTTTGAACTTCTACATGCACCAGCAACTGTTTGTGGACCTAAAAAGT</div>
+</div>
+<aside class="notes"><p>Answer key (all fetched from NCBI RefSeq):</p>
+<ol>
+<li>PhiX174 (NC_001422.1:2001–2150): BLAT finds nothing in human; BLASTn → Escherichia phage phiX174. Discussion: Illumina's PhiX spike-in control; why you might find it in unmapped reads.</li>
+<li>Human mitochondrial genome (NC_012920.1:3401–3550), MT-ND1 region. BLAT lands on chrM. Note: BLAT may also show weak hits to NUMTs (nuclear copies of mitochondrial DNA), another mapping trap.</li>
+<li>MC1R (NM_002386.4:601–750), given as the <strong>reverse complement</strong>. BLAT hits chr16 on the "−" strand relative to the query. MC1R variants → red hair, fair skin, freckles. Single-exon gene!</li>
+<li>SARS-CoV-2 Wuhan-Hu-1 (NC_045512.2:23001–23150), spike (S) gene. No human hit; BLASTn → SARS-CoV-2. Discussion: sequencing pathogens from human samples, host-read removal.</li>
+</ol></aside>
+</section>
+<section>
+<h2>Part C · Repeat safari (extension) <span class="timer" data-min="10"></span></h2>
+<p><a class="btn" href="genome-explorer.html?set=genome" target="_blank">Open the genome landscape in GW</a> &nbsp; <span class="small">Click a repeat for its class, family and divergence.</span></p>
+<div class="tasks">
+<div class="task">
+<p><strong>Telomere.</strong> What repeat unit starts chr1? Why does it read <code>TAACCC</code> rather than the textbook <code>TTAGGG</code>?</p>
+</div>
+<div class="task">
+<p><strong>Centromere.</strong> Which repeat fills chr1 between ~121.6 and 125.1 Mb? What does the gene track show there, and why?</p>
+</div>
+<div class="task">
+<p><strong>chrY.</strong> Find <em>SRY</em>. Then go to <code>chrY:56,670,000-56,780,000</code>. What is there, and what does the reference sequence look like further right?</p>
+</div>
+<div class="task">
+<p><strong>Microsatellite.</strong> Count the CAG codons in <em>HTT</em> exon 1. Is the reference in the healthy range?</p>
+</div>
+<div class="task">
+<p><strong>Find your own.</strong> Find an <em>Alu</em> inside an intron of any gene. Is it an old (<em>AluJ</em>) or young (<em>AluY</em>) one? Check its divergence.</p>
+</div>
+</div>
+<aside class="notes"><p>Answers:
+1. (TAACCC)n from 10,001 (bases 1–10,000 are N). It is the telomere repeat TTAGGG read on the other strand: the reference is written 5'→3' on the + strand, and at the p-arm end the G-rich strand runs the other way. Then TAR1 subtelomeric satellite.
+2. ALR/Alpha satellite (171 bp monomers in higher-order repeats), ~3.4 Mb. No genes: centromeres are gene-free; in hg38 this sequence is a model built from reads, which T2T-CHM13 replaced with a real assembly in 2022.
+3. SRY at chrY:2.79 Mb (one exon, minus strand). At 56.67 Mb: ~100 kb of (AATGGAATGG)n, part of the q12 heterochromatin (HSat); further right the reference is N, sequenced only by T2T.
+4. 19 pure CAGs, then CAA CAG (21 glutamine codons). Healthy: 10–35; 36–39 reduced penetrance; ≥40 full penetrance.
+5. Many answers. Roughly: AluJ ~15–20% divergence (the oldest, ~65 Myr), AluS ~10%, AluY a few % (the youngest; some copies still jump).</p></aside>
+</section>
+<section>
+<h2>Practical debrief</h2>
+<div class="cols">
+<div>
+<ul>
+<li>Who found <strong>nothing</strong> in human? Why might non-human DNA be in a human sequencing run?</li>
+<li>Group 3: why did your hit appear on the <strong>opposite strand</strong>?</li>
+<li>Group 2: did you see any weaker hits on <em>nuclear</em> chromosomes? What could they be?</li>
+<li>What did the <strong>conservation</strong> track tell you about exons vs introns?</li>
+</ul>
+</div>
+<div>
+<div class="why">
+<p>Today you did by hand what an aligner does 600 million times per genome: take a short sequence, find where it belongs, and decide which strand it came from.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="divider" data-background-color="#264653">
+<div class="kicker">Break · 15 min</div>
+
+<h2>Coffee break</h2>
+<p>Back at <strong>10:45</strong> for Session 2: <em>From genes to proteins</em>.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 2 · Lecture</div>
+
+<h2>From genes to proteins</h2>
+<p>How a cell decides which genes to read, how the RNA is processed into protein, and how we name and compare genes.</p>
+</section>
+<section>
+<h2>Quick poll: guess the gene count</h2>
+<div class="cols">
+<div>
+<p>How many <strong>protein-coding genes</strong> does each organism have?</p>
+<ol>
+<li>Human</li>
+<li>A roundworm (<em>C. elegans</em>, ~1 mm long, 959 cells)</li>
+<li>A grapevine</li>
+<li>A water flea (<em>Daphnia</em>)</li>
+</ol>
+<p>Shout out, or write your guesses down.</p>
+</div>
+<div class="fragment">
+<div class="stats">
+<div class="stat"><b>~20,000</b><span>Human</span></div>
+<div class="stat"><b>~20,000</b><span>Roundworm</span></div>
+<div class="stat coral"><b>~26,000+</b><span>Grapevine</span></div>
+<div class="stat plum"><b>~31,000</b><span>Water flea</span></div>
+</div>
+<p>Complexity is <strong>not</strong> about gene count. It comes from <em>regulation</em>: when, where and how much, and which version of each gene is made.</p>
+</div>
+</div>
+<aside class="notes"><p>Early estimates for human were 50,000–100,000+ genes; sweepstakes ("GeneSweep") were run in 2000 and the lowest guesses won. The adult hermaphrodite worm famously has 959 somatic cells.</p></aside>
+</section>
+<section>
+<h2>The central dogma, and its fine print</h2>
+<div class="cols wide-left middle">
+<div>
+<p><strong>DNA → RNA → protein</strong>: <em>transcription</em>, then <em>translation</em>.</p>
+<p>But:</p>
+<ul>
+<li>Many genes make <strong>functional RNA</strong> that is never translated (rRNA, tRNA, miRNA, lncRNA…)</li>
+<li><strong>Reverse transcription</strong> (RNA → DNA) happens: retroviruses like HIV, and the LINE-1 elements that make up ~17–20% of <em>your</em> genome</li>
+<li><strong>Regulation</strong> decides which genes are used, where, when, and how much</li>
+</ul>
+<div class="why">
+<p>Each arrow is something we can sequence: DNA (genome, exome), RNA (RNA-seq). Proteins are inferred from the other two.</p>
+</div>
+</div>
+<div>
+<figure class="struct" data-cif="5FLM"><img src="img/structures/pol2_5flm.png" alt="RNA polymerase II transcribing DNA" style="max-height:205px"><figcaption><b>RNA polymerase II</b> in the act of transcribing: 12 proteins, with the new RNA (red) in the centre. PDB 5FLM</figcaption></figure>
+<figure class="struct" data-cif="4UG0"><img src="img/structures/ribosome_4ug0.png" alt="The human ribosome" style="max-height:205px"><figcaption>The human <b>ribosome</b>: 80 proteins on 4 RNAs, ~220,000 atoms. Large subunit blue, small gold. PDB 4UG0</figcaption></figure>
+</div>
+</div>
+</section>
+<section>
+<h2>Anatomy of a gene: human β-globin (<em>HBB</em>)</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1240" height="300" class="diagram" viewBox="0 0 1240 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fb0bf"/></marker></defs>
+<line x1="60" y1="150" x2="1210" y2="150" stroke="#9aa5ad" stroke-width="3"/>
+<path d="M90,150 L90,95 L135,95" stroke="#8fb0bf" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<text x="40" y="70" font-size="20" font-weight="600">Promoter (TATA, CACCC)</text>
+<rect x="150" y="132" width="40" height="36" rx="3" fill="#bfe6e3" stroke="#2a8c8c" stroke-width="2"/>
+<rect x="190" y="118" width="74" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="352" y="118" width="152" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="1080" y="118" width="88" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="1168" y="132" width="40" height="36" rx="3" fill="#bfe6e3" stroke="#2a8c8c" stroke-width="2"/>
+<line x1="210" y1="110" x2="210" y2="190" stroke="#e76f51" stroke-width="4"/>
+<text x="196" y="215" font-size="18" fill="#e76f51" font-weight="700">c.20A&gt;T (sickle)</text>
+<text x="170" y="108" font-size="18" font-weight="600">Exon 1</text>
+<text x="395" y="108" font-size="18" font-weight="600">Exon 2</text>
+<text x="1092" y="108" font-size="18" font-weight="600">Exon 3</text>
+<text x="275" y="140" font-size="17" fill="#9aa8b2">intron 1</text>
+<text x="740" y="140" font-size="17" fill="#9aa8b2">intron 2 (~850 bp)</text>
+<text x="120" y="250" font-size="17" fill="#8fd3cf">5' UTR</text>
+<text x="1208" y="250" font-size="17" fill="#8fd3cf" text-anchor="end">3' UTR → AATAAA → poly(A)</text>
+<text x="290" y="290" font-size="17" fill="#cfe3ea">thick = coding sequence (CDS) · thin = untranslated region (UTR) · line = intron</text>
+<text x="267" y="175" font-size="15" fill="#9aa8b2">GT…AG</text>
+<text x="730" y="175" font-size="15" fill="#9aa8b2">GT………………………AG</text>
+</svg></div>
+
+<div class="cols">
+<div class="small">
+<ul>
+<li>~1.6 kb gene, <strong>3 exons, 2 introns</strong>, 147 amino acids</li>
+<li>Introns almost always start <strong>GT</strong> and end <strong>AG</strong>: the <em>splice sites</em></li>
+<li>Upstream <strong>promoter</strong> recruits RNA polymerase II</li>
+</ul>
+</div>
+<div class="why small">
+<p>An exome kit captures the <strong>exons</strong> (plus a few bases either side). Variants deep in introns or in the promoter are simply not in your data.</p>
+</div>
+</div>
+<aside class="notes"><p>Approximate HBB layout: exon 1 142 bp (50 bp 5'UTR), intron 1 ~130 bp, exon 2 223 bp, intron 2 ~850 bp, exon 3 261 bp (~132 bp 3'UTR). Diagram not to exact scale.</p></aside>
+</section>
+<section>
+<h2>Transcription: making the RNA copy</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>RNA polymerase II</strong> reads the <em>template</em> strand and builds RNA 5'→3'</li>
+<li>The RNA matches the <strong>coding (sense) strand</strong>, with U for T</li>
+<li>It starts at the <strong>transcription start site (TSS)</strong>, just downstream of the <strong>promoter</strong></li>
+<li>The polymerase is the same in every cell. <strong>Whether it starts</strong> is the regulated step, and it differs by tissue, time and condition: the basis of RNA-seq</li>
+</ul>
+</div>
+<div class="card teal">
+<h3>How a cell decides: the next five slides</h3>
+<ol>
+<li><strong>Transcription factors</strong> read short DNA motifs</li>
+<li><strong>Chromatin</strong> decides which motifs can be reached</li>
+<li><strong>Enhancers and silencers</strong> act from a distance</li>
+<li><strong>3D folding</strong> decides which enhancer meets which gene</li>
+<li><strong>Master regulators</strong> tie it into a cell identity</li>
+</ol>
+</div>
+</div>
+<aside class="notes"><p>The next five slides take these steps one at a time (see the <strong>Extras</strong> for pioneer factors and the Mediator + pre-initiation complex). Genes vary enormously in size: <em>DMD</em> (dystrophin) spans 2.2 Mb for ~11 kb of exons and takes Pol II ~16 hours to transcribe; <em>HBB</em> fits in 1.6 kb. Three nuclear polymerases: Pol I (rRNA), Pol II (mRNA, most non-coding RNA), Pol III (tRNA, 5S rRNA).</p></aside>
+</section>
+<section>
+<h2>Transcription factors: proteins that read DNA</h2>
+<div class="cols wide-left">
+<div>
+<div><svg style="max-height:175px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="270" class="diagram" viewBox="0 0 760 270" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="tfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker><marker id="tft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c8c"/></marker></defs>
+<g stroke="#9aa5ad" stroke-width="3"><line x1="20" y1="226" x2="740" y2="226"/><line x1="20" y1="238" x2="740" y2="238"/></g>
+<rect x="150" y="220" width="120" height="24" rx="4" fill="#e9a23b"/><rect x="300" y="220" width="90" height="24" rx="4" fill="#8f7fd0"/>
+<text x="210" y="264" text-anchor="middle" font-size="15" fill="#f0c478" font-weight="700">motif, 6–12 bp</text>
+<text x="345" y="264" text-anchor="middle" font-size="15" fill="#b3a4e6" font-weight="700">partner's motif</text>
+<ellipse cx="210" cy="190" rx="78" ry="30" fill="#2a8c8c"/><text x="210" y="196" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">DNA-binding domain</text>
+<ellipse cx="345" cy="192" rx="48" ry="26" fill="#8f7fd0"/><text x="345" y="198" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">partner TF</text>
+<path d="M250,164 c10,-30 40,-5 50,-35 s35,-10 45,-38 s30,-8 45,-22" fill="none" stroke="#e76f51" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+<text x="232" y="112" font-size="15" fill="#9aa8b2">flexible, disordered</text>
+<ellipse cx="440" cy="58" rx="86" ry="30" fill="#e76f51"/><text x="440" y="64" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">activation domain</text>
+<g fill="#1a232b" stroke="#9aa5ad" stroke-width="2"><rect x="566" y="14" width="180" height="36" rx="8"/><rect x="566" y="62" width="180" height="36" rx="8"/><rect x="566" y="110" width="180" height="36" rx="8"/></g>
+<g font-size="15" text-anchor="middle"><text x="656" y="38">co-activators (p300)</text><text x="656" y="86">Mediator → Pol II</text><text x="656" y="134">chromatin remodellers</text></g>
+<g stroke="#9aa5ad" stroke-width="2.5" fill="none" marker-end="url(#tfa)"><path d="M524,46 L562,34"/><path d="M528,64 L562,78"/><path d="M510,80 L562,124"/></g>
+<path d="M560,226 v-34 h44" stroke="#2a8c8c" stroke-width="3" fill="none" marker-end="url(#tft)"/><text x="614" y="197" font-size="15" fill="#5cc4be" font-weight="700">gene</text>
+</svg></div>
+<div class="small">
+<ul>
+<li>Humans have <strong>~1,600 transcription factors (TFs)</strong>. Each recognises a short <strong>motif</strong> through a folded <strong>DNA-binding domain</strong> (zinc finger, homeodomain, helix-loop-helix…)</li>
+<li>The rest of the protein is mostly <strong>disordered</strong>: flexible activation or repression domains that recruit the machinery</li>
+<li>A motif turns up <strong>millions of times</strong> by chance, and only a few per cent of copies are bound. <strong>Chromatin</strong> and <strong>partner TFs</strong> decide which</li>
+</ul>
+</div>
+</div>
+<div>
+<figure class="struct" data-af="P04637"><img src="img/structures/af_tp53.png" alt="AlphaFold model of human p53 coloured by confidence" style="max-height:290px"><figcaption><b>p53</b> (<em>TP53</em>), AlphaFold model. The blue fold is the DNA-binding domain; the orange tails have no fixed shape.</figcaption></figure>
+<div class="plddt"><span><i style="background:#2f7bff"></i>very high</span><span><i style="background:#65cbf3"></i>confident</span><span><i style="background:#ffdb13"></i>low</span><span><i style="background:#ff7d45"></i>very low (usually disordered)</span></div>
+</div>
+</div>
+<div class="why small">
+<p>A non-coding variant can <strong>create or destroy a motif</strong>. TF binding is mapped genome-wide by <strong>ChIP-seq</strong>; motifs are catalogued in <strong>JASPAR</strong>.</p>
+</div>
+<aside class="notes"><p>TF census: Lambert et al. 2018 (Cell), 1,639 human TFs; about 750 are C2H2 zinc fingers, ~200 homeodomains, ~110 bHLH, 48 nuclear receptors. Activation domains work by weak, multivalent contacts with co-activators: p300/CBP (acetylates histones, H3K27ac), Mediator, and remodellers such as BAF (SWI/SNF). Repression domains recruit co-repressors and histone deacetylases instead.
+p53 (393 aa) binds DNA as a tetramer; <em>TP53</em> is the most often mutated gene in cancer (about half of tumours) and the hotspots (R175, R248, R273) are all in the blue DNA-binding domain. In the AlphaFold model ~30% of residues score pLDDT &lt; 50: the N-terminal activation domain and the C-terminal tail. AlphaFold colours and what they mean come back on the "Proteins" slide.
+Image: AlphaFold Protein Structure Database, AF-P04637-F1 (CC BY 4.0), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Chromatin decides what can be read</h2>
+<div><svg style="max-height:190px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="262" class="diagram" viewBox="0 0 1200 262" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="cha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c8c"/></marker></defs>
+<line x1="16" y1="150" x2="1184" y2="150" stroke="#9aa5ad" stroke-width="3"/>
+<circle cx="36" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M36,136 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="36" cy="118" r="5.5" fill="#e05a5a"/><circle cx="65" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="94" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M94,136 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="94" cy="118" r="5.5" fill="#e05a5a"/><circle cx="123" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="152" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M152,136 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="152" cy="118" r="5.5" fill="#e05a5a"/><circle cx="181" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="210" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M210,136 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="210" cy="118" r="5.5" fill="#e05a5a"/><circle cx="239" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="268" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M268,136 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="268" cy="118" r="5.5" fill="#e05a5a"/><circle cx="297" cy="150" r="14" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="352" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M352,135 v-14" stroke="#e9a23b" stroke-width="2.5"/><circle cx="352" cy="117" r="5.5" fill="#e9a23b"/><circle cx="506" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M506,135 v-14" stroke="#e9a23b" stroke-width="2.5"/><circle cx="506" cy="117" r="5.5" fill="#e9a23b"/><circle cx="572" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="632" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="692" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="752" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="884" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M884,135 v-14" stroke="#3fc1b6" stroke-width="2.5"/><circle cx="884" cy="117" r="5.5" fill="#3fc1b6"/><circle cx="944" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M944,135 v-14" stroke="#8f7fd0" stroke-width="2.5"/><circle cx="944" cy="117" r="5.5" fill="#8f7fd0"/><circle cx="1004" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M1004,135 v-14" stroke="#8f7fd0" stroke-width="2.5"/><circle cx="1004" cy="117" r="5.5" fill="#8f7fd0"/><circle cx="1064" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M1064,135 v-14" stroke="#8f7fd0" stroke-width="2.5"/><circle cx="1064" cy="117" r="5.5" fill="#8f7fd0"/><circle cx="1124" cy="150" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M1124,135 v-14" stroke="#8f7fd0" stroke-width="2.5"/><circle cx="1124" cy="117" r="5.5" fill="#8f7fd0"/>
+<g><ellipse cx="402" cy="140" rx="20" ry="13" fill="#2a8c8c"/><ellipse cx="440" cy="140" rx="20" ry="13" fill="#e76f51"/><ellipse cx="470" cy="158" rx="16" ry="11" fill="#8f7fd0"/></g>
+<path d="M830,150 v-40 h46" stroke="#2a8c8c" stroke-width="3" fill="none" marker-end="url(#cha)"/>
+<g font-size="16" font-weight="700" text-anchor="middle">
+<text x="166" y="52">closed chromatin: silent</text>
+<text x="430" y="52">active enhancer</text>
+<text x="812" y="52">promoter</text>
+<text x="1034" y="52">gene being transcribed</text></g>
+<g font-size="15" text-anchor="middle">
+<text x="166" y="76" fill="#e05a5a">H3K9me3 or H3K27me3</text>
+<text x="430" y="76" fill="#f0c478">H3K4me1 + H3K27ac</text>
+<text x="812" y="76" fill="#5cc4be">gap, then H3K4me3</text>
+<text x="1034" y="76" fill="#b3a4e6">H3K36me3</text></g>
+<g font-size="14" fill="#9aa8b2" text-anchor="middle"><text x="430" y="186">TFs in a nucleosome-free gap</text><text x="812" y="186">start site kept clear; "+1" nucleosome fixed</text></g>
+<path d="M16,246 H380 C400,246 410,206 430,206 S460,246 480,246 H770 C790,246 796,200 812,200 S834,246 854,246 H1184" fill="none" stroke="#3fc1b6" stroke-width="3"/>
+<text x="20" y="232" font-size="14" fill="#5cc4be" font-weight="700">open-chromatin signal (ATAC-seq)</text>
+</svg></div>
+
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Histone mark</th>
+<th>Where</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H3K4me3</strong></td>
+<td>promoters</td>
+<td>start site in use, or ready</td>
+</tr>
+<tr>
+<td><strong>H3K4me1</strong></td>
+<td>enhancers</td>
+<td>an enhancer</td>
+</tr>
+<tr>
+<td><strong>H3K27ac</strong></td>
+<td>enhancers, promoters</td>
+<td><strong>active right now</strong></td>
+</tr>
+<tr>
+<td><strong>H3K36me3</strong></td>
+<td>gene bodies</td>
+<td>being transcribed</td>
+</tr>
+<tr>
+<td><strong>H3K27me3</strong></td>
+<td>broad blocks</td>
+<td>silenced by Polycomb</td>
+</tr>
+<tr>
+<td><strong>H3K9me3</strong></td>
+<td>repeats, centromeres</td>
+<td>permanently packed away</td>
+</tr>
+</tbody>
+</table>
+<p class="muted" style="font-size:0.85em">Read a name as: histone <b>H3</b>, lysine <b>K27</b>, <b>ac</b>etylated (or <b>me</b>thylated ×3). Marks are mapped by ChIP-seq or CUT&amp;Tag.</p>
+</div>
+<div>
+<figure class="struct" data-pdb="1KX5"><img src="img/structures/nucleosome_1kx5.png" alt="Nucleosome core particle structure" style="max-height:195px"><figcaption><b>Nucleosome</b>: 147 bp of DNA (orange) around eight histones. The loose tails carry the marks. PDB 1KX5</figcaption></figure>
+</div>
+</div>
+<aside class="notes"><p>Builds on "Packing 2 m of DNA" from session 1. Two separate ideas:
+(1) Nucleosome positioning. A nucleosome covers 147 bp, with ~20–60 bp of linker between. Where they sit is not random: active promoters keep a nucleosome-depleted region of ~150 bp just upstream of the TSS, flanked by well-positioned −1 and +1 nucleosomes; active enhancers have a gap where TFs sit. Positions are set by DNA sequence (stiff poly(dA:dT) tracts exclude nucleosomes), by bound TFs, and by ATP-driven remodellers (SWI/SNF or BAF, ISWI, CHD, INO80) that slide or evict them. ATAC-seq (MET998) reads out the gaps; MNase-seq the nucleosomes; the ~167 bp ladder in cell-free DNA is the same footprint.
+(2) Histone marks. Enzymes "write" them (EZH2 in Polycomb complex PRC2 writes H3K27me3; p300 writes H3K27ac), "erase" them (HDACs, demethylases) and other proteins "read" them (bromodomains read acetyl-lysine; HP1 reads H3K9me3). Combinations define chromatin states (ChromHMM, the ENCODE and Roadmap tracks in UCSC). Cancer links: EZH2 inhibitors (tazemetostat); the H3 K27M histone mutation in diffuse midline glioma; <em>ARID1A</em> (BAF) is among the most mutated genes in cancer. See <strong>Extras</strong> for pioneer factors that open closed chromatin.
+Image: PDB 1KX5 (Davey et al. 2002), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Enhancers and silencers: switches at a distance</h2>
+<div><svg style="max-height:245px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ena" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c8c"/></marker><marker id="eng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker></defs>
+<line x1="20" y1="48" x2="1180" y2="48" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="110" y="34" width="90" height="28" rx="5" fill="#e9a23b"/><rect x="430" y="34" width="90" height="28" rx="5" fill="#8f7fd0"/>
+<rect x="880" y="38" width="26" height="20" fill="#bfe6e3"/><rect x="906" y="30" width="230" height="36" rx="4" fill="#2a8c8c"/>
+<path d="M893,38 v-22 h30" stroke="#2a8c8c" stroke-width="3" fill="none" marker-end="url(#ena)"/>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="155" y="24" fill="#f0c478">enhancer</text><text x="475" y="24" fill="#b3a4e6">silencer</text><text x="1021" y="54" fill="#ffffff">gene</text><text x="836" y="24" fill="#5cc4be">promoter</text></g>
+<path d="M210,84 H870" stroke="#9aa5ad" stroke-width="2" marker-end="url(#eng)" marker-start="url(#eng)"/>
+<text x="540" y="104" text-anchor="middle" font-size="15" fill="#9aa8b2">1 kb to 1 Mb, upstream or downstream, even inside another gene's intron</text>
+<line x1="600" y1="124" x2="600" y2="296" stroke="#3a4650" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="20" y="146" font-size="17" font-weight="700">Cell type A: activators present → ON</text>
+<path d="M440,190 H150 C60,190 60,270 150,270 H560" fill="none" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="250" y="178" width="90" height="24" rx="5" fill="#e9a23b"/>
+<ellipse cx="272" cy="212" rx="18" ry="10" fill="#2a8c8c"/><ellipse cx="312" cy="212" rx="18" ry="10" fill="#e76f51"/>
+<ellipse cx="296" cy="236" rx="44" ry="13" fill="#c9705a"/><text x="296" y="241" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">Mediator</text>
+<rect x="340" y="256" width="200" height="28" rx="4" fill="#2a8c8c"/>
+<ellipse cx="312" cy="266" rx="32" ry="14" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/><text x="312" y="271" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700">Pol II</text>
+<path d="M366,240 h60" stroke="#3fc1b6" stroke-width="3" marker-end="url(#ena)"/><text x="434" y="245" font-size="14" fill="#5cc4be" font-weight="700">RNA</text>
+<text x="152" y="226" font-size="14" fill="#9aa8b2">DNA loop</text><text x="352" y="184" font-size="14" fill="#f0c478" font-weight="700">enhancer + activators</text>
+<text x="624" y="146" font-size="17" font-weight="700">Cell type B: repressor present → OFF</text>
+<line x1="624" y1="262" x2="1180" y2="262" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="680" y="250" width="80" height="24" rx="5" fill="#8f7fd0"/><ellipse cx="720" cy="232" rx="48" ry="16" fill="#5b4a9a" stroke="#b3a4e6" stroke-width="2"/><text x="720" y="237" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">repressor</text>
+<path d="M772,228 C810,200 850,200 884,226" fill="none" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#eng)"/>
+<text x="828" y="192" text-anchor="middle" font-size="14" fill="#9aa8b2">recruits deacetylases, Polycomb</text>
+<circle cx="900" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="928" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M928,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="928" cy="231" r="5.5" fill="#e05a5a"/><circle cx="956" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="984" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M984,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="984" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1012" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="1040" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M1040,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="1040" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1068" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="1096" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M1096,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="1096" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1124" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/>
+<text x="1020" y="296" text-anchor="middle" font-size="14" fill="#e05a5a" font-weight="700">nucleosomes cover the promoter (H3K27me3)</text>
+</svg></div>
+
+<div class="cols wide-left">
+<div class="small">
+<ul>
+<li>An <strong>enhancer</strong> is a few hundred bp packed with TF motifs. It raises transcription of its target promoter, in either orientation</li>
+<li>A <strong>silencer</strong> is the same idea with <strong>repressors</strong> bound</li>
+<li>One gene can have dozens, each used in a different tissue or stage: <strong>~1 million</strong> candidate elements in the genome, for ~20,000 genes</li>
+</ul>
+</div>
+<div class="card coral small">
+<ul>
+<li><strong>~90% of GWAS hits</strong> are non-coding, mostly in enhancers</li>
+<li>The limb enhancer of <em>SHH</em> sits <strong>1 Mb away</strong>, inside another gene. Single-base changes in it cause extra fingers</li>
+<li>The CRISPR therapy for sickle cell disease cuts an <strong>enhancer</strong> of <em>BCL11A</em></li>
+</ul>
+</div>
+</div>
+<aside class="notes"><p>Enhancers were found in SV40 (Banerji, Rusconi &amp; Schaffner 1981). ENCODE's registry lists ~1 million human candidate cis-regulatory elements. GWAS: Maurano et al. 2012 (Science). The <em>SHH</em> enhancer is the ZRS, in an intron of <em>LMBR1</em> (Lettice et al. 2003). Silencers: the classic repressor is REST (NRSF), which keeps neuronal genes off in non-neuronal cells by recruiting histone deacetylases; Polycomb response elements are another class. Insulators (CTCF sites) come on the 3D slide; Mediator (how an enhancer talks to Pol II) is in the <strong>Extras</strong>.
+β-globin thread: BCL11A switches off fetal haemoglobin (<em>HBG1/2</em>) after birth. Exa-cel (Casgevy; first approved by the UK MHRA, November 2023) disrupts the erythroid-specific enhancer of <em>BCL11A</em> in the patient's own stem cells, so fetal haemoglobin comes back and compensates for sickle <em>HBB</em>. The gene itself is untouched, and so is BCL11A in other tissues.
+Exomes capture almost none of this; it is one argument for genomes over exomes in the coursework.</p></aside>
+</section>
+<section>
+<h2>The 3D genome: loops and TADs</h2>
+<div><svg style="max-height:215px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="290" class="diagram" viewBox="0 0 1200 290" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="tda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker></defs>
+<text x="40" y="24" font-size="16" font-weight="700">Hi-C contact map: each triangle is a TAD</text>
+<polygon points="60,236 180,116 300,236" fill="#2a8c8c" opacity="0.38"/><polygon points="300,236 440,96 580,236" fill="#2a8c8c" opacity="0.38"/>
+<polygon points="110,236 165,181 220,236" fill="#2a8c8c" opacity="0.5"/><polygon points="380,236 450,166 520,236" fill="#2a8c8c" opacity="0.5"/>
+<circle cx="180" cy="116" r="7" fill="#e76f51"/><circle cx="440" cy="96" r="7" fill="#e76f51"/>
+<text x="196" y="110" font-size="14" fill="#f0a08b">loop anchor</text>
+<line x1="40" y1="236" x2="600" y2="236" stroke="#9aa5ad" stroke-width="3"/>
+<g fill="#8f7fd0"><path d="M52,226 l16,10 l-16,10 z"/><path d="M296,226 l-16,10 l16,10 z"/><path d="M304,226 l16,10 l-16,10 z"/><path d="M588,226 l-16,10 l16,10 z"/></g>
+<rect x="120" y="226" width="26" height="20" rx="4" fill="#e9a23b"/><rect x="200" y="224" width="56" height="24" rx="3" fill="#2a8c8c"/><rect x="400" y="224" width="70" height="24" rx="3" fill="#6b7a85"/>
+<g font-size="14" text-anchor="middle"><text x="133" y="268" fill="#f0c478" font-weight="700">enhancer</text><text x="228" y="268" fill="#5cc4be" font-weight="700">gene A: on</text><text x="435" y="268" fill="#9aa8b2">gene B: out of reach</text>
+<text x="300" y="286" fill="#b3a4e6" font-weight="700">▸ ◂ CTCF sites mark the boundary</text></g>
+<text x="690" y="24" font-size="16" font-weight="700">How a loop is made: extrusion</text>
+<line x1="680" y1="236" x2="1180" y2="236" stroke="#9aa5ad" stroke-width="3"/>
+<path d="M800,236 C760,120 840,60 930,60 C1020,60 1100,120 1060,236" fill="none" stroke="#9aa5ad" stroke-width="3"/>
+<ellipse cx="930" cy="222" rx="146" ry="24" fill="none" stroke="#e76f51" stroke-width="7"/>
+<text x="930" y="186" text-anchor="middle" font-size="15" fill="#f0a08b" font-weight="700">cohesin ring</text>
+<g fill="#8f7fd0"><path d="M770,224 l18,12 l-18,12 z"/><path d="M1090,224 l-18,12 l18,12 z"/></g>
+<g font-size="14" text-anchor="middle"><text x="760" y="268" fill="#b3a4e6" font-weight="700">CTCF ▸</text><text x="1100" y="268" fill="#b3a4e6" font-weight="700">◂ CTCF</text></g>
+<g stroke="#9aa5ad" stroke-width="2.5" fill="none" marker-end="url(#tda)"><path d="M772,150 l-22,-30"/><path d="M1088,150 l22,-30"/></g>
+<text x="930" y="104" text-anchor="middle" font-size="14" fill="#9aa8b2">loop grows until cohesin</text><text x="930" y="122" text-anchor="middle" font-size="14" fill="#9aa8b2">meets two CTCF sites</text>
+<text x="930" y="140" text-anchor="middle" font-size="14" fill="#9aa8b2">facing each other</text>
+</svg></div>
+
+<div class="cols wide-left">
+<div class="small">
+<ul>
+<li>Chromosomes fold into <strong>topologically associating domains (TADs)</strong>, typically ~1 Mb. DNA inside a TAD touches itself far more than its neighbours</li>
+<li>The <strong>cohesin</strong> ring reels DNA through itself until it meets two <strong>CTCF</strong> sites: <strong>loop extrusion</strong></li>
+<li>An enhancer mostly acts on promoters <strong>inside its own TAD</strong></li>
+<li>Measured by <strong>Hi-C</strong>: cross-link DNA that is touching, ligate, sequence the junctions</li>
+</ul>
+</div>
+<div class="card coral small">
+<h3>Break a boundary: enhancer hijacking</h3>
+<p>A deletion, inversion or translocation can put an enhancer beside the <strong>wrong gene</strong>:</p>
+<ul>
+<li><em>MYC</em> next to the <em>IGH</em> enhancers in Burkitt lymphoma</li>
+<li>a <em>GATA2</em> enhancer moved to <em>MECOM</em> in leukaemia</li>
+<li>limb malformations around <em>EPHA4</em></li>
+</ul>
+<p>A structural variant can cause disease <strong>without touching an exon</strong>.</p>
+</div>
+</div>
+<aside class="notes"><p>TADs: Dixon et al. 2012 and Nora et al. 2012 (Nature); loops and CTCF orientation: Rao et al. 2014 (Cell). The two CTCF sites at a loop's base point towards each other ("convergent"); invert one and the loop is lost. Cohesin is the same ring that holds sister chromatids together after replication. Remove cohesin and TADs vanish within hours, yet most genes change expression only modestly: TADs bias enhancer–promoter contact rather than dictate it.
+Examples: <em>EPHA4</em> locus rearrangements (Lupiáñez et al. 2015, Cell); t(8;14) in Burkitt; inv(3)/t(3;3) in AML (Gröschel et al. 2014, Cell); <em>GFI1</em> in medulloblastoma (Northcott et al. 2014). This is why the structural-variant work on Days 2–3 matters for non-coding DNA: the breakpoints, not the gene content, can be the mechanism. Hi-C belongs with the long-read and linked technologies on Day 3.</p></aside>
+</section>
+<section>
+<h2>Master regulators: a few factors set a cell's identity</h2>
+<div><svg style="max-height:185px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="236" class="diagram" viewBox="0 0 1200 236" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="mra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker><marker id="mrt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3fc1b6"/></marker></defs>
+<text x="20" y="22" font-size="16" font-weight="700">A core circuit (embryonic stem cell)</text>
+<g stroke="#3fc1b6" stroke-width="2.5" fill="none" marker-end="url(#mrt)">
+<path d="M150,90 L250,90"/><path d="M250,104 L150,104"/><path d="M118,122 L178,186"/><path d="M196,180 L136,116"/><path d="M282,122 L226,186"/><path d="M208,180 L264,116"/>
+<path d="M92,76 C60,30 130,30 108,74"/><path d="M290,76 C268,30 338,30 306,74"/><path d="M186,216 C150,250 250,250 216,218"/></g>
+<g fill="#2a8c8c"><ellipse cx="100" cy="98" rx="48" ry="24"/><ellipse cx="300" cy="98" rx="48" ry="24"/><ellipse cx="200" cy="200" rx="52" ry="24"/></g>
+<g font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="100" y="104">OCT4</text><text x="300" y="104">SOX2</text><text x="200" y="206">NANOG</text></g>
+<text x="350" y="160" font-size="14" fill="#9aa8b2">each switches on itself</text><text x="350" y="178" font-size="14" fill="#9aa8b2">and the others: stable</text>
+<text x="520" y="22" font-size="16" font-weight="700">Force the regulators on, and the cell changes identity</text>
+<rect x="520" y="40" width="150" height="40" rx="20" fill="#1a232b" stroke="#9aa5ad" stroke-width="2"/><text x="595" y="66" text-anchor="middle" font-size="16">skin fibroblast</text><path d="M680,60 H930" stroke="#e76f51" stroke-width="3" marker-end="url(#mra)"/><text x="805" y="52" text-anchor="middle" font-size="15" fill="#f0a08b" font-weight="700">MYOD1</text><rect x="940" y="40" width="170" height="40" rx="20" fill="#2a8c8c"/><text x="1025" y="66" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">muscle cell</text><text x="1122" y="66" font-size="14" fill="#9aa8b2">1987</text>
+<rect x="520" y="106" width="150" height="40" rx="20" fill="#1a232b" stroke="#9aa5ad" stroke-width="2"/><text x="595" y="132" text-anchor="middle" font-size="16">skin fibroblast</text><path d="M680,126 H930" stroke="#e76f51" stroke-width="3" marker-end="url(#mra)"/><text x="805" y="118" text-anchor="middle" font-size="15" fill="#f0a08b" font-weight="700">OCT4 · SOX2 · KLF4 · MYC</text><rect x="940" y="106" width="170" height="40" rx="20" fill="#2a8c8c"/><text x="1025" y="132" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">stem cell (iPS)</text><text x="1122" y="132" font-size="14" fill="#9aa8b2">2006</text>
+<rect x="520" y="172" width="150" height="40" rx="20" fill="#1a232b" stroke="#9aa5ad" stroke-width="2"/><text x="595" y="198" text-anchor="middle" font-size="16">B cell</text><path d="M680,192 H930" stroke="#e76f51" stroke-width="3" marker-end="url(#mra)"/><text x="805" y="184" text-anchor="middle" font-size="15" fill="#f0a08b" font-weight="700">C/EBPα</text><rect x="940" y="172" width="170" height="40" rx="20" fill="#2a8c8c"/><text x="1025" y="198" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">macrophage</text><text x="1122" y="198" font-size="14" fill="#9aa8b2">2004</text>
+</svg></div>
+
+<div class="cols wide-left">
+<div class="small">
+<ul>
+<li>Each cell type has a handful of TFs at the top of its programme: <strong>MYOD1</strong> (muscle), <strong>GATA1</strong> (red cells), <strong>PAX6</strong> (eye), <strong>SRY → SOX9</strong> (testis)</li>
+<li>They switch on each other, and themselves, through large clusters of enhancers (<strong>super-enhancers</strong>). The loop sustains itself, which is why a liver cell stays a liver cell</li>
+<li>Many are <strong>pioneer factors</strong>: they can start a programme in closed chromatin</li>
+</ul>
+<div class="why">
+<p>Cancers lean on them, and break them: <strong><em>MYCN</em></strong> amplification in neuroblastoma, the <strong><em>PAX3–FOXO1</em></strong> fusion in rhabdomyosarcoma, new enhancers at <strong><em>TAL1</em></strong> in T-cell leukaemia.</p>
+</div>
+</div>
+<div>
+<figure class="struct" data-af="P48431"><img src="img/structures/af_sox2.png" alt="AlphaFold model of human SOX2" style="max-height:220px"><figcaption><b>SOX2</b>, AlphaFold model: one small DNA-binding box (blue). The rest is predicted to have no fixed shape.</figcaption></figure>
+</div>
+</div>
+<aside class="notes"><p>This is the mechanism behind "Development: one genome, many programmes" in session 1. MyoD: Davis, Weintraub &amp; Lassar 1987 (Cell). iPS cells: Takahashi &amp; Yamanaka 2006 (Cell), Nobel Prize 2012 with John Gurdon. B cell to macrophage: Xie et al. 2004 (Cell). <em>PAX6</em>/eyeless makes extra eyes on a fly's legs and wings (Halder et al. 1995); in humans, heterozygous loss causes aniridia. <em>SRY</em> on chrY switches on <em>SOX9</em> and so decides testis development: one TF, one decision. Super-enhancers: Whyte et al. 2013; Hnisz et al. 2013 (Cell). <em>TAL1</em>: small somatic insertions create a new MYB motif and so a new enhancer (Mansour et al. 2014, Science).
+In the SOX2 model only ~27% of residues are confidently folded (the HMG box). Image: AlphaFold DB AF-P48431-F1 (CC BY 4.0), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>RNA processing: from pre-mRNA to mRNA</h2>
+<div class="cols wide-left">
+<div>
+<ol>
+<li><strong>5' cap</strong> added (protects, helps ribosome binding)</li>
+<li><strong>Splicing</strong>: introns removed, exons joined (next slide)</li>
+<li><strong>3' cleavage + poly(A) tail</strong> (~200 A's)</li>
+</ol>
+<p>All three happen <strong>while the RNA is still being made</strong>, then the mRNA is exported to the cytoplasm.</p>
+</div>
+<div>
+<div class="why">
+<p>The <strong>poly(A)</strong> tail is why most mRNA-seq library preps capture RNA with oligo-dT. RNAs without one (histone mRNAs, many non-coding RNAs) are missing from those libraries.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>The spliceosome: cutting to the exact base</h2>
+<div class="cols wide-left">
+<div>
+<div><svg style="max-height:300px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="380" class="diagram" viewBox="0 0 760 380" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g font-size="16" font-weight="700"><text x="0" y="22">1 · Recognise</text><text x="0" y="170">2 · Assemble, cut</text><text x="0" y="300">3 · Join</text></g>
+<line x1="150" y1="74" x2="610" y2="74" stroke="#9aa5ad" stroke-width="4"/>
+<rect x="30" y="56" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="610" y="56" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<g font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="90" y="80">exon 1</text><text x="670" y="80">exon 2</text></g>
+<g font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" text-anchor="middle"><text x="170" y="68" fill="#f0c478">GU</text><text x="468" y="68" fill="#f0a08b">A</text><text x="538" y="68" fill="#9aa8b2">YYYYY</text><text x="594" y="68" fill="#f0c478">AG</text></g>
+<g font-size="13" fill="#9aa8b2" text-anchor="middle"><text x="172" y="112">5′ splice site</text><text x="460" y="112">branch point</text><text x="538" y="112">pyrimidines</text><text x="610" y="112">3′ site</text></g>
+<circle cx="172" cy="36" r="19" fill="#e9a23b"/><circle cx="468" cy="36" r="19" fill="#8f7fd0"/><ellipse cx="556" cy="36" rx="36" ry="15" fill="#6b7a85"/>
+<g font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="172" y="41">U1</text><text x="468" y="41">U2</text><text x="556" y="41">U2AF</text></g>
+<rect x="150" y="212" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="430" y="212" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<path d="M270,230 C300,120 420,120 428,222" fill="none" stroke="#9aa5ad" stroke-width="4"/>
+<path d="M270,230 L386,172" stroke="#e76f51" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle cx="330" cy="180" r="19" fill="#3fa7a0"/><circle cx="366" cy="158" r="19" fill="#8f7fd0"/><circle cx="350" cy="214" r="19" fill="#ff5fa2"/>
+<g font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="330" y="185">U6</text><text x="366" y="163">U2</text><text x="350" y="219">U5</text></g>
+<text x="566" y="176" font-size="14" fill="#9aa8b2">U4/U6·U5 join; U1 and U4 leave.</text>
+<text x="566" y="194" font-size="14" fill="#9aa8b2">Branch A attacks the 5′ site:</text>
+<text x="566" y="212" font-size="14" fill="#f0a08b" font-weight="700">the intron becomes a lariat</text>
+<rect x="150" y="318" width="120" height="36" rx="3" fill="#2a8c8c"/><rect x="270" y="318" width="120" height="36" rx="3" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/>
+<g font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle"><text x="210" y="342">exon 1</text><text x="330" y="342">exon 2</text></g>
+<path d="M520,352 C470,352 470,304 510,304 C550,304 548,340 528,348 M520,352 H600" fill="none" stroke="#9aa5ad" stroke-width="4"/>
+<text x="612" y="334" font-size="14" fill="#9aa8b2">lariat: degraded</text><text x="612" y="352" font-size="14" fill="#9aa8b2">snRNPs: reused</text>
+<text x="150" y="374" font-size="14" fill="#5cc4be" font-weight="700">joined to the exact base</text>
+</svg></div>
+</div>
+<div>
+<figure class="struct" data-cif="5XJC"><img src="img/structures/spliceosome_5xjc.png" alt="Human spliceosome structure" style="max-height:210px"><figcaption>Human <b>spliceosome</b> just before it joins two exons: <b>46 protein chains</b> around 4 RNAs (red). Cryo-EM, PDB 5XJC</figcaption></figure>
+<div class="small">
+<ul>
+<li>Five small RNAs (<strong>U1, U2, U4, U5, U6</strong>) and ~150 proteins, built afresh on <strong>every intron</strong>: ~200,000 in the genome</li>
+<li><strong>RNA reads RNA</strong>: U1 base-pairs with the 5′ site, U2 with the branch point, and the U2/U6 RNAs do the cutting</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="why small">
+<p>Variants at the <strong>GT / AG</strong> (±1, ±2) usually abolish splicing and are treated as loss-of-function. Subtler ones weaken a site, hit the branch point or create a new site deep in an intron: <strong>SpliceAI</strong> scores these, and RNA-seq confirms them.</p>
+</div>
+<aside class="notes"><p>The numbers: the 5′ site consensus is GURAGU, the branch point A sits 18–40 nt upstream of the 3′ site, followed by a pyrimidine-rich tract and AG. Two transesterifications: (1) the branch A's 2′-OH attacks the 5′ site, freeing exon 1 and making the lariat; (2) exon 1's 3′-OH attacks the 3′ site, joining the exons. The active site is RNA (U2/U6) holding two magnesium ions: the spliceosome is a ribozyme, descended from self-splicing group II introns. Eight helicases drive it through the E, A, B, Bact, C, C<em> and P states; the picture is C</em> (Zhang et al. 2017, Cell). A second, "minor" spliceosome (U11/U12) handles ~700 introns.
+Splice-site choice is helped by exonic and intronic enhancers and silencers bound by SR proteins and hnRNPs, which is how a synonymous variant can still be pathogenic. At least 10% of disease-causing point variants act on splicing.
+Disease and therapy: somatic <em>SF3B1</em> mutations (a U2 protein) in myelodysplastic syndromes, CLL and uveal melanoma; <em>SMN1</em>, the "dark region" gene from session 1, encodes the protein that assembles snRNPs, and nusinersen treats spinal muscular atrophy by blocking an intronic splicing silencer so that <em>SMN2</em> includes exon 7.
+Image: PDB 5XJC, rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Alternative splicing and transcript choice</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<text x="0" y="40" font-size="19" font-weight="600">Gene</text>
+<line x1="130" y1="35" x2="1150" y2="35" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="150" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="380" y="18" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="610" y="18" width="110" height="34" fill="#6d5ba8" rx="3"/><rect x="840" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="1040" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="165" y="42" font-size="17" fill="white">1</text><text x="395" y="42" font-size="17" fill="white">2</text><text x="625" y="42" font-size="17" fill="white">3</text><text x="855" y="42" font-size="17" fill="white">4</text><text x="1055" y="42" font-size="17" fill="white">5</text>
+<text x="0" y="120" font-size="19" font-weight="600">Transcript A</text>
+<rect x="150" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="262" y="98" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="374" y="98" width="110" height="34" fill="#6d5ba8" rx="3"/><rect x="486" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="598" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="740" y="122" font-size="18" fill="#cfe3ea">all five exons</text>
+<text x="0" y="200" font-size="19" font-weight="600">Transcript B</text>
+<rect x="150" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="262" y="178" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="374" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="486" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="620" y="202" font-size="18" fill="#f0a08b">exon 3 skipped: a variant in exon 3 is "coding" in A but irrelevant to B</text>
+</svg></div>
+
+<div class="why">
+<p>The same variant can be <em>missense</em> in one transcript and <em>intronic</em> in another. Clinical reporting uses an agreed transcript per gene: <strong>MANE Select</strong> (a joint NCBI/EMBL-EBI set, ~19,000 genes). Always say which transcript you used.</p>
+</div>
+</section>
+<section>
+<h2>The genetic code</h2>
+<div class="cols wide-right">
+<div>
+<ul>
+<li>Read in <strong>codons</strong> of 3 bases → 4³ = <strong>64 codons</strong></li>
+<li><strong>61</strong> encode the 20 amino acids, <strong>3</strong> are <strong>stops</strong> (TAA, TAG, TGA)</li>
+<li><strong>ATG</strong> = methionine = usual <strong>start</strong></li>
+<li>The code is <strong>degenerate</strong>: most amino acids have several codons, often differing only at the 3rd base</li>
+</ul>
+<div class="why small">
+<p>Degeneracy is why many SNVs at a codon's 3rd position are <strong>synonymous</strong>, with no change to the protein.</p>
+</div>
+</div>
+<div class="widget-codons"></div>
+</div>
+</section>
+<section>
+<h2>Reading frames: why one base matters</h2>
+<div class="cols">
+<div>
+<div class="seq" style="font-size:0.85em">THE FAT CAT ATE THE RAT</div>
+<p>Delete one letter (the <strong>F</strong>):</p>
+<div class="seq fragment" style="font-size:0.85em">THE ATC ATA TET HER AT…</div>
+<p>Delete three letters (<strong>FAT</strong>):</p>
+<div class="seq fragment" style="font-size:0.85em">THE CAT ATE THE RAT</div>
+</div>
+<div>
+<ul>
+<li>Indels of <strong>1 or 2</strong> bases (not a multiple of 3) → <strong>frameshift</strong> → usually a premature stop codon</li>
+<li>Indels of <strong>3</strong> → <strong>in-frame</strong>: one amino acid lost or gained (e.g. CFTR <strong>p.Phe508del</strong>, the most common cystic fibrosis variant)</li>
+<li>Premature stops often trigger <strong>nonsense-mediated decay (NMD)</strong>: the cell destroys the faulty mRNA</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>Proteins: from sequence to machine</h2>
+<div class="cols three">
+<div class="small">
+<ul>
+<li>Sequence determines fold. <strong>Domains</strong> are reusable modules: kinase, zinc finger, BRCT…</li>
+<li><strong>AlphaFold</strong> predicts structure from sequence: over 200 million models, free to download (Nobel Prize in Chemistry, 2024)</li>
+<li>Colour is the model's <strong>confidence (pLDDT)</strong>. Orange usually means the chain has <strong>no fixed structure</strong></li>
+<li>The machines on the last few slides are dozens of these, working as one</li>
+</ul>
+</div>
+<figure class="struct" data-af="P49711"><img src="img/structures/af_ctcf.png" alt="AlphaFold model of CTCF" style="max-height:300px"><figcaption><b>CTCF</b> (727 aa): eleven zinc fingers in a row, each reading about three bases of DNA</figcaption></figure>
+<figure class="struct" data-af="P38398"><img src="img/structures/af_brca1.png" alt="AlphaFold model of BRCA1" style="max-height:300px"><figcaption><b>BRCA1</b> (1,863 aa): two small folded ends. 80% of the chain is low confidence</figcaption></figure>
+</div>
+<div class="plddt"><span><i style="background:#2f7bff"></i>very high</span><span><i style="background:#65cbf3"></i>confident</span><span><i style="background:#ffdb13"></i>low</span><span><i style="background:#ff7d45"></i>very low (usually disordered)</span></div>
+
+<div class="why">
+<p>A missense variant in a confident, tightly packed domain is more worrying than one in a floppy linker. <strong>AlphaMissense</strong> scores every possible substitution on this basis, and VEP can report it.</p>
+</div>
+<aside class="notes"><p>AlphaFold 2: Jumper et al. 2021 (Nature); database at alphafold.ebi.ac.uk, one model per UniProt sequence, pLDDT stored in the B-factor column of the file. Low pLDDT correlates well with intrinsic disorder, and disordered does not mean unimportant: these regions carry the phosphorylation sites and the binding motifs (BRCA1's middle binds PALB2 and DNA). BRCA1's folded ends are the RING domain (binds BARD1) and the two BRCT repeats; most known pathogenic missense variants are in those. AlphaFold models single chains in isolation; the complexes on the earlier slides are experimental cryo-EM structures. AlphaMissense: Cheng et al. 2023 (Science).
+Titin (<em>TTN</em>) is the largest human protein, ~34,000 aa from 363 exons; truncating variants cause dilated cardiomyopathy, but the gene is so big that most people carry rare <em>TTN</em> variants.
+Images: AlphaFold DB AF-P49711-F1 and AF-P38398-F1 (CC BY 4.0), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Gene families and conservation</h2>
+<div class="cols three">
+<div class="card teal">
+<h3>Orthologues</h3>
+<p>Same gene in <strong>different species</strong>, separated by <strong>speciation</strong>.</p>
+<p>Human <em>HBB</em> ↔ mouse <em>Hbb-bs</em></p>
+<p>→ Used to <strong>transfer function</strong> from model organisms</p>
+</div>
+<div class="card plum">
+<h3>Paralogues</h3>
+<p>Copies <strong>within a genome</strong>, separated by <strong>duplication</strong>.</p>
+<p><em>HBB</em>, <em>HBD</em>, <em>HBG1</em>, <em>HBG2</em>, <em>HBE1</em> (the β-globin cluster)</p>
+<p>→ Often diverge in function, and <strong>confuse aligners</strong></p>
+</div>
+<div class="card gold">
+<h3>Conservation</h3>
+<p>Sequence that matters is kept: mutations there are removed by selection.</p>
+<p><strong>phyloP</strong> and <strong>phastCons</strong> score it across ~100 vertebrates.</p>
+<p>→ Conserved non-coding DNA often marks <strong>enhancers</strong>; the scores feed <strong>CADD</strong> and <strong>REVEL</strong></p>
+</div>
+</div>
+<aside class="notes"><p>Lack of conservation is not lack of function: human-specific regulatory elements exist.</p></aside>
+</section>
+<section>
+<h2>Names and identifiers</h2>
+<div class="cols wide-left">
+<div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Example</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gene symbol</td>
+<td><em>HBB</em></td>
+<td>HGNC</td>
+</tr>
+<tr>
+<td>Ensembl gene / transcript / protein</td>
+<td>ENSG00000244734 / ENST… / ENSP…</td>
+<td>Ensembl / GENCODE</td>
+</tr>
+<tr>
+<td>RefSeq mRNA / protein</td>
+<td>NM_000518.5 / NP_000509.1</td>
+<td>NCBI</td>
+</tr>
+<tr>
+<td>Chromosome accession</td>
+<td>NC_000011.10 (chr11, GRCh38)</td>
+<td>NCBI</td>
+</tr>
+<tr>
+<td>Variant</td>
+<td>rs334</td>
+<td>dbSNP</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>.5</strong> in NM_000518.5 is a <strong>version</strong>: sequences get revised, and coordinates in c. notation depend on it.</p>
+</div>
+<div>
+<div class="fact">
+<p>In 2020 HGNC <strong>renamed 27 genes</strong> because Excel kept converting them into dates: <em>SEPT1</em> → <em>SEPTIN1</em>, <em>MARCH1</em> → <em>MARCHF1</em>. One survey found gene-name errors in about <strong>one in five</strong> papers with Excel supplementary gene lists (Ziemann et al. 2016).</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Bringing it together</h2>
+<div class="cols four">
+<div class="card teal">
+<h3>Where?</h3>
+<p>Chromosome, coordinates, strand, assembly. <strong>The genome is a coordinate system.</strong></p>
+</div>
+<div class="card gold">
+<h3>What?</h3>
+<p>Exon / intron / UTR / CDS, transcript, codon, domain. <strong>Sequence has structure.</strong></p>
+</div>
+<div class="card coral">
+<h3>When and where?</h3>
+<p>Motifs, chromatin marks, enhancers, TADs. <strong>Most of the genome is instructions for using the rest.</strong></p>
+</div>
+<div class="card plum">
+<h3>Compared to what?</h3>
+<p>Orthologues, paralogues, conservation. <strong>Evolution tells us what matters.</strong></p>
+</div>
+</div>
+<div class="why">
+<p>Day 2 asks: when the sequence <strong>changes</strong>, how do we describe it, and what happens?</p>
+</div>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>Why do ~90% of GWAS hits sit outside protein-coding exons? <span class="fragment">→ most affect <strong>regulatory elements</strong> (enhancers, TF motifs) that control when and where a gene is expressed</span></p>
+</div>
+<div class="task fragment">
+<p>Why is a 1 bp deletion in a coding exon usually far worse than a 3 bp deletion? <span class="fragment">→ 1 bp causes a <strong>frameshift</strong> (and usually a premature stop / NMD); 3 bp removes one amino acid <strong>in-frame</strong></span></p>
+</div>
+<div class="task fragment">
+<p>Why must clinical variant reports state the exact transcript (e.g. MANE Select <code>NM_000518.5</code>)? <span class="fragment">→ alternative splicing means the same genomic variant can have different consequences across transcripts, and version numbers affect <code>c.</code> coordinates</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 2 · Practical · 30 min</div>
+
+<h2>Sequence detectives</h2>
+<p><strong>NCBI BLAST</strong> and <strong>Ensembl</strong>: from a sequence to a gene, its relatives and its likely function.</p>
+</section>
+<section>
+<h2>Part A · How far back does β-globin go? <span class="timer" data-min="15"></span></h2>
+<div class="cols wide-left">
+<div class="tasks">
+<div class="task">
+<p>Go to <strong>NCBI Protein</strong>, fetch <strong>NP_000509.1</strong> (human HBB). Copy the FASTA.</p>
+</div>
+<div class="task">
+<p>Run <strong>BLASTp</strong> against <em>nr</em>. Each group restricts <em>Organism</em> to one: <strong>chimpanzee · mouse · zebrafish · <em>Drosophila<em> · </em>Arabidopsis</em></strong>.</p>
+</div>
+<div class="task">
+<p>Record for the top hit: <strong>% identity, query coverage, E-value</strong>, and the protein's name.</p>
+</div>
+<div class="task">
+<p>Pool results on the board. Where does identity drop? At what point is the hit no longer "β-globin" but just "<em>a</em> globin"?</p>
+</div>
+</div>
+<div>
+<p><a class="btn" href="https://www.ncbi.nlm.nih.gov/protein/NP_000509.1?report=fasta" target="_blank">NP_000509.1 FASTA</a>
+<a class="btn" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins" target="_blank">BLASTp</a></p>
+<div class="card gold">
+<h3>Reading BLAST</h3>
+<ul>
+<li><strong>E-value</strong>: hits this good expected by chance. Smaller = better.</li>
+<li><strong>Identity</strong>: % identical residues in the aligned part</li>
+<li><strong>Coverage</strong>: how much of <em>your</em> query aligned</li>
+<li>Rule of thumb: &gt;~30% identity over a full protein usually means a similar fold</li>
+</ul>
+</div>
+</div>
+</div>
+<aside class="notes"><p>What you should find: chimp 100% identical; mouse ~80%; zebrafish ~50–60% (several β-like globins); Drosophila and Arabidopsis: weak hits to globin-family proteins (Drosophila glob1; Arabidopsis non-symbiotic haemoglobins / phytoglobins) with ~20–30% identity. Point: the fold is ancient, the specific function is not.</p></aside>
+</section>
+<section>
+<h2>Part B · The gene's passport in Ensembl <span class="timer" data-min="12"></span></h2>
+<div class="cols wide-left">
+<div class="tasks">
+<div class="task">
+<p>Open <strong>HBB</strong> in Ensembl (GRCh38). How many <strong>transcripts</strong>? Which one is tagged <strong>MANE Select</strong>?</p>
+</div>
+<div class="task">
+<p>Open the <strong>Orthologues</strong> page. Is there a 1-to-1 orthologue in mouse? In chicken?</p>
+</div>
+<div class="task">
+<p>Open the <strong>Paralogues</strong> page. Which paralogues are listed? Where are they in the genome?</p>
+</div>
+<div class="task">
+<p>Stretch: repeat with a gene of your choice: <strong><em>MC1R</em></strong>, <strong><em>ACTN3</em></strong>, <strong><em>LCT</em></strong> or <strong><em>FOXP2</em></strong>. Write one sentence on likely function and one on <strong>uncertainty</strong>.</p>
+</div>
+</div>
+<div>
+<p><a class="btn" href="https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000244734" target="_blank">Ensembl: HBB</a></p>
+<div class="card teal">
+<h3>Debrief questions</h3>
+<ul>
+<li>When would you trust a function predicted from an orthologue?</li>
+<li>Why might two databases list a different number of transcripts?</li>
+<li>Which identifier would you put in a methods section, and why include the version?</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Day 1 recap</h2>
+<div class="cols">
+<div>
+<ul>
+<li>A sample is a <strong>mixture of cells</strong>: ask <em>what is this sample?</em> first</li>
+<li>~1.5% coding, ~45% transposon-derived, and <strong>repeats</strong> challenge short-read alignment</li>
+<li>Strand matters: genes sit on both, reads come from both</li>
+<li>Genes = exons + introns + UTRs; <strong>transcript choice</strong> changes interpretation</li>
+<li><strong>Regulation</strong> is layered (TF motifs, chromatin, enhancers, 3D folding) and mostly non-coding: an exome does not see it</li>
+<li>Each <strong>repair pathway</strong> that fails leaves its own pattern of mutations</li>
+</ul>
+</div>
+<div>
+<div class="card plum">
+<h3>Before Day 2</h3>
+<ul>
+<li>Look up your own favourite gene in UCSC <em>and</em> Ensembl. Do the transcript counts agree?</li>
+<li>Optional: Lander et al. (2001) <em>Nature</em> 409:860, the first-draft human genome. Skim "Repeat content".</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="divider" data-background-color="#264653">
+<div class="kicker">Extras</div>
+
+<h2>If there's time, or for self-study</h2>
+<p>Cell biology · replication fork &amp; telomeres · pioneer factors &amp; Mediator · genome size · history</p>
+</section>
+<section>
+<h2>Inside a eukaryotic cell</h2>
+<div class="cols wide-left middle">
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="720" height="440" class="diagram" viewBox="0 0 720 440" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<path d="M90,60 C220,10 520,10 640,80 C720,140 710,320 630,380 C500,440 210,440 90,380 C10,320 10,130 90,60 z" fill="#173a3b" stroke="#2a8c8c" stroke-width="5"/>
+<g stroke="#c9d3d8" stroke-width="2"><line x1="250" y1="230" x2="640" y2="100"/><line x1="250" y1="230" x2="660" y2="300"/><line x1="250" y1="230" x2="520" y2="400"/><line x1="250" y1="230" x2="80" y2="330"/></g>
+<circle cx="230" cy="225" r="92" fill="#173a3b" stroke="#8fb0bf" stroke-width="4" stroke-dasharray="26 5"/>
+<path d="M175,205 c20,-40 60,10 40,30 s40,30 60,-10 s-10,60 -50,40 s-70,-20 -50,-60" fill="none" stroke="#2a8c8c" stroke-width="5" opacity="0.6"/>
+<circle cx="255" cy="255" r="18" fill="#2a8c8c" opacity="0.5"/>
+<g fill="none" stroke="#6d5ba8" stroke-width="6" stroke-linecap="round"><path d="M335,170 q30,55 0,110"/><path d="M355,160 q35,65 0,130"/><path d="M375,172 q28,53 0,106"/></g>
+<g fill="#6d5ba8"><circle cx="349" cy="200" r="3"/><circle cx="352" cy="235" r="3"/><circle cx="370" cy="190" r="3"/><circle cx="373" cy="250" r="3"/><circle cx="391" cy="210" r="3"/><circle cx="390" cy="245" r="3"/></g>
+<g fill="none" stroke="#e9a23b" stroke-width="7" stroke-linecap="round"><path d="M455,180 q-22,45 0,90"/><path d="M475,175 q-24,50 0,100"/><path d="M495,180 q-22,45 0,90"/><path d="M515,188 q-18,37 0,74"/></g>
+<g fill="#1a232b" stroke="#e76f51" stroke-width="3"><circle cx="418" cy="225" r="9"/><circle cx="555" cy="205" r="9"/><circle cx="600" cy="190" r="9"/><circle cx="560" cy="330" r="13"/></g>
+<circle cx="470" cy="345" r="20" fill="#3a2420" stroke="#e76f51" stroke-width="4"/>
+<g stroke="#e76f51" stroke-width="3" fill="none" marker-end="url(#tr)"><path d="M398,225 h8"/><path d="M430,225 h14"/><path d="M527,215 l16,-6"/><path d="M567,201 l20,-8"/><path d="M612,185 l30,-14"/><path d="M632,330 l-52,0"/><path d="M545,335 l-48,8"/></g>
+<g fill="#3a2420" stroke="#c4553a" stroke-width="3"><rect x="120" y="90" width="78" height="32" rx="16" transform="rotate(-20 159 106)"/><rect x="470" y="70" width="78" height="32" rx="16" transform="rotate(12 509 86)"/><rect x="120" y="345" width="78" height="32" rx="16" transform="rotate(15 159 361)"/></g>
+<g fill="none" stroke="#c4553a" stroke-width="2"><path d="M135,112 l8,-12 l8,10 l8,-14 l8,10 l8,-12" /><path d="M485,80 l8,12 l8,-10 l8,12 l8,-10 l8,12"/><path d="M135,355 l8,12 l8,-10 l8,12 l8,-10 l8,12"/></g>
+<g font-size="17" font-weight="700" fill="#cfe3ea">
+<text x="198" y="168">nucleus</text><text x="192" y="186" font-weight="400" font-size="14" fill="#9aa8b2">the genome</text>
+<text x="318" y="318" fill="#b3a4e6">ER</text><text x="345" y="318" font-weight="400" font-size="14" fill="#9aa8b2">makes proteins, lipids</text>
+<text x="440" y="158" fill="#f0c478">Golgi</text><text x="490" y="158" font-weight="400" font-size="14" fill="#9aa8b2">sorts and ships</text>
+<text x="388" y="392" fill="#f0a08b">lysosome</text><text x="472" y="392" font-weight="400" font-size="14" fill="#9aa8b2">recycling</text>
+<text x="212" y="78" fill="#f0a08b">mitochondria</text><text x="212" y="96" font-weight="400" font-size="14" fill="#9aa8b2">power, and their own DNA</text>
+<text x="548" y="245" font-weight="400" font-size="14" fill="#e76f51">out: secretion</text><text x="540" y="298" font-weight="400" font-size="14" fill="#e76f51">in: endocytosis</text>
+</g>
+</svg></div>
+<div class="small">
+<p>Membranes divide the cell into <strong>compartments</strong>, each with its own job, and cargo moves between them in <strong>vesicles</strong>:</p>
+<ul>
+<li><strong>Out</strong>: ER → Golgi → cell surface. An antibody-making cell ships <strong>~2,000 antibodies a second</strong> this way</li>
+<li><strong>In</strong>: surface → endosome → <strong>lysosome</strong>, where material is broken down and reused</li>
+<li>Vesicles are hauled along <strong>cytoskeleton</strong> tracks (grey lines) by motor proteins</li>
+</ul>
+<div class="stats">
+<div class="stat"><b>~10 billion</b><span>protein molecules in one human cell</span></div>
+<div class="stat coral"><b>~2%</b><span>of a liver cell's membrane is its outer surface: the rest is inside</span></div>
+</div>
+</div>
+</div>
+<aside class="notes"><p>The nucleus is drawn with gaps: nuclear pores, through which every mRNA leaves and every nuclear protein enters. Numbers: ~10^10 proteins and ~10^7 ribosomes per mammalian cell (BioNumbers / Milo &amp; Phillips, Cell Biology by the Numbers); hepatocyte membrane areas from Alberts, Molecular Biology of the Cell (plasma membrane ~2%, ER ~50%, mitochondrial membranes ~40%). Plasma cells secrete on the order of thousands of antibody molecules per second.
+Why a bioinformatician cares: where a protein ends up (signal peptides, transmembrane domains) is predictable from sequence, and compartments are why RNA-seq of "nuclear" vs "cytoplasmic" fractions differ.</p></aside>
+</section>
+<section>
+<h2>It starts with two cells</h2>
+<div class="cols wide-right middle">
+<div class="img-row">
+<figure><img src="img/bioart/sperm.jpeg" alt="Human sperm cell" style="max-height:120px"><figcaption>sperm: 23</figcaption></figure>
+<figure><img src="img/bioart/egg.jpeg" alt="Human egg cell"><figcaption>egg: 23 + mitochondria</figcaption></figure>
+<figure><img src="img/bioart/fertilisation.jpeg" alt="Fertilised egg with two pronuclei"><figcaption>zygote: 46</figcaption></figure>
+</div>
+<div>
+<ul>
+<li>Egg and sperm are <strong>haploid</strong>: one set of 23 chromosomes each</li>
+<li>The zygote is <strong>diploid</strong>: one <strong>maternal</strong> set, one <strong>paternal</strong>. This is your <strong>germline</strong> genome, copied into every cell</li>
+<li><strong>Mitochondria come only from the egg</strong>, so mtDNA is inherited from your mother</li>
+</ul>
+</div>
+</div>
+<aside class="notes"><p>Revision, to fix the words haploid, diploid, germline and maternal mtDNA. Which half of each parent's genome went into the egg or sperm was shuffled by recombination (Day 3).</p></aside>
+</section>
+<section>
+<h2>Leading and lagging strands</h2>
+<div><svg style="max-height:265px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="312" class="diagram" viewBox="0 0 1200 312" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<path d="M60,70 L720,70 C790,70 800,128 860,128 L1150,128" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<path d="M60,236 L720,236 C790,236 800,152 860,152 L1150,152" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<line x1="880" y1="131" x2="880" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="902" y1="131" x2="902" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="924" y1="131" x2="924" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="946" y1="131" x2="946" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="968" y1="131" x2="968" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="990" y1="131" x2="990" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1012" y1="131" x2="1012" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1034" y1="131" x2="1034" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1056" y1="131" x2="1056" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1078" y1="131" x2="1078" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1100" y1="131" x2="1100" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1122" y1="131" x2="1122" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<text x="44" y="75" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">3′</text>
+<text x="44" y="241" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">5′</text>
+<text x="1162" y="133" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">5′</text>
+<text x="1162" y="157" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">3′</text>
+<ellipse cx="838" cy="140" rx="34" ry="24" fill="#b3a4e6" opacity="0.92"/><text x="838" y="145" font-size="12" font-weight="700" fill="#1a232b" text-anchor="middle">helicase</text>
+<line x1="1000" y1="96" x2="1070" y2="96" stroke="#b3a4e6" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1082,96 1068,88 1068,104" fill="#b3a4e6"/>
+<text x="1035" y="84" font-size="14" font-weight="600" fill="#b3a4e6" text-anchor="middle">fork moves</text>
+<line x1="60" y1="90" x2="700" y2="90" stroke="#5cc4be" stroke-width="4" stroke-linecap="round"/>
+<polygon points="712,90 698,82 698,98" fill="#5cc4be"/>
+<line x1="60" y1="90" x2="84" y2="90" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="716" cy="84" rx="30" ry="19" fill="#2a8c8c"/><text x="716" y="89" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pol ε</text>
+<text x="60" y="48" font-size="16" font-weight="700" fill="#5cc4be" text-anchor="start">Leading strand: one primer, then continuous. It follows the fork.</text>
+<line x1="700" y1="216" x2="610" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="598,216 612,208 612,224" fill="#e9a23b"/>
+<line x1="700" y1="216" x2="680" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="596" cy="210" rx="30" ry="19" fill="#b97b14"/><text x="596" y="215" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pol δ</text>
+<line x1="540" y1="216" x2="412" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<line x1="540" y1="216" x2="520" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="400" y1="216" x2="272" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<line x1="400" y1="216" x2="380" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="216" x2="60" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<text x="60" y="296" font-size="16" font-weight="700" fill="#f0c478" text-anchor="start">Lagging strand: the template runs the other way, so it is made backwards in short Okazaki fragments, then joined.</text>
+<line x1="690" y1="226" x2="690" y2="248" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="690" y="262" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">① primase lays an RNA primer</text>
+<line x1="480" y1="208" x2="520" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="520" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">② polymerase extends: ~150–200 nt</text>
+<line x1="390" y1="208" x2="330" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="330" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">③ primer removed</text>
+<line x1="160" y1="208" x2="150" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">④ ligase seals the nick</text>
+<circle cx="260" cy="216" r="5" fill="#e6ecef"/>
+</svg></div>
+
+<div class="cols wide-left">
+<div>
+<ul>
+<li>The two template strands run in <strong>opposite directions</strong>, but polymerases only build 5′→3′</li>
+<li>So one new strand follows the fork in one piece, and the other is made in <strong>tens of millions of fragments</strong> per cell cycle</li>
+<li>Sliding clamps and <strong>proofreading</strong> keep errors to about 1 in 10 million bases before repair</li>
+</ul>
+</div>
+<div class="why">
+<p>The two strands are copied by <strong>different polymerases</strong> (Pol ε and Pol δ). When one is faulty, as in <em>POLE</em>-mutant tumours, the extra mutations fall mostly on one strand: a pattern you can see in sequencing data.</p>
+</div>
+</div>
+<aside class="notes"><p>Primase is part of the Pol α complex: it lays about 10 nucleotides of RNA, Pol α adds about 20 of DNA, and then the main polymerase takes over. The sliding clamp is PCNA, a ring that holds the polymerase on the DNA. On the lagging strand Pol δ runs into the primer of the fragment ahead and lifts it as a flap, FEN1 cuts the flap off, and DNA ligase I seals the nick. Okazaki fragments are about 150–200 nucleotides in eukaryotes, roughly one nucleosome's worth, and 1,000–2,000 in bacteria; named after Reiji and Tsuneko Okazaki (1968). The single-stranded template is coated with RPA, and topoisomerases relieve the twist that builds up ahead of the helicase; topoisomerase inhibitors (irinotecan, etoposide) are cancer drugs.</p></aside>
+</section>
+<section>
+<h2>The end-replication problem</h2>
+<div><svg style="max-height:265px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<text x="20" y="44" font-size="15" font-weight="700" fill="#cfe3ea" text-anchor="start">1  Copying the end</text>
+<text x="20" y="63" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="start">the last primer sits at the tip</text>
+<line x1="230" y1="40" x2="640" y2="40" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<text x="652" y="45" font-size="13" font-weight="600" fill="#9aa8b2" text-anchor="start">3′ end of the chromosome</text>
+<line x1="640" y1="60" x2="616" y2="60" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/>
+<line x1="616" y1="60" x2="510" y2="60" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/>
+<line x1="498" y1="60" x2="474" y2="60" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/>
+<line x1="474" y1="60" x2="360" y2="60" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/>
+<line x1="348" y1="60" x2="230" y2="60" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/>
+<text x="652" y="65" font-size="13" font-weight="600" fill="#f0c478" text-anchor="start">new strand, in fragments</text>
+<text x="20" y="129" font-size="15" font-weight="700" fill="#cfe3ea" text-anchor="start">2  Primers removed</text>
+<text x="20" y="148" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="start">gaps are filled, the tip is not</text>
+<line x1="230" y1="125" x2="640" y2="125" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<line x1="230" y1="145" x2="616" y2="145" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/>
+<rect x="616" y="137" width="24" height="16" fill="none" stroke="#e76f51" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="652" y="150" font-size="13" font-weight="700" fill="#f0a08b" text-anchor="start">nothing to prime from</text>
+<text x="20" y="219" font-size="15" font-weight="700" fill="#cfe3ea" text-anchor="start">3  Telomerase</text>
+<text x="20" y="238" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="start">lengthens the old strand</text>
+<line x1="230" y1="215" x2="640" y2="215" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<line x1="640" y1="215" x2="772" y2="215" stroke="#f0c478" stroke-width="5" stroke-linecap="round"/>
+<line x1="662" y1="208" x2="662" y2="222" stroke="#12191f" stroke-width="2" stroke-linecap="round"/>
+<line x1="684" y1="208" x2="684" y2="222" stroke="#12191f" stroke-width="2" stroke-linecap="round"/>
+<line x1="706" y1="208" x2="706" y2="222" stroke="#12191f" stroke-width="2" stroke-linecap="round"/>
+<line x1="728" y1="208" x2="728" y2="222" stroke="#12191f" stroke-width="2" stroke-linecap="round"/>
+<line x1="750" y1="208" x2="750" y2="222" stroke="#12191f" stroke-width="2" stroke-linecap="round"/>
+<text x="706" y="201" font-size="13" font-weight="700" fill="#f0c478" text-anchor="middle">TTAGGG repeats added</text>
+<ellipse cx="816" cy="215" rx="42" ry="22" fill="#b3a4e6" opacity="0.92"/><text x="816" y="220" font-size="11" font-weight="700" fill="#1a232b" text-anchor="middle">telomerase</text>
+<text x="816" y="255" font-size="12" font-weight="500" fill="#b3a4e6" text-anchor="middle">brings its own</text>
+<text x="816" y="271" font-size="12" font-weight="500" fill="#b3a4e6" text-anchor="middle">RNA template</text>
+<line x1="230" y1="235" x2="616" y2="235" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/>
+<line x1="628" y1="235" x2="730" y2="235" stroke="#e9a23b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+<text x="230" y="265" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="start">then the usual machinery fills in the new strand</text>
+<text x="1055.0" y="42" font-size="14" font-weight="700" fill="#cfe3ea" text-anchor="middle">50–200 bp lost per division</text>
+<line x1="940" y1="70" x2="940" y2="240" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="940" y1="240" x2="1170" y2="240" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1055.0" y="262" font-size="12" font-weight="500" fill="#9aa8b2" text-anchor="middle">cell divisions →</text>
+<text x="928" y="155.0" font-size="12" fill="#9aa8b2" text-anchor="middle" transform="rotate(-90 928 155.0)">telomere length</text>
+<line x1="944" y1="84" x2="1164" y2="88" stroke="#5cc4be" stroke-width="3" stroke-linecap="round"/>
+<text x="1166" y="74" font-size="12" font-weight="700" fill="#5cc4be" text-anchor="end">telomerase on</text>
+<line x1="944" y1="96" x2="1080" y2="206" stroke="#e76f51" stroke-width="3" stroke-linecap="round"/>
+<text x="1092" y="188" font-size="12" font-weight="700" fill="#f0a08b" text-anchor="start">telomerase off</text>
+<line x1="940" y1="210" x2="1170" y2="210" stroke="#6b7a85" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="1166" y="230" font-size="11" font-weight="500" fill="#9aa8b2" text-anchor="end">too short: the cell stops dividing</text>
+</svg></div>
+
+<div class="cols wide-left">
+<div>
+<ul>
+<li>On the lagging strand, the last primer sits at the very tip. Once it is removed there is <strong>nothing to prime from</strong>, so the end cannot be copied</li>
+<li>Chromosome ends are therefore buffers: <strong>telomeres</strong>, the repeat <code>TTAGGG</code> for 5–15 kb, with no genes to lose</li>
+<li><strong>Telomerase</strong> rebuilds them, but most body cells switch it off, so telomeres shorten with age</li>
+</ul>
+</div>
+<div class="why">
+<p>About <strong>85–90% of cancers</strong> switch telomerase back on, often by a single-base mutation in the <em>TERT</em> <strong>promoter</strong>: one of the commonest non-coding driver mutations. Telomere length can be estimated from genome sequencing by counting <code>TTAGGG</code> reads.</p>
+</div>
+</div>
+<aside class="notes"><p>The problem was predicted by Alexey Olovnikov (1971) and James Watson (1972). Telomerase was discovered by Carol Greider and Elizabeth Blackburn in 1985 (Nobel Prize 2009, with Jack Szostak). It is a reverse transcriptase (TERT) that carries its own RNA template (TERC, also written TR), so it is another example of RNA to DNA from the central dogma slide. The limit on divisions in cultured cells is the Hayflick limit (about 50 divisions for human fibroblasts). The end of a telomere is a single-stranded 3′ overhang of 50–300 nucleotides, tucked back into the duplex (the t-loop) and coated by the shelterin proteins, so that the cell does not mistake the chromosome end for a double-strand break and try to "repair" it; unprotected ends get fused together by end joining. About 10–15% of cancers keep their telomeres without telomerase, by recombination (ALT, alternative lengthening of telomeres). Inherited defects in telomere maintenance (<em>TERT</em>, <em>TERC</em>, <em>DKC1</em>) cause dyskeratosis congenita and some pulmonary fibrosis. Tools that estimate telomere length from short reads include TelSeq and Telomerecat; long reads can now measure individual telomeres.</p></aside>
+</section>
+<section>
+<h2>Pioneer factors: the first ones in</h2>
+<div class="cols wide-left">
+<div>
+<div><svg style="max-height:200px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="330" class="diagram" viewBox="0 0 760 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g stroke="#9aa5ad" stroke-width="3"><line x1="150" y1="62" x2="740" y2="62"/><line x1="150" y1="172" x2="740" y2="172"/><line x1="150" y1="286" x2="740" y2="286"/></g>
+<circle cx="190" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="221" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="252" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="283" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="314" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="345" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="376" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="407" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="438" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="469" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="500" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="531" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="562" cy="62" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="190" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="221" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="252" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="283" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="314" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="345" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="376" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="407" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="438" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="469" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="500" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="531" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="562" cy="172" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="190" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="221" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="252" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="283" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><circle cx="345" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M345,271 v-14" stroke="#e9a23b" stroke-width="2.5"/><circle cx="345" cy="253" r="5.5" fill="#e9a23b"/><circle cx="531" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/><path d="M531,271 v-14" stroke="#e9a23b" stroke-width="2.5"/><circle cx="531" cy="253" r="5.5" fill="#e9a23b"/><circle cx="562" cy="286" r="15" fill="#56707f" stroke="#a9bcc7" stroke-width="2"/>
+<rect x="362" y="56" width="28" height="12" rx="3" fill="#e9a23b"/><rect x="362" y="166" width="28" height="12" rx="3" fill="#e9a23b"/><rect x="424" y="280" width="28" height="12" rx="3" fill="#e9a23b"/>
+<g font-size="17" font-weight="700"><text x="0" y="58">1 · Closed</text><text x="0" y="168">2 · Pioneer binds</text><text x="0" y="282">3 · Open</text></g>
+<g font-size="14" fill="#9aa8b2"><text x="0" y="78">motif is wrapped</text><text x="0" y="188">on the nucleosome</text><text x="0" y="302">others follow</text></g>
+<ellipse cx="610" cy="22" rx="46" ry="16" fill="#6b7a85"/><text x="610" y="27" text-anchor="middle" font-size="14" fill="#ffffff">ordinary TF</text>
+<path d="M560,30 L420,48" stroke="#e05a5a" stroke-width="2.5" stroke-dasharray="6 5"/><text x="470" y="30" font-size="20" fill="#e05a5a" font-weight="700">✗</text>
+<ellipse cx="376" cy="148" rx="42" ry="17" fill="#ff5fa2"/><text x="376" y="153" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">pioneer</text>
+<ellipse cx="438" cy="266" rx="38" ry="16" fill="#ff5fa2"/><text x="438" y="271" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">pioneer</text>
+<ellipse cx="392" cy="290" rx="24" ry="13" fill="#2a8c8c"/><ellipse cx="484" cy="290" rx="24" ry="13" fill="#e76f51"/>
+<text x="600" y="258" font-size="14" fill="#f0c478" font-weight="700">H3K27ac added</text>
+<text x="438" y="324" text-anchor="middle" font-size="14" fill="#9aa8b2">remodellers slide the nucleosomes aside</text>
+</svg></div>
+<div class="small">
+<ul>
+<li>Most TFs <strong>cannot bind</strong> a motif that is wrapped on a nucleosome</li>
+<li><strong>Pioneer factors</strong> can: FOXA1, GATA, SOX2, OCT4, KLF4, PU.1</li>
+<li>They bring in remodellers and histone-modifying enzymes; the site opens and other TFs follow</li>
+<li>They act first in development, and whenever a cell changes identity</li>
+</ul>
+</div>
+</div>
+<div>
+<figure class="struct" data-cif="6T90" data-highlight="K:#ff5fa2,L:#7c5cff"><img src="img/structures/pioneer_6t90.png" alt="OCT4 and SOX2 bound to a nucleosome" style="max-height:290px"><figcaption><b>OCT4</b> (pink) and <b>SOX2</b> (violet) gripping DNA that is still wrapped on a nucleosome. Cryo-EM, PDB 6T90</figcaption></figure>
+<div class="why small">
+<p><strong>FOXA1</strong> opens the sites that the oestrogen and androgen receptors then use: it is recurrently mutated in breast and prostate cancer.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Concept from Ken Zaret (Zaret &amp; Carroll 2011, Genes Dev). FOXA's winged-helix domain resembles linker histone H1, which is how it sits on nucleosomal DNA. In ATAC-seq, a new peak appearing during differentiation usually has a pioneer motif under it. Structure: Michael et al. 2020 (Science), OCT4–SOX2 on a nucleosome; the two factors pull the DNA end away from the histones.
+Image: PDB 6T90, rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>Mediator: how an enhancer talks to the polymerase</h2>
+<div class="cols wide-left">
+<div>
+<div><svg style="max-height:215px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="320" class="diagram" viewBox="0 0 760 320" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="mda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3fc1b6"/></marker></defs>
+<path d="M700,56 H200 C60,56 60,268 200,268 H740" fill="none" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="300" y="42" width="150" height="28" rx="5" fill="#e9a23b"/><text x="375" y="30" text-anchor="middle" font-size="16" fill="#f0c478" font-weight="700">enhancer</text>
+<ellipse cx="330" cy="82" rx="26" ry="15" fill="#2a8c8c"/><ellipse cx="380" cy="86" rx="26" ry="15" fill="#8f7fd0"/><ellipse cx="428" cy="82" rx="24" ry="15" fill="#ff5fa2"/>
+<text x="470" y="92" font-size="14" fill="#9aa8b2">transcription factors</text>
+<g stroke="#e76f51" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"><path d="M330,97 q-6,18 10,30"/><path d="M380,101 q4,14 -4,26"/><path d="M428,97 q8,16 -12,30"/></g>
+<path d="M260,160 C262,118 330,112 386,124 C452,110 520,134 516,172 C524,214 452,222 392,212 C328,226 258,206 260,160 z" fill="#c9705a"/>
+<text x="388" y="164" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">Mediator</text><text x="388" y="186" text-anchor="middle" font-size="14" fill="#ffffff">~30 subunits</text>
+<rect x="268" y="258" width="34" height="20" rx="3" fill="#e9a23b"/><text x="285" y="298" text-anchor="middle" font-size="14" fill="#f0c478" font-weight="700">TATA</text>
+<ellipse cx="296" cy="244" rx="40" ry="17" fill="#6b7a85"/><text x="296" y="249" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">TFIID</text>
+<ellipse cx="408" cy="246" rx="74" ry="26" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/><text x="408" y="252" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">RNA Pol II</text>
+<ellipse cx="514" cy="246" rx="36" ry="17" fill="#6b7a85"/><text x="514" y="251" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">TFIIH</text>
+<path d="M560,268 v-34 h60" stroke="#3fc1b6" stroke-width="3" fill="none" marker-end="url(#mda)"/><text x="630" y="240" font-size="15" fill="#5cc4be" font-weight="700">RNA</text>
+<text x="330" y="304" font-size="14" fill="#9aa8b2">pre-initiation complex at the promoter</text>
+<text x="112" y="166" font-size="14" fill="#9aa8b2">DNA loop</text>
+</svg></div>
+<div class="small">
+<ul>
+<li>At the promoter, <strong>general transcription factors</strong> (TFIID finds the TATA box; then TFIIA, B, E, F, H) position <strong>RNA polymerase II</strong>: the <strong>pre-initiation complex</strong></li>
+<li><strong>Mediator</strong> is the bridge: TF activation domains hold one side, Pol II the other</li>
+<li>TFIIH opens the DNA and phosphorylates Pol II's tail. Pol II starts, <strong>pauses</strong> after ~50 bases, and a second kinase (CDK9) releases it into the gene</li>
+</ul>
+</div>
+</div>
+<div>
+<figure class="struct" data-cif="7ENC"><img src="img/structures/pic_mediator_7enc.png" alt="Human pre-initiation complex with Mediator" style="max-height:360px"><figcaption>The real thing: human <b>Mediator + pre-initiation complex</b> on promoter DNA (orange). <b>76 protein chains</b>, one colour each. Cryo-EM, PDB 7ENC</figcaption></figure>
+</div>
+</div>
+<aside class="notes"><p>Starting one transcript takes a machine of ~76 polypeptides (Pol II has 12 subunits, TFIID 13+, TFIIH 10, Mediator ~26 in this structure; ~30 with its kinase module), about 4 MDa. Structure: Chen et al. 2021 (Science). Only a fifth or so of human promoters have a real TATA box; TFIID recognises the others through different elements.
+Pol II's tail (CTD) is 52 repeats of YSPTSPS: Ser5 phosphorylation (TFIIH's CDK7) marks initiation, Ser2 (CDK9 in P-TEFb) marks elongation; the same tail recruits the capping enzyme and splicing factors, which is why processing happens as the RNA is made. Promoter-proximal pausing is a second regulated step at most genes.
+Disease: <em>MED12</em> is mutated in ~70% of uterine fibroids; germline Mediator variants (<em>MED12</em>, <em>MED13L</em>) cause neurodevelopmental syndromes.
+Image: PDB 7ENC, rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>A cell at human scale</h2>
+<p>A membrane is ~5 nm thick. <strong>Make it the thickness of a house wall (20 cm)</strong> and scale everything else by the same 40 million:</p>
+<div class="stats" style="grid-template-columns:repeat(4,1fr)">
+<div class="stat"><b>800 m</b><span>a typical cell (20 µm): a small town</span></div>
+<div class="stat"><b>240 m</b><span>its nucleus (6 µm): a stadium</span></div>
+<div class="stat coral"><b>60 m</b><span>a mitochondrion (1.5 µm): an airliner</span></div>
+<div class="stat plum"><b>1 m</b><span>a ribosome (25 nm): a washing machine. The town has ~10 million</span></div>
+<div class="stat gold"><b>4 m</b><span>a transport vesicle (100 nm): a van, driven at ~140 km/h</span></div>
+<div class="stat"><b>8 cm</b><span>the DNA double helix (2 nm): a drainpipe…</span></div>
+<div class="stat coral"><b>80,000 km</b><span>…of it in the stadium (2 m of DNA): twice round the Earth</span></div>
+<div class="stat plum"><b>4.8 km</b><span>a human egg (120 µm). A sperm head (5 µm) is just 200 m</span></div>
+</div>
+
+<div class="why">
+<p>Sequencing starts by breaking the wall and fishing out the drainpipe. How gently you do it decides whether you get long reads or short fragments.</p>
+</div>
+<aside class="notes"><p>Scale factor 0.2 m / 5 nm = 4 × 10^7. Motor proteins (kinesin) walk ~1 µm per second in 8 nm steps: ×4 × 10^7 = 40 m/s ≈ 140 km/h. A macrophage takes in membrane equal to its whole surface roughly every half hour (Alberts). A small protein diffuses across a cell in a few seconds; nothing in the town stands still.
+The egg is the largest human cell and just visible to the naked eye (~0.1 mm).</p></aside>
+</section>
+<section>
+<h2>Functional tissue units: the repeating parts</h2>
+<div class="cols four">
+<figure><img src="img/bioart/ftu_renal_corpuscle.jpeg" alt="Renal corpuscle"><figcaption><b>Kidney</b>: renal corpuscle, a blood filter. ~1 million per kidney</figcaption></figure>
+<figure><img src="img/bioart/ftu_colon_crypt.jpeg" alt="Colonic crypt" style="max-height:260px"><figcaption><b>Colon</b>: crypt, ~2,000 cells from a few stem cells</figcaption></figure>
+<figure><img src="img/bioart/ftu_intestinal_villus.jpeg" alt="Intestinal villus" style="max-height:260px"><figcaption><b>Small intestine</b>: villus, absorbs food</figcaption></figure>
+<figure><img src="img/bioart/ftu_liver_lobule.jpeg" alt="Liver lobule"><figcaption><b>Liver</b>: lobule, zoned from portal vein to central vein</figcaption></figure>
+</div>
+<aside class="notes"><p>Functional tissue units (FTUs): the smallest structure that performs an organ's function, a concept from the HuBMAP Human Reference Atlas (illustrations shown). Different cell types sit in fixed arrangements; position matters (e.g. liver zonation). A bulk sample from an organ is a mixture of thousands of these.</p></aside>
+</section>
+<section>
+<h2>Genome size ≠ complexity</h2>
+<div class="chart short" data-chart="genomesize"><canvas></canvas></div>
+</section>
+<section>
+<h2>A very short history of genomics</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1953</td>
+<td>Double helix (Watson, Crick, <strong>Franklin</strong>, Wilkins)</td>
+</tr>
+<tr>
+<td>1977</td>
+<td>Sanger sequencing; first DNA genome (phage ΦX174, 5,386 bp)</td>
+</tr>
+<tr>
+<td>1990–2003</td>
+<td><strong>Human Genome Project</strong>: 13 years, ~US$2.7 billion</td>
+</tr>
+<tr>
+<td>2005–2008</td>
+<td>Next-generation sequencing arrives (454, Solexa/Illumina)</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>1000 Genomes Project: 2,504 people, 26 populations</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>UK <strong>100,000 Genomes Project</strong> completes; NHS Genomic Medicine Service launches</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><strong>Telomere-to-telomere (T2T)</strong>: the first truly complete human genome</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Human <strong>pangenome</strong> draft; UK Biobank releases ~500,000 whole genomes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/zoom/zoom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script src="assets/deck.js?v=1796319264"></script>
+<script type="module" src="assets/gw-views.js?v=1796319264"></script>
+</body>
+</html>

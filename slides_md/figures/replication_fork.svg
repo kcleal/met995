@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Leading and lagging strands (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="312" class="diagram" viewBox="0 0 1200 312" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<path d="M60,70 L720,70 C790,70 800,128 860,128 L1150,128" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<path d="M60,236 L720,236 C790,236 800,152 860,152 L1150,152" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<line x1="880" y1="131" x2="880" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="902" y1="131" x2="902" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="924" y1="131" x2="924" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="946" y1="131" x2="946" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="968" y1="131" x2="968" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="990" y1="131" x2="990" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1012" y1="131" x2="1012" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1034" y1="131" x2="1034" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1056" y1="131" x2="1056" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1078" y1="131" x2="1078" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1100" y1="131" x2="1100" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1122" y1="131" x2="1122" y2="149" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<text x="44" y="75" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">3′</text>
+<text x="44" y="241" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">5′</text>
+<text x="1162" y="133" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">5′</text>
+<text x="1162" y="157" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">3′</text>
+<ellipse cx="838" cy="140" rx="34" ry="24" fill="#b3a4e6" opacity="0.92"/><text x="838" y="145" font-size="12" font-weight="700" fill="#1a232b" text-anchor="middle">helicase</text>
+<line x1="1000" y1="96" x2="1070" y2="96" stroke="#b3a4e6" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1082,96 1068,88 1068,104" fill="#b3a4e6"/>
+<text x="1035" y="84" font-size="14" font-weight="600" fill="#b3a4e6" text-anchor="middle">fork moves</text>
+<line x1="60" y1="90" x2="700" y2="90" stroke="#5cc4be" stroke-width="4" stroke-linecap="round"/>
+<polygon points="712,90 698,82 698,98" fill="#5cc4be"/>
+<line x1="60" y1="90" x2="84" y2="90" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="716" cy="84" rx="30" ry="19" fill="#2a8c8c"/><text x="716" y="89" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pol ε</text>
+<text x="60" y="48" font-size="16" font-weight="700" fill="#5cc4be" text-anchor="start">Leading strand: one primer, then continuous. It follows the fork.</text>
+<line x1="700" y1="216" x2="610" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="598,216 612,208 612,224" fill="#e9a23b"/>
+<line x1="700" y1="216" x2="680" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="596" cy="210" rx="30" ry="19" fill="#b97b14"/><text x="596" y="215" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Pol δ</text>
+<line x1="540" y1="216" x2="412" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<line x1="540" y1="216" x2="520" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="400" y1="216" x2="272" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<line x1="400" y1="216" x2="380" y2="216" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="260" y1="216" x2="60" y2="216" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<text x="60" y="296" font-size="16" font-weight="700" fill="#f0c478" text-anchor="start">Lagging strand: the template runs the other way, so it is made backwards in short Okazaki fragments, then joined.</text>
+<line x1="690" y1="226" x2="690" y2="248" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="690" y="262" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">① primase lays an RNA primer</text>
+<line x1="480" y1="208" x2="520" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="520" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">② polymerase extends: ~150–200 nt</text>
+<line x1="390" y1="208" x2="330" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="330" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">③ primer removed</text>
+<line x1="160" y1="208" x2="150" y2="152" stroke="#6b7a85" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="166" font-size="14" font-weight="500" fill="#9aa8b2" text-anchor="middle">④ ligase seals the nick</text>
+<circle cx="260" cy="216" r="5" fill="#e6ecef"/>
+</svg>

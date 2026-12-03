@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Variant classes: from one base to whole chromosomes (day2). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2a8c8c"/><stop offset="0.5" stop-color="#e9a23b"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
+<rect x="40" y="120" width="1120" height="16" rx="8" fill="url(#g)"/>
+<g font-size="17" fill="#9aa8b2"><text x="40" y="160">1 bp</text><text x="230" y="160">10 bp</text><text x="410" y="160">50 bp</text><text x="590" y="160">1 kb</text><text x="770" y="160">100 kb</text><text x="950" y="160">10 Mb</text><text x="1080" y="160">chromosome</text></g>
+<g font-size="19" font-weight="700"><text x="40" y="60" fill="#5cc4be">SNV</text><text x="40" y="84" font-size="15" font-weight="400" fill="#cfe3ea">1 base swapped</text>
+<text x="200" y="60" fill="#5cc4be">Indel</text><text x="200" y="84" font-size="15" font-weight="400" fill="#cfe3ea">&lt;50 bp in/del</text>
+<text x="420" y="60" fill="#f0c478">Structural variants (≥50 bp)</text><text x="420" y="84" font-size="15" font-weight="400" fill="#cfe3ea">deletions, duplications (CNVs), inversions, insertions, translocations</text>
+<text x="980" y="60" fill="#e76f51">Aneuploidy</text><text x="980" y="84" font-size="15" font-weight="400" fill="#cfe3ea">e.g. trisomy 21</text></g>
+<g font-size="16" fill="#cfe3ea">
+<rect x="40" y="195" width="560" height="34" rx="6" fill="#173a3b"/><text x="52" y="218">Short reads (Illumina): excellent</text>
+<rect x="380" y="240" width="700" height="34" rx="6" fill="#2a2540"/><text x="392" y="263">Long reads (PacBio, ONT): best for SVs, repeats, phasing</text>
+<rect x="760" y="195" width="400" height="34" rx="6" fill="#3a2420"/><text x="772" y="218">Arrays, karyotype, read depth</text>
+</g>
+</svg>

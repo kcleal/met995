@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chromosome landmarks: centromeres and telomeres (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="190" class="diagram" viewBox="0 0 1200 190" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<g stroke="#8fb0bf" stroke-width="2">
+<rect x="60" y="70" width="330" height="54" rx="27" fill="#173a3b"/>
+<rect x="430" y="70" width="700" height="54" rx="27" fill="#173a3b"/>
+<path d="M390,70 Q410,97 430,70 M390,124 Q410,97 430,124" fill="none"/>
+</g>
+<g fill="#2a8c8c" opacity="0.55"><rect x="120" y="70" width="40" height="54"/><rect x="230" y="70" width="55" height="54"/><rect x="520" y="70" width="70" height="54"/><rect x="700" y="70" width="45" height="54"/><rect x="860" y="70" width="80" height="54"/><rect x="1020" y="70" width="40" height="54"/></g>
+<rect x="395" y="72" width="30" height="50" fill="#e76f51"/>
+<rect x="56" y="70" width="14" height="54" rx="7" fill="#e9a23b"/><rect x="1120" y="70" width="14" height="54" rx="7" fill="#e9a23b"/>
+<g font-size="18" fill="#cfe3ea">
+<text x="200" y="55" text-anchor="middle" font-weight="700">p arm (short)</text>
+<text x="780" y="55" text-anchor="middle" font-weight="700">q arm (long)</text>
+<text x="410" y="160" text-anchor="middle" fill="#e76f51" font-weight="700">centromere</text>
+<text x="63" y="160" text-anchor="middle" fill="#f0c478" font-weight="700">telomere</text>
+<text x="1127" y="160" text-anchor="middle" fill="#f0c478" font-weight="700">telomere</text>
+<text x="252" y="182" text-anchor="middle" font-size="15" fill="#9aa8b2">Giemsa bands → names like 11p15.4 (where HBB lives)</text>
+</g>
+</svg>

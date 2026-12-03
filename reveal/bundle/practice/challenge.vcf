@@ -1,0 +1,19 @@
+##fileformat=VCFv4.2
+##reference=GRCh38 (hg38.fa)
+##contig=<ID=chr12,length=133275309>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Raw read depth">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Number of high-quality bases">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths (high-quality bases)">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=MQ,Number=1,Type=Integer,Description="Average mapping quality">
+##FILTER=<ID=LowQual,Description="Set if true: QUAL<30">
+##source=bcftools mpileup -a AD,DP -q 0 -Q 13 normal.bam tumour.bam | bcftools call -mv -P 0.01 | bcftools filter -s LowQual -e QUAL<30
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N-D	HG008-T
+chr12	25202389	.	TGAGGAGG	TGAGG	496	PASS	DP=95;MQ=60	GT:DP:AD	1/1:34:2,32	1/1:60:2,58
+chr12	25204642	.	A	C	50	PASS	DP=5;MQ=60	GT:DP:AD	./.:0:0,0	1/1:2:0,2
+chr12	25221028	.	A	C	27	LowQual	DP=43;MQ=60	GT:DP:AD	0/0:9:8,1	0/1:5:2,3
+chr12	25231092	.	CTTTTTTTTTTTTTTTTTTTTTTTTTTT	CTTTTTTTTTTTTTTTTTTTTTTTTTT	14	LowQual	DP=69;MQ=58	GT:DP:AD	0/0:23:20,3	0/1:27:19,8
+chr12	25244129	.	G	A	486	PASS	DP=116;MQ=60	GT:DP:AD	0/1:46:28,18	0/1:66:41,25
+chr12	25245350	.	C	A	231	PASS	DP=115;MQ=60	GT:DP:AD	0/0:43:43,0	0/1:66:22,44
+chr12	25246540	.	G	A	486	PASS	DP=114;MQ=60	GT:DP:AD	0/1:34:15,19	0/1:69:23,46
+chr12	25249591	.	CAAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA	152	PASS	DP=45;MQ=54	GT:DP:AD	0/1:15:11,4	0/1:26:21,4

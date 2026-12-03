@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The filtering funnel (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="380" class="diagram" viewBox="0 0 1200 380" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<g font-size="21" font-weight="600">
+<path d="M80,20 L1120,20 L1040,80 L160,80 Z" fill="#bfe6e3"/><text x="600" y="58" text-anchor="middle" fill="#143f42">~4–5 million variants vs reference (genome) · ~25,000 (exome)</text>
+<path d="M160,90 L1040,90 L960,150 L240,150 Z" fill="#8fd0cb"/><text x="600" y="128" text-anchor="middle" fill="#143f42">Good quality calls (QC filters, depth, genotype quality)</text>
+<path d="M240,160 L960,160 L880,220 L320,220 Z" fill="#2a8c8c"/><text x="600" y="198" text-anchor="middle" fill="white">Rare in the right population (gnomAD) → a few thousand</text>
+<path d="M320,230 L880,230 L800,290 L400,290 Z" fill="#e9a23b"/><text x="600" y="267" text-anchor="middle" font-size="16" fill="#3b2a0b">Protein-altering or splice, in genes that fit the phenotype</text>
+<path d="M400,300 L800,300 L730,360 L470,360 Z" fill="#e76f51"/><text x="600" y="338" text-anchor="middle" fill="white">Fits inheritance → 1–2</text>
+</g>
+</svg>

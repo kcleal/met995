@@ -1,0 +1,11 @@
+##gff-version 3
+chr12	ensembl_havana	mRNA	25205246	25250929	.	-	.	ID=transcript:ENST00000311936;Name=KRAS-202;Parent=gene:ENSG00000133703;assembly_name=GRCh38;biotype=protein_coding;ccdsid=CCDS8702.1;logic_name=ensembl_havana_transcript_homo_sapiens;tag=gencode_basic,Ensembl_canonical,gencode_primary,MANE_Select;transcript_id=ENST00000311936;transcript_support_level=1 (assigned to previous version 7);version=8
+chr12	ensembl_havana	exon	25250751	25250929	.	-	.	Name=ENSE00003903543;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=-1;ensembl_phase=-1;exon_id=ENSE00003903543;rank=1;version=1
+chr12	ensembl_havana	exon	25245274	25245395	.	-	.	Name=ENSE00000936617;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=0;ensembl_phase=-1;exon_id=ENSE00000936617;rank=2;version=1
+chr12	ensembl_havana	exon	25227234	25227412	.	-	.	Name=ENSE00001719809;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=2;ensembl_phase=0;exon_id=ENSE00001719809;rank=3;version=1
+chr12	ensembl_havana	exon	25225614	25225773	.	-	.	Name=ENSE00001644818;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=0;ensembl_phase=2;exon_id=ENSE00001644818;rank=4;version=1
+chr12	ensembl_havana	exon	25205246	25209911	.	-	.	Name=ENSE00002456976;Parent=transcript:ENST00000311936;assembly_name=GRCh38;constitutive=0;ensembl_end_phase=-1;ensembl_phase=0;exon_id=ENSE00002456976;rank=5;version=2
+chr12	ensembl_havana	CDS	25245274	25245384	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25227234	25227412	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25225614	25225773	.	-	1	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3
+chr12	ensembl_havana	CDS	25209795	25209911	.	-	0	ID=CDS:ENSP00000308495;Parent=transcript:ENST00000311936;assembly_name=GRCh38;protein_id=ENSP00000308495;version=3

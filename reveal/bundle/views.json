@@ -1,0 +1,620 @@
+{
+ "about": "GW views for MET995. Paths are relative to the course site root (reveal/). Regions are GRCh38, 1-based. Reads: GIAB HG008 (pancreatic ductal adenocarcinoma tumour cell line HG008-T, matched normal duodenal tissue HG008-N-D), BCM Illumina 2x150 and PacBio Revio HiFi, downsampled to ~40x / ~30x. Variants from the NIST HG008-T somatic draft benchmarks (smvar v0.4, stvar v0.6).",
+ "genome": "hg38",
+ "reset": [
+  "mods off",
+  "link none"
+ ],
+ "tracks": {
+  "genes": {
+   "file": "bundle/annotations/hg38_mane.bed.gz",
+   "name": "Genes (MANE Select)"
+  },
+  "repeats": {
+   "file": "bundle/annotations/hg38_rmsk.bed.gz",
+   "name": "RepeatMasker"
+  }
+ },
+ "views": {
+  "landscape": {
+   "label": "β-globin cluster",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr11:5200000-5300000"
+   ],
+   "note": "100 kb around HBB on chr11: the β-globin genes (HBB, HBD, HBG1/2, HBE1) between ~40 LINEs, ~40 SINEs (Alu, MIR) and dozens of simple repeats. Zoom into HBB (chr11:5,225,000-5,229,000): the gene itself carries only an old L1 fragment and short simple repeats."
+  },
+  "telomere": {
+   "label": "Telomere",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr1:9500-12500"
+   ],
+   "note": "The start of chr1. The reference begins at base 10,001 with (TAACCC)n, the telomere repeat read on the minus strand (TTAGGG on the other), then TAR1 subtelomeric satellite."
+  },
+  "centromere": {
+   "label": "Centromere",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr1:121400000-125300000"
+   ],
+   "note": "chr1's centromere: ~3.4 Mb of ALR/Alpha satellite, a 171 bp monomer repeated in higher-order arrays. In hg38 this is a computational model; T2T-CHM13 sequenced it for real."
+  },
+  "chry": {
+   "label": "chrY · SRY",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chrY:2784000-2790000"
+   ],
+   "note": "SRY, the testis-determining gene, near the tip of Yp. Try chrY:56,670,000-56,780,000: ~100 kb of (AATGGAATGG)n satellite at the edge of the q12 heterochromatin, most of which hg38 leaves as N."
+  },
+  "microsat": {
+   "label": "Microsatellite · HTT",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr4:3074780-3075060"
+   ],
+   "note": "The (CAG)n tract in HTT exon 1, translated as polyglutamine. The reference has 19 CAGs, then CAA CAG. Typical alleles carry 10–35 CAGs; 36 or more cause Huntington's disease, and longer expansions mean earlier onset."
+  },
+  "kras": {
+   "label": "SNV · KRAS G12V",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/kras.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/kras.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "chr12:25,245,350 C>A = KRAS c.35G>T p.Gly12Val (KRAS is on the minus strand). ~70% of tumour reads, none of the normal: a somatic driver."
+  },
+  "tp53": {
+   "label": "SNV · TP53 K132T",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr17:7675157-7675277"
+   ],
+   "bams": [
+    [
+     "bundle/reads/tp53.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/tp53.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "chr17:7,675,217 T>G = TP53 c.395A>C p.Lys132Thr. Every tumour read carries it and tumour depth is half the normal's: the other copy of TP53 is lost (loss of heterozygosity)."
+  },
+  "smad4": {
+   "label": "Indel · SMAD4 frameshift",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr18:51047133-51047253"
+   ],
+   "bams": [
+    [
+     "bundle/reads/smad4.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/smad4.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "chr18:51,047,193 G>GA = SMAD4 c.153dup p.Asp52ArgfsTer2: a 1 bp insertion (purple I marks) that shifts the reading frame. Again ~100% of tumour reads: one hit + loss of the other copy."
+  },
+  "del": {
+   "label": "Deletion · CDKN2A",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr9:21946500-21978500"
+   ],
+   "bams": [
+    [
+     "bundle/reads/del.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/del.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "A ~19.9 kb homozygous deletion removing CDKN2A (p16). Signal 1: coverage falls to zero in the tumour."
+  },
+  "del-bp": {
+   "label": "Deletion · breakpoints",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr9:21952342-21952642",
+    "chr9:21972193-21972493"
+   ],
+   "bams": [
+    [
+     "bundle/reads/del.illumina.T.bam",
+     "Tumour · Illumina"
+    ]
+   ],
+   "note": "Left and right edges of the deletion side by side. Signal 2: split reads, soft-clipped at the breakpoint with the rest aligned across the gap. Signal 3: discordant pairs whose insert size is ~20 kb too large."
+  },
+  "dup": {
+   "label": "Duplication",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:106700000-106722000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/dup.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/dup.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "A 15 kb tandem duplication: tumour coverage doubles inside it (43x vs 22x around it). Pairs at the junction point outwards (everted), because the copy sits right after the original."
+  },
+  "inv": {
+   "label": "Inversion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr3:184713000-184719000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/inv.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/inv.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "A ~2.7 kb inversion. Coverage is flat (no gain or loss), so only the read pairs give it away: both mates on the same strand (++ or −−) across each breakpoint."
+  },
+  "tra": {
+   "label": "Translocation t(12;15)",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:121442631-121442931",
+    "chr15:40450639-40450939"
+   ],
+   "bams": [
+    [
+     "bundle/reads/tra.illumina.T.bam",
+     "Tumour · Illumina"
+    ]
+   ],
+   "note": "Balanced translocation between chr12 and chr15. Reads at each breakpoint are clipped, and their mates map to the other chromosome (click a read: its mate's chromosome is in the details)."
+  },
+  "kras-hifi": {
+   "label": "HiFi · KRAS G12V",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/kras.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/kras.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "The same SNV in PacBio HiFi reads (~15–30 kb each). Each read spans the whole gene region; the HP tag says which haplotype a read came from."
+  },
+  "smad4-hifi": {
+   "label": "HiFi · SMAD4",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr18:51047133-51047253"
+   ],
+   "bams": [
+    [
+     "bundle/reads/smad4.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/smad4.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "The 1 bp insertion in HiFi reads. HiFi indel accuracy outside homopolymers is now close to Illumina's."
+  },
+  "del-hifi": {
+   "label": "HiFi · Deletion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr9:21946500-21978500"
+   ],
+   "bams": [
+    [
+     "bundle/reads/del.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/del.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "Long reads cross the whole deletion: one read, aligned in two pieces either side of a 20 kb gap (or as one alignment with a large D in its CIGAR)."
+  },
+  "dup-hifi": {
+   "label": "HiFi · Duplication",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:106700000-106722000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/dup.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/dup.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "Reads that run off the end of the duplicated copy jump back to its start: split alignments that overlap themselves."
+  },
+  "inv-hifi": {
+   "label": "HiFi · Inversion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr3:184713000-184719000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/inv.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/inv.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "A single long read covers both breakpoints: forward, then the inverted segment aligned on the other strand, then forward again."
+  },
+  "tra-hifi": {
+   "label": "HiFi · Translocation",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:121441781-121443781",
+    "chr15:40449789-40451789"
+   ],
+   "bams": [
+    [
+     "bundle/reads/tra.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ]
+   ],
+   "note": "Reads that begin on chr12 and finish on chr15: the junction sequence itself, read straight through."
+  },
+  "mods": {
+   "label": "Modified bases · H19",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr11:2001800-2003000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/h19.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ],
+    [
+     "bundle/reads/h19.hifi.T.bam",
+     "Tumour · PacBio HiFi"
+    ]
+   ],
+   "commands": [
+    "mods on",
+    "sort hap"
+   ],
+   "note": "5-methylcytosine from PacBio kinetics (MM/ML tags), drawn at each read's CpGs. Reads are sorted by haplotype (HP tag). In the H19/IGF2 imprinting control region one parental copy is methylated (HP:1, ~70% of CpG calls) and the other mostly not (HP:2, ~25–30%). Zoom out to chr11:1,995,000-2,007,000: outside the control region both copies look the same."
+  },
+  "subtelomere": {
+   "label": "Subtelomere · chr1",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr1:10000-32000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/telomere.illumina.N.bam",
+     "Normal · Illumina"
+    ],
+    [
+     "bundle/reads/telomere.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "The tip of chr1: telomere repeat, TAR1 satellite, then sequence shared with other chromosome ends. Most short reads here have mapping quality 0 (pale): they fit equally well elsewhere. HiFi reads are placed confidently. Pan right to 40–90 kb: short reads pile up but no long read aligns there. Why might that be?"
+  },
+  "smn": {
+   "label": "SMN1 vs SMN2",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr5:70944000-70953000",
+    "chr5:70068600-70077600"
+   ],
+   "bams": [
+    [
+     "bundle/reads/smn.illumina.N.bam",
+     "Normal · Illumina"
+    ],
+    [
+     "bundle/reads/smn.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "SMN1 (left) and SMN2 (right) are near-identical copies ~900 kb apart. ~80% of Illumina reads get MAPQ 0 in both, so variant callers ignore them; none of the HiFi reads do. This is why spinal muscular atrophy testing needs copy-number methods or long reads."
+  },
+  "htt": {
+   "label": "Repeat · HTT CAG",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr4:3074780-3075060"
+   ],
+   "bams": [
+    [
+     "bundle/reads/htt.illumina.N.bam",
+     "Normal · Illumina"
+    ],
+    [
+     "bundle/reads/htt.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "The HTT (CAG)n tract. At this normal length (~60 bp) 150 bp reads still cross it; a Huntington's expansion of 40–100+ CAGs (120–300+ bp) would not fit in one short read, but still fits in a HiFi read. Count the repeats in a few HiFi reads."
+  },
+  "vs-scale": {
+   "label": "Read length",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25238000-25254000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/kras.illumina.T.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/kras.hifi.T.bam",
+     "PacBio HiFi"
+    ]
+   ],
+   "note": "The same 16 kb around KRAS exon 2, same sample (HG008 tumour). Top: ~40× of 150-base Illumina reads, in pairs. Bottom: ~30× of HiFi reads, each 15–30 kb, so most cross the whole window. Same depth of coverage, very different pieces."
+  },
+  "vs-snv": {
+   "label": "An SNV",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/kras.illumina.T.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/kras.hifi.T.bam",
+     "PacBio HiFi"
+    ]
+   ],
+   "note": "KRAS G12V (chr12:25,245,350 C>A) at base level. For a single-base change in unique sequence the two technologies agree: about two thirds of reads carry the A in both."
+  },
+  "vs-del": {
+   "label": "A 20 kb deletion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr9:21946500-21978500"
+   ],
+   "bams": [
+    [
+     "bundle/reads/del.illumina.T.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/del.hifi.T.bam",
+     "PacBio HiFi"
+    ]
+   ],
+   "note": "CDKN2A is deleted on both copies in the tumour. Short reads show it as missing coverage, with read pairs (red lines) straddling the gap. Each long read crosses the deletion in one piece: the read itself contains the junction."
+  },
+  "vs-inv": {
+   "label": "An inversion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr3:184713000-184719000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/inv.illumina.T.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/inv.hifi.T.bam",
+     "PacBio HiFi"
+    ]
+   ],
+   "note": "A ~2.7 kb inversion. Coverage is flat, so depth alone misses it. Short reads give indirect clues at the two breakpoints (pairs pointing the same way); long reads contain the whole inverted segment."
+  },
+  "vs-smn": {
+   "label": "Near-identical genes",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr5:70944000-70953000",
+    "chr5:70068600-70077600"
+   ],
+   "bams": [
+    [
+     "bundle/reads/smn.illumina.N.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/smn.hifi.N.bam",
+     "PacBio HiFi"
+    ]
+   ],
+   "note": "SMN1 (left) and SMN2 (right) are near-identical copies ~900 kb apart. ~80% of Illumina reads get MAPQ 0 in both, so variant callers ignore them; none of the HiFi reads do. This is why spinal muscular atrophy testing needs copy-number methods or long reads."
+  },
+  "vs-htt": {
+   "label": "A repeat",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr4:3074780-3075060"
+   ],
+   "bams": [
+    [
+     "bundle/reads/htt.illumina.N.bam",
+     "Normal · Illumina"
+    ],
+    [
+     "bundle/reads/htt.hifi.N.bam",
+     "Normal · PacBio HiFi"
+    ]
+   ],
+   "note": "The HTT (CAG)n tract. At this normal length (~60 bp) 150 bp reads still cross it; a Huntington's expansion of 40–100+ CAGs (120–300+ bp) would not fit in one short read, but still fits in a HiFi read. Count the repeats in a few HiFi reads."
+  },
+  "challenge": {
+   "label": "True or false? · KRAS region",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/kras.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/kras.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "Reads for challenge.vcf: 200 kb around KRAS, tumour above normal. Click the viewer, type / then a position (e.g. chr12:25202389) and press Enter. You start at chr12:25,245,350, the sixth record."
+  }
+ },
+ "sets": {
+  "genome": [
+   "telomere",
+   "centromere",
+   "chry",
+   "microsat",
+   "landscape"
+  ],
+  "short": [
+   "kras",
+   "tp53",
+   "smad4",
+   "del",
+   "del-bp",
+   "dup",
+   "inv",
+   "tra"
+  ],
+  "long": [
+   "kras-hifi",
+   "smad4-hifi",
+   "del-hifi",
+   "dup-hifi",
+   "inv-hifi",
+   "tra-hifi",
+   "mods"
+  ],
+  "tricky": [
+   "subtelomere",
+   "smn",
+   "htt"
+  ],
+  "versus": [
+   "vs-scale",
+   "vs-snv",
+   "vs-del",
+   "vs-inv",
+   "vs-smn",
+   "vs-htt"
+  ],
+  "challenge": [
+   "challenge"
+  ]
+ },
+ "theme": "dark"
+}

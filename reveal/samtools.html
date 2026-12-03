@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>samtools sandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d2b36; --muted: #5b6b77; --line: #e3e0d8;
+    --teal: #2a8c8c; --teal-dark: #1f6468; --teal-soft: #e3f3f2; --coral: #e76f51; --gold: #e9a23b; --navy: #264653;
+    --term-bg: #16212b; --term-ink: #e6ecef; --term-muted: #8fa2b0; --term-cmd: #8fd3cf; --term-err: #f0a08b;
+    --sans: "Inter", system-ui, sans-serif; --display: "Space Grotesk", "Inter", sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #12191f; --panel: #18222b; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; --term-bg: #0c1217; }
+  }
+  :root[data-theme="dark"] { --bg: #12191f; --panel: #18222b; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; --term-bg: #0c1217; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.4 var(--sans); }
+  body { display: flex; flex-direction: column; padding: 10px 16px 12px; gap: 8px; }
+  body.embed { padding: 6px; }
+  body.embed header { display: none; }
+  header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  header a { color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+  header h1 { font: 600 20px var(--display); color: var(--navy); margin: 0; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(260px, 30%) minmax(0, 1fr); gap: 10px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; grid-auto-rows: minmax(260px, auto); overflow: auto; } .col:first-child { order: 2; } }
+  .col { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
+  .term { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--term-bg); color: var(--term-ink); border-radius: 8px; overflow: hidden; font: 400 13px/1.45 var(--mono); }
+  #out { flex: 1 1 0; min-height: 0; overflow: auto; padding: 10px 12px; white-space: pre; tab-size: 4; scrollbar-color: #5b6b77 var(--term-bg); }
+  #out.wrap { white-space: pre-wrap; word-break: break-all; }
+  #out .cmd { color: var(--term-cmd); font-weight: 600; }
+  #out .err { color: var(--term-err); }
+  #out .info { color: var(--term-muted); }
+  .prompt { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid #2b3945; }
+  .prompt b { color: var(--term-cmd); }
+  #cmd { flex: 1; background: transparent; border: 0; outline: 0; color: var(--term-ink); font: inherit; min-width: 0; }
+  .files button, .tasks button {
+    font: 600 12.5px/1 var(--mono); color: var(--teal-dark); background: var(--teal-soft); border: 1px solid transparent;
+    border-radius: 999px; padding: 6px 10px; cursor: pointer;
+  }
+  .files button:hover, .tasks button:hover { border-color: var(--teal); }
+  button:focus-visible, #cmd:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+  .label { font: 600 12px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .files { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; max-height: 30%; overflow: auto; padding: 6px 10px; flex: none; }
+  .files .label { margin-right: 4px; }
+  .files .row { display: inline-flex; gap: 6px; align-items: center; font: 400 12.5px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  .files .row .size { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .files .row .new { color: var(--coral); font-weight: 600; }
+  details.tasks { font-size: 14px; min-height: 0; display: flex; flex-direction: column; }
+  details.tasks[open] { flex: 1 1 0; }
+  details.tasks summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details.tasks ol { margin: 6px 0 0; padding-left: 22px; flex: 1 1 0; min-height: 0; overflow: auto; }
+  details.tasks li { margin: 4px 0; }
+  details.tasks button { margin: 2px 4px 2px 0; text-align: left; line-height: 1.3; white-space: normal; word-break: break-word; }
+  .notice { background: #fdf4e3; color: #1d2b36; border-left: 4px solid var(--gold); border-radius: 6px; padding: 12px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← MET995</a>
+  <h1>samtools sandbox</h1>
+  <span>samtools and bcftools running in your browser on real HG008 reads around <i>KRAS</i>. Nothing is uploaded; reloading the page resets the files.</span>
+</header>
+<main>
+  <div class="col">
+    <div class="panel files" id="files"><span class="label">Files</span></div>
+    <details class="tasks panel" id="tasks">
+      <summary>Tasks (click a command to paste it)</summary>
+      <ol></ol>
+    </details>
+  </div>
+  <div class="col">
+    <div class="term">
+      <div id="out" aria-live="polite"></div>
+      <label class="prompt"><b>$</b><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" placeholder="starting samtools…" disabled></label>
+    </div>
+  </div>
+</main>
+<script src="https://biowasm.com/cdn/v3/aioli.js"></script>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const out = $("#out"), input = $("#cmd");
+const params = new URLSearchParams(location.search);
+if (params.has("embed")) document.body.classList.add("embed");
+const ROOT = new URL("./", location.href);
+const DATA = "/shared/data";
+const PRACTICE = ["tumour.bam", "tumour.bam.bai", "normal.bam", "normal.bam.bai", "hifi.bam", "hifi.bam.bai", "unsorted.bam",
+  "sample_R1.fastq", "sample_R2.fastq", "variants.vcf", "somatic.vcf", "challenge.vcf", "kras_exons.bed", "kras.gff3", "kras_exon2.fa"];
+const TASKS = [
+  ["Start as you would with any new tool: run it with nothing after it and read what it says. How many groups of commands does samtools have?", "samtools"],
+  ["Now one sub-command on its own. Find the options -H, -c, -f, -F, -q, -b and -o in its help: you will use all of them below.", "samtools view"],
+  ["What files do we have, and how big are they?", "ls"],
+  ["Read the header of the tumour BAM. Which aligner made it, against which reference, and how is it sorted?", "samtools view -H tumour.bam | grep -v @SQ"],
+  ["Look at the first three alignments. Find FLAG, POS, MAPQ and CIGAR.", "samtools view tumour.bam | head -3"],
+  ["Summarise the file: how many reads, how many properly paired?", "samtools flagstat tumour.bam"],
+  ["Count reads on the reverse strand (FLAG bit 16), then reads with MAPQ ≥ 30.", "samtools view -c -f 16 tumour.bam", "samtools view -c -q 30 tumour.bam"],
+  ["Pull out only the reads covering the KRAS G12V site. Why does this need the .bai index?", "samtools view tumour.bam chr12:25245350-25245350 | cut -f 1-9"],
+  ["Depth at that base in tumour and normal.", "samtools depth -r chr12:25245350-25245350 tumour.bam normal.bam"],
+  ["unsorted.bam is how reads leave the aligner. Try to index it. Why does it fail? Sort it, then index the result.", "samtools index unsorted.bam", "samtools sort -o sorted.bam unsorted.bam", "samtools index sorted.bam", "ls"],
+  ["Make a BAM of reverse-strand reads only, then check what is in it.", "samtools view -b -f 16 -o reverse.bam tumour.bam", "samtools flagstat reverse.bam"],
+  ["Convert a BAM back to FASTQ. How many lines per read?", "samtools fastq tumour.bam | head -8"],
+  ["A long read: list its tags, one per line. Find MM/ML (methylation) and HP (haplotype).", "samtools view hifi.bam | head -1 | cut -f 12- | tr '\\t' '\\n' | cut -c 1-80"],
+  ["The VCF: sample columns, then the KRAS record. What are the tumour and normal genotypes?", "bcftools query -l variants.vcf", "bcftools view -H somatic.vcf"],
+  ["Count variants by type in the VCF (SNPs vs indels).", "bcftools view -H -v snps variants.vcf | wc -l", "bcftools view -H -v indels variants.vcf | wc -l"],
+];
+
+// ---------- terminal output ----------
+const MAX_LINES = 400;
+function print(text, cls) {
+  if (text === undefined || text === "") return;
+  const span = document.createElement("span");
+  if (cls) span.className = cls;
+  span.textContent = text.endsWith("\n") ? text : text + "\n";
+  out.append(span);
+  out.scrollTop = out.scrollHeight;
+}
+function printOutput(text) {
+  const lines = text.replace(/\n$/, "").split("\n");
+  if (lines.length > MAX_LINES) {
+    print(lines.slice(0, MAX_LINES).join("\n"));
+    print(`[${lines.length - MAX_LINES} more lines not shown: pipe to head, tail, grep or wc -l]`, "info");
+  } else print(text);
+}
+
+if (location.protocol === "file:") {
+  $("main").innerHTML = '<div class="notice"><b>The sandbox needs this site to be served, not opened as a file.</b> Run <code>python3 lectures_kez/src/serve.py</code> and open <a href="http://localhost:8765/samtools.html">http://localhost:8765/samtools.html</a>, or use the course website.</div>';
+  throw new Error("file:// not supported");
+}
+
+// ---------- start samtools (WebAssembly, in a worker) ----------
+let CLI;
+print("Starting samtools and bcftools (WebAssembly, ~3 MB)…", "info");
+try {
+  CLI = await new Aioli(["samtools/1.17", "bcftools/1.10"], { printInterleaved: false });
+  const files = await Promise.all(PRACTICE.map(async (name) => {
+    const response = await fetch(new URL("bundle/practice/" + name, ROOT));
+    if (!response.ok) throw new Error(`bundle/practice/${name}: HTTP ${response.status}`);
+    return { name, data: await response.blob() };
+  }));
+  await CLI.mount(files);
+  await CLI.cd(DATA);
+} catch (error) {
+  print("Could not start: " + (error.message || error) + "\nThe sandbox needs an internet connection the first time (it loads samtools from biowasm.com).", "err");
+  throw error;
+}
+out.textContent = "";
+print("samtools 1.17 and bcftools 1.10 are ready. Start by typing  samtools  on its own. Type help for what works here.", "info");
+input.disabled = false; input.placeholder = "samtools"; input.focus();
+
+// ---------- a very small shell: pipes, > redirect, and a few text tools ----------
+function tokenize(line) {
+  const tokens = []; let cur = "", quote = null, had = false;
+  const push = () => { if (had) tokens.push({ t: "word", v: cur }); cur = ""; had = false; };
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (quote) {
+      if (c === quote) quote = null;
+      else if (c === "\\" && quote === '"' && i + 1 < line.length) cur += line[++i];
+      else cur += c;
+    } else if (c === "'" || c === '"') { quote = c; had = true; }
+    else if (c === "\\" && i + 1 < line.length) { cur += line[++i]; had = true; }
+    else if (c === "|" || c === ">") { push(); tokens.push({ t: c }); }
+    else if (/\s/.test(c)) push();
+    else { cur += c; had = true; }
+  }
+  if (quote) throw new Error("unclosed quote");
+  push();
+  return tokens;
+}
+function parse(line) {
+  const stages = [[]]; let redirect = null;
+  const tokens = tokenize(line);
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (tok.t === "|") stages.push([]);
+    else if (tok.t === ">") { redirect = tokens[++i]?.v; if (!redirect) throw new Error("> needs a file name"); }
+    else stages.at(-1).push(tok.v);
+  }
+  if (stages.some((s) => !s.length)) throw new Error("empty command in the pipe");
+  return { stages, redirect };
+}
+const unescape = (s) => s.replace(/\\t/g, "\t").replace(/\\n/g, "\n");
+const path = (name) => (name.startsWith("/") ? name : DATA + "/" + name);
+async function exists(name) { try { await CLI.fs.stat(path(name)); return true; } catch { return false; } }
+async function readText(name) {
+  if (!(await exists(name))) throw new Error(`${name}: No such file`);
+  if (/\.(bam|bai|cram|bcf|gz|csi|tbi)$/.test(name)) throw new Error(`${name} is a binary file: use samtools view (BAM) or bcftools view (BCF, .vcf.gz) to read it`);
+  return new TextDecoder().decode(await CLI.fs.readFile(path(name)));
+}
+const lines = (text) => (text === "" ? [] : text.replace(/\n$/, "").split("\n"));
+const unlines = (arr) => (arr.length ? arr.join("\n") + "\n" : "");
+function numFlag(args, def) {
+  let n = def; const rest = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "-n") n = Number(args[++i]);
+    else if (/^-\d+$/.test(args[i])) n = Number(args[i].slice(1));
+    else if (/^-n\d+$/.test(args[i])) n = Number(args[i].slice(2));
+    else rest.push(args[i]);
+  }
+  return [n, rest];
+}
+function fieldSpec(spec, max) {
+  const picked = [];
+  for (const part of spec.split(",")) {
+    const m = /^(\d*)(-?)(\d*)$/.exec(part);
+    if (!m) throw new Error("cut: bad list " + spec);
+    const a = m[1] ? Number(m[1]) : 1, b = m[2] ? (m[3] ? Number(m[3]) : max) : a;
+    for (let i = a; i <= Math.min(b, max); i++) picked.push(i);
+  }
+  return picked;
+}
+const BUILTINS = {
+  async ls() {
+    const names = (await CLI.fs.readdir(DATA)).filter((n) => !n.startsWith("."));
+    const rows = await Promise.all(names.sort().map(async (n) => `${String((await CLI.fs.stat(path(n))).size).padStart(9)}  ${n}`));
+    return unlines(rows);
+  },
+  async cat(args, stdin) { return args.length ? (await Promise.all(args.map(readText))).join("") : stdin; },
+  async less(args, stdin) { return BUILTINS.cat(args, stdin); },
+  async more(args, stdin) { return BUILTINS.cat(args, stdin); },
+  async head(args, stdin) { const [n, rest] = numFlag(args, 10); return unlines(lines(await BUILTINS.cat(rest, stdin)).slice(0, n)); },
+  async tail(args, stdin) { const [n, rest] = numFlag(args, 10); return unlines(lines(await BUILTINS.cat(rest, stdin)).slice(-n)); },
+  async wc(args, stdin) {
+    const rest = args.filter((a) => !a.startsWith("-")), text = await BUILTINS.cat(rest, stdin);
+    if (args.includes("-l")) return lines(text).length + "\n";
+    if (args.includes("-c")) return text.length + "\n";
+    return `${lines(text).length} ${text.split(/\s+/).filter(Boolean).length} ${text.length}\n`;
+  },
+  async grep(args, stdin) {
+    const flags = args.filter((a) => /^-[vcinE]+$/.test(a)).join(""), rest = args.filter((a) => !/^-[vcinE]+$/.test(a));
+    if (!rest.length) throw new Error("grep: usage: grep [-v] [-c] [-i] pattern [file]");
+    let re; try { re = new RegExp(rest[0], flags.includes("i") ? "i" : ""); } catch { re = new RegExp(rest[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); }
+    const text = await BUILTINS.cat(rest.slice(1), stdin);
+    const hit = lines(text).filter((l) => re.test(l) !== flags.includes("v"));
+    return flags.includes("c") ? hit.length + "\n" : unlines(hit);
+  },
+  async cut(args, stdin) {
+    let fields, chars, delim = "\t"; const rest = [];
+    for (let i = 0; i < args.length; i++) {
+      if (args[i] === "-f") fields = args[++i]; else if (args[i].startsWith("-f")) fields = args[i].slice(2);
+      else if (args[i] === "-c") chars = args[++i]; else if (args[i].startsWith("-c")) chars = args[i].slice(2);
+      else if (args[i] === "-d") delim = unescape(args[++i]); else if (args[i].startsWith("-d")) delim = unescape(args[i].slice(2));
+      else rest.push(args[i]);
+    }
+    if (!fields && !chars) throw new Error("cut: usage: cut -f LIST [-d DELIM] or cut -c LIST");
+    const text = await BUILTINS.cat(rest, stdin);
+    return unlines(lines(text).map((l) => {
+      if (chars) return fieldSpec(chars, l.length).map((i) => l[i - 1]).join("");
+      const cols = l.split(delim);
+      return fieldSpec(fields, cols.length).map((i) => cols[i - 1]).join(delim);
+    }));
+  },
+  async tr(args, stdin) {
+    if (args.length !== 2) throw new Error("tr: usage: tr 'from' 'to' (one character each, e.g. tr '\\t' '\\n')");
+    return stdin.split(unescape(args[0])).join(unescape(args[1]));
+  },
+  async sort(args, stdin) {
+    const rest = args.filter((a) => !a.startsWith("-")), arr = lines(await BUILTINS.cat(rest, stdin));
+    const numeric = args.some((a) => /^-[a-z]*n/.test(a)), reverse = args.some((a) => /^-[a-z]*r/.test(a));
+    arr.sort(numeric ? (a, b) => parseFloat(a) - parseFloat(b) : undefined);
+    return unlines(reverse ? arr.reverse() : arr);
+  },
+  async uniq(args, stdin) {
+    const counts = []; for (const l of lines(stdin)) { if (counts.at(-1)?.[0] === l) counts.at(-1)[1]++; else counts.push([l, 1]); }
+    return unlines(counts.map(([l, n]) => (args.includes("-c") ? String(n).padStart(7) + " " + l : l)));
+  },
+  async rm(args) { for (const a of args.filter((x) => !x.startsWith("-"))) await CLI.fs.unlink(path(a)); return ""; },
+  async echo(args) { return args.join(" ") + "\n"; },
+  async clear() { out.textContent = ""; return ""; },
+  async help() {
+    return [
+      "This is a teaching sandbox, not a full shell. What works:",
+      "  samtools …      view, sort, index, flagstat, idxstats, depth, stats, fastq, faidx, merge, collate, …",
+      "  bcftools …      view, query, stats, sort, index, …",
+      "  ls  cat  head  tail  wc  grep  cut  tr  sort  uniq  rm  clear",
+      "  cmd | cmd       pipes, e.g. samtools view tumour.bam | cut -f 2 | sort | uniq -c",
+      "  cmd > file      save output, e.g. samtools view -b -f 16 tumour.bam > reverse.bam",
+      "  ↑ / ↓           command history",
+      "Files you create appear in the Files list, in orange.",
+      "",
+    ].join("\n");
+  },
+};
+const TOOLS = new Set(["samtools", "bcftools"]);
+// Subcommands that write alignments or variants to stdout, and how they ask for a binary format
+const WRITES_RECORDS = { samtools: new Set(["view", "sort", "merge", "collate", "fixmate", "markdup", "calmd", "addreplacerg", "reheader"]), bcftools: new Set(["view", "sort", "norm", "filter", "annotate", "merge", "concat", "call", "mpileup"]) };
+function binaryOutput(stage) {
+  const [prog, sub, ...args] = stage;
+  if (!WRITES_RECORDS[prog]?.has(sub)) return false;
+  if (prog === "samtools") return sub !== "view" || args.some((a) => /^-[a-zA-Z]*[buC1]/.test(a) && !a.startsWith("--")) || args.includes("--bam") || args.includes("--cram");
+  return args.some((a, i) => /^-O[bzu]/.test(a) || ((a === "-O" || a === "--output-type") && /^[bzu]/.test(args[i + 1] || "")));
+}
+const hasOutput = (stage) => stage.some((a) => a === "-o" || a === "--output" || /^-o./.test(a));
+let pipeSerial = 0;
+async function run(line) {
+  const { stages, redirect } = parse(line);
+  let stdin = "", carried = null; // carried: a temp file holding the previous stage's records
+  for (let i = 0; i < stages.length; i++) {
+    let stage = [...stages[i]];
+    const [prog, ...args] = stage, last = i === stages.length - 1;
+    if (BUILTINS[prog]) {
+      if (carried) throw new Error(`${prog} reads text, but the previous command writes a binary file. Use samtools view (without -b) to turn BAM into text first`);
+      stdin = await BUILTINS[prog](args, stdin);
+      continue;
+    }
+    if (!TOOLS.has(prog)) throw new Error(`${prog}: command not found (type help)`);
+    // Input from the pipe: this sandbox passes it as a temporary file
+    if (i > 0) {
+      let file = carried;
+      if (!file) { file = `/tmp/pipe${++pipeSerial}.txt`; await CLI.fs.writeFile(file, stdin); }
+      const dash = stage.indexOf("-");
+      if (dash >= 0) stage[dash] = file; else stage.push(file);
+      carried = null; stdin = "";
+    }
+    // A sub-command typed on its own means "show me the help". In a real terminal samtools
+    // notices nothing is piped in and prints its usage; here it has to be asked.
+    const bare = i === 0 && stage.length === 2;
+    if (bare) stage.push("--help");
+    const feedsTool = !last && TOOLS.has(stages[i + 1][0]);
+    const records = WRITES_RECORDS[prog]?.has(stage[1]);
+    if (!bare && records && !hasOutput(stage) && (feedsTool || (last && redirect))) {
+      const target = last ? path(redirect) : `/tmp/pipe${++pipeSerial}.${prog === "samtools" ? "bam" : "bcf"}`;
+      if (!last && !binaryOutput(stage)) stage.splice(2, 0, ...(prog === "samtools" && stage[1] === "view" ? ["-b"] : prog === "bcftools" ? ["-Ou"] : []));
+      stage.splice(2, 0, "-o", target);
+      if (!last) carried = target;
+    } else if (!bare && last && !redirect && binaryOutput(stage) && !hasOutput(stage)) {
+      throw new Error("This would print a binary file to the screen. Save it instead: add  -o out.bam  or  > out.bam");
+    }
+    const result = await CLI.exec(stage[0], stage.slice(1));
+    if (bare && result.stderr) result.stderr = result.stderr.replace(/^.*unrecognized option.*help.*\n/m, "");
+    if (result.stderr) print(result.stderr, bare ? undefined : "err");
+    stdin = result.stdout || "";
+  }
+  if (redirect && stdin !== "") { await CLI.fs.writeFile(path(redirect), stdin); stdin = ""; }
+  else if (redirect && !(await exists(redirect))) await CLI.fs.writeFile(path(redirect), "");
+  if (stdin) printOutput(stdin);
+}
+
+// ---------- prompt ----------
+const history = []; let cursor = 0, busy = false;
+async function submit(line) {
+  line = line.trim();
+  if (!line || busy) return;
+  history.push(line); cursor = history.length;
+  print("$ " + line, "cmd");
+  busy = true; input.disabled = true;
+  try { await run(line); } catch (error) { print(String(error.message || error), "err"); }
+  busy = false; input.disabled = false; input.value = ""; input.focus();
+  await refreshFiles();
+}
+input.addEventListener("keydown", (e) => {
+  e.stopPropagation();
+  if (e.key === "Enter") submit(input.value);
+  else if (e.key === "ArrowUp" && cursor > 0) { input.value = history[--cursor]; e.preventDefault(); }
+  else if (e.key === "ArrowDown") { cursor = Math.min(cursor + 1, history.length); input.value = history[cursor] || ""; e.preventDefault(); }
+  else if (e.key === "l" && e.ctrlKey) { out.textContent = ""; e.preventDefault(); }
+});
+$(".term").addEventListener("click", () => { if (!String(getSelection())) input.focus(); });
+const paste = (command) => { input.value = command; input.focus(); };
+for (const [text, ...commands] of TASKS) {
+  const li = document.createElement("li"); li.append(text + " ");
+  for (const command of commands) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = command;
+    b.addEventListener("click", () => paste(command)); li.append(b);
+  }
+  $("#tasks ol").append(li);
+}
+
+// ---------- files ----------
+const original = new Set(PRACTICE);
+async function refreshFiles() {
+  const box = $("#files"); box.querySelectorAll(".row").forEach((r) => r.remove());
+  const names = (await CLI.fs.readdir(DATA)).filter((n) => !n.startsWith(".")).sort();
+  for (const name of names) {
+    const { size } = await CLI.fs.stat(path(name));
+    const row = document.createElement("div"); row.className = "row";
+    const label = document.createElement("span"); label.textContent = name; if (!original.has(name)) label.className = "new";
+    const s = document.createElement("span"); s.className = "size"; s.textContent = size < 1024 ? size + " B" : (size / 1024).toFixed(1) + " kB";
+    row.append(label, s); box.append(row);
+  }
+}
+window.sandbox = { run, submit };
+await refreshFiles();
+if (params.get("tasks") !== "0") $("#tasks").open = !params.has("embed");
+</script>
+</body>
+</html>

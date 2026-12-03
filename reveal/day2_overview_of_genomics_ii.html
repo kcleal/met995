@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview of Genomics II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=1796319264">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796319264">
+</head>
+<body>
+<div class="reveal">
+<div class="deck-footer">MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II</div>
+<div class="slides">
+<section class="title">
+<div class="cols wide-left middle">
+<div>
+<div class="kicker">MET995 · Day 2 of 4</div>
+<h1>Overview of Genomics II</h1>
+<p class="sub">Reference genomes, coordinates and genetic variation: the map, the grid references, and what changes between people.</p>
+<div class="chips"><span class="chip">GRCh37 / GRCh38 / T2T</span><span class="chip">BED · GTF · VCF</span><span class="chip">HGVS</span><span class="chip">Ensembl VEP</span><span class="chip">IGV</span></div>
+</div>
+<figure><img src="img/bioart/gene_mutation.jpeg" alt="DNA with a highlighted mutation"></figure>
+</div>
+</section>
+<section>
+<h2>Warm-up: three questions from Day 1</h2>
+<div class="tasks">
+<div class="task">
+<p><em>HBB</em> is on the "−" strand. In the browser, does its first exon appear on the <strong>left</strong> or the <strong>right</strong>? <span class="fragment">→ the right: the gene reads right-to-left on the "+" coordinate axis</span></p>
+</div>
+<div class="task">
+<p>A 2-bp deletion in a coding exon. Likely consequence? <span class="fragment">→ frameshift, premature stop, probably NMD</span></p>
+</div>
+<div class="task">
+<p>Your BLAT hit for a "human" read was PhiX. What happened? <span class="fragment">→ the Illumina control spike-in, which should be filtered out</span></p>
+</div>
+</div>
+</section>
+<section>
+<h2>Today</h2>
+<div class="cols">
+<div class="card teal">
+<h3>Session 1 · 09:00–10:30</h3>
+<p><strong>Reference genomes, annotation and coordinates</strong></p>
+<ul>
+<li>60 min: builds, versions, naming · 0-based vs 1-based · annotation sources, MANE, file formats</li>
+<li>30 min practical: <em>Coordinates escape room</em></li>
+</ul>
+</div>
+<div class="card coral">
+<h3>Session 2 · 10:45–12:15</h3>
+<p><strong>Genetic variation</strong></p>
+<ul>
+<li>60 min: where mutations come from · variant classes · coding &amp; non-coding consequences · HGVS &amp; inheritance</li>
+<li>30 min practical: <em>Variant consequence lab</em> (VEP + real trio reads in IGV)</li>
+</ul>
+</div>
+</div>
+<p class="small muted">By the end of today you should be able to: convert between 0-based and 1-based coordinates · lift over between builds · read HGVS notation · predict variant consequences with VEP · read SNPs and deletions in IGV.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 1 · Lecture</div>
+
+<h2>Reference genomes, annotation and coordinates</h2>
+<p>Everyone has to agree on the map before we can compare notes.</p>
+</section>
+<section>
+<h2>What <em>is</em> a reference genome?</h2>
+<div class="cols wide-left">
+<div>
+<ul>
+<li>A <strong>single, agreed sequence</strong> per chromosome that acts as a <strong>coordinate system</strong></li>
+<li><strong>Not</strong> a "normal" or "healthy" genome, and not any one real person</li>
+<li>GRCh38 is a mosaic of several donors, but <strong>~70% comes from one man</strong>, library "RP11"</li>
+<li>Being a real genome, it carries some <strong>rare and even disease-associated alleles</strong></li>
+</ul>
+<div class="why">
+<p>Variant callers report differences <strong>from the reference</strong>. A "variant" call can simply mean the <em>reference</em> has the rare allele and your sample has the common one.</p>
+</div>
+</div>
+<div>
+<div class="card teal">
+<h3>It is one haplotype per chromosome</h3>
+<p>You have two copies of each chromosome (Day 1); the reference shows <strong>one sequence</strong>. Where people differ, it had to pick an allele, and not always the common one.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>One genome, several builds</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Aliases</th>
+<th>Year</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GRCh37</strong></td>
+<td>hg19, b37</td>
+<td>2009</td>
+<td>Still in many clinical labs, older datasets and GWAS summary stats</td>
+</tr>
+<tr>
+<td><strong>GRCh38</strong></td>
+<td>hg38</td>
+<td>2013 (patched)</td>
+<td>Current standard. Adds alt haplotypes and fixes errors</td>
+</tr>
+<tr>
+<td><strong>T2T-CHM13</strong></td>
+<td>hs1</td>
+<td>2022</td>
+<td><strong>First gapless</strong> genome (from a homozygous hydatidiform mole): +~200 Mb, all centromeres and acrocentric p-arms</td>
+</tr>
+<tr>
+<td><strong>Human pangenome</strong></td>
+<td>HPRC</td>
+<td>2023→</td>
+<td>A <em>graph</em> of many genomes (47 in release 1; 232 in release 2), not one line</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="why">
+<p>Your alignment, your annotation, your known-sites VCFs and your population database must <strong>all use the same build</strong>. Mixing them is one of the commonest silent errors in genomics.</p>
+</div>
+<aside class="notes"><p>T2T-CHM13 (Nurk et al. 2022 Science) used a complete hydatidiform mole cell line whose two chromosome sets are identical (effectively haploid), removing the hardest assembly step: telling maternal and paternal copies apart inside repeats. HPRC release 1 (Liao et al. 2023 Nature) added ~119 Mb of euchromatic polymorphic sequence and ~1,100 gene duplications relative to GRCh38; release 2 (2025) expanded to 232 diverse individuals.</p></aside>
+</section>
+<section>
+<h2>The same variant, two addresses</h2>
+<div class="cols">
+<div>
+<p>The sickle-cell variant <strong>rs334</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GRCh37 / hg19</td>
+<td>chr11:<strong>5,248,232</strong></td>
+</tr>
+<tr>
+<td>GRCh38 / hg38</td>
+<td>chr11:<strong>5,227,002</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Same base, same person, 21,230 bp apart on paper.</p>
+<p><strong>Liftover</strong> tools convert coordinates between builds: UCSC liftOver, Ensembl Assembly Converter, CrossMap, Picard LiftoverVcf. Some positions fail to lift.</p>
+</div>
+<div>
+<div class="card coral">
+<h3>Naming chaos</h3>
+<ul>
+<li><code>chr1</code> (UCSC) vs <code>1</code> (Ensembl / NCBI / b37)</li>
+<li><code>chrM</code> vs <code>MT</code></li>
+<li>Extra contigs: <code>chrUn_…</code>, <code>…_random</code>, <code>…_alt</code>, <code>chrEBV</code>, decoys <code>hs38d1</code></li>
+<li>Many "<strong>analysis sets</strong>" exist: no-alt, with decoys, with masked PARs…</li>
+</ul>
+<p>A BAM with <code>chr1</code> and a VCF with <code>1</code> won't talk to each other.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Coordinates: the off-by-one problem</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="260" class="diagram" viewBox="0 0 1200 260" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<text x="20" y="40" font-size="20" font-weight="700" fill="#5cc4be">1-based (VCF, GFF/GTF, SAM text, HGVS, genome browser display)</text>
+<g font-family="JetBrains Mono, monospace" font-size="30" font-weight="600">
+<rect x="160" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="198" y="122">A</text>
+<rect x="260" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="298" y="122">C</text>
+<rect x="360" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="398" y="122">G</text>
+<rect x="460" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="498" y="122">T</text>
+<rect x="560" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="598" y="122">A</text>
+<rect x="660" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="698" y="122">C</text>
+<rect x="760" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="798" y="122">G</text>
+</g>
+<g font-size="20" fill="#2a8c8c" font-weight="600"><text x="203" y="70">1</text><text x="303" y="70">2</text><text x="403" y="70">3</text><text x="503" y="70">4</text><text x="603" y="70">5</text><text x="703" y="70">6</text><text x="803" y="70">7</text></g>
+<g font-size="20" fill="#6d5ba8" font-weight="600"><text x="153" y="170">0</text><text x="253" y="170">1</text><text x="353" y="170">2</text><text x="453" y="170">3</text><text x="553" y="170">4</text><text x="653" y="170">5</text><text x="753" y="170">6</text><text x="853" y="170">7</text></g>
+<text x="20" y="215" font-size="20" font-weight="700" fill="#b3a4e6">0-based, half-open (BED, BAM internals, UCSC tables, most programming languages)</text>
+<text x="900" y="105" font-size="21" fill="#cfe3ea">"GTA" = </text>
+<text x="900" y="135" font-size="21" fill="#5cc4be" font-weight="700">1-based: 3–5</text>
+<text x="900" y="165" font-size="21" fill="#b3a4e6" font-weight="700">BED: 2  5</text>
+</svg></div>
+
+<div class="cols">
+<div class="small">
+<ul>
+<li><strong>1-based, closed</strong>: count the bases; start and end both included</li>
+<li><strong>0-based, half-open</strong>: count the <em>gaps between</em> bases; start included, end excluded</li>
+<li>Length in BED = <code>end − start</code>, neatly</li>
+</ul>
+</div>
+<div class="fact small">
+<p>Off-by-one errors between BED and VCF are among the most common bugs in bioinformatics. Python is 0-based; R is 1-based. Write the convention in your code comments.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Annotation: putting labels on the map</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Annotation</strong> = which coordinates are genes, exons, transcripts, regulatory elements…</li>
+<li>Two main human gene sets:</li>
+<li><strong>GENCODE / Ensembl</strong> (ENSG, ENST)</li>
+<li><strong>RefSeq</strong> (NM_, NR_, XM_) from NCBI</li>
+<li>They mostly agree, but not exactly: different transcript counts and UTR ends</li>
+<li><strong>MANE Select</strong>: one matched, identical transcript per protein-coding gene, agreed by both. Use it for clinical reporting.</li>
+</ul>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>~20,000</b><span>protein-coding genes (GENCODE)</span></div>
+<div class="stat plum"><b>~19,000+</b><span>long non-coding RNA genes</span></div>
+<div class="stat coral"><b>250,000+</b><span>annotated transcripts</span></div>
+</div>
+<p class="tiny">Approximate; numbers shift with each GENCODE release.</p>
+<div class="why small">
+<p>Annotation <strong>versions change</strong> results: VEP with GENCODE v38 and with v46 can give different consequences for the same VCF. Record the version.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>File formats you'll see all module</h2>
+<div class="cols">
+<div>
+<p><strong>FASTA</strong>: sequence</p>
+<pre><code class="language-text">&gt;chr11
+NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+...CACCATGGTGCATCTGACTCCTGAGG...
+</code></pre>
+<p><strong>BED</strong>: intervals (0-based). Exome <em>target</em> files are BED!</p>
+<pre><code class="language-text">chr11  5225463  5225726  HBB_exon3  0  -
+</code></pre>
+</div>
+<div>
+<p><strong>GTF / GFF3</strong>: gene models (1-based)</p>
+<pre><code class="language-text">chr11 HAVANA exon 5225464 5225726 . - . gene_name &quot;HBB&quot;; transcript_id &quot;ENST00000335295&quot;; exon_number 3;
+</code></pre>
+<p><strong>VCF</strong>: variants (1-based). Day 4 in detail</p>
+<pre><code class="language-text">#CHROM POS     ID    REF ALT QUAL FILTER INFO  FORMAT SAMPLE
+chr11  5227002 rs334 T   A   .    PASS   .     GT     0/1
+</code></pre>
+</div>
+</div>
+<p class="tiny">Coordinates illustrative: check the exact exon boundaries in the practical.</p>
+<aside class="notes"><p>Compare the BED start 5225463 with the GTF start 5225464 for the same exon: that is the off-by-one in real files. (The coordinates illustrate HBB exon 3; you can check the exact values in the practical.)</p></aside>
+</section>
+<section>
+<h2>The genomics toolbox</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See a region with lots of evidence tracks</td>
+<td><strong>UCSC Genome Browser</strong>, <strong>Ensembl</strong></td>
+</tr>
+<tr>
+<td>Get gene/transcript details, orthologues</td>
+<td><strong>Ensembl</strong>, <strong>NCBI Gene</strong></td>
+</tr>
+<tr>
+<td>Look up a variant ID</td>
+<td><strong>dbSNP</strong>, <strong>Ensembl</strong></td>
+</tr>
+<tr>
+<td>Predict a variant's consequence</td>
+<td><strong>Ensembl VEP</strong> (web or command line)</td>
+</tr>
+<tr>
+<td>See how common a variant is in the population</td>
+<td><strong>gnomAD</strong> (Day 3)</td>
+</tr>
+<tr>
+<td>See clinical classifications</td>
+<td><strong>ClinVar</strong> (Day 3)</td>
+</tr>
+<tr>
+<td>Find gene–disease links</td>
+<td><strong>OMIM</strong>, <strong>PanelApp</strong> (Genomics England)</td>
+</tr>
+<tr>
+<td>Look at my own reads</td>
+<td><strong>IGV</strong> (desktop or igv.js)</td>
+</tr>
+<tr>
+<td>Protein function, domains</td>
+<td><strong>UniProt</strong>, <strong>InterPro</strong>, AlphaFold DB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>A BED line says <code>chr7 100 101</code>. Which 1-based base is that? <span class="fragment">→ base <strong>101</strong></span></p>
+</div>
+<div class="task fragment">
+<p>You aligned to GRCh38 but annotate with a GRCh37 GTF. What goes wrong? <span class="fragment">→ coordinates don't match: wrong genes, wrong exons, silently</span></p>
+</div>
+<div class="task fragment">
+<p>Why did T2T need a hydatidiform mole? <span class="fragment">→ a homozygous genome has no second haplotype to tell apart</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 1 · Practical · 30 min</div>
+
+<h2>Coordinates escape room</h2>
+<p>Four locks. Each answer is a number; together they open the next session.</p>
+</section>
+<section>
+<h2>Coordinates escape room <span class="timer" data-min="25"></span></h2>
+<div class="cols wide-left">
+<div class="tasks">
+<div class="task">
+<p><strong>Lock 1 · Two builds.</strong> Find <strong>rs334</strong> in UCSC on <strong>hg19</strong> and <strong>hg38</strong>. Record both positions. What is the difference?</p>
+</div>
+<div class="task">
+<p><strong>Lock 2 · Liftover.</strong> Paste <code>chr11:5248232-5248232</code> into <strong>UCSC liftOver</strong> (hg19 → hg38). Does it agree with Lock 1?</p>
+</div>
+<div class="task">
+<p><strong>Lock 3 · Off-by-one.</strong> Use the <strong>Table Browser</strong> to export the <em>HBB</em> MANE exons as <strong>BED</strong>. Compare a BED exon start with the browser display (watch the strand: on <code>−</code>, the first BED line is exon 3!). What is the difference?</p>
+</div>
+<div class="task">
+<p><strong>Lock 4 · Get DNA.</strong> Retrieve the hg38 sequence of <em>HBB</em> exon 1 (<em>View → DNA</em>). Find the ATG. Remember the strand!</p>
+</div>
+<div class="task">
+<p><strong>Bonus · The missing 8%.</strong> Open the same region of <strong>chr21 p-arm</strong> in <strong>hg38</strong> and in <strong>T2T-CHM13 (hs1)</strong>. What's there in one but not the other?</p>
+</div>
+</div>
+<div>
+<p><a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=rs334" target="_blank">UCSC hg38</a>
+<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=rs334" target="_blank">UCSC hg19</a>
+<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">liftOver</a>
+<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgTables" target="_blank">Table Browser</a>
+<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hs1&position=chr21:1-12000000" target="_blank">T2T chr21</a></p>
+<div class="card gold">
+<h3>Answers</h3>
+<p>Write them on the board as you go:</p>
+<ol>
+<li><strong><em>_</em>_ / </strong>____</li>
+<li>
+<hr />
+</li>
+<li>difference = ___</li>
+<li>first codon = ___</li>
+</ol>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Answers (try the locks first). Lock 1 hg19 chr11:5,248,232, hg38 chr11:5,227,002 (difference 21,230). Lock 2: liftOver returns chr11:5227002 (BED-style output may show 5227001–5227002: a second off-by-one). Lock 3: BED start is one less than the browser's 1-based start. Lock 4: the browser shows CAT on the + strand; reverse complement → ATG. Bonus: hg38 chr21 p-arm is mostly gaps (N); T2T has rDNA arrays and satellites there.</p></aside>
+</section>
+<section class="divider" data-background-color="#264653">
+<div class="kicker">Break · 15 min</div>
+
+<h2>Coffee break</h2>
+<p>Back at <strong>10:45</strong> for Session 2: <em>Genetic variation</em>.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 2 · Lecture</div>
+
+<h2>Genetic variation</h2>
+<p>What changes between genomes, how we describe it, and what it does.</p>
+</section>
+<section>
+<h2>Where do variants come from?</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Replication errors</strong>: polymerases are very accurate, and proofreading plus mismatch repair make them more so, but ~6.2 billion bases are copied each division</li>
+<li><strong>DNA damage</strong>: UV, chemicals, spontaneous deamination</li>
+<li><strong>Repair failures</strong> leave <strong>mutational signatures</strong> (e.g. UV → C&gt;T at dipyrimidines; smoking → C&gt;A)</li>
+<li><strong>Recombination errors</strong> and transposon insertions</li>
+</ul>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b>~60–70</b><span>brand-new (<em>de novo</em>) SNVs in your genome that neither parent has</span></div>
+<div class="stat coral"><b>~80%</b><span>of de novo mutations arise in the father's germline</span></div>
+<div class="stat plum"><b>+1–2</b><span>extra de novo mutations per additional year of father's age at conception</span></div>
+</div>
+<p class="tiny">Kong et al. 2012 Nature; Jónsson et al. 2017 Nature.</p>
+</div>
+</div>
+<aside class="notes"><p>Why the paternal bias? Male germ cells divide continuously from puberty (~23 divisions/year, reaching hundreds of divisions by age 40), whereas oocytes complete their divisions before birth. Mutational signatures are catalogued in COSMIC (e.g. SBS7 for UV, SBS4 for tobacco smoke, SBS1 for clock-like CpG deamination).</p></aside>
+</section>
+<section>
+<h2>Double-strand breaks: two ways to mend them</h2>
+<div class="cols wide-left">
+<div>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="330" class="diagram" viewBox="0 0 760 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="dsa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker></defs>
+<line x1="380" y1="10" x2="380" y2="322" stroke="#3a4650" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="20" y="24" font-size="17" font-weight="700" fill="#f0c478">End joining (NHEJ)</text>
+<text x="20" y="44" font-size="14" fill="#9aa8b2">any time · fast · leaves a scar</text>
+<line x1="20" y1="78" x2="160" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="20" y1="90" x2="160" y2="90" stroke="#a9bcc7" stroke-width="4"/><line x1="200" y1="78" x2="350" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="200" y1="90" x2="350" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<g fill="none" stroke="#e9a23b" stroke-width="6"><ellipse cx="146" cy="84" rx="12" ry="20"/><ellipse cx="214" cy="84" rx="12" ry="20"/></g>
+<text x="180" y="124" text-anchor="middle" font-size="14" fill="#f0c478" font-weight="700">Ku rings grab both ends</text>
+<path d="M180,136 v30" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<text x="196" y="158" font-size="14" fill="#9aa8b2">trim, fill, ligate</text>
+<line x1="20" y1="190" x2="350" y2="190" stroke="#a9bcc7" stroke-width="4"/><line x1="20" y1="202" x2="350" y2="202" stroke="#a9bcc7" stroke-width="4"/>
+<rect x="170" y="184" width="20" height="24" fill="#e05a5a"/>
+<text x="180" y="232" text-anchor="middle" font-size="14" fill="#e05a5a" font-weight="700">a few bases lost or added: a small indel</text>
+<text x="20" y="276" font-size="14" fill="#9aa8b2">Back-up route (Pol θ) joins at short matching</text>
+<text x="20" y="294" font-size="14" fill="#9aa8b2">sequences: deletions with microhomology</text>
+<text x="404" y="24" font-size="17" font-weight="700" fill="#5cc4be">Homologous recombination (HR)</text>
+<text x="404" y="44" font-size="14" fill="#9aa8b2">after DNA is copied · slow · accurate</text>
+<line x1="404" y1="78" x2="540" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="404" y1="90" x2="500" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<line x1="640" y1="78" x2="740" y2="78" stroke="#a9bcc7" stroke-width="4"/><line x1="600" y1="90" x2="740" y2="90" stroke="#a9bcc7" stroke-width="4"/>
+<text x="572" y="68" text-anchor="middle" font-size="14" fill="#9aa8b2">ends chewed back</text>
+<path d="M572,100 v24" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<text x="588" y="118" font-size="14" fill="#f0a08b" font-weight="700">BRCA2 loads RAD51</text>
+<line x1="404" y1="150" x2="500" y2="150" stroke="#a9bcc7" stroke-width="4"/><path d="M404,138 H500 C530,138 540,176 566,176 H620" fill="none" stroke="#a9bcc7" stroke-width="4"/>
+<g fill="#e76f51"><circle cx="520" cy="150" r="6"/><circle cx="534" cy="162" r="6"/><circle cx="550" cy="172" r="6"/><circle cx="568" cy="176" r="6"/><circle cx="586" cy="176" r="6"/><circle cx="604" cy="176" r="6"/></g>
+<line x1="440" y1="188" x2="740" y2="188" stroke="#3fc1b6" stroke-width="4"/><line x1="440" y1="200" x2="740" y2="200" stroke="#3fc1b6" stroke-width="4"/>
+<text x="750" y="216" text-anchor="end" font-size="14" fill="#5cc4be" font-weight="700">sister chromatid: the template</text>
+<path d="M572,222 v22" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#dsa)"/>
+<line x1="404" y1="258" x2="740" y2="258" stroke="#a9bcc7" stroke-width="4"/><line x1="404" y1="270" x2="740" y2="270" stroke="#a9bcc7" stroke-width="4"/>
+<rect x="540" y="254" width="70" height="20" fill="#3fc1b6" opacity="0.55"/>
+<text x="572" y="298" text-anchor="middle" font-size="14" fill="#5cc4be" font-weight="700">missing sequence copied back: no scar</text>
+</svg></div>
+</div>
+<div>
+<figure class="struct" data-pdb="1JEY"><img src="img/structures/ku_1jey.png" alt="Ku heterodimer bound to DNA" style="max-height:215px"><figcaption><b>Ku70/80</b>: a ring that threads onto a broken DNA end (orange) within seconds. PDB 1JEY</figcaption></figure>
+<div class="why small">
+<p><strong>CRISPR</strong> editing works by cutting both strands and letting these pathways repair the break: end joining gives knock-out indels, HR copies in a template you supply.</p>
+</div>
+</div>
+</div>
+<div class="small">
+<p>Cells without <strong>BRCA1</strong> or <strong>BRCA2</strong> cannot do HR. They fall back on the error-prone routes, so their genomes fill with deletions and rearrangements.</p>
+</div>
+<aside class="notes"><p>NHEJ: Ku70/80, DNA-PKcs, Artemis, XRCC4–LIG4; works throughout the cell cycle and is the main route in G1. The same machinery joins V(D)J segments in lymphocytes, so NHEJ defects cause severe combined immunodeficiency. HR: MRN and CtIP resect the ends, BRCA1 promotes resection, PALB2 and BRCA2 load RAD51 onto the single strand, RAD51 finds and invades the sister chromatid. It needs a sister, so only S and G2. Microhomology-mediated end joining (Pol θ, <em>POLQ</em>) is the back-up; its deletions flanked by a few matching bases are the hallmark of HR-deficient tumours. The structural-variant classes on Days 2–4 are mostly mis-repaired double-strand breaks.
+Image: PDB 1JEY (Walker, Corpina &amp; Goldberg 2001, Nature), rendered in PyMOL.</p></aside>
+</section>
+<section>
+<h2>CpG: a mutation hotspot written into the genome</h2>
+<div class="cols">
+<div>
+<ul>
+<li>In mammals, C in a <strong>CpG</strong> dinucleotide is usually <strong>methylated</strong> (5-methylcytosine)</li>
+<li>5mC can spontaneously <strong>deaminate → T</strong>, which looks like a normal base, so repair often misses it</li>
+<li>Result: <strong>C&gt;T at CpG</strong> happens <strong>~10–15× more often</strong> than other SNVs</li>
+</ul>
+</div>
+<div>
+<div class="why small">
+<p>Methylated CpGs matter twice in this course: as a mutation hotspot here, and as a signal we can sequence directly (Day 3).</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Germline, somatic and in-between</h2>
+<div class="cols three">
+<div class="card teal">
+<h3>Germline</h3>
+<p>In the egg or sperm (or very early embryo) → in <strong>every cell</strong>, and <strong>heritable</strong>.</p>
+<p>Rare disease diagnostics, carrier testing</p>
+</div>
+<div class="card gold">
+<h3>Mosaic</h3>
+<p>Arises during development → in <strong>some</strong> cells. Allele fraction <strong>below 50%</strong>.</p>
+<p>Can look like a "low-quality" het</p>
+</div>
+<div class="card coral">
+<h3>Somatic</h3>
+<p>Arises in a tissue during life → <strong>not inherited</strong>.</p>
+<p>Cancer; ageing tissues</p>
+</div>
+</div>
+<div class="fact">
+<p>Your blood is slowly becoming a mosaic. <strong>Clonal haematopoiesis</strong>, where blood stem-cell clones carry mutations (often in <em>DNMT3A</em>, <em>TET2</em>) and expand, is found in <strong>over 10% of people over 70</strong>. It raises the risk of blood cancer and heart disease, and can masquerade as a germline variant in a blood-derived exome.</p>
+</div>
+<aside class="notes"><p>Clonal haematopoiesis of indeterminate potential (CHIP): Jaiswal et al. 2014 (NEJM); Genovese et al. 2014 (NEJM). In cancer sequencing, using blood as the "matched normal" can miss or misclassify CHIP variants (especially in <em>TP53</em>, <em>DNMT3A</em>, <em>TET2</em>, <em>ASXL1</em>) as germline or tumour-derived.</p></aside>
+</section>
+<section>
+<h2>Variant classes: from one base to whole chromosomes</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2a8c8c"/><stop offset="0.5" stop-color="#e9a23b"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
+<rect x="40" y="120" width="1120" height="16" rx="8" fill="url(#g)"/>
+<g font-size="17" fill="#9aa8b2"><text x="40" y="160">1 bp</text><text x="230" y="160">10 bp</text><text x="410" y="160">50 bp</text><text x="590" y="160">1 kb</text><text x="770" y="160">100 kb</text><text x="950" y="160">10 Mb</text><text x="1080" y="160">chromosome</text></g>
+<g font-size="19" font-weight="700"><text x="40" y="60" fill="#5cc4be">SNV</text><text x="40" y="84" font-size="15" font-weight="400" fill="#cfe3ea">1 base swapped</text>
+<text x="200" y="60" fill="#5cc4be">Indel</text><text x="200" y="84" font-size="15" font-weight="400" fill="#cfe3ea">&lt;50 bp in/del</text>
+<text x="420" y="60" fill="#f0c478">Structural variants (≥50 bp)</text><text x="420" y="84" font-size="15" font-weight="400" fill="#cfe3ea">deletions, duplications (CNVs), inversions, insertions, translocations</text>
+<text x="980" y="60" fill="#e76f51">Aneuploidy</text><text x="980" y="84" font-size="15" font-weight="400" fill="#cfe3ea">e.g. trisomy 21</text></g>
+<g font-size="16" fill="#cfe3ea">
+<rect x="40" y="195" width="560" height="34" rx="6" fill="#173a3b"/><text x="52" y="218">Short reads (Illumina): excellent</text>
+<rect x="380" y="240" width="700" height="34" rx="6" fill="#2a2540"/><text x="392" y="263">Long reads (PacBio, ONT): best for SVs, repeats, phasing</text>
+<rect x="760" y="195" width="400" height="34" rx="6" fill="#3a2420"/><text x="772" y="218">Arrays, karyotype, read depth</text>
+</g>
+</svg></div>
+
+<div class="small">
+<p>How short and long reads are made is Day 3. Also: <strong>MNVs</strong> (adjacent SNVs on the same haplotype), <strong>repeat expansions</strong> (e.g. <em>HTT</em> CAG ≥36 in Huntington disease), <strong>mobile element insertions</strong> (new <em>Alu</em> / L1 copies).</p>
+</div>
+</section>
+<section>
+<h2>One person's genome, by the numbers</h2>
+<div class="stats">
+<div class="stat"><b>4–5 million</b><span>sites differ from the reference (SNVs + indels)</span></div>
+<div class="stat"><b>~20–30,000</b><span>of those are in coding exons, i.e. what an exome sees</span></div>
+<div class="stat gold"><b>~100</b><span>predicted loss-of-function variants, ~20 of them homozygous, in healthy people</span></div>
+<div class="stat coral"><b>~1–2</b><span>de novo coding variants</span></div>
+<div class="stat plum"><b>99.9%</b><span>identical to any other human at the single-base level</span></div>
+</div>
+
+<div class="why">
+<p>In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the <strong>1–2 causal variants among ~25,000</strong>. Day 3 starts with the evidence used to do that.</p>
+</div>
+<p class="tiny">1000 Genomes Project Consortium 2015; MacArthur et al. 2012 Science.</p>
+</section>
+<section>
+<h2>Coding consequences</h2>
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>DNA (codon)</th>
+<th>Protein</th>
+<th>Usual impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Synonymous</strong></td>
+<td>CAT → CAC</td>
+<td>His → His</td>
+<td>Usually none</td>
+</tr>
+<tr>
+<td><strong>Missense</strong></td>
+<td>GAG → GTG</td>
+<td>Glu → Val</td>
+<td>Depends where</td>
+</tr>
+<tr>
+<td><strong>Nonsense / stop-gained</strong></td>
+<td>CGA → TGA</td>
+<td>Arg → Stop</td>
+<td>Often loss of function</td>
+</tr>
+<tr>
+<td><strong>Frameshift</strong></td>
+<td>1–2 bp indel</td>
+<td>Garbled → stop</td>
+<td>Often loss of function</td>
+</tr>
+<tr>
+<td><strong>In-frame indel</strong></td>
+<td>3 bp del</td>
+<td>One aa removed</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td><strong>Start-lost / stop-lost</strong></td>
+<td>ATG → ATA</td>
+<td>No start / extended</td>
+<td>Often damaging</td>
+</tr>
+<tr>
+<td><strong>Splice donor / acceptor</strong></td>
+<td>GT → AT</td>
+<td>Exon skipped?</td>
+<td>Often loss of function</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<div class="card coral">
+<h3>Nonsense-mediated decay</h3>
+<p>A premature stop more than ~50–55 nt before the <strong>last exon–exon junction</strong> → the mRNA is usually destroyed.</p>
+<p>A stop in the <strong>last exon</strong> often <em>escapes</em> NMD → truncated protein, which can even be toxic.</p>
+</div>
+<div class="why small">
+<p>VEP groups these into <strong>HIGH / MODERATE / LOW / MODIFIER</strong> impact. You'll filter on them in the variant-calling block.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>The most famous missense variant</h2>
+<div class="cols wide-left middle">
+<div>
+<p><strong>Sickle cell disease</strong>: <em>HBB</em> c.20A&gt;T, p.Glu7Val</p>
+<ul>
+<li>One base: <strong>GAG → GTG</strong>, glutamate → valine</li>
+<li>Haemoglobin polymerises when deoxygenated → sickle-shaped red cells</li>
+<li>Homozygous → sickle cell disease. Heterozygous → <strong>sickle cell trait</strong>: mostly healthy, <em>and</em> protected against severe malaria</li>
+</ul>
+<div class="fact">
+<p>Older papers call it <strong>Glu6Val</strong>. Protein numbering used to skip the initial methionine, which is removed from mature β-globin. Modern <strong>HGVS</strong> counts the Met, hence <strong>Glu7Val</strong>. Same variant, two names: check which convention a paper uses.</p>
+</div>
+</div>
+<figure class="img-md"><img src="img/bioart/doctor_patient.jpeg" alt="Clinician talking with a patient"><figcaption>NIAID BioArt</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Non-coding variants: action at a distance</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Promoter / enhancer</strong>: change <em>how much</em> or <em>where</em> a gene is expressed</li>
+<li><strong>Splice region / deep intronic</strong>: create or destroy splice sites</li>
+<li><strong>UTR</strong>: alter mRNA stability or translation</li>
+<li><strong>Enhancers can be far away</strong>: hundreds of kb, even inside <em>other</em> genes</li>
+</ul>
+<p><strong>Lactase persistence</strong>: the classic European variant (−13910C&gt;T, rs4988235) sits in an intron of <strong><em>MCM6</em></strong>, ~14 kb upstream of <strong><em>LCT</em></strong>, and keeps lactase switched on in adults.</p>
+</div>
+<div>
+<div class="why small">
+<p>An <strong>exome</strong> misses almost all of these. This is one reason why <strong>genome</strong> sequencing finds diagnoses that exomes miss.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Naming variants: HGVS</h2>
+<div class="cols wide-left">
+<div>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Reference type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g.</code></td>
+<td>genomic</td>
+<td>NC_000011.10:<strong>g.5227002T&gt;A</strong></td>
+</tr>
+<tr>
+<td><code>c.</code></td>
+<td>coding DNA (from A of ATG = c.1)</td>
+<td>NM_000518.5:<strong>c.20A&gt;T</strong></td>
+</tr>
+<tr>
+<td><code>p.</code></td>
+<td>protein</td>
+<td>NP_000509.1:<strong>p.(Glu7Val)</strong></td>
+</tr>
+<tr>
+<td><code>n.</code></td>
+<td>non-coding RNA</td>
+<td>NR_002196.2:<strong>n.102G&gt;A</strong> (<em>H19</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>Introns: <code>c.315+1G&gt;A</code> (1 base into intron after c.315), <code>c.316-2A&gt;G</code></p>
+<p>Deletions / insertions: <code>c.1521_1523del</code> → <strong>p.(Phe508del)</strong> (CFTR)</p>
+</div>
+<div>
+<div class="card teal">
+<h3>Notice</h3>
+<ul>
+<li>The <strong>g.</strong> change is <strong>T&gt;A</strong> but the <strong>c.</strong> change is <strong>A&gt;T</strong>. <em>HBB</em> is on the minus strand!</li>
+<li><strong>p.</strong> in brackets = <em>predicted</em>, not measured</li>
+<li>The transcript <strong>version</strong> (.5) is part of the name</li>
+</ul>
+</div>
+<div class="small muted">
+<p><strong>rsIDs</strong> (rs334) are dbSNP identifiers for a <em>position + alleles</em>. Handy for search, but not a full description of a change.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>HGVS (Human Genome Variation Society) nomenclature is maintained at hgvs-nomenclature.org. In indels inside a repeat, HGVS uses the <strong>3′-rule</strong> (shift right along the transcript), whereas VCF left-aligns on the genomic + strand—another reason HGVS and VCF coordinates can differ by a few bases.</p></aside>
+</section>
+<section>
+<h2>Alleles, genotypes and inheritance</h2>
+<div class="cols">
+<div>
+<table>
+<thead>
+<tr>
+<th>Genotype</th>
+<th>VCF <code>GT</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hom ref</td>
+<td><code>0/0</code></td>
+<td>both copies = reference</td>
+</tr>
+<tr>
+<td>Het</td>
+<td><code>0/1</code></td>
+<td>one of each</td>
+</tr>
+<tr>
+<td>Hom alt</td>
+<td><code>1/1</code></td>
+<td>both copies alternate</td>
+</tr>
+<tr>
+<td>Phased het</td>
+<td><code>0|1</code></td>
+<td>we know which haplotype</td>
+</tr>
+<tr>
+<td>Hemizygous</td>
+<td><code>1</code></td>
+<td>one copy only (chrX in XY)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compound heterozygous</strong>: two <em>different</em> damaging variants in the same gene, one on each copy. You need <strong>phase</strong> to tell this apart from two variants on the same copy.</p>
+</div>
+<div>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Typical genotype needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autosomal <strong>dominant</strong></td>
+<td>het</td>
+</tr>
+<tr>
+<td>Autosomal <strong>recessive</strong></td>
+<td>hom alt or compound het</td>
+</tr>
+<tr>
+<td><strong>X-linked recessive</strong></td>
+<td>hemizygous male</td>
+</tr>
+<tr>
+<td><strong>De novo</strong></td>
+<td>het, absent in both parents</td>
+</tr>
+<tr>
+<td><strong>Mitochondrial</strong></td>
+<td>maternal; heteroplasmy</td>
+</tr>
+</tbody>
+</table>
+<div class="why small">
+<p><strong>Trio sequencing</strong> (child + both parents) is powerful because it reveals de novo variants and phase directly. You'll see a real trio in the practical.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>X-linked dominant conditions (e.g. Rett syndrome, <em>MECP2</em>) affect heterozygous females too; X-linked recessive conditions (e.g. Duchenne muscular dystrophy, haemophilia A) mainly affect hemizygous XY males while carrier XX females are usually unaffected or mildly affected due to skewed X-inactivation. Two variants on opposite chromosomes are <strong>in trans</strong> (compound het); on the same chromosome, <strong>in cis</strong> (one working copy remains).</p></aside>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>Name the consequence: CAG → TAG in codon 50 of a 10-exon gene. <span class="fragment">→ nonsense (stop-gained), likely NMD</span></p>
+</div>
+<div class="task fragment">
+<p>A variant is <code>c.-13910C&gt;T</code> relative to <em>LCT</em>. Coding? Exome-captured? <span class="fragment">→ no and probably not: it's upstream, in an <em>MCM6</em> intron</span></p>
+</div>
+<div class="task fragment">
+<p>Variant allele fraction 18% in a blood exome. Three explanations? <span class="fragment">→ mosaic, clonal haematopoiesis, contamination (or artefact)</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 2 · Practical · 30 min</div>
+
+<h2>Variant consequence lab</h2>
+<p><strong>Ensembl VEP</strong> for predicted consequences, then <strong>real sequencing reads</strong> from a family in <strong>IGV</strong>.</p>
+</section>
+<section>
+<h2>Part A · Predict the consequence <span class="timer" data-min="15"></span></h2>
+<div class="cols wide-left">
+<div>
+<p>Each group takes <strong>two</strong> variants. Paste the rsIDs into <strong>Ensembl VEP</strong> (GRCh38). For each, record: gene, MANE transcript, <strong>HGVS c. and p.</strong>, consequence, <strong>impact</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Variant</th>
+<th>Hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>rs334</td>
+<td>blood</td>
+</tr>
+<tr>
+<td>2</td>
+<td>rs113993960</td>
+<td>lungs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>rs4988235</td>
+<td>milk</td>
+</tr>
+<tr>
+<td>4</td>
+<td>rs1800562</td>
+<td>iron</td>
+</tr>
+<tr>
+<td>5</td>
+<td>rs80357914</td>
+<td>breast / ovary</td>
+</tr>
+<tr>
+<td>6</td>
+<td>rs1815739</td>
+<td>sprinters</td>
+</tr>
+<tr>
+<td>7</td>
+<td>rs6025</td>
+<td>blood clots</td>
+</tr>
+<tr>
+<td>8</td>
+<td>rs429358</td>
+<td>Alzheimer's risk</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<p><a class="btn" href="https://www.ensembl.org/Homo_sapiens/Tools/VEP" target="_blank">Ensembl VEP (web)</a></p>
+<div class="card gold">
+<h3>Then discuss</h3>
+<ul>
+<li>Which variants are <strong>HIGH</strong> impact? Are they all disease-causing?</li>
+<li><strong>#6</strong> is a nonsense variant carried in homozygous form by over a billion healthy people. How can that be?</li>
+<li>Which variant would an <strong>exome</strong> miss?</li>
+</ul>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Expected answers (annotations are updated over time, so yours may differ slightly):</p>
+<ol>
+<li>rs334 HBB c.20A&gt;T p.Glu7Val missense (sickle).</li>
+<li>rs113993960 CFTR c.1521_1523del p.Phe508del in-frame deletion.</li>
+<li>rs4988235 MCM6 intron variant (LCT −13910); MODIFIER. The exome misses it.</li>
+<li>rs1800562 HFE c.845G&gt;A p.Cys282Tyr missense (haemochromatosis; low penetrance).</li>
+<li>rs80357914 BRCA1 c.68_69del p.Glu23ValfsTer17 frameshift, HIGH (Ashkenazi founder "185delAG").</li>
+<li>rs1815739 ACTN3 c.1729C&gt;T p.Arg577Ter stop-gained, HIGH, yet ~18% of people worldwide are homozygous (XX genotype) with no disease; α-actinin-2 compensates. Elite sprinters are rarely XX.</li>
+<li>rs6025 F5 c.1601G&gt;A p.Arg534Gln (legacy "R506Q", Factor V Leiden): another legacy-numbering example.</li>
+<li>rs429358 APOE c.388T&gt;C p.Cys130Arg, part of the ε4 haplotype (risk factor, not deterministic).</li>
+</ol></aside>
+</section>
+<section>
+<h2>Before Part B: what are we looking at?</h2>
+<div class="cols wide-right middle">
+<div class="small">
+<p>A sequencer reads millions of <strong>short DNA fragments</strong> (here 150 bases from each end of ~400 bp fragments; how is Day 3). Software then <strong>aligns</strong> each read to where it matches the reference.</p>
+<ul>
+<li><strong>Coverage</strong> (grey histogram): how many reads overlap each base, ~30 here</li>
+<li><strong>Grey reads</strong> match the reference; a <strong>coloured letter</strong> is a mismatch</li>
+<li><strong>Heterozygous</strong>: ~half the reads show the other base. <strong>Homozygous</strong>: nearly all</li>
+<li>A few scattered mismatches = sequencing errors; a <strong>column</strong> of them = a real variant</li>
+<li>Faint / white reads: the aligner wasn't sure where they belong (<strong>MAPQ 0</strong>)</li>
+</ul>
+</div>
+<div>
+<figure><img src="img/seq/reads_in_browser.png" alt="Aligned reads and coverage in a genome browser" style="max-height:190px"></figure>
+<div class="img-row">
+<figure><img src="img/seq/browser_het_snp.png" alt="Heterozygous SNP: about half the reads show C" style="max-height:165px"><figcaption>heterozygous SNP</figcaption></figure>
+<figure><img src="img/seq/browser_hom_snp.png" alt="Homozygous SNP: all reads show T" style="max-height:165px"><figcaption>homozygous SNP</figcaption></figure>
+</div>
+</div>
+</div>
+<aside class="notes"><p>A short primer on reading aligned reads before the IGV practical. Day 3 covers how the reads are made (library prep, clusters, paired-end) and Day 4 the SAM fields behind the picture. Day 1's question applies here too: what is this sample? These are lymphoblastoid cell lines from 1000 Genomes donors, so blood-derived B cells immortalised in culture.</p></aside>
+</section>
+<section>
+<h2>Part B · Read the reads (a real family) <span class="timer" data-min="15"></span></h2>
+<div class="cols wide-right">
+<div class="small">
+<p>1000 Genomes <strong>CEU trio</strong>: daughter NA12878 and her parents, 30× Illumina WGS on GRCh38. <em>HBB</em>, codon 3.</p>
+<div class="tasks">
+<div class="task">
+<p>Where is the variant? Read the <strong>coverage bar</strong> colours: what are the two alleles?</p>
+</div>
+<div class="task">
+<p>Genotype each person: <code>0/0</code>, <code>0/1</code> or <code>1/1</code>?</p>
+</div>
+<div class="task">
+<p>Which parent passed it on?</p>
+</div>
+<div class="task">
+<p>Look at the amino-acid track. Consequence?</p>
+</div>
+</div>
+<p><a class="btn" href="igv.html?locus=chr11:5,226,990-5,227,035" target="_blank">Open full-screen</a></p>
+</div>
+<div class="igv-embed" data-locus="chr11:5,226,990-5,227,035" data-samples="NA12878,NA12891,NA12892" data-track-height="88"></div>
+</div>
+<aside class="notes"><p>The variant is at chr11:5,227,013: + strand A/G, i.e. coding T&gt;C at c.9, CAT→CAC, His3His (synonymous). Look it up in dbSNP (it should be rs713040). Daughter het, father hom ref, mother het → inherited from the mother. The sickle position (5,227,002) is in view and is reference in all three.</p></aside>
+</section>
+<section>
+<h2>Part C · Something is missing (extension) <span class="timer" data-min="8"></span></h2>
+<div class="cols wide-right">
+<div class="small">
+<p>Same family, the <strong><em>GSTM1</em></strong> gene (chr1), zoomed out to 20 kb.</p>
+<div class="tasks">
+<div class="task">
+<p>One person has <strong>no reads at all</strong> over the gene. What kind of variant is this? Genotype?</p>
+</div>
+<div class="task">
+<p>What must the daughter's genotype be? Can you <em>see</em> that in her coverage?</p>
+</div>
+<div class="task">
+<p>Why are there so many coloured mismatches in everyone's reads here?</p>
+</div>
+</div>
+<p><a class="btn" href="igv.html?locus=chr1:109,680,000-109,700,000" target="_blank">Open full-screen</a></p>
+</div>
+<div class="igv-embed" data-locus="chr1:109,680,000-109,700,000" data-samples="NA12878,NA12891,NA12892" data-track-height="88"></div>
+</div>
+<aside class="notes"><p>The father (NA12891) is homozygous for the common GSTM1 whole-gene deletion ("GSTM1 null", ~50% of Europeans are homozygous null). The daughter must be heterozygous for the deletion, but a 50% depth drop is hard to see by eye, which is why CNV callers use statistics across many bins. The mismatches come from paralogous GSTM2/GSTM4/GSTM5 reads misplaced in this gene family: a preview of mapping-quality problems in the alignment block. Read depth is the evidence for deletions.</p></aside>
+</section>
+<section>
+<h2>Day 2 recap</h2>
+<div class="cols wide-left">
+<div>
+<ul>
+<li>A reference is a <strong>coordinate system</strong>, not a healthy genome. <strong>Build</strong> and <strong>naming</strong> must match everywhere</li>
+<li><strong>BED is 0-based</strong>, VCF/GTF/HGVS are 1-based</li>
+<li>Use <strong>MANE Select</strong> and record transcript <strong>versions</strong></li>
+<li>Variants range from 1 bp to whole chromosomes. <strong>Technology determines what you can see</strong> (Day 3)</li>
+<li>Consequence depends on <strong>location</strong>, <strong>transcript</strong> and <strong>mechanism</strong> (NMD, splicing, enhancers)</li>
+<li>~100 LoF variants per genome: <strong>damaging ≠ disease</strong></li>
+</ul>
+</div>
+<div>
+<div class="card plum small">
+<h3>Before Day 3</h3>
+<ul>
+<li>Bookmark <strong>gnomAD</strong> and <strong>ClinVar</strong> (no accounts needed)</li>
+<li>Think: a variant is carried by 1 person in 25. Can it still cause a serious disease?</li>
+<li>Optional reading: Nurk et al. (2022) <em>Science</em> 376:44, "The complete sequence of a human genome"</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/zoom/zoom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script src="assets/deck.js?v=1796319264"></script>
+<script type="module" src="assets/gw-views.js?v=1796319264"></script>
+</body>
+</html>

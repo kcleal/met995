@@ -1,0 +1,37 @@
+/* GW view component (assets/gw-views.js): view buttons, viewer, caption. Used by the decks,
+   genome-explorer.html and index.html. Colours follow theme.css. */
+.gw-embed { display: flex; flex-direction: column; gap: 6px; height: 566px; }
+.gw-embed.tall { height: 566px; }
+.gw-embed .gw-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gw-embed .gw-bar button {
+  font: 600 15px/1 var(--sans, system-ui, sans-serif); color: var(--teal-dark, #1f6468);
+  background: var(--teal-soft, #e3f3f2); border: 1px solid transparent; border-radius: 999px;
+  padding: 7px 12px; cursor: pointer;
+}
+.gw-embed .gw-bar button:hover { border-color: var(--teal, #2a8c8c); }
+.gw-embed .gw-bar button.active { background: var(--teal, #2a8c8c); color: #fff; }
+.gw-embed .gw-bar button:focus-visible { outline: 2px solid var(--coral, #e76f51); outline-offset: 2px; }
+.gw-embed .gw-open { margin-left: auto; font: 500 14px var(--sans, system-ui, sans-serif); color: var(--teal-dark, #1f6468); }
+.gw-embed .gw-frame {
+  position: relative; flex: 1 1 0; min-height: 0; border: 1px solid var(--line, #e3e0d8);
+  border-radius: 8px; overflow: hidden; background: #1c1c1e;
+}
+.gw-embed .gw-grip { flex: none; height: 12px; margin: -2px 0; cursor: ns-resize; touch-action: none; display: grid; place-items: center; }
+.gw-embed .gw-grip::before { content: ""; width: 64px; height: 4px; border-radius: 2px; background: var(--line, #c9c5ba); }
+.gw-embed .gw-grip:hover::before, .gw-embed .gw-grip:focus-visible::before { background: var(--teal, #2a8c8c); }
+.gw-embed .gw-grip:focus-visible { outline: none; }
+.gw-embed .gw-status {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2; max-width: 80%;
+  font: 500 14px var(--sans, system-ui, sans-serif); color: #fff; background: rgba(29, 43, 54, 0.85);
+  border-radius: 6px; padding: 6px 10px;
+}
+.gw-embed .gw-status[hidden] { display: none; }
+.gw-embed .gw-note { font: 400 15px/1.35 var(--sans, system-ui, sans-serif); color: var(--muted, #5b6b77); min-height: 2.7em; }
+
+.gw-file-notice {
+  font: 400 16px/1.5 var(--sans, system-ui, sans-serif); color: #1d2b36;
+  background: #fdf4e3; border-left: 4px solid var(--gold, #e9a23b);
+  border-radius: 6px; padding: 12px 16px; max-width: 70ch;
+}
+.gw-file-notice code { font-size: 0.9em; }
+.gw-file-notice a { color: #1f6468; }

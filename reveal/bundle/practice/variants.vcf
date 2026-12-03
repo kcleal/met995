@@ -1,0 +1,626 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##source=htsbox-pileup-r345
+##reference=/lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta
+##CL=vcfeval -b /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008N_curatedv6_250714/dipHG8Nv6.3vGRCh38z200k.pair.vcf.gz -c /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/HG008/HG008T_curatedv3_250715/dipHG8Tv3.4chr19fixvGRCh38z200k.pair.vcf.gz -t /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38.sdf -o vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1 --ref-overlap --all-records --sample dipHG8Nv6.3vGRCh38z200k.hap1.bam,dipHG8Tv3.4chr19fixvGRCh38z200k.hap1.bam
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr2,length=242193529>
+##contig=<ID=chr3,length=198295559>
+##contig=<ID=chr4,length=190214555>
+##contig=<ID=chr5,length=181538259>
+##contig=<ID=chr6,length=170805979>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chr8,length=145138636>
+##contig=<ID=chr9,length=138394717>
+##contig=<ID=chr10,length=133797422>
+##contig=<ID=chr11,length=135086622>
+##contig=<ID=chr12,length=133275309>
+##contig=<ID=chr13,length=114364328>
+##contig=<ID=chr14,length=107043718>
+##contig=<ID=chr15,length=101991189>
+##contig=<ID=chr16,length=90338345>
+##contig=<ID=chr17,length=83257441>
+##contig=<ID=chr18,length=80373285>
+##contig=<ID=chr19,length=58617616>
+##contig=<ID=chr20,length=64444167>
+##contig=<ID=chr21,length=46709983>
+##contig=<ID=chr22,length=50818468>
+##contig=<ID=chrX,length=156040895>
+##contig=<ID=chrY,length=57227415>
+##contig=<ID=chrM,length=16569>
+##contig=<ID=chr1_KI270706v1_random,length=175055>
+##contig=<ID=chr1_KI270707v1_random,length=32032>
+##contig=<ID=chr1_KI270708v1_random,length=127682>
+##contig=<ID=chr1_KI270709v1_random,length=66860>
+##contig=<ID=chr1_KI270710v1_random,length=40176>
+##contig=<ID=chr1_KI270711v1_random,length=42210>
+##contig=<ID=chr1_KI270712v1_random,length=176043>
+##contig=<ID=chr1_KI270713v1_random,length=40745>
+##contig=<ID=chr1_KI270714v1_random,length=41717>
+##contig=<ID=chr2_KI270715v1_random,length=161471>
+##contig=<ID=chr2_KI270716v1_random,length=153799>
+##contig=<ID=chr3_GL000221v1_random,length=155397>
+##contig=<ID=chr4_GL000008v2_random,length=209709>
+##contig=<ID=chr5_GL000208v1_random,length=92689>
+##contig=<ID=chr9_KI270717v1_random,length=40062>
+##contig=<ID=chr9_KI270718v1_random,length=38054>
+##contig=<ID=chr9_KI270719v1_random,length=176845>
+##contig=<ID=chr9_KI270720v1_random,length=39050>
+##contig=<ID=chr11_KI270721v1_random,length=100316>
+##contig=<ID=chr14_GL000009v2_random,length=201709>
+##contig=<ID=chr14_GL000225v1_random,length=211173>
+##contig=<ID=chr14_KI270722v1_random,length=194050>
+##contig=<ID=chr14_GL000194v1_random,length=191469>
+##contig=<ID=chr14_KI270723v1_random,length=38115>
+##contig=<ID=chr14_KI270724v1_random,length=39555>
+##contig=<ID=chr14_KI270725v1_random,length=172810>
+##contig=<ID=chr14_KI270726v1_random,length=43739>
+##contig=<ID=chr15_KI270727v1_random,length=448248>
+##contig=<ID=chr16_KI270728v1_random,length=1872759>
+##contig=<ID=chr17_GL000205v2_random,length=185591>
+##contig=<ID=chr17_KI270729v1_random,length=280839>
+##contig=<ID=chr17_KI270730v1_random,length=112551>
+##contig=<ID=chr22_KI270731v1_random,length=150754>
+##contig=<ID=chr22_KI270732v1_random,length=41543>
+##contig=<ID=chr22_KI270733v1_random,length=179772>
+##contig=<ID=chr22_KI270734v1_random,length=165050>
+##contig=<ID=chr22_KI270735v1_random,length=42811>
+##contig=<ID=chr22_KI270736v1_random,length=181920>
+##contig=<ID=chr22_KI270737v1_random,length=103838>
+##contig=<ID=chr22_KI270738v1_random,length=99375>
+##contig=<ID=chr22_KI270739v1_random,length=73985>
+##contig=<ID=chrY_KI270740v1_random,length=37240>
+##contig=<ID=chrUn_KI270302v1,length=2274>
+##contig=<ID=chrUn_KI270304v1,length=2165>
+##contig=<ID=chrUn_KI270303v1,length=1942>
+##contig=<ID=chrUn_KI270305v1,length=1472>
+##contig=<ID=chrUn_KI270322v1,length=21476>
+##contig=<ID=chrUn_KI270320v1,length=4416>
+##contig=<ID=chrUn_KI270310v1,length=1201>
+##contig=<ID=chrUn_KI270316v1,length=1444>
+##contig=<ID=chrUn_KI270315v1,length=2276>
+##contig=<ID=chrUn_KI270312v1,length=998>
+##contig=<ID=chrUn_KI270311v1,length=12399>
+##contig=<ID=chrUn_KI270317v1,length=37690>
+##contig=<ID=chrUn_KI270412v1,length=1179>
+##contig=<ID=chrUn_KI270411v1,length=2646>
+##contig=<ID=chrUn_KI270414v1,length=2489>
+##contig=<ID=chrUn_KI270419v1,length=1029>
+##contig=<ID=chrUn_KI270418v1,length=2145>
+##contig=<ID=chrUn_KI270420v1,length=2321>
+##contig=<ID=chrUn_KI270424v1,length=2140>
+##contig=<ID=chrUn_KI270417v1,length=2043>
+##contig=<ID=chrUn_KI270422v1,length=1445>
+##contig=<ID=chrUn_KI270423v1,length=981>
+##contig=<ID=chrUn_KI270425v1,length=1884>
+##contig=<ID=chrUn_KI270429v1,length=1361>
+##contig=<ID=chrUn_KI270442v1,length=392061>
+##contig=<ID=chrUn_KI270466v1,length=1233>
+##contig=<ID=chrUn_KI270465v1,length=1774>
+##contig=<ID=chrUn_KI270467v1,length=3920>
+##contig=<ID=chrUn_KI270435v1,length=92983>
+##contig=<ID=chrUn_KI270438v1,length=112505>
+##contig=<ID=chrUn_KI270468v1,length=4055>
+##contig=<ID=chrUn_KI270510v1,length=2415>
+##contig=<ID=chrUn_KI270509v1,length=2318>
+##contig=<ID=chrUn_KI270518v1,length=2186>
+##contig=<ID=chrUn_KI270508v1,length=1951>
+##contig=<ID=chrUn_KI270516v1,length=1300>
+##contig=<ID=chrUn_KI270512v1,length=22689>
+##contig=<ID=chrUn_KI270519v1,length=138126>
+##contig=<ID=chrUn_KI270522v1,length=5674>
+##contig=<ID=chrUn_KI270511v1,length=8127>
+##contig=<ID=chrUn_KI270515v1,length=6361>
+##contig=<ID=chrUn_KI270507v1,length=5353>
+##contig=<ID=chrUn_KI270517v1,length=3253>
+##contig=<ID=chrUn_KI270529v1,length=1899>
+##contig=<ID=chrUn_KI270528v1,length=2983>
+##contig=<ID=chrUn_KI270530v1,length=2168>
+##contig=<ID=chrUn_KI270539v1,length=993>
+##contig=<ID=chrUn_KI270538v1,length=91309>
+##contig=<ID=chrUn_KI270544v1,length=1202>
+##contig=<ID=chrUn_KI270548v1,length=1599>
+##contig=<ID=chrUn_KI270583v1,length=1400>
+##contig=<ID=chrUn_KI270587v1,length=2969>
+##contig=<ID=chrUn_KI270580v1,length=1553>
+##contig=<ID=chrUn_KI270581v1,length=7046>
+##contig=<ID=chrUn_KI270579v1,length=31033>
+##contig=<ID=chrUn_KI270589v1,length=44474>
+##contig=<ID=chrUn_KI270590v1,length=4685>
+##contig=<ID=chrUn_KI270584v1,length=4513>
+##contig=<ID=chrUn_KI270582v1,length=6504>
+##contig=<ID=chrUn_KI270588v1,length=6158>
+##contig=<ID=chrUn_KI270593v1,length=3041>
+##contig=<ID=chrUn_KI270591v1,length=5796>
+##contig=<ID=chrUn_KI270330v1,length=1652>
+##contig=<ID=chrUn_KI270329v1,length=1040>
+##contig=<ID=chrUn_KI270334v1,length=1368>
+##contig=<ID=chrUn_KI270333v1,length=2699>
+##contig=<ID=chrUn_KI270335v1,length=1048>
+##contig=<ID=chrUn_KI270338v1,length=1428>
+##contig=<ID=chrUn_KI270340v1,length=1428>
+##contig=<ID=chrUn_KI270336v1,length=1026>
+##contig=<ID=chrUn_KI270337v1,length=1121>
+##contig=<ID=chrUn_KI270363v1,length=1803>
+##contig=<ID=chrUn_KI270364v1,length=2855>
+##contig=<ID=chrUn_KI270362v1,length=3530>
+##contig=<ID=chrUn_KI270366v1,length=8320>
+##contig=<ID=chrUn_KI270378v1,length=1048>
+##contig=<ID=chrUn_KI270379v1,length=1045>
+##contig=<ID=chrUn_KI270389v1,length=1298>
+##contig=<ID=chrUn_KI270390v1,length=2387>
+##contig=<ID=chrUn_KI270387v1,length=1537>
+##contig=<ID=chrUn_KI270395v1,length=1143>
+##contig=<ID=chrUn_KI270396v1,length=1880>
+##contig=<ID=chrUn_KI270388v1,length=1216>
+##contig=<ID=chrUn_KI270394v1,length=970>
+##contig=<ID=chrUn_KI270386v1,length=1788>
+##contig=<ID=chrUn_KI270391v1,length=1484>
+##contig=<ID=chrUn_KI270383v1,length=1750>
+##contig=<ID=chrUn_KI270393v1,length=1308>
+##contig=<ID=chrUn_KI270384v1,length=1658>
+##contig=<ID=chrUn_KI270392v1,length=971>
+##contig=<ID=chrUn_KI270381v1,length=1930>
+##contig=<ID=chrUn_KI270385v1,length=990>
+##contig=<ID=chrUn_KI270382v1,length=4215>
+##contig=<ID=chrUn_KI270376v1,length=1136>
+##contig=<ID=chrUn_KI270374v1,length=2656>
+##contig=<ID=chrUn_KI270372v1,length=1650>
+##contig=<ID=chrUn_KI270373v1,length=1451>
+##contig=<ID=chrUn_KI270375v1,length=2378>
+##contig=<ID=chrUn_KI270371v1,length=2805>
+##contig=<ID=chrUn_KI270448v1,length=7992>
+##contig=<ID=chrUn_KI270521v1,length=7642>
+##contig=<ID=chrUn_GL000195v1,length=182896>
+##contig=<ID=chrUn_GL000219v1,length=179198>
+##contig=<ID=chrUn_GL000220v1,length=161802>
+##contig=<ID=chrUn_GL000224v1,length=179693>
+##contig=<ID=chrUn_KI270741v1,length=157432>
+##contig=<ID=chrUn_GL000226v1,length=15008>
+##contig=<ID=chrUn_GL000213v1,length=164239>
+##contig=<ID=chrUn_KI270743v1,length=210658>
+##contig=<ID=chrUn_KI270744v1,length=168472>
+##contig=<ID=chrUn_KI270745v1,length=41891>
+##contig=<ID=chrUn_KI270746v1,length=66486>
+##contig=<ID=chrUn_KI270747v1,length=198735>
+##contig=<ID=chrUn_KI270748v1,length=93321>
+##contig=<ID=chrUn_KI270749v1,length=158759>
+##contig=<ID=chrUn_KI270750v1,length=148850>
+##contig=<ID=chrUn_KI270751v1,length=150742>
+##contig=<ID=chrUn_KI270752v1,length=27745>
+##contig=<ID=chrUn_KI270753v1,length=62944>
+##contig=<ID=chrUn_KI270754v1,length=40191>
+##contig=<ID=chrUn_KI270755v1,length=36723>
+##contig=<ID=chrUn_KI270756v1,length=79590>
+##contig=<ID=chrUn_KI270757v1,length=71251>
+##contig=<ID=chrUn_GL000214v1,length=137718>
+##contig=<ID=chrUn_KI270742v1,length=186739>
+##contig=<ID=chrUn_GL000216v2,length=176608>
+##contig=<ID=chrUn_GL000218v1,length=161147>
+##contig=<ID=chrEBV,length=171823>
+##contig=<ID=MAP2K3_chr17_22578583_22605165,length=26582>
+##contig=<ID=KCNJ18_chr17_22629421_22688415,length=58994>
+##contig=<ID=KMT2C_chr21_7687010_7731520,length=44510>
+##contig=<ID=KMT2C_chr15_6020392_6062903,length=42511>
+##contig=<ID=KMT2C_chr13_14464876_14502703,length=37827>
+##contig=<ID=KMT2C_chr13_14211849_14228603,length=16754>
+##contig=<ID=KMT2C_chr13_10688343_10754814,length=66471>
+##contig=<ID=KMT2C_chr13_10744786_10790087,length=45301>
+##contig=<ID=KMT2C_chr13_11526357_11569988,length=43631>
+##contig=<ID=KMT2C_chr13_11559977_11592630,length=32653>
+##contig=<ID=KMT2C_chr13_14408161_14474907,length=66746>
+##contig=<ID=KMT2C_chr14_3553442_3620349,length=66907>
+##contig=<ID=KMT2C_chr14_3610318_3640421,length=30103>
+##contig=<ID=KMT2C_chr15_5960377_6027329,length=66952>
+##contig=<ID=KMT2C_chr2_89596961_89613143,length=16182>
+##contig=<ID=KMT2C_chr2_90170767_90210396,length=39629>
+##contig=<ID=KMT2C_chr21_7659652_7674726,length=15074>
+##contig=<ID=KMT2C_chr21_8616365_8659521,length=43156>
+##contig=<ID=KMT2C_chr21_8649510_8682182,length=32672>
+##contig=<ID=KMT2C_chr22_6626735_6693166,length=66431>
+##contig=<ID=KMT2C_chr22_6683135_6713219,length=30084>
+##contig=<ID=KMT2C_chr22_11126384_11167180,length=40796>
+##contig=<ID=KMT2C_chr22_11157169_11189815,length=32646>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths for the ref and alt alleles in the order listed">
+##bcftools_mergeVersion=1.22+htslib-1.22.1
+##bcftools_mergeCommand=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fp_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/fn_somatic.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/fn_somatic.vcf.gz; Date=Tue Sep 15 11:30:18 2026
+##INFO=<ID=HG008Nv63SOMATICVARIANT,Number=.,Type=String,Description="Coordinates and REF/ALT alleles of somatic variant calls on the HG008N v6.3 assembly overlapping this variant.">
+##bcftools_annotateVersion=1.22+htslib-1.22.1
+##bcftools_annotateCommand=annotate -a merged_unified_noEDexcept0_somatic_variants_v6.3_GRCh38_forannotation.bed.gz -h header_annotate_v63_GRCh38.txt -c CHROM,FROM,TO,+HG008Nv63SOMATICVARIANT:=4 -l HG008Nv63SOMATICVARIANT:unique merged_unified_noEDexcept0_somatic_variants_slop50_GRCh38_inHG8Ndip_homopolTRexpanded_HG8Tv34hap12FP_HG8Nv6.3hap12FN.vcf; Date=Wed Sep 16 15:47:18 2026
+##bcftools_mergeCommand=merge --force-samples vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap1/tp-baseline.vcf.gz vcfeval_HG8Tv3.4chr19fixvHG8Nv6.3z200k_GRCh38_hap2/tp-baseline.vcf.gz; Date=Wed Sep 16 15:48:07 2026
+##FORMAT=<ID=GTHAP1,Number=1,Type=String,Description="Raw genotype from haplotype 1 vcfeval comparison (fp/fn_somatic_hap1).">
+##FORMAT=<ID=GTHAP2,Number=1,Type=String,Description="Raw genotype from haplotype 2 vcfeval comparison (fp/fn_somatic_hap2).">
+##bcftools_normVersion=1.22+htslib-1.22.1
+##bcftools_normCommand=norm -f /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/jzscratch/references/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz -m -any /tmp/tmp40glvxrz.vcf; Date=Wed Sep 16 15:49:46 2026
+##bcftools_normCommand=norm -m +any -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prenorm.vcf.gz; Date=Wed Sep 16 15:50:15 2026
+##bcftools_viewVersion=1.22+htslib-1.22.1
+##bcftools_viewCommand=view -e ALT="*" -Oz -o /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.vcf.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/repun/HG008v0.4_v34/run_260916/HG008-T_somatic_smvar_benchmark_v0.4_GRCh38_full_tumornormal.prestarfilter.vcf.gz; Date=Wed Sep 16 15:50:28 2026
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N	HG008-T
+chr12	25145453	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25146138	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25146273	.	TA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25146599	.	C	CAAAAAA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25146987	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25147476	.	A	ACCCC	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25147479	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25147483	.	C	CCCCA	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25148475	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25148517	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25148954	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25148987	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25148998	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25149547	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25150401	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25150588	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25150601	.	CAAA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25151188	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25151233	.	G	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25151441	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25152038	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25152416	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25152692	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25152805	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25152882	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153040	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153346	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153543	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25153573	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153669	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153698	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25153717	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25154074	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25156110	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25157221	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25157277	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25157837	.	AT	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25159029	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25161341	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25161688	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25161704	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25162734	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25163462	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25164800	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25164906	.	T	TAC	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25164934	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25165653	.	G	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25167610	.	T	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25170721	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25171353	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25173879	.	A	ACAC	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25173934	.	A	AATCATATATATGGAATATATAT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174371	.	G	GATATATATATGATATATATATCCCATATATATGATATATATATGATATATATATGATATATATATCCCATATATATGATATATATATGATATATATGATATATATGGGATATATATATCATATATATATCATATATATGGGATATATATATCATATATATCATATATATGGGATATATATATCATATATATCATATATATGGGATATATATATCATATATATCATATATATGGGATATAT,GATATATATATGATATATATATCCCATATATATGATATATATATGATATATATATCCCATATATATGATATATATATGATATATATATGATATATATATCCCATATATATGATATATATATGATATATATGATATATATGGGATATATATATCATATATATATCATATATATGGGATATATATATCATATATATCATATATATGGGATATATATATCATATATATCATATATATGGGATATATATATCAT	2	.	.	GT:GTHAP1:GTHAP2	1|2:1/1:2/2	1|2:1/1:2/2
+chr12	25174372	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174389	.	G	GATAT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174405	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174406	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174407	.	G	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174496	.	C	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174497	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174519	.	T	TGA	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25174520	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25174602	.	A	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25174652	.	G	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174707	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174725	.	CAT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25174731	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25175303	.	T	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25176055	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25176345	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25176768	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25177517	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25177868	.	A	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25178450	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25179908	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25180408	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25182033	.	AT	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25182347	.	CAA	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25182523	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25182605	.	T	TACACAC,TACACACACAC	2	.	.	GT:GTHAP1:GTHAP2	1|2:1/1:2/2	1|2:1/1:2/2
+chr12	25182922	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25184394	.	CT	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25184420	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25185118	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25185615	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25186470	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25187902	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25188189	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25188243	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25188673	.	CAAAAAAAAAA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25190006	.	AAAG	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25190582	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25190773	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25192070	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25192833	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25193229	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25193420	.	C	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25193683	.	TAAG	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25193829	.	CT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25195580	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25195605	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25195738	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25195842	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25195882	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25196383	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25197506	.	G	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25199356	.	A	AG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25200100	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25200583	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25200658	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25202063	.	C	CAAAAAAAAAAAAA,CAAAAAAAAAAAAAA	2	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25202389	.	TGAG	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25204640	.	CAA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25204694	.	TA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25205716	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25205728	.	CTT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25205894	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206009	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206035	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206394	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206418	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206530	.	TA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25206907	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25207204	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25207515	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25208157	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25208167	.	T	TA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25209283	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25209531	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25209618	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25210884	.	T	TAGTAG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25212516	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25212741	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25212817	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25212827	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25212834	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25214387	.	CTTT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25214690	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25214735	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25214904	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25215032	.	C	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25215150	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25216093	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25216683	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25217140	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25217315	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25217492	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25217524	.	GTCTTA	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25218921	.	T	TG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25218945	.	GTT	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25218970	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25219261	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25219336	.	AT	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25220466	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25220721	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25221024	.	CAAAA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25221263	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25221999	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25222148	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25222865	.	C	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25223395	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25224758	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25225092	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25225286	.	TTATATATATATATATATATATATATA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25225316	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25226703	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25226859	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25228178	.	C	CT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25228419	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25228889	.	T	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25229053	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25229136	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25229608	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25229770	.	CT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25229919	.	C	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25229930	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25230260	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25230795	.	AAATT	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25230879	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25231363	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25231724	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25231904	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25233129	.	C	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25233689	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25235356	.	G	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25236573	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25239348	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25241845	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25244129	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25245350	.	C	A	2	.	HG008Nv63SOMATICVARIANT=chr12_hap1:25162328-C-A	GT:GTHAP1:GTHAP2	0|0:./.:./.	1|0:1/1:./.
+chr12	25246187	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25246540	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25249591	.	C	CAAAAAAAAAAAAA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25255153	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25255391	.	ATAAC	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25256448	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25256572	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25257349	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25258751	.	TA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25259195	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25259318	.	A	AC	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25259386	.	A	AT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25260138	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25262213	.	T	TG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25263036	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25264435	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25264484	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25265143	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25265309	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25268087	.	AT	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25268185	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25268230	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25268794	.	T	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25269048	.	A	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25269783	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25270796	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25270929	.	A	AAAAC	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25271564	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25271961	.	ATGTG	A,ATGTGTGTG	2	.	.	GT:GTHAP1:GTHAP2	1|2:1/1:2/2	1|2:1/1:2/2
+chr12	25272569	.	TA	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25272593	.	G	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273138	.	A	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273188	.	A	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25273214	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273522	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273674	.	G	GT	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273846	.	A	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25273852	.	G	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25274244	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25275028	.	T	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25276058	.	A	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25276806	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25276834	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25277079	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25277568	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25277663	.	AAAAT	A,AAAATAAAT	2	.	.	GT:GTHAP1:GTHAP2	2|1:2/2:1/1	2|1:2/2:1/1
+chr12	25278557	.	T	TA,TAA	2	.	.	GT:GTHAP1:GTHAP2	1|2:1/1:2/2	1|2:1/1:2/2
+chr12	25279054	.	C	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25279182	.	G	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25279471	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25279692	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25280505	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25281749	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25281834	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25282281	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25283083	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25283331	.	A	AT	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25283354	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25283685	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25285004	.	A	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25285044	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25285488	.	A	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25286235	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25286323	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25286359	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25286430	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25287791	.	A	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25288159	.	T	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25288223	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25288240	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25288675	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25288896	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25289925	.	A	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25290403	.	G	C	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25291358	.	A	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25292103	.	CAAAAAAA	C,CAAAAAAAA	2	.	.	GT:GTHAP1:GTHAP2	2|1:2/2:1/1	2|1:2/2:1/1
+chr12	25292188	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25292367	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25292502	.	G	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25292974	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25293071	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25293191	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25293236	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25293272	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25293378	.	G	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25293739	.	T	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25294131	.	A	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25294571	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25294599	.	T	G	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25294819	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25294852	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25294982	.	G	GA	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25295274	.	T	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25295345	.	TA	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25295602	.	GT	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25295755	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25296156	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25296205	.	T	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25296232	.	TC	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25296476	.	C	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25296623	.	G	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25296980	.	GT	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25297557	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25297873	.	AT	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25297882	.	T	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25297883	.	T	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25297974	.	CT	C,CTT	2	.	.	GT:GTHAP1:GTHAP2	1|2:1/1:2/2	1|2:1/1:2/2
+chr12	25298079	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25298643	.	C	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25298661	.	C	G	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25299298	.	T	C	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25299301	.	G	A	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25299801	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25299831	.	G	A	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25300042	.	TA	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25300180	.	C	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25300316	.	A	T	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25300344	.	T	TAA	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25300762	.	A	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25300906	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25301062	.	C	CT	1	.	.	GT:GTHAP1:GTHAP2	0|1:./.:1/1	.|1:./.:1/1
+chr12	25303913	.	A	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25304106	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25307674	.	TAG	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25307905	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25308531	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25308597	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25308716	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25312784	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25316476	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317030	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317083	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317119	.	C	T	2	.	.	GT:GTHAP1:GTHAP2	1|0:1/1:0/0	1|0:1/1:./.
+chr12	25317187	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317248	.	C	CGT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317282	.	T	TAGAAAGG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317422	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317552	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25317623	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25318104	.	G	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319028	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319479	.	A	AT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319613	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319634	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319680	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25319845	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25320795	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25321423	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25322038	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25322327	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25322844	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25323285	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25323327	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25325518	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25325595	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25326153	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25326169	.	G	GA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25326272	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25326810	.	T	TTTA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25326925	.	GTC	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327014	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327488	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327613	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327639	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327823	.	T	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327902	.	CAAATAAATAAATAAATAAAT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25327961	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25329176	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25330329	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25331259	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25331323	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25331497	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25331666	.	C	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25331973	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25332039	.	T	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25332187	.	CA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25333506	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25333729	.	C	CA	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25333974	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25334203	.	CT	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25334326	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25335260	.	C	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25335660	.	C	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25339569	.	TAA	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25340197	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25340383	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25340728	.	T	TG	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25342260	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25342280	.	C	CCCTT	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25342390	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25342414	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25342496	.	CCTA	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25343702	.	A	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25343886	.	T	C	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25343896	.	C	T	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25343986	.	A	G	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1
+chr12	25345030	.	G	A	3	.	.	GT:GTHAP1:GTHAP2	1|1:1/1:1/1	1|1:1/1:1/1

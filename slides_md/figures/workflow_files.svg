@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The workflow as a chain of files (day4). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1220" height="330" class="diagram" viewBox="0 0 1220 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<g font-size="17" font-weight="600" text-anchor="middle">
+<rect x="10" y="40" width="140" height="64" rx="12" fill="#173a3b" stroke="#2a8c8c" stroke-width="2"/><text x="80" y="68">Sample →</text><text x="80" y="90">library</text>
+<rect x="175" y="40" width="140" height="64" rx="12" fill="#173a3b" stroke="#2a8c8c" stroke-width="2"/><text x="245" y="68">Sequencer</text><text x="245" y="90">BCL → FASTQ</text>
+<rect x="340" y="40" width="140" height="64" rx="12" fill="#3a3020" stroke="#e9a23b" stroke-width="2"/><text x="410" y="68">QC + trim</text><text x="410" y="90">FastQC, fastp</text>
+<rect x="505" y="40" width="140" height="64" rx="12" fill="#2a2540" stroke="#6d5ba8" stroke-width="2"/><text x="575" y="68">Align</text><text x="575" y="90">BWA-MEM</text>
+<rect x="670" y="40" width="160" height="64" rx="12" fill="#2a2540" stroke="#6d5ba8" stroke-width="2"/><text x="750" y="68">Sort, dedup, BQSR</text><text x="750" y="90">SAMtools, GATK</text>
+<rect x="855" y="40" width="160" height="64" rx="12" fill="#3a2420" stroke="#e76f51" stroke-width="2"/><text x="935" y="68">Call variants</text><text x="935" y="90">GATK HC, bcftools</text>
+<rect x="1040" y="40" width="170" height="64" rx="12" fill="#3a2420" stroke="#e76f51" stroke-width="2"/><text x="1125" y="68">Filter + annotate</text><text x="1125" y="90">VEP → interpret</text>
+</g>
+<g stroke="#8fb0bf" stroke-width="3"><line x1="150" y1="72" x2="175" y2="72"/><line x1="315" y1="72" x2="340" y2="72"/><line x1="480" y1="72" x2="505" y2="72"/><line x1="645" y1="72" x2="670" y2="72"/><line x1="830" y1="72" x2="855" y2="72"/><line x1="1015" y1="72" x2="1040" y2="72"/></g>
+<g font-size="16" font-family="JetBrains Mono, monospace" fill="#9aa8b2" text-anchor="middle">
+<text x="245" y="135">.fastq.gz</text><text x="575" y="135">.sam/.bam</text><text x="750" y="135">.bam/.cram + .bai</text><text x="935" y="135">.vcf / .g.vcf</text><text x="1125" y="135">annotated .vcf</text>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<rect x="10" y="180" width="305" height="44" rx="10" fill="#2a8c8c"/><text x="162" y="208" fill="white">Day 4 (today)</text>
+<rect x="340" y="180" width="490" height="44" rx="10" fill="#6d5ba8"/><text x="585" y="208" fill="white">Alignment 5–8 · Exome 9–10</text>
+<rect x="855" y="180" width="355" height="44" rx="10" fill="#e76f51"/><text x="1032" y="208" fill="white">Variant calling 11–12</text>
+<rect x="10" y="244" width="1200" height="44" rx="10" fill="#264653"/><text x="610" y="272" fill="white">Wrap the whole thing in Nextflow (13–14): reproducible, scalable, version-controlled</text>
+</g>
+<text x="610" y="318" font-size="16" fill="#9aa8b2" text-anchor="middle">A QC checkpoint belongs after every arrow.</text>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The NGS idea: massively parallel (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="270" class="diagram" viewBox="0 0 1200 270" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<g font-size="18" font-weight="600" fill="#cfe3ea">
+<text x="30" y="30">1 · Extract DNA</text><text x="300" y="30">2 · Fragment</text><text x="560" y="30">3 · Add adapters + index</text><text x="900" y="30">4 · Amplify → library</text>
+</g>
+<path d="M40,80 C90,40 140,120 190,80 S250,40 260,90" stroke="#2a8c8c" stroke-width="7" fill="none"/>
+<g stroke="#2a8c8c" stroke-width="7"><line x1="300" y1="60" x2="380" y2="60"/><line x1="400" y1="60" x2="470" y2="60"/><line x1="320" y1="95" x2="410" y2="95"/><line x1="430" y1="95" x2="500" y2="95"/><line x1="310" y1="130" x2="390" y2="130"/></g>
+<g stroke-width="7"><line x1="600" y1="70" x2="620" y2="70" stroke="#e76f51"/><line x1="620" y1="70" x2="610" y2="70" stroke="#e9a23b"/><line x1="630" y1="70" x2="760" y2="70" stroke="#2a8c8c"/><line x1="760" y1="70" x2="790" y2="70" stroke="#e76f51"/>
+<line x1="590" y1="70" x2="610" y2="70" stroke="#e9a23b"/>
+<line x1="600" y1="115" x2="630" y2="115" stroke="#e76f51"/><line x1="630" y1="115" x2="730" y2="115" stroke="#2a8c8c"/><line x1="730" y1="115" x2="760" y2="115" stroke="#e76f51"/><line x1="580" y1="115" x2="600" y2="115" stroke="#6d5ba8"/></g>
+<text x="560" y="160" font-size="15" fill="#9aa8b2">adapter (coral) · index/barcode (gold/purple) · insert (teal)</text>
+<g stroke-width="6"><line x1="900" y1="60" x2="1100" y2="60" stroke="#2a8c8c"/><line x1="900" y1="80" x2="1100" y2="80" stroke="#2a8c8c"/><line x1="900" y1="100" x2="1100" y2="100" stroke="#2a8c8c"/><line x1="900" y1="120" x2="1100" y2="120" stroke="#2a8c8c"/><line x1="900" y1="140" x2="1100" y2="140" stroke="#2a8c8c"/></g>
+<g font-size="17" fill="#cfe3ea">
+<text x="30" y="215">Billions of fragments sequenced <tspan font-weight="700" fill="#5cc4be">at the same time</tspan>, each producing a short read.</text>
+<text x="30" y="245"><tspan font-weight="700" fill="#e9a23b">Indexes</tspan> let many samples share one run (multiplexing), then get split apart again (demultiplexing).</text>
+</g>
+</svg>

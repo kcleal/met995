@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copying the genome: DNA replication (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="270" class="diagram" viewBox="0 0 1200 270" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<path d="M40,118 L230,118 C300,118 310,62 380,62 L820,62 C890,62 900,118 970,118 L1160,118" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<path d="M40,142 L230,142 C300,142 310,198 380,198 L820,198 C890,198 900,142 970,142 L1160,142" fill="none" stroke="#a9bcc7" stroke-width="5" stroke-linecap="round"/>
+<line x1="60" y1="121" x2="60" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="82" y1="121" x2="82" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="104" y1="121" x2="104" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="126" y1="121" x2="126" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="148" y1="121" x2="148" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="170" y1="121" x2="170" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="192" y1="121" x2="192" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="214" y1="121" x2="214" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="985" y1="121" x2="985" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1007" y1="121" x2="1007" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1029" y1="121" x2="1029" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1051" y1="121" x2="1051" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1073" y1="121" x2="1073" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1095" y1="121" x2="1095" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1117" y1="121" x2="1117" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<line x1="1139" y1="121" x2="1139" y2="139" stroke="#4d5f6b" stroke-width="2" stroke-linecap="round"/>
+<text x="22" y="123" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">5′</text>
+<text x="22" y="147" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="end">3′</text>
+<text x="1172" y="123" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">3′</text>
+<text x="1172" y="147" font-size="14" font-weight="600" fill="#9aa8b2" text-anchor="start">5′</text>
+<line x1="600" y1="30" x2="600" y2="230" stroke="#4d5f6b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="600" y="22" font-size="15" font-weight="700" fill="#f0c478" text-anchor="middle">origin of replication</text>
+<line x1="592" y1="80" x2="400" y2="80" stroke="#5cc4be" stroke-width="4" stroke-linecap="round"/>
+<polygon points="388,80 402,72 402,88" fill="#5cc4be"/>
+<line x1="592" y1="80" x2="578" y2="80" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="820" y1="80" x2="748" y2="80" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="736,80 750,72 750,88" fill="#e9a23b"/>
+<line x1="820" y1="80" x2="808" y2="80" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="736" y1="80" x2="680" y2="80" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="668,80 682,72 682,88" fill="#e9a23b"/>
+<line x1="736" y1="80" x2="724" y2="80" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="668" y1="80" x2="622" y2="80" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="610,80 624,72 624,88" fill="#e9a23b"/>
+<line x1="668" y1="80" x2="656" y2="80" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="380" y1="180" x2="452" y2="180" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="464,180 450,172 450,188" fill="#e9a23b"/>
+<line x1="380" y1="180" x2="392" y2="180" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="464" y1="180" x2="520" y2="180" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="532,180 518,172 518,188" fill="#e9a23b"/>
+<line x1="464" y1="180" x2="476" y2="180" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="532" y1="180" x2="578" y2="180" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>
+<polygon points="590,180 576,172 576,188" fill="#e9a23b"/>
+<line x1="532" y1="180" x2="544" y2="180" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<line x1="608" y1="180" x2="800" y2="180" stroke="#5cc4be" stroke-width="4" stroke-linecap="round"/>
+<polygon points="812,180 798,172 798,188" fill="#5cc4be"/>
+<line x1="608" y1="180" x2="622" y2="180" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<text x="495" y="104" font-size="14" font-weight="700" fill="#5cc4be" text-anchor="middle">leading strand</text>
+<text x="720" y="104" font-size="14" font-weight="700" fill="#f0c478" text-anchor="middle">lagging strand</text>
+<text x="480" y="166" font-size="14" font-weight="700" fill="#f0c478" text-anchor="middle">lagging strand</text>
+<text x="705" y="166" font-size="14" font-weight="700" fill="#5cc4be" text-anchor="middle">leading strand</text>
+<line x1="328" y1="238" x2="272" y2="238" stroke="#b3a4e6" stroke-width="3" stroke-linecap="round"/>
+<polygon points="260,238 274,230 274,246" fill="#b3a4e6"/>
+<text x="300" y="260" font-size="14" font-weight="600" fill="#b3a4e6" text-anchor="middle">fork moves this way</text>
+<line x1="872" y1="238" x2="928" y2="238" stroke="#b3a4e6" stroke-width="3" stroke-linecap="round"/>
+<polygon points="940,238 926,230 926,246" fill="#b3a4e6"/>
+<text x="900" y="260" font-size="14" font-weight="600" fill="#b3a4e6" text-anchor="middle">fork moves this way</text>
+<ellipse cx="318" cy="130" rx="26" ry="20" fill="#b3a4e6" opacity="0.9"/><ellipse cx="882" cy="130" rx="26" ry="20" fill="#b3a4e6" opacity="0.9"/>
+<text x="318" y="135" font-size="11" font-weight="700" fill="#1a232b" text-anchor="middle">helicase</text>
+<text x="882" y="135" font-size="11" font-weight="700" fill="#1a232b" text-anchor="middle">helicase</text>
+<line x1="1010" y1="214" x2="1034" y2="214" stroke="#a9bcc7" stroke-width="4" stroke-linecap="round"/>
+<text x="1042" y="219" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start">old strand (template)</text>
+<line x1="1010" y1="236" x2="1034" y2="236" stroke="#5cc4be" stroke-width="4" stroke-linecap="round"/>
+<text x="1042" y="241" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start">new DNA, made 5′→3′</text>
+<line x1="1010" y1="258" x2="1034" y2="258" stroke="#e76f51" stroke-width="4" stroke-linecap="round"/>
+<text x="1042" y="263" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start">RNA primer</text>
+</svg>

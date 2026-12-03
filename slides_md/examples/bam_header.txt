@@ -1,0 +1,57 @@
+@HD	VN:1.6	SO:coordinate
+@SQ	SN:chr1	LN:248956422
+@SQ	SN:chr2	LN:242193529
+@SQ	SN:chr3	LN:198295559
+@SQ	SN:chr4	LN:190214555
+@SQ	SN:chr5	LN:181538259
+@SQ	SN:chr6	LN:170805979
+@SQ	SN:chr7	LN:159345973
+@SQ	SN:chr8	LN:145138636
+@SQ	SN:chr9	LN:138394717
+@SQ	SN:chr10	LN:133797422
+@SQ	SN:chr11	LN:135086622
+@SQ	SN:chr12	LN:133275309
+@SQ	SN:chr13	LN:114364328
+@SQ	SN:chr14	LN:107043718
+@SQ	SN:chr15	LN:101991189
+@SQ	SN:chr16	LN:90338345
+@SQ	SN:chr17	LN:83257441
+@SQ	SN:chr18	LN:80373285
+@SQ	SN:chr19	LN:58617616
+@SQ	SN:chr20	LN:64444167
+@SQ	SN:chr21	LN:46709983
+@SQ	SN:chr22	LN:50818468
+@SQ	SN:chrX	LN:156040895
+@SQ	SN:chrY	LN:57227415
+@SQ	SN:chrM	LN:16569
+[ ... 191 more @SQ lines: unplaced contigs, decoys, EBV ... ]
+@SQ	SN:KMT2C_chr22_11126384_11167180	LN:40796
+@SQ	SN:KMT2C_chr22_11157169_11189815	LN:32646
+@RG	ID:HJVHNDSX7-1	CN:BCM	PU:HJVHNDSX7-1-IDUDI0031	SM:HG008-T	PL:Illumina
+@RG	ID:HM22JDSX7-2	CN:BCM	PU:HM22JDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+@RG	ID:HM2CNDSX7-2	CN:BCM	PU:HM2CNDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+@RG	ID:HVWWFDSX7-2	CN:BCM	PU:HVWWFDSX7-2-IDUDI0031	SM:HG008-T	PL:Illumina
+@PG	ID:bwa	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HJVHNDSX7-1\tCN:BCM\tPU:HJVHNDSX7-1-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HJVHNDSX7-1-IDUDI0031_S12_L001_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HJVHNDSX7-1-IDUDI0031_S12_L001_R2_001.fastq.gz
+@PG	ID:samtools	PN:samtools	PP:bwa	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmph4v7_y0w
+@PG	ID:bwa-2586E868	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HM22JDSX7-2\tCN:BCM\tPU:HM22JDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM22JDSX7-2-IDUDI0031_S12_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM22JDSX7-2-IDUDI0031_S12_L002_R2_001.fastq.gz
+@PG	ID:samtools-CE5CE32	PN:samtools	PP:bwa-2586E868	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmpw1yeqny2
+@PG	ID:bwa-7AA33894	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HM2CNDSX7-2\tCN:BCM\tPU:HM2CNDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM2CNDSX7-2-IDUDI0031_S26_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HM2CNDSX7-2-IDUDI0031_S26_L002_R2_001.fastq.gz
+@PG	ID:samtools-47EAAE53	PN:samtools	PP:bwa-7AA33894	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmpbzqy87f5
+@PG	ID:bwa-4880816A	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 20 -R @RG\tID:HVWWFDSX7-2\tCN:BCM\tPU:HVWWFDSX7-2-IDUDI0031\tSM:HG008-T\tPL:Illumina ../resources/GRCh38_GIABv3_no_alt_analysis_set_maskedGRC_decoys_MAP2K3_KMT2C_KCNJ18.fasta.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HVWWFDSX7-2-IDUDI0031_S138_L002_R1_001.fastq.gz /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/BCM_Illumina-HG008-T-N-D-20240319/HG008-T/HVWWFDSX7-2-IDUDI0031_S138_L002_R2_001.fastq.gz
+@PG	ID:samtools-1A4CAB84	PN:samtools	PP:bwa-4880816A	VN:1.16.1	CL:samtools sort --threads 19 -o alignments/GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam --output-fmt BAM -m3G -T /lab/mml/resdatahs/Projects/644-BBD-human-genomics/bbd-human-genomics/projects/incoming-TN/tmp/tmplmmbrrtu
+@PG	ID:samtools.1	PN:samtools	PP:samtools	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+@PG	ID:samtools.2	PN:samtools	PP:samtools-CE5CE32	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+@PG	ID:samtools.3	PN:samtools	PP:samtools-47EAAE53	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+@PG	ID:samtools.4	PN:samtools	PP:samtools-1A4CAB84	VN:1.19.2	CL:samtools merge HG008-T_GRCh38-GIABv3_Illumina_merged.bam GRCh38-GIABv3_HJVHNDSX7-1-IDUDI0031_S12_L001.bam GRCh38-GIABv3_HM22JDSX7-2-IDUDI0031_S12_L002.bam GRCh38-GIABv3_HM2CNDSX7-2-IDUDI0031_S26_L002.bam GRCh38-GIABv3_HVWWFDSX7-2-IDUDI0031_S138_L002.bam
+@PG	ID:samtools.5	PN:samtools	PP:samtools.1	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+@PG	ID:samtools.6	PN:samtools	PP:samtools.2	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+@PG	ID:samtools.7	PN:samtools	PP:samtools.3	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+@PG	ID:samtools.8	PN:samtools	PP:samtools.4	VN:1.21	CL:samtools view -b -F 0x104 -s 42.205 -X https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data_somatic/HG008/Liss_lab/BCM_Illumina-WGS_20240313/HG008-T_Illumina_195x_GRCh38-GIABv3.bam.bai chr12:25145350-25345350
+@PG	ID:samtools.9	PN:samtools	PP:samtools.5	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+@PG	ID:samtools.10	PN:samtools	PP:samtools.6	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+@PG	ID:samtools.11	PN:samtools	PP:samtools.7	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+@PG	ID:samtools.12	PN:samtools	PP:samtools.8	VN:1.21	CL:samtools sort -o reveal/bundle/reads/kras.illumina.T.bam reveal/bundle/reads/kras.illumina.T.bam.tmp
+@PG	ID:samtools.13	PN:samtools	PP:samtools.9	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+@PG	ID:samtools.14	PN:samtools	PP:samtools.10	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+@PG	ID:samtools.15	PN:samtools	PP:samtools.11	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam
+@PG	ID:samtools.16	PN:samtools	PP:samtools.12	VN:1.21	CL:samtools view -H reveal/bundle/practice/tumour.bam

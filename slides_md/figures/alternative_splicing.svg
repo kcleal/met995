@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alternative splicing and transcript choice (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<text x="0" y="40" font-size="19" font-weight="600">Gene</text>
+<line x1="130" y1="35" x2="1150" y2="35" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="150" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="380" y="18" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="610" y="18" width="110" height="34" fill="#6d5ba8" rx="3"/><rect x="840" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="1040" y="18" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="165" y="42" font-size="17" fill="white">1</text><text x="395" y="42" font-size="17" fill="white">2</text><text x="625" y="42" font-size="17" fill="white">3</text><text x="855" y="42" font-size="17" fill="white">4</text><text x="1055" y="42" font-size="17" fill="white">5</text>
+<text x="0" y="120" font-size="19" font-weight="600">Transcript A</text>
+<rect x="150" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="262" y="98" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="374" y="98" width="110" height="34" fill="#6d5ba8" rx="3"/><rect x="486" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="598" y="98" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="740" y="122" font-size="18" fill="#cfe3ea">all five exons</text>
+<text x="0" y="200" font-size="19" font-weight="600">Transcript B</text>
+<rect x="150" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="262" y="178" width="110" height="34" fill="#e9a23b" rx="3"/><rect x="374" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/><rect x="486" y="178" width="110" height="34" fill="#2a8c8c" rx="3"/>
+<text x="620" y="202" font-size="18" fill="#f0a08b">exon 3 skipped: a variant in exon 3 is "coding" in A but irrelevant to B</text>
+</svg>

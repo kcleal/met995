@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MET995 Genomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1d2b36; --muted: #5b6b77; --line: #e3e0d8; --card: #fff;
+    --teal: #2a8c8c; --teal-dark: #1f6468; --teal-soft: #e3f3f2; --coral: #e76f51; --coral-soft: #fdeee9;
+    --gold-soft: #fdf4e3; --navy: #264653;
+    --sans: "Inter", system-ui, -apple-system, sans-serif; --display: "Space Grotesk", "Inter", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --card: #1a232b;
+      --teal-soft: #173a3b; --teal-dark: #8fd3cf; --coral-soft: #3a2420; --gold-soft: #3a3020; --navy: #cfe3ea;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --card: #1a232b;
+    --teal-soft: #173a3b; --teal-dark: #8fd3cf; --coral-soft: #3a2420; --gold-soft: #3a3020; --navy: #cfe3ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1, h2 { font-family: var(--display); color: var(--navy); letter-spacing: -0.01em; line-height: 1.15; }
+  h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 40px 0 14px; }
+  .kicker { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-top: 4px solid var(--teal); border-radius: 10px; padding: 16px 18px; }
+  a.card:hover { border-color: var(--teal); }
+  a.card.tool { border-top-color: var(--coral); }
+  a.card b { display: block; font: 600 17px var(--display); color: var(--navy); margin-bottom: 4px; }
+  a.card span { color: var(--muted); font-size: 14px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .panel p { margin: 0 0 12px; }
+  .groups { display: grid; gap: 8px; margin: 14px 0; }
+  .groups label { display: flex; gap: 10px; align-items: baseline; }
+  .groups .size { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .groups .state { font-size: 13px; color: var(--teal); min-width: 4.5em; text-align: right; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { font: 600 15px var(--sans); border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--teal); }
+  button.primary { background: var(--teal); color: #fff; }
+  button.ghost { background: transparent; color: var(--teal-dark); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+  progress { width: 100%; height: 10px; margin-top: 14px; accent-color: var(--teal); }
+  .warn { background: var(--gold-soft); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  #status { font-size: 14px; color: var(--muted); margin-top: 10px; min-height: 1.5em; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">MET995 · Next Generation Sequencing I</div>
+  <h1>Genomics, lectures 1–4</h1>
+  <p class="lede">Slides, practicals and genome browsers for the first week. Use the arrow keys to move through a deck; press <kbd>F</kbd> for full screen.</p>
+
+  <h2>Lectures</h2>
+  <div class="grid">
+    <a class="card" href="day1_overview_of_genomics_i.html"><b>1 · Overview of Genomics I</b><span>DNA, chromosomes, repeats; genes to proteins</span></a>
+    <a class="card" href="day2_overview_of_genomics_ii.html"><b>2 · Overview of Genomics II</b><span>Reference genomes, coordinates; variation</span></a>
+    <a class="card" href="day3_overview_of_genomics_iii.html"><b>3 · Overview of Genomics III</b><span>From variant to diagnosis; sequencing technologies</span></a>
+    <a class="card" href="day4_overview_of_ngs_and_ngs_workflow.html"><b>4 · NGS and the NGS workflow</b><span>File formats in detail; the workflow from reads to variants</span></a>
+  </div>
+
+  <h2>Browsers for the practicals</h2>
+  <div class="grid">
+    <a class="card tool" href="genome-explorer.html?set=genome"><b>Genome landscape (GW)</b><span>Genes and repeats: telomeres, centromeres, chrY, microsatellites</span></a>
+    <a class="card tool" href="genome-explorer.html?set=short"><b>Variants in short reads (GW)</b><span>HG008 tumour vs normal: SNV, indel, deletion, duplication, inversion, translocation</span></a>
+    <a class="card tool" href="genome-explorer.html?set=long"><b>Variants in long reads (GW)</b><span>The same variants in PacBio HiFi, and methylated bases</span></a>
+    <a class="card tool" href="genome-explorer.html?set=versus"><b>Short vs long reads (GW)</b><span>The same sample in Illumina and PacBio HiFi, one above the other</span></a>
+    <a class="card tool" href="genome-explorer.html?set=tricky"><b>Hard regions (GW)</b><span>Subtelomere, SMN1/SMN2 paralogues, the HTT CAG repeat: short vs long reads</span></a>
+    <a class="card tool" href="samtools.html"><b>samtools sandbox</b><span>samtools and bcftools in your browser on real HG008 reads</span></a>
+    <a class="card tool" href="genome-explorer.html?view=challenge"><b>True or false? (GW)</b><span>Day 4 challenge: check eight variant calls against tumour and normal reads</span></a>
+    <a class="card tool" href="reports/multiqc_report.html"><b>FastQC / MultiQC reports</b><span>Read quality for the HG008 tumour and normal Illumina reads</span></a>
+    <a class="card tool" href="igv.html"><b>Trio read explorer (IGV)</b><span>A 1000 Genomes family, streamed from the cloud</span></a>
+  </div>
+
+  <h2 id="data">Download the data to your computer</h2>
+  <section class="panel">
+    <p>For a genome browser or samtools installed on your own machine. Unzip, then open the BAM files with the <b>hg38</b> reference; keep each <code>.bai</code> next to its <code>.bam</code>.</p>
+    <div class="grid">
+      <a class="card" href="downloads/met995_day4_practical.zip" download><b>Day 4 practical · 8 MB</b><span>The sandbox files, challenge.vcf and 200 kb of tumour and normal reads around KRAS</span></a>
+      <a class="card" href="downloads/met995_reads_illumina.zip" download><b>All short reads · 63 MB</b><span>Illumina, tumour and normal, every teaching locus</span></a>
+      <a class="card" href="downloads/met995_reads_hifi.zip" download><b>All long reads · 54 MB</b><span>PacBio HiFi, tumour and normal, every teaching locus</span></a>
+    </div>
+    <p style="margin:14px 0 0">Install a browser: <a href="https://kcleal.github.io/gw/install.html">GW installation</a> · <a href="https://igv.org/doc/desktop/#DownloadPage/">IGV desktop download and documentation</a> · <a href="https://www.htslib.org/download/">samtools and bcftools</a></p>
+  </section>
+
+  <h2>Keep the data in this browser</h2>
+  <section class="panel" aria-labelledby="bundle-title">
+    <p id="bundle-title">This is different from the downloads above: nothing appears in your Downloads folder. The genome browsers on this site read their data from this site. <b>Fetch the bundle once</b> (before the lecture, on good Wi-Fi) and your browser keeps a copy: later slides and practicals load reads and tracks from your own disk instead of the network. (The reference sequence still streams, so stay online.)</p>
+    <div class="warn" id="warn">Download size: <b id="total">…</b>. It is stored by this browser only, on this device, and counts towards its storage for this site. Untick parts you don't need.</div>
+    <div class="groups" id="groups"></div>
+    <div class="actions">
+      <button class="primary" id="fetch" disabled>Fetch bundle</button>
+      <button class="ghost" id="remove" disabled>Remove from this browser</button>
+    </div>
+    <progress id="progress" value="0" max="1" hidden></progress>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    Reads: Genome in a Bottle HG008 (NIST), pancreatic cancer cell line HG008-T and matched normal, Illumina and PacBio Revio, GRCh38, downsampled at teaching loci.
+    Annotation: RepeatMasker and MANE Select from the UCSC Genome Browser. Viewer: <a href="https://github.com/kcleal/gw">GW</a>.
+    Safari deletes stored site data after 7 days without a visit; Fetch again if a browser reports missing files.
+  </footer>
+</main>
+<script>
+  if (location.protocol === "file:") document.getElementById("status").innerHTML =
+    "Opened as a file: the bundle and the GW browsers need the site served. Run <code>python3 lectures_kez/src/serve.py</code> and open <a href=\"http://localhost:8765/\">http://localhost:8765/</a>, or use the course website.";
+</script>
+<script type="module">
+const CACHE = "met995-bundle-v1";
+const $ = (id) => document.getElementById(id);
+const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB";
+const status = (text) => { $("status").textContent = text; };
+let manifest, groups = new Map();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+async function cachedSet() {
+  const cache = await caches.open(CACHE);
+  const keys = await cache.keys();
+  return new Set(keys.map((r) => new URL(r.url).pathname));
+}
+function sitePath(rel) { return new URL(rel, location.href).pathname; }
+
+async function render() {
+  const have = await cachedSet();
+  $("groups").innerHTML = "";
+  let total = 0;
+  for (const [name, files] of groups) {
+    const size = files.reduce((s, f) => s + f.size, 0);
+    total += size;
+    const done = files.filter((f) => have.has(sitePath(f.path))).length;
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="checkbox" checked data-group="${name}"> <span>${name}</span><span class="size">${mb(size)}</span><span class="state">${done === files.length ? "✓ stored" : done ? `${done}/${files.length}` : ""}</span>`;
+    $("groups").append(label);
+  }
+  $("total").textContent = mb(total);
+  $("fetch").disabled = false;
+  $("remove").disabled = have.size === 0;
+  const stored = localStorage.getItem("met995-bundle-version");
+  if (have.size && stored && stored !== manifest.version) status("A newer bundle is available: fetch again to update.");
+}
+
+async function fetchBundle() {
+  const chosen = new Set([...document.querySelectorAll("#groups input:checked")].map((i) => i.dataset.group));
+  const files = manifest.files.filter((f) => chosen.has(f.group));
+  const need = files.reduce((s, f) => s + f.size, 0);
+  if (navigator.storage?.estimate) {
+    const { quota = Infinity, usage = 0 } = await navigator.storage.estimate();
+    if (quota - usage < need) { status(`Not enough browser storage: need ${mb(need)}, ${mb(quota - usage)} free.`); return; }
+  }
+  // Ask the browser not to evict the bundle under storage pressure (granted silently or with a prompt)
+  try { await navigator.storage?.persist?.(); } catch (ignore) {}
+  $("fetch").disabled = $("remove").disabled = true;
+  $("progress").hidden = false;
+  const cache = await caches.open(CACHE);
+  const have = await cachedSet();
+  let done = 0;
+  try {
+    for (const f of files) {
+      const key = new URL(f.path, location.href).href;
+      if (have.has(sitePath(f.path)) && localStorage.getItem("met995-bundle-version") === manifest.version) { done += f.size; continue; }
+      status(`Fetching ${f.path}…`);
+      const response = await fetch(key, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${f.path}: HTTP ${response.status}`);
+      const reader = response.body.getReader(), parts = [];
+      for (;;) {
+        const { done: end, value } = await reader.read();
+        if (end) break;
+        parts.push(value); done += value.length;
+        $("progress").value = Math.min(1, done / need);
+      }
+      const blob = new Blob(parts);
+      await cache.put(key, new Response(blob, { headers: { "Content-Type": response.headers.get("Content-Type") || "application/octet-stream", "Content-Length": String(blob.size) } }));
+    }
+    localStorage.setItem("met995-bundle-version", manifest.version);
+    status(`Stored ${mb(need)}. The browsers on this site will now use it automatically.`);
+  } catch (error) {
+    status(`Stopped: ${error.message}. Files already stored are kept; press Fetch to continue.`);
+  } finally {
+    $("progress").hidden = true;
+    render();
+  }
+}
+
+async function removeBundle() {
+  await caches.delete(CACHE);
+  localStorage.removeItem("met995-bundle-version");
+  status("Removed. The browsers will stream from the site again.");
+  render();
+}
+
+try {
+  manifest = await (await fetch("bundle/manifest.json", { cache: "no-store" })).json();
+  for (const f of manifest.files) { if (!groups.has(f.group)) groups.set(f.group, []); groups.get(f.group).push(f); }
+  $("fetch").addEventListener("click", fetchBundle);
+  $("remove").addEventListener("click", removeBundle);
+  render();
+} catch (error) {
+  status("The bundle list could not be loaded (" + error.message + "). The browsers still work online.");
+}
+</script>
+</body>
+</html>

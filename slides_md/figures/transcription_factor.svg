@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Transcription factors: proteins that read DNA (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="760" height="270" class="diagram" viewBox="0 0 760 270" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="tfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker><marker id="tft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c8c"/></marker></defs>
+<g stroke="#9aa5ad" stroke-width="3"><line x1="20" y1="226" x2="740" y2="226"/><line x1="20" y1="238" x2="740" y2="238"/></g>
+<rect x="150" y="220" width="120" height="24" rx="4" fill="#e9a23b"/><rect x="300" y="220" width="90" height="24" rx="4" fill="#8f7fd0"/>
+<text x="210" y="264" text-anchor="middle" font-size="15" fill="#f0c478" font-weight="700">motif, 6–12 bp</text>
+<text x="345" y="264" text-anchor="middle" font-size="15" fill="#b3a4e6" font-weight="700">partner's motif</text>
+<ellipse cx="210" cy="190" rx="78" ry="30" fill="#2a8c8c"/><text x="210" y="196" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">DNA-binding domain</text>
+<ellipse cx="345" cy="192" rx="48" ry="26" fill="#8f7fd0"/><text x="345" y="198" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">partner TF</text>
+<path d="M250,164 c10,-30 40,-5 50,-35 s35,-10 45,-38 s30,-8 45,-22" fill="none" stroke="#e76f51" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+<text x="232" y="112" font-size="15" fill="#9aa8b2">flexible, disordered</text>
+<ellipse cx="440" cy="58" rx="86" ry="30" fill="#e76f51"/><text x="440" y="64" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="700">activation domain</text>
+<g fill="#1a232b" stroke="#9aa5ad" stroke-width="2"><rect x="566" y="14" width="180" height="36" rx="8"/><rect x="566" y="62" width="180" height="36" rx="8"/><rect x="566" y="110" width="180" height="36" rx="8"/></g>
+<g font-size="15" text-anchor="middle"><text x="656" y="38">co-activators (p300)</text><text x="656" y="86">Mediator → Pol II</text><text x="656" y="134">chromatin remodellers</text></g>
+<g stroke="#9aa5ad" stroke-width="2.5" fill="none" marker-end="url(#tfa)"><path d="M524,46 L562,34"/><path d="M528,64 L562,78"/><path d="M510,80 L562,124"/></g>
+<path d="M560,226 v-34 h44" stroke="#2a8c8c" stroke-width="3" fill="none" marker-end="url(#tft)"/><text x="614" y="197" font-size="15" fill="#5cc4be" font-weight="700">gene</text>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Anatomy of a gene: human β-globin (*HBB*) (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1240" height="300" class="diagram" viewBox="0 0 1240 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fb0bf"/></marker></defs>
+<line x1="60" y1="150" x2="1210" y2="150" stroke="#9aa5ad" stroke-width="3"/>
+<path d="M90,150 L90,95 L135,95" stroke="#8fb0bf" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<text x="40" y="70" font-size="20" font-weight="600">Promoter (TATA, CACCC)</text>
+<rect x="150" y="132" width="40" height="36" rx="3" fill="#bfe6e3" stroke="#2a8c8c" stroke-width="2"/>
+<rect x="190" y="118" width="74" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="352" y="118" width="152" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="1080" y="118" width="88" height="64" rx="3" fill="#2a8c8c"/>
+<rect x="1168" y="132" width="40" height="36" rx="3" fill="#bfe6e3" stroke="#2a8c8c" stroke-width="2"/>
+<line x1="210" y1="110" x2="210" y2="190" stroke="#e76f51" stroke-width="4"/>
+<text x="196" y="215" font-size="18" fill="#e76f51" font-weight="700">c.20A&gt;T (sickle)</text>
+<text x="170" y="108" font-size="18" font-weight="600">Exon 1</text>
+<text x="395" y="108" font-size="18" font-weight="600">Exon 2</text>
+<text x="1092" y="108" font-size="18" font-weight="600">Exon 3</text>
+<text x="275" y="140" font-size="17" fill="#9aa8b2">intron 1</text>
+<text x="740" y="140" font-size="17" fill="#9aa8b2">intron 2 (~850 bp)</text>
+<text x="120" y="250" font-size="17" fill="#8fd3cf">5' UTR</text>
+<text x="1208" y="250" font-size="17" fill="#8fd3cf" text-anchor="end">3' UTR → AATAAA → poly(A)</text>
+<text x="290" y="290" font-size="17" fill="#cfe3ea">thick = coding sequence (CDS) · thin = untranslated region (UTR) · line = intron</text>
+<text x="267" y="175" font-size="15" fill="#9aa8b2">GT…AG</text>
+<text x="730" y="175" font-size="15" fill="#9aa8b2">GT………………………AG</text>
+</svg>

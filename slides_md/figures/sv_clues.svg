@@ -1,0 +1,35 @@
+<svg class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="20" y="20" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start">A proper pair</text>
+<line x1="250" y1="43" x2="370" y2="43" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="180.0,36.0 243.0,36.0 250.0,43.0 243.0,50.0 180.0,50.0" fill="#cfe3ea" />
+<polygon points="440.0,36.0 377.0,36.0 370.0,43.0 377.0,50.0 440.0,50.0" fill="#cfe3ea" />
+<rect x="20" y="58" width="580" height="8" fill="#3d4d59"/>
+<text x="310" y="32" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle">~400 bp</text>
+<text x="460" y="48" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">facing each other, the expected distance apart</text>
+<text x="20" y="98" font-size="17" font-weight="700" fill="#e76f51" text-anchor="start">Discordant pairs</text>
+<line x1="130" y1="121" x2="470" y2="121" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="60.0,114.0 123.0,114.0 130.0,121.0 123.0,128.0 60.0,128.0" fill="#e76f51" />
+<polygon points="540.0,114.0 477.0,114.0 470.0,121.0 477.0,128.0 540.0,128.0" fill="#e76f51" />
+<rect x="20" y="136" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="126" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">too far apart</text>
+<line x1="250" y1="163" x2="370" y2="163" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="180.0,156.0 243.0,156.0 250.0,163.0 243.0,170.0 180.0,170.0" fill="#e76f51" />
+<polygon points="370.0,156.0 433.0,156.0 440.0,163.0 433.0,170.0 370.0,170.0" fill="#e76f51" />
+<rect x="20" y="178" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="168" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">same direction, or facing outwards</text>
+<polygon points="180.0,198.0 243.0,198.0 250.0,205.0 243.0,212.0 180.0,212.0" fill="#e76f51" />
+<line x1="250" y1="205" x2="300" y2="205" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="308" y="210" font-size="14" font-weight="700" fill="#e76f51" text-anchor="start">chr15</text>
+<rect x="20" y="220" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="210" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">mate on another chromosome</text>
+<text x="20" y="262" font-size="17" font-weight="700" fill="#b3a4e6" text-anchor="start">A soft-clipped (split) read</text>
+<polygon points="180.0,278.0 293.0,278.0 300.0,285.0 293.0,292.0 180.0,292.0" fill="#cfe3ea" />
+<rect x="300" y="278" width="80" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<line x1="300" y1="270" x2="300" y2="312" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="20" y="300" width="580" height="8" fill="#3d4d59"/>
+<text x="240" y="332" font-size="14" font-weight="400" fill="#cfe3ea" text-anchor="middle">90 bases aligned</text>
+<text x="340" y="332" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle">61 clipped</text>
+<text x="620" y="284" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">CIGAR 90M61S: the read fits the reference</text>
+<text x="620" y="304" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">up to a point, then stops matching.</text>
+<text x="620" y="330" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">The clipped bases are still in the BAM.</text>
+</svg>

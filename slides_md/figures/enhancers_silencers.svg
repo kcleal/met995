@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Enhancers and silencers: switches at a distance (day1). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="ena" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c8c"/></marker><marker id="eng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5ad"/></marker></defs>
+<line x1="20" y1="48" x2="1180" y2="48" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="110" y="34" width="90" height="28" rx="5" fill="#e9a23b"/><rect x="430" y="34" width="90" height="28" rx="5" fill="#8f7fd0"/>
+<rect x="880" y="38" width="26" height="20" fill="#bfe6e3"/><rect x="906" y="30" width="230" height="36" rx="4" fill="#2a8c8c"/>
+<path d="M893,38 v-22 h30" stroke="#2a8c8c" stroke-width="3" fill="none" marker-end="url(#ena)"/>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="155" y="24" fill="#f0c478">enhancer</text><text x="475" y="24" fill="#b3a4e6">silencer</text><text x="1021" y="54" fill="#ffffff">gene</text><text x="836" y="24" fill="#5cc4be">promoter</text></g>
+<path d="M210,84 H870" stroke="#9aa5ad" stroke-width="2" marker-end="url(#eng)" marker-start="url(#eng)"/>
+<text x="540" y="104" text-anchor="middle" font-size="15" fill="#9aa8b2">1 kb to 1 Mb, upstream or downstream, even inside another gene's intron</text>
+<line x1="600" y1="124" x2="600" y2="296" stroke="#3a4650" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="20" y="146" font-size="17" font-weight="700">Cell type A: activators present → ON</text>
+<path d="M440,190 H150 C60,190 60,270 150,270 H560" fill="none" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="250" y="178" width="90" height="24" rx="5" fill="#e9a23b"/>
+<ellipse cx="272" cy="212" rx="18" ry="10" fill="#2a8c8c"/><ellipse cx="312" cy="212" rx="18" ry="10" fill="#e76f51"/>
+<ellipse cx="296" cy="236" rx="44" ry="13" fill="#c9705a"/><text x="296" y="241" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">Mediator</text>
+<rect x="340" y="256" width="200" height="28" rx="4" fill="#2a8c8c"/>
+<ellipse cx="312" cy="266" rx="32" ry="14" fill="#1f6468" stroke="#8fd3cf" stroke-width="2"/><text x="312" y="271" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700">Pol II</text>
+<path d="M366,240 h60" stroke="#3fc1b6" stroke-width="3" marker-end="url(#ena)"/><text x="434" y="245" font-size="14" fill="#5cc4be" font-weight="700">RNA</text>
+<text x="152" y="226" font-size="14" fill="#9aa8b2">DNA loop</text><text x="352" y="184" font-size="14" fill="#f0c478" font-weight="700">enhancer + activators</text>
+<text x="624" y="146" font-size="17" font-weight="700">Cell type B: repressor present → OFF</text>
+<line x1="624" y1="262" x2="1180" y2="262" stroke="#9aa5ad" stroke-width="3"/>
+<rect x="680" y="250" width="80" height="24" rx="5" fill="#8f7fd0"/><ellipse cx="720" cy="232" rx="48" ry="16" fill="#5b4a9a" stroke="#b3a4e6" stroke-width="2"/><text x="720" y="237" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">repressor</text>
+<path d="M772,228 C810,200 850,200 884,226" fill="none" stroke="#9aa5ad" stroke-width="2.5" marker-end="url(#eng)"/>
+<text x="828" y="192" text-anchor="middle" font-size="14" fill="#9aa8b2">recruits deacetylases, Polycomb</text>
+<circle cx="900" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="928" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M928,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="928" cy="231" r="5.5" fill="#e05a5a"/><circle cx="956" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="984" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M984,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="984" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1012" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="1040" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M1040,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="1040" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1068" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><circle cx="1096" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/><path d="M1096,249 v-14" stroke="#e05a5a" stroke-width="2.5"/><circle cx="1096" cy="231" r="5.5" fill="#e05a5a"/><circle cx="1124" cy="262" r="13" fill="#43535e" stroke="#a9bcc7" stroke-width="2"/>
+<text x="1020" y="296" text-anchor="middle" font-size="14" fill="#e05a5a" font-weight="700">nucleosomes cover the promoter (H3K27me3)</text>
+</svg>
