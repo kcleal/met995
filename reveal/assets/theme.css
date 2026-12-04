@@ -315,11 +315,8 @@ body, .reveal-viewport { background: var(--bg); }
 /* several pictures side by side share one canvas */
 .reveal .img-row { background: #fff; border-radius: 12px; padding: 18px 16px 12px; gap: 1em; }
 .reveal .img-row figure { background: none; padding: 0; }
-.reveal .zoom .step, .reveal .zoom .step.hl { background: #fff; }
-.reveal .zoom .step.hl { border: 3px solid var(--teal-text); }
-.reveal .zoom .step b { color: #264653; }
-.reveal .zoom .step span { color: #4a5a66; }
-.reveal .zoom .step span b { color: #1f6468; }
+/* zoom strips hold photographs and renders: dark cards, pictures cropped to fill */
+.reveal .zoom .step img { object-fit: cover; border-radius: 6px; }
 /* Drawings (slides_md/figures/*.svg) are drawn in the dark palette already; this is only the
    default for elements with no fill of their own. */
 .reveal svg.diagram { fill: var(--ink); }

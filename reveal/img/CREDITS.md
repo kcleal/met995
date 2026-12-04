@@ -101,3 +101,21 @@ Rendered with `src/figures/structures.py` (PyMOL). PDB entries are CC0.
 | chromatin_fibre_6hkt.png | PDB 6HKT, six-nucleosome array with linker histone H1 (Garcia-Saez et al. 2018, Mol Cell) |
 | pol2_5flm.png | PDB 5FLM, transcribing mammalian RNA polymerase II (Bernecky et al. 2016, Nature) |
 | ribosome_4ug0.png | PDB 4UG0, human 80S ribosome (Khatter et al. 2015, Nature) |
+
+## Second batch replacing the remaining clip-art, added 2026-12-04
+
+Photographs (`photo/`), all from Wikimedia Commons; cropped and resized.
+
+| File | Source (Commons file) | Author / credit | Licence |
+|---|---|---|---|
+| oocyte_icsi.jpg | Oocyte with Zona pellucida (27771482282).jpg | ZEISS Microscopy | CC BY-SA 2.0 |
+| zygote_pronuclei.jpg | Zygote1.jpg | Niña Sesina | CC BY-SA 4.0 |
+| barr_body.jpg | Sd4hi-unten-crop.jpg | Steffen Dietzel | CC BY-SA 3.0 |
+| sickle_blood_film.jpg | Sickle cells.jpg | Graham Beards | CC BY-SA 3.0 |
+| novaseq_flowcell.jpg | Illumina NovaSeq 6000 flow cell.jpg | Ciro Santilli | CC BY-SA 4.0 |
+| colon_histology.jpg | Colon, intermed. mag.jpg | CoRus13 | CC BY-SA 4.0 |
+| vitruvian_man.jpg | Da Vinci Vitruve Luc Viatour.jpg | Leonardo da Vinci; photograph Luc Viatour | Public domain |
+
+The CC BY-SA pictures carry their author and licence in the slide caption, except `colon_histology.jpg` (Day 1 "Zoom out", no caption); this file is its attribution.
+
+Renders (`structures/`, PyMOL `fnab` ideal B-DNA, `src/figures/structures.py`): `dna_bform.png` (Day 1 "Zoom out"), `dna_bform_sticks.png` (Day 1 title), `dna_variant.png` (Day 2 title, one base pair highlighted).

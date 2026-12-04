@@ -1,6 +1,6 @@
 {
- "version": "b6d69f60df85",
- "total": 199870291,
+ "version": "84bdb9340b78",
+ "total": 202398765,
  "files": [
   {
    "path": "gw/embed.js",
@@ -195,6 +195,26 @@
   {
    "path": "bundle/reads/smn.illumina.N.bam.bai",
    "size": 37696,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/svchal.illumina.N.bam",
+   "size": 1097536,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/svchal.illumina.N.bam.bai",
+   "size": 240456,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/svchal.illumina.T.bam",
+   "size": 945126,
+   "group": "Short reads (Illumina, GIAB HG008)"
+  },
+  {
+   "path": "bundle/reads/svchal.illumina.T.bam.bai",
+   "size": 240456,
    "group": "Short reads (Illumina, GIAB HG008)"
   },
   {
@@ -443,6 +463,11 @@
    "group": "samtools sandbox practice files"
   },
   {
+   "path": "bundle/practice/challenge_sv.vcf",
+   "size": 1653,
+   "group": "samtools sandbox practice files"
+  },
+  {
    "path": "bundle/practice/hifi.bam",
    "size": 395392,
    "group": "samtools sandbox practice files"
@@ -514,7 +539,7 @@
   },
   {
    "path": "bundle/views.json",
-   "size": 15924,
+   "size": 19171,
    "group": "View definitions"
   }
  ]

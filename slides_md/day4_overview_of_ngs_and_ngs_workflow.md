@@ -16,7 +16,7 @@ footer: MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS 
 
 <p class="links">Before we start: <a href="downloads/met995_day4_practical.zip" download>Download today's data (8 MB zip)</a> <a href="https://kcleal.github.io/gw/install.html" target="_blank">Install GW</a> <a href="https://igv.org/doc/desktop/#DownloadPage/" target="_blank">Install IGV</a> <a href="index.html#data" target="_blank">All course data</a></p>
 </div>
-<figure><img src="img/bioart/ngs_sequencer.jpeg" alt="Next-generation sequencer"></figure>
+<figure class="struct"><img src="img/seq/reads_in_browser.png" alt="Sequencing reads aligned to the genome in a browser" style="border-radius:8px"></figure>
 </div>
 
 ---
@@ -1083,6 +1083,48 @@ The VCF box scrolls: header first, then eight records; the columns after FORMAT 
 - 25249591 13 bp insertion in a run of A's: a real variant, but the call is wrong. The caller says heterozygous with 4 supporting reads; the benchmark (from long-read assemblies) says homozygous in both samples. Short reads rarely span a 30-base homopolymer cleanly.
 
 Take-home: FILTER is a hint, not a verdict; one false call passed, and the hardest sites are homopolymers.
+
+---
+
+## Part C · True or false? Structural variants <span class="timer" data-min="15"></span>
+
+<div class="cols" markdown="1">
+<div markdown="1">
+<pre class="filebox tall t12" data-file="examples/challenge_sv_vcf.txt" data-label="challenge_sv.vcf  (SV calls, HG008 normal and tumour)"></pre>
+
+<a class="btn" href="genome-explorer.html?view=svc1" target="_blank">Open the reads in GW</a> <a class="btn ghost" href="bundle/practice/challenge_sv.vcf" download>challenge_sv.vcf</a>
+</div>
+<div class="small" markdown="1">
+
+Six structural variant calls. **Every one is `PASS`.** Some are real, some are not.
+
+- `<DEL>`, `<DUP>`, `<INV>`: the variant runs from `POS` to `END`
+- `C[chrX:95812869[` is a **breakend** (`BND`): the sequence here is joined to chrX at that position
+- `PE` / `SR`: read pairs and split reads that support the call
+
+<div class="tasks" markdown="1">
+<div class="task" markdown="1">**Look at both ends.** One button per call; two-ended calls open with a pane for each end.</div>
+<div class="task" markdown="1">**Judge each call**: real somatic, or false? Count *independent* supporting reads, click reads for mapping quality, read the RepeatMasker track at each end, check the normal, and ask whether coverage changes the way the call predicts.</div>
+<div class="task" markdown="1">**One call is real but is not what the caller says it is.** Which one, and what else is going on there?</div>
+</div>
+
+<div class="why" markdown="1">
+Prefer IGV or desktop GW? The same reads are in today's download (`sv_challenge_tumour.bam`, `sv_challenge_normal.bam`).
+</div>
+</div>
+</div>
+
+Note:
+The VCF box scrolls: header first, then six records. All six passed a caller's filters, so `FILTER` cannot help here; the reads have to. A real somatic SV is supported by many different reads (different start positions), with high mapping quality, at both ends, in the tumour only. Answers (judge the calls yourself first). "Real" means every caller found it in Illumina, PacBio and Nanopore data from the same tumour; "false" means one short-read caller reported it and no long-read caller did.
+
+- sv1, chr1 to chr6: FALSE. `PE` 2, `SR` 2 looks like four pieces of evidence, but the two pairs start and end at exactly the same bases with the same clipping. They are duplicates: one chimeric DNA fragment made during library preparation, copied by PCR. One molecule out of ~45 is not a variant.
+- sv2, 242 kb duplication on chr8: FALSE. No split reads at either end. Both ends sit in copies of the same repeat (THE1D, a retrotransposon LTR) inside the beta-defensin segmental duplications; mapping quality is lower than elsewhere and the normal has a matching pair too. Coverage is uneven at both ends in the normal as well as the tumour, so depth cannot settle it. Pairs here join one repeat copy to another because the aligner cannot tell the copies apart.
+- sv3, chr10 to chr19: FALSE. Both ends are alpha satellite (ALR/Alpha) beside a centromere. Many reads have mapping quality 0, the reads are full of mismatches, there are no split reads, and the normal shows the same pairs (3). Centromeric satellite on different chromosomes is nearly identical, so mates land on the wrong chromosome.
+- sv4, 1.8 kb deletion on chr10 (in CUZD1): real, somatic. Tumour coverage falls from ~25 to ~10 inside it, so one copy is lost; ~20 pairs span the gap with too large an insert, 9 reads are split exactly at the two edges; the normal is flat with nothing.
+- sv5, chr18 to chrX: real, somatic. Clipped reads pile up at one base on each side and their mates sit on the other chromosome; nothing in the normal. Look right of the chr18 breakpoint: tumour coverage is zero for ~1.1 kb, then returns. That is the other half of a reciprocal translocation, which lost a little DNA at the break; its second junction lands in an L1 repeat on chrX, where short reads map poorly, so only long-read callers reported it.
+- sv6, "inversion" on chr20: a real somatic rearrangement, but not a simple inversion. An inversion has two junctions, one at each end; here only one exists (the same-strand pairs all point the same way). Tumour coverage steps up at the breakpoint instead of staying flat, and 500 bp further on (chr20:38,430,138) another set of clipped reads has mates on chr2. Several breaks joined together in one event: a complex rearrangement that the caller reported as the nearest simple type.
+
+Take-home: count molecules, not reads; check mapping quality and the repeat track before believing a pair; and treat the SV type in a VCF as the caller's best guess at a simple label.
 
 ---
 

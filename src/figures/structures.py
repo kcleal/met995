@@ -100,6 +100,14 @@ def dna_bform(name, style):
     VIEW_TURNS[name] = [("z", 90)]
     shoot(name, 900, 1500)
 
+def dna_variant(name):
+    """Title picture for Day 2: the same helix lying on its side, one base pair picked out."""
+    cmd.reinitialize(); cmd.fnab("GCATGACTAGCTTACGGATCAGCT", name="m", mode="DNA", form="B", dbl_helix=1); common()
+    cmd.color("0x8fa3ad", "all"); cmd.color("0xc5d0d6", "name P+OP1+OP2+O5'+C5'+C4'+C3'+O3'+C2'+C1'+O4'")
+    cmd.color("0xe76f51", "(chain A and resi 12) or (chain B and resi \\-12)")
+    cmd.show("spheres"); cmd.set("ray_shadows", 1); cmd.set("ambient", 0.25)
+    shoot(name, 1500, 700)
+
 def ribosome(name, pdb):
     """Human 80S: space-filling; 60S blue (rRNA pale, proteins darker), 40S gold, tRNA red."""
     cmd.reinitialize(); cmd.load(os.path.join(src, pdb + ".cif.gz"), "m"); common()
@@ -124,6 +132,7 @@ JOBS = {
     "pic_mediator_7enc": lambda: complex_("pic_mediator_7enc", "7ENC", "surface"),
     "dna_bform":        lambda: dna_bform("dna_bform", "spheres"),
     "dna_bform_sticks": lambda: dna_bform("dna_bform_sticks", "sticks"),
+    "dna_variant":      lambda: dna_variant("dna_variant"),
     "chromatin_fibre_6hkt": lambda: complex_("chromatin_fibre_6hkt", "6HKT", "spheres"),
     "pol2_5flm":        lambda: complex_("pol2_5flm", "5FLM", "surface"),
     "ribosome_4ug0":    lambda: ribosome("ribosome_4ug0", "4UG0"),

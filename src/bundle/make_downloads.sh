@@ -22,13 +22,16 @@ Keep each .bai index next to its .bam.
 $2
 TXT
 }
-# 1. Day 4 practical: the sandbox files, the challenge VCF, and the wider KRAS reads it refers to
+# 1. Day 4 practical: the sandbox files, the challenge VCFs, and the reads they refer to
 d="$tmp/met995_day4_practical"; mkdir -p "$d"
 cp reveal/bundle/practice/* "$d/"
 for s in T N; do n=$([ $s = T ] && echo tumour || echo normal)
   cp "reveal/bundle/reads/kras.illumina.$s.bam" "$d/kras_region_$n.bam"; cp "reveal/bundle/reads/kras.illumina.$s.bam.bai" "$d/kras_region_$n.bam.bai"; done
+for s in T N; do n=$([ $s = T ] && echo tumour || echo normal)
+  cp "reveal/bundle/reads/svchal.illumina.$s.bam" "$d/sv_challenge_$n.bam"; cp "reveal/bundle/reads/svchal.illumina.$s.bam.bai" "$d/sv_challenge_$n.bam.bai"; done
 readme "$d" "tumour.bam, normal.bam, hifi.bam: ~1 kb around KRAS G12V (chr12:25,245,350), as in the samtools sandbox.
-kras_region_tumour.bam, kras_region_normal.bam: 200 kb around KRAS, for challenge.vcf (true or false?)."
+kras_region_tumour.bam, kras_region_normal.bam: 200 kb around KRAS, for challenge.vcf (true or false?).
+sv_challenge_tumour.bam, sv_challenge_normal.bam: a few kb around each breakpoint in challenge_sv.vcf."
 # 2 and 3. All loci, by technology (see loci.tsv for what each shows)
 for tech in illumina hifi; do
   d="$tmp/met995_reads_$tech"; mkdir -p "$d"

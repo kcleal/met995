@@ -14,7 +14,7 @@ footer: MET995 Next Generation Sequencing I · Day 1 · Overview of Genomics I
 
 <div class="chips"><span class="chip">UCSC Genome Browser</span><span class="chip">BLAT</span><span class="chip">NCBI BLAST</span><span class="chip">Ensembl</span></div>
 </div>
-<figure><img src="img/bioart/dna_a.jpeg" alt="DNA double helix illustration"></figure>
+<figure class="struct"><img src="img/structures/dna_bform_sticks.png" alt="Atomic model of the DNA double helix" style="max-height:440px"></figure>
 </div>
 
 <div>Dr Kez Cleal: <strong>clealk@cardiff.ac.uk</strong></div>
@@ -229,11 +229,11 @@ Rates: Ju et al. 2017 (Nature) for early embryonic divisions; Mitchell et al. 20
 ## Zoom out: what is a sample?
 
 <div class="zoom" style="--n:5">
-<div class="step"><img src="img/bioart/human_anatomy.jpeg" alt="Human body with organs"><b>A person</b><span>~36 trillion cells, a few hundred cell types</span></div>
-<div class="step"><img src="img/bioart/ftu_renal_corpuscle.jpeg" alt="Kidney renal corpuscle"><b>Organ → tissue</b><span>built from repeating <b>functional tissue units</b></span></div>
-<div class="step"><img src="img/bioart/neutrophil.jpeg" alt="A neutrophil"><b>A cell</b><span>one nucleus: 2 × 3.1 Gb, ~6.6 pg of DNA</span></div>
-<div class="step"><img src="img/bioart/chromatin.jpeg" alt="Chromatin"><b>Chromosomes</b><span>46, packed as chromatin</span></div>
-<div class="step hl"><img src="img/bioart/dna_b.jpeg" alt="DNA double helix"><b>The tube</b><span>1 µg of DNA ≈ <b>150,000 genomes</b>, sheared into fragments</span></div>
+<div class="step"><img src="img/photo/vitruvian_man.jpg" alt="Leonardo da Vinci's Vitruvian Man"><b>A person</b><span>~36 trillion cells, a few hundred cell types</span></div>
+<div class="step"><img src="img/photo/colon_histology.jpg" alt="Stained section of colon wall, showing rows of crypts"><b>Organ → tissue</b><span>built from repeating <b>functional tissue units</b></span></div>
+<div class="step"><img src="img/photo/cells_fluorescent.jpg" alt="Fluorescence micrograph of cells: nuclei blue"><b>A cell</b><span>one nucleus: 2 × 3.1 Gb, ~6.6 pg of DNA</span></div>
+<div class="step"><img src="img/photo/karyotype.png" alt="Human karyotype"><b>Chromosomes</b><span>46, packed as chromatin</span></div>
+<div class="step hl"><img src="img/structures/dna_bform.png" alt="Atomic model of DNA" style="object-fit:contain"><b>The tube</b><span>1 µg of DNA ≈ <b>150,000 genomes</b>, sheared into fragments</span></div>
 </div>
 
 Every sequencing experiment starts by **choosing a slice** (a tissue, a biopsy, a blood draw, one cell) and then **averaging** over whatever is in it.
@@ -586,7 +586,7 @@ Reference genomes often **mask the Y-chromosome PARs** so reads don't split betw
 </div>
 </div>
 <div markdown="1">
-<figure class="img-sm"><img src="img/bioart/barr_body.jpeg" alt="Nucleus showing a Barr body"><figcaption>Barr body. NIAID BioArt</figcaption></figure>
+<figure class="struct"><img src="img/photo/barr_body.jpg" alt="Fluorescence micrographs of a female cell nucleus with the inactive X marked" style="max-height:330px;border-radius:6px"><figcaption>One female nucleus, two views. Top: both X chromosomes lit up; the inactive one (<b>Xi</b>) is smaller and denser. Bottom: a DNA stain shows it as the <b>Barr body</b> (arrow). Steffen Dietzel, CC BY-SA 3.0</figcaption></figure>
 </div>
 </div>
 
@@ -1433,9 +1433,8 @@ Why a bioinformatician cares: where a protein ends up (signal peptides, transmem
 
 <div class="cols wide-right middle" markdown="1">
 <div class="img-row">
-<figure><img src="img/bioart/sperm.jpeg" alt="Human sperm cell" style="max-height:120px"><figcaption>sperm: 23</figcaption></figure>
-<figure><img src="img/bioart/egg.jpeg" alt="Human egg cell"><figcaption>egg: 23 + mitochondria</figcaption></figure>
-<figure><img src="img/bioart/fertilisation.jpeg" alt="Fertilised egg with two pronuclei"><figcaption>zygote: 46</figcaption></figure>
+<figure><img src="img/photo/oocyte_icsi.jpg" alt="A human egg held by a pipette while a needle injects one sperm"><figcaption>egg: 23 + mitochondria. The needle carries one sperm: 23. ZEISS Microscopy, CC BY-SA 2.0</figcaption></figure>
+<figure><img src="img/photo/zygote_pronuclei.jpg" alt="Human zygote with two pronuclei"><figcaption>zygote: 46. The two circles are the maternal and paternal nuclei. Niña Sesina, CC BY-SA 4.0</figcaption></figure>
 </div>
 <div markdown="1">
 

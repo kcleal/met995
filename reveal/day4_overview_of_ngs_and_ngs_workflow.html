@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796319264">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796319264">
+<link rel="stylesheet" href="assets/theme.css?v=1796392126">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796392126">
 </head>
 <body>
 <div class="reveal">
@@ -26,7 +26,7 @@
 <div class="chips"><span class="chip">FASTQ</span><span class="chip">SAM · BAM · CRAM</span><span class="chip">BED · GFF · VCF</span><span class="chip">samtools</span><span class="chip">GW · IGV</span></div>
 <p class="links">Before we start: <a href="downloads/met995_day4_practical.zip" download>Download today's data (8 MB zip)</a> <a href="https://kcleal.github.io/gw/install.html" target="_blank">Install GW</a> <a href="https://igv.org/doc/desktop/#DownloadPage/" target="_blank">Install IGV</a> <a href="index.html#data" target="_blank">All course data</a></p>
 </div>
-<figure><img src="img/bioart/ngs_sequencer.jpeg" alt="Next-generation sequencer"></figure>
+<figure class="struct"><img src="img/seq/reads_in_browser.png" alt="Sequencing reads aligned to the genome in a browser" style="border-radius:8px"></figure>
 </div>
 </section>
 <section>
@@ -1855,6 +1855,66 @@ chr12	25249591	.	CAAAAAAAAAAAAAAAAA	CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA	152	PASS	DP=
 <p>Take-home: FILTER is a hint, not a verdict; one false call passed, and the hardest sites are homopolymers.</p></aside>
 </section>
 <section>
+<h2>Part C · True or false? Structural variants <span class="timer" data-min="15"></span></h2>
+<div class="cols">
+<div>
+<div class="filebox-wrap"><div class="filebox-label">challenge_sv.vcf  (SV calls, HG008 normal and tumour)</div><pre class="filebox tall t12" tabindex="0"><span class="k">##fileformat</span>=VCFv4.2
+<span class="k">##reference</span>=GRCh38 (hg38.fa)
+<span class="k">##source</span>=Somatic SV calls from short-read callers (Manta, Delly, dysgu), tumour against normal; every record passed its caller's filters
+<span class="k">##ALT</span>=&lt;ID=DEL,Description="Deletion"&gt;
+<span class="k">##ALT</span>=&lt;ID=DUP,Description="Tandem duplication"&gt;
+<span class="k">##ALT</span>=&lt;ID=INV,Description="Inversion"&gt;
+<span class="k">##INFO</span>=&lt;ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant (BND = breakend: a join to another place, written in ALT)"&gt;
+<span class="k">##INFO</span>=&lt;ID=END,Number=1,Type=Integer,Description="End position of the variant, or position of the partner breakend"&gt;
+<span class="k">##INFO</span>=&lt;ID=CHR2,Number=1,Type=String,Description="Chromosome of the partner breakend"&gt;
+<span class="k">##INFO</span>=&lt;ID=SVLEN,Number=1,Type=Integer,Description="Length of the variant"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=GT,Number=1,Type=String,Description="Genotype"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=PE,Number=1,Type=Integer,Description="Read pairs supporting the variant (discordant pairs)"&gt;
+<span class="k">##FORMAT</span>=&lt;ID=SR,Number=1,Type=Integer,Description="Split reads supporting the variant"&gt;
+<span class="k">#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	HG008-N-D	HG008-T</span>
+chr1	8558461	sv1	A	]chr6:70714529]A	.	PASS	SVTYPE=BND;CHR2=chr6;END=70714529	GT:PE:SR	0/0:0:0	0/1:2:2
+chr8	12147973	sv2	T	&lt;DUP&gt;	.	PASS	SVTYPE=DUP;END=12390379;SVLEN=242406	GT:PE:SR	0/0:1:0	0/1:7:0
+chr10	39487042	sv3	T	[chr19:27382632[T	.	PASS	SVTYPE=BND;CHR2=chr19;END=27382632	GT:PE:SR	0/0:3:0	0/1:14:0
+chr10	122835344	sv4	T	&lt;DEL&gt;	.	PASS	SVTYPE=DEL;END=122837142;SVLEN=-1798	GT:PE:SR	0/0:0:0	0/1:21:9
+chr18	28481423	sv5	C	C[chrX:95812869[	.	PASS	SVTYPE=BND;CHR2=chrX;END=95812869	GT:PE:SR	0/0:0:0	0/1:13:7
+chr20	38428246	sv6	C	&lt;INV&gt;	.	PASS	SVTYPE=INV;END=38429602;SVLEN=1356	GT:PE:SR	0/0:0:0	0/1:27:20</pre></div>
+<p><a class="btn" href="genome-explorer.html?view=svc1" target="_blank">Open the reads in GW</a> <a class="btn ghost" href="bundle/practice/challenge_sv.vcf" download>challenge_sv.vcf</a></p>
+</div>
+<div class="small">
+<p>Six structural variant calls. <strong>Every one is <code>PASS</code>.</strong> Some are real, some are not.</p>
+<ul>
+<li><code>&lt;DEL&gt;</code>, <code>&lt;DUP&gt;</code>, <code>&lt;INV&gt;</code>: the variant runs from <code>POS</code> to <code>END</code></li>
+<li><code>C[chrX:95812869[</code> is a <strong>breakend</strong> (<code>BND</code>): the sequence here is joined to chrX at that position</li>
+<li><code>PE</code> / <code>SR</code>: read pairs and split reads that support the call</li>
+</ul>
+<div class="tasks">
+<div class="task">
+<p><strong>Look at both ends.</strong> One button per call; two-ended calls open with a pane for each end.</p>
+</div>
+<div class="task">
+<p><strong>Judge each call</strong>: real somatic, or false? Count <em>independent</em> supporting reads, click reads for mapping quality, read the RepeatMasker track at each end, check the normal, and ask whether coverage changes the way the call predicts.</p>
+</div>
+<div class="task">
+<p><strong>One call is real but is not what the caller says it is.</strong> Which one, and what else is going on there?</p>
+</div>
+</div>
+<div class="why">
+<p>Prefer IGV or desktop GW? The same reads are in today's download (<code>sv_challenge_tumour.bam</code>, <code>sv_challenge_normal.bam</code>).</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>The VCF box scrolls: header first, then six records. All six passed a caller's filters, so <code>FILTER</code> cannot help here; the reads have to. A real somatic SV is supported by many different reads (different start positions), with high mapping quality, at both ends, in the tumour only. Answers (judge the calls yourself first). "Real" means every caller found it in Illumina, PacBio and Nanopore data from the same tumour; "false" means one short-read caller reported it and no long-read caller did.</p>
+<ul>
+<li>sv1, chr1 to chr6: FALSE. <code>PE</code> 2, <code>SR</code> 2 looks like four pieces of evidence, but the two pairs start and end at exactly the same bases with the same clipping. They are duplicates: one chimeric DNA fragment made during library preparation, copied by PCR. One molecule out of ~45 is not a variant.</li>
+<li>sv2, 242 kb duplication on chr8: FALSE. No split reads at either end. Both ends sit in copies of the same repeat (THE1D, a retrotransposon LTR) inside the beta-defensin segmental duplications; mapping quality is lower than elsewhere and the normal has a matching pair too. Coverage is uneven at both ends in the normal as well as the tumour, so depth cannot settle it. Pairs here join one repeat copy to another because the aligner cannot tell the copies apart.</li>
+<li>sv3, chr10 to chr19: FALSE. Both ends are alpha satellite (ALR/Alpha) beside a centromere. Many reads have mapping quality 0, the reads are full of mismatches, there are no split reads, and the normal shows the same pairs (3). Centromeric satellite on different chromosomes is nearly identical, so mates land on the wrong chromosome.</li>
+<li>sv4, 1.8 kb deletion on chr10 (in CUZD1): real, somatic. Tumour coverage falls from ~25 to ~10 inside it, so one copy is lost; ~20 pairs span the gap with too large an insert, 9 reads are split exactly at the two edges; the normal is flat with nothing.</li>
+<li>sv5, chr18 to chrX: real, somatic. Clipped reads pile up at one base on each side and their mates sit on the other chromosome; nothing in the normal. Look right of the chr18 breakpoint: tumour coverage is zero for ~1.1 kb, then returns. That is the other half of a reciprocal translocation, which lost a little DNA at the break; its second junction lands in an L1 repeat on chrX, where short reads map poorly, so only long-read callers reported it.</li>
+<li>sv6, "inversion" on chr20: a real somatic rearrangement, but not a simple inversion. An inversion has two junctions, one at each end; here only one exists (the same-strand pairs all point the same way). Tumour coverage steps up at the breakpoint instead of staying flat, and 500 bp further on (chr20:38,430,138) another set of clipped reads has mates on chr2. Several breaks joined together in one event: a complex rearrangement that the caller reported as the nearest simple type.</li>
+</ul>
+<p>Take-home: count molecules, not reads; check mapping quality and the repeat track before believing a pair; and treat the SV type in a VCF as the caller's best guess at a simple label.</p></aside>
+</section>
+<section>
 <h2>Coursework part 1: read the evidence</h2>
 <div class="cols three">
 <div class="card teal">
@@ -1927,7 +1987,7 @@ Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are brie
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/deck.js?v=1796319264"></script>
-<script type="module" src="assets/gw-views.js?v=1796319264"></script>
+<script src="assets/deck.js?v=1796392126"></script>
+<script type="module" src="assets/gw-views.js?v=1796392126"></script>
 </body>
 </html>

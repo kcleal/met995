@@ -14,7 +14,7 @@ footer: MET995 Next Generation Sequencing I · Day 3 · Overview of Genomics III
 
 <div class="chips"><span class="chip">gnomAD</span><span class="chip">ClinVar</span><span class="chip">ACMG/AMP</span><span class="chip">Illumina</span><span class="chip">PacBio · Nanopore</span><span class="chip">single-cell · spatial · ctDNA</span></div>
 </div>
-<figure><img src="img/bioart/group_people.jpeg" alt="A diverse group of people of different ages"></figure>
+<figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="An Illumina NovaSeq flow cell" style="border-radius:8px"><figcaption>An Illumina NovaSeq flow cell: billions of DNA fragments are read in these four lanes. Ciro Santilli, CC BY-SA 4.0</figcaption></figure>
 </div>
 
 ---

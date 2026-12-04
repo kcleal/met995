@@ -570,6 +570,136 @@
     ]
    ],
    "note": "Reads for challenge.vcf: 200 kb around KRAS, tumour above normal. Click the viewer, type / then a position (e.g. chr12:25202389) and press Enter. You start at chr12:25,245,350, the sixth record."
+  },
+  "svc1": {
+   "label": "sv1 · BND chr1–chr6",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr1:8558161-8558761",
+    "chr6:70714229-70714829"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv1: breakend chr1:8,558,461 joined to chr6:70,714,529. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "svc2": {
+   "label": "sv2 · DUP chr8",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr8:12147473-12148473",
+    "chr8:12389879-12390879"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv2: 242 kb tandem duplication, chr8:12,147,973 to 12,390,379. The two panes are its two ends. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "svc3": {
+   "label": "sv3 · BND chr10–chr19",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr10:39486542-39487542",
+    "chr19:27382132-27383132"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv3: breakend chr10:39,487,042 joined to chr19:27,382,632. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "svc4": {
+   "label": "sv4 · DEL chr10",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr10:122834300-122838200"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv4: 1.8 kb deletion, chr10:122,835,344 to 122,837,142. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "svc5": {
+   "label": "sv5 · BND chr18–chrX",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr18:28481123-28481723",
+    "chrX:95812569-95813169"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv5: breakend chr18:28,481,423 joined to chrX:95,812,869. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "svc6": {
+   "label": "sv6 · INV chr20",
+   "tracks": [
+    "genes",
+    "repeats"
+   ],
+   "regions": [
+    "chr20:38427300-38431000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/svchal.illumina.T.bam",
+     "Tumour · Illumina"
+    ],
+    [
+     "bundle/reads/svchal.illumina.N.bam",
+     "Normal · Illumina"
+    ]
+   ],
+   "note": "sv6: 1.4 kb inversion, chr20:38,428,246 to 38,429,602. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
   }
  },
  "sets": {
@@ -614,6 +744,14 @@
   ],
   "challenge": [
    "challenge"
+  ],
+  "svchallenge": [
+   "svc1",
+   "svc2",
+   "svc3",
+   "svc4",
+   "svc5",
+   "svc6"
   ]
  },
  "theme": "dark"

@@ -14,7 +14,7 @@ footer: MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II
 
 <div class="chips"><span class="chip">GRCh37 / GRCh38 / T2T</span><span class="chip">BED · GTF · VCF</span><span class="chip">HGVS</span><span class="chip">Ensembl VEP</span><span class="chip">IGV</span></div>
 </div>
-<figure><img src="img/bioart/gene_mutation.jpeg" alt="DNA with a highlighted mutation"></figure>
+<figure class="struct"><img src="img/structures/dna_variant.png" alt="Atomic model of DNA with one base pair highlighted"></figure>
 </div>
 
 ---
@@ -490,7 +490,7 @@ VEP groups these into **HIGH / MODERATE / LOW / MODIFIER** impact. You'll filter
 Older papers call it **Glu6Val**. Protein numbering used to skip the initial methionine, which is removed from mature β-globin. Modern **HGVS** counts the Met, hence **Glu7Val**. Same variant, two names: check which convention a paper uses.
 </div>
 </div>
-<figure class="img-md"><img src="img/bioart/doctor_patient.jpeg" alt="Clinician talking with a patient"><figcaption>NIAID BioArt</figcaption></figure>
+<figure class="struct"><img src="img/photo/sickle_blood_film.jpg" alt="Blood film from a person with sickle cell disease" style="max-height:330px;border-radius:6px"><figcaption>Blood film in sickle cell disease: long, curved <b>sickle cells</b> among normal round red cells. Graham Beards, CC BY-SA 3.0</figcaption></figure>
 </div>
 
 ---
