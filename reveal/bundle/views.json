@@ -1,5 +1,5 @@
 {
- "about": "GW views for MET995. Paths are relative to the course site root (reveal/). Regions are GRCh38, 1-based. Reads: GIAB HG008 (pancreatic ductal adenocarcinoma tumour cell line HG008-T, matched normal duodenal tissue HG008-N-D), BCM Illumina 2x150 and PacBio Revio HiFi, downsampled to ~40x / ~30x. Variants from the NIST HG008-T somatic draft benchmarks (smvar v0.4, stvar v0.6).",
+ "about": "GW views for MET995. Paths are relative to the course site root (reveal/). Regions are GRCh38, 1-based. Reads: GIAB HG008 (pancreatic ductal adenocarcinoma tumour cell line HG008-T, matched normal duodenal tissue HG008-N-D), BCM Illumina 2x150 and PacBio Revio HiFi, downsampled to ~40x / ~30x; UCSC Oxford Nanopore R10.4.1 (~30x) in the mystery.* files. Variants from the NIST HG008-T somatic draft benchmarks (smvar v0.4, stvar v0.6).",
  "genome": "hg38",
  "reset": [
   "mods off",
@@ -700,6 +700,176 @@
     ]
    ],
    "note": "sv6: 1.4 kb inversion, chr20:38,428,246 to 38,429,602. Tumour above, normal below. Click a read to see its mapping quality and where its mate aligned."
+  },
+  "p-scale": {
+   "label": "Read length",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25238000-25254000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.B.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "PacBio HiFi"
+    ],
+    [
+     "bundle/reads/mystery.A.bam",
+     "Oxford Nanopore"
+    ]
+   ],
+   "note": "The same 16 kb around KRAS exon 2 in the HG008 tumour, from three sequencers. Illumina: ~40× of 150-base reads, in pairs. PacBio HiFi: ~30× of reads 15–25 kb long. Nanopore: ~30× of reads from a few hundred bases to over 100 kb. Similar depth, very different pieces."
+  },
+  "p-snv": {
+   "label": "An SNV",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.B.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "PacBio HiFi"
+    ],
+    [
+     "bundle/reads/mystery.A.bam",
+     "Oxford Nanopore"
+    ]
+   ],
+   "note": "KRAS G12V (chr12:25,245,350 C>A) at base level. All three platforms show the A in half to three quarters of reads; the differences between them are sampling (30–60 reads each). For a single-base change in unique sequence the platform hardly matters."
+  },
+  "p-homo": {
+   "label": "A homopolymer",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25248565-25248665"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.B.bam",
+     "Illumina 2 × 150 bp"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "PacBio HiFi"
+    ],
+    [
+     "bundle/reads/mystery.A.bam",
+     "Oxford Nanopore"
+    ]
+   ],
+   "note": "A run of twelve A's (chr12:25,248,608–25,248,619). No variant is present. Illumina: every read matches the reference. HiFi: about one read in five is a base out. Nanopore: about four reads in five are a base or more out, and they disagree with each other. Gaps are deleted bases, purple marks are inserted bases."
+  },
+  "mystery-reads": {
+   "label": "1 · The reads",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25240000-25260000"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.A.bam",
+     "A"
+    ],
+    [
+     "bundle/reads/mystery.B.bam",
+     "B"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "C"
+    ]
+   ],
+   "note": "Tracks A, B and C: the same tumour and the same 20 kb, from Illumina, PacBio HiFi and Oxford Nanopore in some order. Zoom in and out, and click reads to see their details."
+  },
+  "mystery-homo": {
+   "label": "2 · Homopolymers",
+   "tracks": [],
+   "regions": [
+    "chr12:25261215-25261295",
+    "chr12:25268055-25268135"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.A.bam",
+     "A"
+    ],
+    [
+     "bundle/reads/mystery.B.bam",
+     "B"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "C"
+    ]
+   ],
+   "note": "Two runs of T, side by side: thirteen T's on the left (chr12:25,261,249), ten on the right (chr12:25,268,088). Gaps in a read are deleted bases; purple marks are inserted bases."
+  },
+  "mystery-snv": {
+   "label": "3 · A real variant",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25245290-25245410"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.A.bam",
+     "A"
+    ],
+    [
+     "bundle/reads/mystery.B.bam",
+     "B"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "C"
+    ]
+   ],
+   "note": "KRAS G12V, chr12:25,245,350 C>A, in the middle of the window."
+  },
+  "mystery-mods": {
+   "label": "4 · Modified bases",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25249300-25252300"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.A.bam",
+     "A"
+    ],
+    [
+     "bundle/reads/mystery.B.bam",
+     "B"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "C"
+    ]
+   ],
+   "commands": [
+    "mods on"
+   ],
+   "note": "The start of KRAS (the gene runs right to left; its promoter CpG island is around chr12:25,250,500–25,251,200). Modified-base display is switched on: marks are drawn at CpGs the sequencer called as methylated."
   }
  },
  "sets": {
@@ -752,6 +922,17 @@
    "svc4",
    "svc5",
    "svc6"
+  ],
+  "platforms": [
+   "p-scale",
+   "p-snv",
+   "p-homo"
+  ],
+  "mystery": [
+   "mystery-reads",
+   "mystery-homo",
+   "mystery-snv",
+   "mystery-mods"
   ]
  },
  "theme": "dark"

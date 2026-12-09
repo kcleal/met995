@@ -3,9 +3,10 @@
 #
 #   bash src/bundle/build_reads.sh            # all loci in loci.tsv
 #   bash src/bundle/build_reads.sh kras del   # just these
+#   DATASET=ont.T bash src/bundle/build_reads.sh kras   # just one dataset of a locus
 #
 # Reads stream from the GIAB FTP site over HTTPS (samtools reads only the indexed regions)
-# and are downsampled to classroom depth: ~40x Illumina, ~30x PacBio HiFi. Windows are
+# and are downsampled to classroom depth: ~40x Illumina, ~30x PacBio HiFi, ~30x Nanopore. Windows are
 # ~±100 kb so students can pan away from each site. Downsampling
 # hashes read names, so pairs stay together. Needs samtools >= 1.15.
 set -euo pipefail
@@ -19,7 +20,10 @@ DATASETS=(
   "illumina.N $GIAB/BCM_Illumina-WGS_20240313/HG008-N-D_Illumina_169x_GRCh38-GIABv3.bam 0.237"
   "hifi.T $GIAB/BCM_Revio_20240313/HG008-T_PacBio-HiFi-Revio_20240313_106x_GRCh38-GIABv3.bam 0.283"
   "hifi.N $GIAB/BCM_Revio_20240313/HG008-N-D_PacBio-HiFi-Revio_20240313_68x_GRCh38-GIABv3.bam 0.441"
+  "ont.T $GIAB/UCSC_ONT_20231003/HG008-T_GRCh38_GIABv3_ONT-R10.4.1-doradov0.3.4-5mCG-5hmC_63x_UCSC_20230905.bam 0.476"
 )
+# loci with an empty 5th column get these; Nanopore (ont.T) only where a locus lists it
+DEFAULT=illumina.T,illumina.N,hifi.T,hifi.N
 # htslib caches remote .bai files in the working directory; keep them out of the repo
 INDEX_CACHE=${INDEX_CACHE:-${TMPDIR:-/tmp}/giab_index_cache}
 mkdir -p "$INDEX_CACHE"
@@ -31,7 +35,8 @@ grep -v '^#' src/bundle/loci.tsv | while IFS=$'\t' read -r id regions what sourc
   for d in "${DATASETS[@]}"; do
     read -r name url frac <<< "$d"
     # optional 5th column: only these datasets (e.g. germline-only loci need just the normal)
-    if [ -n "${only:-}" ] && [[ ! ",$only," == *",$name,"* ]]; then continue; fi
+    if [[ ! ",${only:-$DEFAULT}," == *",$name,"* ]]; then continue; fi
+    if [ -n "${DATASET:-}" ] && [ "$DATASET" != "$name" ]; then continue; fi
     out="$OUT/$id.$name.bam"
     echo "== $id $name (${regions}) -> $out"
     # -s SEED.FRACTION; drop unmapped and secondary reads; keep SA/MM/ML/HP tags

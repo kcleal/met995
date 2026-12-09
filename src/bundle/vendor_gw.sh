@@ -25,7 +25,11 @@ fi
 if [ "$IF_NEWER" = 1 ] && [ -f "$OUT/gw.wasm" ] && [ ! "$SRC/gw.wasm" -nt "$OUT/gw.wasm" ]; then exit 0; fi
 mkdir -p "$OUT"
 cp -p "$SRC/gw.wasm" "$SRC/gw.data" "$OUT/"
-sed 's|\./online-files\.mjs|./online-files.js|g' "$SRC/gw.js" > "$OUT/gw.js"
+# The Emscripten file packager labels gw.data with the absolute build path: strip it, so no
+# local directory or user name is published.
+ABS=$(cd "$SRC" && pwd)
+sed "s|\./online-files\.mjs|./online-files.js|g; s|$ABS/||g" "$SRC/gw.js" > "$OUT/gw.js"
+if grep -q "$HOME" "$OUT/gw.js"; then echo "gw.js still contains a local path" >&2; exit 1; fi
 sed 's|\./local-files\.mjs|./local-files.js|g' "$SRC/local-files.mjs" > "$OUT/local-files.js"
 sed 's|\./local-files\.mjs|./local-files.js|g; s|\./online-files\.mjs|./online-files.js|g' "$SRC/online-files.mjs" > "$OUT/online-files.js"
 sed 's|local-files\.mjs|local-files.js|g; s|online-files\.mjs|online-files.js|g; s|<script async src=|<script>window.GW_ARGS=[];</script><script async src=|' \

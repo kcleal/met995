@@ -671,6 +671,7 @@
   function leaveStructures(slide) {
     slide?.querySelectorAll("figure.struct[data-struct-ready]").forEach(close3d);
     slide?.querySelectorAll(".widget-repl").forEach((el) => replControllers.get(el)?.pause());
+    window.MET995_ANIM?.leave(slide);
   }
 
   function onSlide(slide) {
@@ -678,7 +679,7 @@
     if (location.protocol === "file:") {
       slide.querySelectorAll(".gw-embed:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; el.innerHTML = window.MET995_FILE_NOTICE("(IGV slides work either way.)"); });
     }
-    initTimers(slide); initWidgets(slide); initCharts(slide); initIgv(slide); initStructures(slide);
+    initTimers(slide); initWidgets(slide); window.MET995_ANIM?.enter(slide); initCharts(slide); initIgv(slide); initStructures(slide);
   }
 
   if (window.Reveal) {

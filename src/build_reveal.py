@@ -47,7 +47,7 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <div class="reveal">
-<div class="deck-footer">{footer}</div>
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>{footer}</div>
 <div class="slides">
 {slides}
 </div>
@@ -59,7 +59,9 @@ TEMPLATE = """<!doctype html>
 <script src="{reveal}/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script src="assets/seq-anim.js?v={version}"></script>
 <script src="assets/deck.js?v={version}"></script>
+<script src="assets/mynotes.js?v={version}"></script>
 <script type="module" src="assets/gw-views.js?v={version}"></script>
 </body>
 </html>
@@ -172,6 +174,6 @@ def sync_gw() -> None:
 
 if __name__ == "__main__":
     sync_gw()
-    targets = [Path(p) for p in sys.argv[1:]] or sorted(SRC.glob("day*.md"))
+    targets = [Path(p) for p in sys.argv[1:]] or sorted(SRC.glob("day*.md")) + sorted(SRC.glob("session_*.md"))
     for md in targets:
         print("built", build(md).relative_to(ROOT))

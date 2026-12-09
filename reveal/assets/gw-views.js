@@ -46,15 +46,30 @@ export async function applyView(viewer, config, id) {
 export function makeResizable(el, grip, frame) {
   if (!grip) return;
   const scale = () => (window.Reveal?.getScale?.() || 1);
-  const setHeight = (h) => { el.style.height = Math.max(240, Math.round(h)) + "px"; el.style.flex = "none"; };
+  // On a slide, a viewer made taller than the slide turns the slide into a scrolling box (with a
+  // visible scrollbar, since the wheel over GW itself zooms the reads).
+  const sec = window.Reveal ? el.closest("section") : null;
+  const fit = () => { if (sec) { sec.classList.toggle("gw-scroll", sec.scrollHeight > (Reveal.getConfig().height || 720) + 2); if (!sec.classList.contains("gw-scroll")) sec.scrollTop = 0; } };
+  const setHeight = (h) => { el.style.height = Math.max(240, Math.round(h)) + "px"; el.style.flex = "none"; fit(); };
   grip.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     const startY = e.clientY, startH = el.getBoundingClientRect().height / scale();
     grip.setPointerCapture(e.pointerId);
     // The viewer is an iframe: without this it would swallow the pointer as soon as it is crossed
     frame.style.pointerEvents = "none";
-    const move = (m) => setHeight(startH + (m.clientY - startY) / scale());
-    const up = () => { frame.style.pointerEvents = ""; grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); };
+    // The viewer may grow past the window: holding the grip at the bottom edge keeps growing it and
+    // scrolls the page (or the slide) along; at the top edge it shrinks again.
+    let lastY = startY, extra = 0, raf = null;
+    const apply = () => setHeight(startH + (lastY - startY + extra) / scale());
+    const edge = () => {
+      const top = sec ? sec.scrollTop : window.scrollY;
+      const step = lastY > window.innerHeight - 28 ? 16 : lastY < 28 && top > 0 ? -16 : 0;
+      if (step) { extra += step; apply(); if (sec) sec.scrollTop += step / scale(); else window.scrollBy(0, step); }
+      raf = requestAnimationFrame(edge);
+    };
+    raf = requestAnimationFrame(edge);
+    const move = (m) => { lastY = m.clientY; apply(); };
+    const up = () => { if (raf) cancelAnimationFrame(raf); frame.style.pointerEvents = ""; grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up); };
     grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
   });
   grip.addEventListener("keydown", (e) => {
@@ -62,7 +77,7 @@ export function makeResizable(el, grip, frame) {
     e.preventDefault(); e.stopPropagation();
     setHeight(el.getBoundingClientRect().height / scale() + (e.key === "ArrowDown" ? 40 : -40));
   });
-  grip.addEventListener("dblclick", () => { el.style.height = ""; el.style.flex = ""; });
+  grip.addEventListener("dblclick", () => { el.style.height = ""; el.style.flex = ""; fit(); });
 }
 
 /** Mount a GW with a row of view buttons inside el. Returns {destroy, show(id)}. */

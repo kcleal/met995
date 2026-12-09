@@ -19,13 +19,18 @@ footer: MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II
 
 ---
 
-## Warm-up: three questions from Day 1
+## Day 1 in pictures
 
-<div class="tasks" markdown="1">
-<div class="task" markdown="1">*HBB* is on the "−" strand. In the browser, does its first exon appear on the **left** or the **right**? <span class="fragment">→ the right: the gene reads right-to-left on the "+" coordinate axis</span></div>
-<div class="task" markdown="1">A 2-bp deletion in a coding exon. Likely consequence? <span class="fragment">→ frameshift, premature stop, probably NMD</span></div>
-<div class="task" markdown="1">Your BLAT hit for a "human" read was PhiX. What happened? <span class="fragment">→ the Illumina control spike-in, which should be filtered out</span></div>
+<div class="cols three middle" markdown="1">
+<div class="svgfile" data-file="figures/cell_eukaryote.svg" data-style="max-height:215px"></div>
+<figure class="struct"><img src="img/structures/chromatin_fibre_6hkt.png" alt="A chromatin fibre: DNA wound round nucleosomes" style="max-height:190px"><figcaption>DNA is packaged: nucleosomes, chromatin</figcaption></figure>
+<figure><img src="img/photo/karyotype.png" alt="A human karyotype" style="max-height:190px"></figure>
 </div>
+
+<div class="svgfile" data-file="figures/gene_overview.svg" data-style="max-height:215px"></div>
+
+Note:
+A reminder of Day 1, in place of questions: what a cell and a sample are; how DNA is packaged; the 23 pairs of chromosomes; and a gene, from promoter and exons to a spliced transcript and a protein.
 
 ---
 
@@ -33,14 +38,14 @@ footer: MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II
 
 <div class="cols" markdown="1">
 <div class="card teal" markdown="1">
-### Session 1 · 09:00–10:30
+### Session 1
 **Reference genomes, annotation and coordinates**
 
 - 60 min: builds, versions, naming · 0-based vs 1-based · annotation sources, MANE, file formats
 - 30 min practical: *Coordinates escape room*
 </div>
 <div class="card coral" markdown="1">
-### Session 2 · 10:45–12:15
+### Session 2
 **Genetic variation**
 
 - 60 min: where mutations come from · variant classes · coding &amp; non-coding consequences · HGVS &amp; inheritance
@@ -234,8 +239,8 @@ Compare the BED start 5225463 with the GTF start 5225464 for the same exon: that
 | Get gene/transcript details, orthologues | **Ensembl**, **NCBI Gene** |
 | Look up a variant ID | **dbSNP**, **Ensembl** |
 | Predict a variant's consequence | **Ensembl VEP** (web or command line) |
-| See how common a variant is in the population | **gnomAD** (Day 3) |
-| See clinical classifications | **ClinVar** (Day 3) |
+| See how common a variant is in the population | **gnomAD** |
+| See clinical classifications | **ClinVar** |
 | Find gene–disease links | **OMIM**, **PanelApp** (Genomics England) |
 | Look at my own reads | **IGV** (desktop or igv.js) |
 | Protein function, domains | **UniProt**, **InterPro**, AlphaFold DB |
@@ -302,7 +307,7 @@ Answers (try the locks first). Lock 1 hg19 chr11:5,248,232, hg38 chr11:5,227,002
 
 ## Coffee break
 
-Back at **10:45** for Session 2: *Genetic variation*.
+After the break, Session 2: *Genetic variation*.
 
 ---
 
@@ -437,7 +442,7 @@ How short and long reads are made is Day 3. Also: **MNVs** (adjacent SNVs on the
 </div>
 
 <div class="why" markdown="1">
-In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the **1–2 causal variants among ~25,000**. Day 3 starts with the evidence used to do that.
+In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the **1–2 causal variants among ~25,000**. The evidence used to do that has its own session, *From variant to diagnosis*.
 </div>
 
 <p class="tiny">1000 Genomes Project Consortium 2015; MacArthur et al. 2012 Science.</p>
@@ -742,8 +747,8 @@ The father (NA12891) is homozygous for the common GSTM1 whole-gene deletion ("GS
 <div class="card plum small" markdown="1">
 ### Before Day 3
 
-- Bookmark **gnomAD** and **ClinVar** (no accounts needed)
-- Think: a variant is carried by 1 person in 25. Can it still cause a serious disease?
+- Think: a sequencer reads 150 bases at a time. How would you notice that 20,000 bases are **missing** from a sample?
+- Look back at the IGV practical: what did a read pair look like?
 - Optional reading: Nurk et al. (2022) *Science* 376:44, "The complete sequence of a human genome"
 </div>
 </div>

@@ -16,6 +16,7 @@ GROUPS = [
     ("Annotation tracks", "bundle/annotations", lambda p: True),
     ("Short reads (Illumina, GIAB HG008)", "bundle/reads", lambda p: ".illumina." in p.name),
     ("Long reads (PacBio HiFi, GIAB HG008)", "bundle/reads", lambda p: ".hifi." in p.name),
+    ("Three platforms around KRAS (Day 3 practical)", "bundle/reads", lambda p: p.name.startswith("mystery.")),
     ("samtools sandbox practice files", "bundle/practice", lambda p: True),
     ("View definitions", "bundle", lambda p: p.name == "views.json"),
 ]

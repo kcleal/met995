@@ -4,8 +4,10 @@
 |---|---|---|
 | 1 | The cell, what a sample is, DNA, chromosomes, the genome | Genes to proteins |
 | 2 | Reference genomes, annotation, coordinates | Genetic variation |
-| 3 | From variant to diagnosis (allele frequency, gnomAD, ClinVar, ACMG) | Sequencing technologies (short and long reads, base modifications, single-cell, spatial, ctDNA/MRD) |
-| 4 | File formats in detail (FASTA, FASTQ, SAM/BAM/CRAM, BED, GFF, VCF) + samtools sandbox | The NGS workflow (QC, alignment, variants in reads, callers, benchmarks) |
+| 3 | How sequencers work (libraries, Illumina, other short-read platforms, PacBio HiFi, Nanopore, error profiles, base modifications) + *Which platform made these reads?* | What to sequence (enrichment, depth, RNA, single-cell, spatial, ctDNA/MRD) and what variants look like in reads (SNVs, indels, SV signals) + *Design a sequencing strategy* |
+| 4 | File formats in detail (FASTA, FASTQ, SAM/BAM/CRAM, BED, GFF, VCF) + samtools sandbox | The NGS workflow (QC, alignment, Day 3's signals in file terms, callers, benchmarks) + *Read the evidence* |
+
+`session_from_variant_to_diagnosis.md` is a standalone session (allele frequency, gnomAD, ClinVar, ACMG/AMP + *Diagnostic detectives*): it was Day 3 Session 1 until 2026-12-08 and is now taught elsewhere in the module. `build_reveal.py` builds `day*.md` and `session_*.md`. The Day 3 and Day 4 decks from before that change are in `../old/slides_md_2026-12-08/`.
 
 The decks as they were before the November 2026 restructure (including the population-genetics session dropped from Day 3) are in `../old/slides_md_2026-11-27/`.
 
@@ -144,3 +146,21 @@ Every hand-drawn diagram is its own file in `slides_md/figures/` and is placed w
 Adding `data-pdb="1KX5"`, `data-cif="6T90"` or `data-af="P04637"` to a `<figure class="struct">` adds a **3D ↻** button that lazy-loads [3Dmol.js](https://3dmol.csb.pitt.edu/) in place on the dark slide background (coloured in the same palette, with Spin, Static toggle, and a `3Dmol ↗` link to `3dmol.csb.pitt.edu/viewer.html`). Optional `data-style="dna"` (for B-DNA with Sticks/Spheres toggle) and `data-highlight="K:#ff5fa2,L:#7c5cff"` (chain highlights). Leaving a slide automatically closes WebGL and restores the static PNG.
 
 In hand-drawn diagrams, a box that should be a dark card needs `fill="#fff"` (repainted by the theme), not `#ffffff`.
+
+## Day 3 restructure (2026-12-08)
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Three platforms around *KRAS* (Illumina, HiFi, Nanopore), under neutral names | `reveal/bundle/reads/mystery.{A,B,C}.bam`; GW sets `platforms` (labelled, lecture) and `mystery` (unlabelled, practical) | `bash src/bundle/build_platform.sh` (streams the Nanopore slice from GIAB) |
+| New drawings | `figures/library_molecule.svg`, `hifi_ccs.svg`, `nanopore_signal.svg`, `target_enrichment.svg` | hand-editable |
+
+A = Nanopore, B = Illumina, C = HiFi. The SV cartoon slides and the HG008 variant views moved from Day 4 to Day 3 Session 2; Day 4 keeps a one-slide table mapping each signal to its BAM field.
+
+## Day 3 revisions (2026-12-09)
+
+- **Animations.** `<div class="widget-anim" data-anim="NAME"></div>` plays an animation with Play/Pause, step buttons and a scrubber. Names: `library`, `cluster`, `sbs`, `paired`, `hifi`, `nanopore`. The code is `reveal/assets/seq-anim.js` (one function per animation; timings and captions are the `steps`, `stages` and `duration` set after each). The still pictures `library_molecule.svg`, `hifi_ccs.svg` and `nanopore_signal.svg` are kept in `figures/`.
+- **Recap slides.** The warm-up question slides on Days 2 to 4 are replaced by "Day N in pictures": existing figures, no questions.
+- **Generated figures.** `src/figures/day3_assays.py` writes `target_enrichment.svg`, `chip_atac.svg`, `pacbio_library.svg` and `nanopore_library.svg` (re-running overwrites hand edits); `src/figures/spatial_visium.py` draws `img/photo/visium_mouse_brain.png` from the 10x Visium mouse brain demonstration data (the paths at the top of that script point at a local download).
+- **Genome explorer page.** The grip under GW can be dragged past the bottom of the window; the page then scrolls.
+- **My notes (students' own text on slides).** Every deck has a "✎ Notes" button, top right (or the `N` key). With it on, clicking a slide adds a text box; boxes can be dragged, resized and deleted. "Clear slide" removes that slide's notes, "Download" saves all of a deck's notes as a Markdown file, and "Clear all" appears on the first slide only. Notes are stored in the browser (`localStorage`, key `met995-notes:<deck>`), keyed by slide title, so they survive slides being added or reordered but not a title being renamed (those still appear in the download). Code: `reveal/assets/mynotes.js`; styles at the end of `theme.css`.
+- **GW on a slide.** A viewer dragged taller than its slide makes the slide scroll (scrollbar on the right); double-click the grip to reset.

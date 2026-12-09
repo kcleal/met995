@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796392126">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796392126">
+<link rel="stylesheet" href="assets/theme.css?v=1796823747">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796823747">
 </head>
 <body>
 <div class="reveal">
-<div class="deck-footer">MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS Workflow</div>
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS Workflow</div>
 <div class="slides">
 <section class="title">
 <div class="cols wide-left middle">
@@ -30,18 +30,58 @@
 </div>
 </section>
 <section>
-<h2>Warm-up: three questions from Day 3</h2>
-<div class="tasks">
-<div class="task">
-<p>A variant has allele frequency 4% in one ancestry group and 0.01% overall. Safe to discard? <span class="fragment">→ not without thinking: the sickle-cell allele looks like this</span></p>
+<h2>Day 3 in pictures</h2>
+<div class="cols wide-left middle">
+<div>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="255" class="diagram" viewBox="0 0 1200 255" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+<marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6ecef"/></marker></defs>
+<rect x="10" y="95" width="86" height="34" rx="5" fill="#6d5ba8"/><rect x="100" y="95" width="86" height="34" rx="5" fill="#e9a23b"/><rect x="190" y="95" width="146" height="34" rx="5" fill="#e76f51"/><rect x="340" y="95" width="516" height="34" rx="5" fill="#2a8c8c"/><rect x="860" y="95" width="146" height="34" rx="5" fill="#e76f51"/><rect x="1010" y="95" width="86" height="34" rx="5" fill="#e9a23b"/><rect x="1100" y="95" width="86" height="34" rx="5" fill="#6d5ba8"/><text x="10" y="30" font-size="20" font-weight="600" fill="#cfe3ea">One finished library molecule (one strand shown)</text><text x="600.0" y="118" font-size="16" text-anchor="middle" fill="#fff" font-weight="600">your DNA fragment (the insert), ~300–500 bp</text><text x="53.0" y="118" font-size="16" text-anchor="middle" fill="#fff" font-weight="600">P5</text><text x="1143.0" y="118" font-size="16" text-anchor="middle" fill="#fff" font-weight="600">P7</text><text x="143.0" y="118" font-size="16" text-anchor="middle" fill="#12191f" font-weight="700">i5</text><text x="1053.0" y="118" font-size="16" text-anchor="middle" fill="#12191f" font-weight="700">i7</text><line x1="340" y1="78" x2="510" y2="78" stroke="#e6ecef" stroke-width="4" marker-end="url(#ahw)"/><text x="340" y="66" font-size="16">Read 1 (150 bases)</text><line x1="856" y1="78" x2="686" y2="78" stroke="#e6ecef" stroke-width="4" marker-end="url(#ahw)"/><text x="856" y="66" font-size="16" text-anchor="end">Read 2 (150 bases)</text><text x="598.0" y="66" font-size="15" text-anchor="middle" fill="#9aa8b2">not read</text><path d="M10,140 v8 H96 v-8" stroke="#a99be0" stroke-width="2" fill="none"/><text x="53.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#a99be0">P5 / P7</text><text x="53.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M1100,140 v8 H1186 v-8" stroke="#a99be0" stroke-width="2" fill="none"/><text x="1143.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#a99be0">P5 / P7</text><text x="1143.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M100,140 v8 H186 v-8" stroke="#e9a23b" stroke-width="2" fill="none"/><text x="143.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#e9a23b">Index</text><text x="143.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M1010,140 v8 H1096 v-8" stroke="#e9a23b" stroke-width="2" fill="none"/><text x="1053.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#e9a23b">Index</text><text x="1053.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M190,140 v8 H336 v-8" stroke="#e76f51" stroke-width="2" fill="none"/><text x="263.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#e76f51">Primer site</text><text x="263.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M860,140 v8 H1006 v-8" stroke="#e76f51" stroke-width="2" fill="none"/><text x="933.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#e76f51">Primer site</text><text x="933.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2"></text><path d="M340,140 v8 H856 v-8" stroke="#2a8c8c" stroke-width="2" fill="none"/><text x="598.0" y="172" font-size="16" font-weight="600" text-anchor="middle" fill="#2a8c8c">Insert</text><text x="598.0" y="194" font-size="14.5" text-anchor="middle" fill="#9aa8b2">the only part that came from the sample</text><g font-size="15.5" fill="#e6ecef"><circle cx="18" cy="232" r="7" fill="#6d5ba8"/><text x="34" y="237"><tspan font-weight="600">P5 / P7</tspan> stick the molecule to the flow cell</text><circle cx="418" cy="232" r="7" fill="#e9a23b"/><text x="434" y="237"><tspan font-weight="600">Indexes</tspan> (8–10 bases) say which sample it came from</text><circle cx="858" cy="232" r="7" fill="#e76f51"/><text x="874" y="237"><tspan font-weight="600">Primer sites</tspan>: where each read starts</text></g>
+</svg></div>
+<div><svg style="max-height:270px" class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="20" y="20" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start">A proper pair</text>
+<line x1="250" y1="43" x2="370" y2="43" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="180.0,36.0 243.0,36.0 250.0,43.0 243.0,50.0 180.0,50.0" fill="#cfe3ea" />
+<polygon points="440.0,36.0 377.0,36.0 370.0,43.0 377.0,50.0 440.0,50.0" fill="#cfe3ea" />
+<rect x="20" y="58" width="580" height="8" fill="#3d4d59"/>
+<text x="310" y="32" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle">~400 bp</text>
+<text x="460" y="48" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">facing each other, the expected distance apart</text>
+<text x="20" y="98" font-size="17" font-weight="700" fill="#e76f51" text-anchor="start">Discordant pairs</text>
+<line x1="130" y1="121" x2="470" y2="121" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="60.0,114.0 123.0,114.0 130.0,121.0 123.0,128.0 60.0,128.0" fill="#e76f51" />
+<polygon points="540.0,114.0 477.0,114.0 470.0,121.0 477.0,128.0 540.0,128.0" fill="#e76f51" />
+<rect x="20" y="136" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="126" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">too far apart</text>
+<line x1="250" y1="163" x2="370" y2="163" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="180.0,156.0 243.0,156.0 250.0,163.0 243.0,170.0 180.0,170.0" fill="#e76f51" />
+<polygon points="370.0,156.0 433.0,156.0 440.0,163.0 433.0,170.0 370.0,170.0" fill="#e76f51" />
+<rect x="20" y="178" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="168" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">same direction, or facing outwards</text>
+<polygon points="180.0,198.0 243.0,198.0 250.0,205.0 243.0,212.0 180.0,212.0" fill="#e76f51" />
+<line x1="250" y1="205" x2="300" y2="205" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="308" y="210" font-size="14" font-weight="700" fill="#e76f51" text-anchor="start">chr15</text>
+<rect x="20" y="220" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="210" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">mate on another chromosome</text>
+<text x="20" y="262" font-size="17" font-weight="700" fill="#b3a4e6" text-anchor="start">A soft-clipped (split) read</text>
+<polygon points="180.0,278.0 293.0,278.0 300.0,285.0 293.0,292.0 180.0,292.0" fill="#cfe3ea" />
+<rect x="300" y="278" width="80" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<line x1="300" y1="270" x2="300" y2="312" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="20" y="300" width="580" height="8" fill="#3d4d59"/>
+<text x="240" y="332" font-size="14" font-weight="400" fill="#cfe3ea" text-anchor="middle">90 bases aligned</text>
+<text x="340" y="332" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle">61 clipped</text>
+<text x="620" y="284" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">CIGAR 90M61S: the read fits the reference</text>
+<text x="620" y="304" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">up to a point, then stops matching.</text>
+<text x="620" y="330" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">The clipped bases are still in the BAM.</text>
+</svg></div>
 </div>
-<div class="task">
-<p>Two reads of a pair align 20 kb apart instead of ~400 bp. What might that mean? <span class="fragment">→ a deletion between them in this sample</span></p>
-</div>
-<div class="task">
-<p>Which technology reads DNA methylation without any chemical conversion? <span class="fragment">→ PacBio and Nanopore long reads</span></p>
+<div>
+<figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="An Illumina flow cell" style="max-height:190px;border-radius:8px"></figure>
+<figure class="struct" style="margin-top:10px"><img src="img/photo/visium_mouse_brain.png" alt="Spatial transcriptomics of a mouse brain section" style="border-radius:8px"></figure>
 </div>
 </div>
+<aside class="notes"><p>A reminder of Day 3, in place of questions: what a library molecule is made of; the flow cell it is read on; how read pairs, split reads and depth give a structural variant away; and that the library decides what a read means (here, where in a tissue section an RNA came from).</p></aside>
 </section>
 <section>
 <h2>Today</h2>
@@ -62,8 +102,7 @@
 <p><strong>The NGS workflow</strong></p>
 <ul>
 <li>QC, alignment, duplicates</li>
-<li>Depth; SNVs and indels in real reads</li>
-<li>Structural variants: how reads give them away</li>
+<li>Day 3's variant signals, in file terms</li>
 <li>How variant callers think; benchmarks</li>
 <li>Reproducibility, Nextflow</li>
 <li>Practical: <em>Read the evidence</em></li>
@@ -963,7 +1002,7 @@ Answers (try the tasks first): (1) <code>-f</code> requires bits, <code>-F</code
 <div class="kicker">Break · 15 min</div>
 
 <h2>Coffee break</h2>
-<p>Back at <strong>10:45</strong> for Session 2: <em>The NGS workflow</em>.</p>
+<p>After the break, Session 2: <em>The NGS workflow</em>.</p>
 </section>
 <section class="divider" data-background-color="#1f6468">
 <div class="kicker">Session 2 · Lecture</div>
@@ -1054,596 +1093,64 @@ A caveat: these reports are made from the read pairs in our teaching bundle (abo
 <aside class="notes"><p>GATK pipelines add base quality score recalibration (BQSR) here, correcting systematic errors in reported qualities (exome block). Tools: samtools sort/index/markdup, Picard or GATK MarkDuplicates, GATK BaseRecalibrator; mosdepth for coverage; MultiQC to gather it all. UMIs (Day 3, ctDNA) are the stronger way to recognise copies of one molecule. Sample swaps are common enough that sex and genotype-fingerprint checks are standard in clinical pipelines.</p></aside>
 </section>
 <section>
-<h2>Why depth matters: sampling a heterozygote</h2>
-<div class="widget widget-depth" data-depth="10"></div>
-
-<p class="small muted">Each read samples one of the two chromosome copies at random, like a coin flip. At low depth, a real heterozygote can easily show too few ALT reads to call. Drag the sliders.</p>
-<aside class="notes"><p>At 10× with a 3-read minimum, ~5.5% of true hets would be missed; at 30× it's negligible. This is the statistical reason behind Day 3's depth targets. Callers use genotype likelihoods rather than a hard cut-off, but the intuition is the same.</p></aside>
-</section>
-<section>
-<h2>Our data: one tumour, one normal</h2>
-<div class="cols">
-<div>
-<p><strong>GIAB HG008</strong>, your coursework dataset. <strong>What is this sample?</strong></p>
-<ul>
-<li>The <strong>tumour</strong> is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture</li>
-<li>The <strong>normal</strong> is duodenal tissue from the same patient: a mixture of cell types</li>
-<li>Both were sequenced with Illumina (short reads) and PacBio HiFi (long reads)</li>
-</ul>
-</div>
-<div>
-<div class="card teal">
-<h3>Reading the next slides</h3>
-<ul>
-<li>In <strong>both</strong> samples: <strong>germline</strong>, inherited</li>
-<li>In the tumour only: <strong>somatic</strong>, it arose in the cancer</li>
-<li>A real variant is a <strong>column</strong> of reads that disagree with the reference; a single odd base is an error</li>
-</ul>
-</div>
-<div class="why small">
-<p>Expect allele fractions other than 50% and 100% in the tumour: its chromosomes are gained and lost (Day 1).</p>
-</div>
-</div>
-</div>
-<aside class="notes"><p>Variants come from the NIST HG008-T somatic draft benchmarks (small variants v0.4, SVs v0.6). Reads are downsampled to ~40× (Illumina) and ~30× (HiFi). You have already looked at these reads in the sandbox, so this is only the framing for the GW views.</p></aside>
-</section>
-<section>
-<h2>SNVs and indels: tumour vs normal</h2>
-<div class="gw-embed" data-views="kras,tp53,smad4"></div>
-<aside class="notes"><p>Three of the four classic pancreatic cancer genes, all somatic (none in the normal):</p>
-<ul>
-<li>KRAS c.35G&gt;T p.Gly12Val: chr12:25,245,350 C&gt;A on the + strand because KRAS is on the − strand. ~70% of tumour reads (more mutant copies than wild-type).</li>
-<li>TP53 c.395A&gt;C p.Lys132Thr: 100% of tumour reads, and tumour depth is half the normal's: one copy mutated, the other lost (loss of heterozygosity, LOH).</li>
-<li>SMAD4 c.153dup p.Asp52ArgfsTer2: a 1 bp insertion (GW draws insertions as purple I); frameshift, again ~100% with LOH.</li>
-</ul>
-<p>The fourth gene, CDKN2A, is on the next slide: deleted outright. "Two hits" (Knudson) for each tumour suppressor.</p></aside>
-</section>
-<section>
-<h2>Structural variants: the sample is rearranged</h2>
-<div><svg class="diagram" viewBox="0 0 1220 200" xmlns="http://www.w3.org/2000/svg" font-size="15">
-<text x="120.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e76f51">Deletion</text>
-<polygon points="6,92 82,92 120,150 44,150" fill="#bfe6e3" fill-opacity="0.55"/>
-<polygon points="158,92 234,92 196,150 120,150" fill="#d5cdee" fill-opacity="0.55"/>
-<rect x="6" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="44.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="82" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="120.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="158" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="196.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="44" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="82.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="120" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="158.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<text x="364.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#b3a4e6">Insertion</text>
-<polygon points="288,92 364,92 326,150 250,150" fill="#bfe6e3" fill-opacity="0.55"/>
-<polygon points="364,92 440,92 478,150 402,150" fill="#d5cdee" fill-opacity="0.55"/>
-<rect x="288" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="326.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="364" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="402.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="250" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="288.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="326" y="150" width="76" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="364.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X</text>
-<rect x="402" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="440.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<text x="608.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#5cc4be">Duplication</text>
-<polygon points="522,92 579,92 551,150 494,150" fill="#bfe6e3" fill-opacity="0.55"/>
-<polygon points="579,92 636,92 608,150 551,150" fill="#f6d9a6" fill-opacity="0.55"/>
-<polygon points="579,92 636,92 665,150 608,150" fill="#f6d9a6" fill-opacity="0.55"/>
-<polygon points="636,92 693,92 722,150 665,150" fill="#d5cdee" fill-opacity="0.55"/>
-<rect x="522" y="68" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="550.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="579" y="68" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="607.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="636" y="68" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="664.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="494" y="150" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="522.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="551" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="579.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="608" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="636.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="665" y="150" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="693.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<text x="852.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e9a23b">Inversion</text>
-<polygon points="738,92 814,92 814,150 738,150" fill="#bfe6e3" fill-opacity="0.55"/>
-<polygon points="814,92 890,92 814,150 890,150" fill="#f6d9a6" fill-opacity="0.55"/>
-<polygon points="890,92 966,92 966,150 890,150" fill="#d5cdee" fill-opacity="0.55"/>
-<rect x="738" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="776.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="814" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="852.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="890" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="928.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="738" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="776.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="814" y="150" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="852.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
-<rect x="890" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="928.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<text x="1096.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#cfe3ea">Translocation</text>
-<polygon points="982,92 1036,92 1036,150 982,150" fill="#bfe6e3" fill-opacity="0.55"/>
-<polygon points="1036,92 1090,92 1210,150 1156,150" fill="#f6d9a6" fill-opacity="0.55"/>
-<polygon points="1102,92 1156,92 1156,150 1102,150" fill="#d5cdee" fill-opacity="0.55"/>
-<polygon points="1156,92 1210,92 1090,150 1036,150" fill="#f7c9bc" fill-opacity="0.55"/>
-<rect x="982" y="68" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1009.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="1036" y="68" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1063.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="1102" y="68" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1129.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="1156" y="68" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1183.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
-<rect x="982" y="150" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1009.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="1036" y="150" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1063.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
-<rect x="1102" y="150" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1129.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="1156" y="150" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1183.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<text x="1036" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr12</text><text x="1156" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr15</text>
-<text x="6" y="60" font-size="13" fill="#9aa8b2">Reference</text>
-<text x="6" y="192" font-size="13" fill="#9aa8b2">Sample</text>
-<text x="250" y="60" font-size="13" fill="#9aa8b2">Reference</text>
-<text x="250" y="192" font-size="13" fill="#9aa8b2">Sample</text>
-<text x="494" y="60" font-size="13" fill="#9aa8b2">Reference</text>
-<text x="494" y="192" font-size="13" fill="#9aa8b2">Sample</text>
-<text x="738" y="60" font-size="13" fill="#9aa8b2">Reference</text>
-<text x="738" y="192" font-size="13" fill="#9aa8b2">Sample</text>
-<text x="982" y="46" font-size="13" fill="#9aa8b2"></text>
-<text x="982" y="192" font-size="13" fill="#9aa8b2">Sample</text>
-</svg></div>
-
-<div class="cols">
-<div class="small">
-<ul>
-<li>A <strong>structural variant (SV)</strong> changes 50 bp or more: a block of sequence is lost, gained, copied, flipped or moved</li>
-<li>The reads come from the <strong>sample's</strong> chromosome, but the aligner can only place them on the <strong>reference</strong></li>
-</ul>
-</div>
-<div class="why small">
-<p>So an SV never appears as a neat picture. It appears as reads that <strong>do not fit</strong>: pairs in the wrong place, reads that stop matching half-way, depth that changes. The next slides take one type at a time.</p>
-</div>
-</div>
-<aside class="notes"><p>Read each panel top to bottom: reference above, this sample's chromosome below, ribbons joining the blocks they share. Deletion: B is gone and A now touches C. Insertion: new sequence X sits between A and C. Duplication (tandem): B is there twice in a row. Inversion: B is present but back to front. Translocation: chr12 and chr15 have swapped ends. The new joins (A next to C, B next to B, and so on) are the breakpoints, and reads that cross a breakpoint are the evidence.</p></aside>
-</section>
-<section>
-<h2>How reads give an SV away</h2>
-<div class="cols wide-left">
-<div><svg class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">
-<text x="20" y="20" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start">A proper pair</text>
-<line x1="250" y1="43" x2="370" y2="43" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="180.0,36.0 243.0,36.0 250.0,43.0 243.0,50.0 180.0,50.0" fill="#cfe3ea" />
-<polygon points="440.0,36.0 377.0,36.0 370.0,43.0 377.0,50.0 440.0,50.0" fill="#cfe3ea" />
-<rect x="20" y="58" width="580" height="8" fill="#3d4d59"/>
-<text x="310" y="32" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle">~400 bp</text>
-<text x="460" y="48" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">facing each other, the expected distance apart</text>
-<text x="20" y="98" font-size="17" font-weight="700" fill="#e76f51" text-anchor="start">Discordant pairs</text>
-<line x1="130" y1="121" x2="470" y2="121" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="60.0,114.0 123.0,114.0 130.0,121.0 123.0,128.0 60.0,128.0" fill="#e76f51" />
-<polygon points="540.0,114.0 477.0,114.0 470.0,121.0 477.0,128.0 540.0,128.0" fill="#e76f51" />
-<rect x="20" y="136" width="580" height="8" fill="#3d4d59"/>
-<text x="620" y="126" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">too far apart</text>
-<line x1="250" y1="163" x2="370" y2="163" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="180.0,156.0 243.0,156.0 250.0,163.0 243.0,170.0 180.0,170.0" fill="#e76f51" />
-<polygon points="370.0,156.0 433.0,156.0 440.0,163.0 433.0,170.0 370.0,170.0" fill="#e76f51" />
-<rect x="20" y="178" width="580" height="8" fill="#3d4d59"/>
-<text x="620" y="168" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">same direction, or facing outwards</text>
-<polygon points="180.0,198.0 243.0,198.0 250.0,205.0 243.0,212.0 180.0,212.0" fill="#e76f51" />
-<line x1="250" y1="205" x2="300" y2="205" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="308" y="210" font-size="14" font-weight="700" fill="#e76f51" text-anchor="start">chr15</text>
-<rect x="20" y="220" width="580" height="8" fill="#3d4d59"/>
-<text x="620" y="210" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">mate on another chromosome</text>
-<text x="20" y="262" font-size="17" font-weight="700" fill="#b3a4e6" text-anchor="start">A soft-clipped (split) read</text>
-<polygon points="180.0,278.0 293.0,278.0 300.0,285.0 293.0,292.0 180.0,292.0" fill="#cfe3ea" />
-<rect x="300" y="278" width="80" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<line x1="300" y1="270" x2="300" y2="312" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<rect x="20" y="300" width="580" height="8" fill="#3d4d59"/>
-<text x="240" y="332" font-size="14" font-weight="400" fill="#cfe3ea" text-anchor="middle">90 bases aligned</text>
-<text x="340" y="332" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle">61 clipped</text>
-<text x="620" y="284" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">CIGAR 90M61S: the read fits the reference</text>
-<text x="620" y="304" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">up to a point, then stops matching.</text>
-<text x="620" y="330" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">The clipped bases are still in the BAM.</text>
-</svg></div>
-<div class="small">
-<p>Three kinds of evidence:</p>
-<ol>
-<li><strong>Discordant pairs</strong>: the two mates align at a distance or in an orientation the library cannot produce</li>
-<li><strong>Soft-clipped (split) reads</strong>: a read crosses a breakpoint, so only part of it matches here. The aligner <strong>clips</strong> the rest (<code>S</code> in the CIGAR). If the clipped part matches elsewhere, that is stored as a <strong>supplementary</strong> alignment (FLAG 2048), and the <code>SA</code> tag points to it</li>
-<li><strong>Depth</strong>: more or fewer reads than the neighbours</li>
-</ol>
-<div class="why">
-<p>Long reads usually cross the whole event, so one read shows it directly.</p>
-</div>
-</div>
-</div>
-<aside class="notes"><p>A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement.</p></aside>
-</section>
-<section>
-<h2>Deletion</h2>
-<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
-<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
-<rect x="270" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="445.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="620" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="835.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<line x1="570" y1="53" x2="680" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="500.0,46.0 563.0,46.0 570.0,53.0 563.0,60.0 500.0,60.0" fill="#cfe3ea" />
-<polygon points="750.0,46.0 687.0,46.0 680.0,53.0 687.0,60.0 750.0,60.0" fill="#cfe3ea" />
-<polygon points="560.0,68.0 643.0,68.0 650.0,75.0 643.0,82.0 560.0,82.0" fill="#cfe3ea" />
-<polygon points="360.0,90.0 893.0,90.0 900.0,97.0 893.0,104.0 360.0,104.0" fill="#b3a4e6" />
-<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
-<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
-<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
-<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="430" y1="155" x2="820" y2="155" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="360.0,148.0 423.0,148.0 430.0,155.0 423.0,162.0 360.0,162.0" fill="#e76f51" />
-<polygon points="890.0,148.0 827.0,148.0 820.0,155.0 827.0,162.0 890.0,162.0" fill="#e76f51" />
-<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
-<polygon points="420.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 420.0,188.0" fill="#cfe3ea" />
-<rect x="480" y="174" width="30" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<text x="516" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
-<polygon points="760.0,174.0 783.0,174.0 790.0,181.0 783.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="796" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
-<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
-<polygon points="220.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 220.0,214.0" fill="#b3a4e6" />
-<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="760.0,200.0 1033.0,200.0 1040.0,207.0 1033.0,214.0 760.0,214.0" fill="#b3a4e6" />
-<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
-<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<polygon points="130,330 130,304 480,304 480,317 760,317 760,304 1190,304 1190,330" fill="#3d4d59"/>
-<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
-</svg></div>
-
-<div class="cols three small">
-<div>
-<p><strong>Pairs</strong> straddling the join align <strong>too far apart</strong>: by the length of the deleted block.</p>
-</div>
-<div>
-<p><strong>Split reads</strong> are clipped exactly at the edge of B; the clipped part aligns at the far edge.</p>
-</div>
-<div>
-<p><strong>Depth</strong> over B falls: by half if one chromosome copy has the deletion, to zero if both do. A <strong>long read</strong> aligns in two pieces with B missing.</p>
-</div>
-</div>
-<aside class="notes"><p>Top: the sample's chromosome, with A joined directly to C. Middle: where each of those reads lands on the reference. The pair was ~250 bp apart in the sample; on the reference B is still there, so the mates end up 250 bp plus the length of B apart. A long read is often written as one alignment with a large D in its CIGAR instead of two pieces.</p></aside>
-</section>
-<section>
-<h2>Insertion</h2>
-<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
-<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
-<rect x="170" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="345.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="520" y="10" width="180" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="610.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X (new)</text>
-<rect x="700" y="10" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="875.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<line x1="470" y1="53" x2="570" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="400.0,46.0 463.0,46.0 470.0,53.0 463.0,60.0 400.0,60.0" fill="#cfe3ea" />
-<polygon points="640.0,46.0 577.0,46.0 570.0,53.0 577.0,60.0 640.0,60.0" fill="#cfe3ea" />
-<polygon points="465.0,68.0 548.0,68.0 555.0,75.0 548.0,82.0 465.0,82.0" fill="#cfe3ea" />
-<polygon points="250.0,90.0 943.0,90.0 950.0,97.0 943.0,104.0 250.0,104.0" fill="#b3a4e6" />
-<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
-<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
-<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
-<line x1="600" y1="140" x2="600" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<polygon points="480.0,148.0 543.0,148.0 550.0,155.0 543.0,162.0 480.0,162.0" fill="#e76f51" />
-<rect x="576" y="148" width="70" height="14" fill="none" stroke="#e76f51" stroke-dasharray="4 3" stroke-width="1.5"/>
-<text x="654" y="160" font-size="14" fill="#e76f51">mate does not align</text>
-<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
-<polygon points="545.0,174.0 593.0,174.0 600.0,181.0 593.0,188.0 545.0,188.0" fill="#cfe3ea" />
-<rect x="600" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<text x="641" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
-<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
-<polygon points="330.0,200.0 593.0,200.0 600.0,207.0 593.0,214.0 330.0,214.0" fill="#b3a4e6" />
-<path d="M591,197 L600,217 L609,197 Z" fill="#b3a4e6"/>
-<text x="610" y="231" font-size="14" fill="#b3a4e6">extra bases inside the read (I in the CIGAR)</text>
-<polygon points="600.0,200.0 843.0,200.0 850.0,207.0 843.0,214.0 600.0,214.0" fill="#b3a4e6" />
-<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
-<rect x="250" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="425.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="600" y="246" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="775.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<polygon points="250,330 250,304 950,304 950,330" fill="#3d4d59"/>
-<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
-</svg></div>
-
-<div class="cols three small">
-<div>
-<p><strong>Pairs</strong>: a mate that falls inside the new sequence has nowhere to align (or aligns to another copy of it, if X is a repeat such as an Alu).</p>
-</div>
-<div>
-<p><strong>Split reads</strong> are clipped at one position, from both sides. The clipped bases are the start and end of X.</p>
-</div>
-<div>
-<p><strong>Depth</strong> barely changes. A <strong>long read</strong> carries all of X inside it: an <code>I</code> in the CIGAR. Short reads often miss insertions longer than a read.</p>
-</div>
-</div>
-<aside class="notes"><p>Insertions are the SV type short reads are worst at, because the new sequence is not in the reference for anything to align to. Most insertions in a human genome are mobile elements (Alu, L1) or expansions of tandem repeats (Day 1); long reads roughly doubled the number of SVs found per genome, mostly insertions.</p></aside>
-</section>
-<section>
-<h2>Tandem duplication</h2>
-<div><svg class="diagram" viewBox="0 0 1220 360" xmlns="http://www.w3.org/2000/svg" font-size="16">
-<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
-<rect x="130" y="10" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="265.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="400" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="520.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="640" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="760.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="880" y="10" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1015.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<line x1="630" y1="53" x2="650" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="560.0,46.0 623.0,46.0 630.0,53.0 623.0,60.0 560.0,60.0" fill="#cfe3ea" />
-<polygon points="720.0,46.0 657.0,46.0 650.0,53.0 657.0,60.0 720.0,60.0" fill="#cfe3ea" />
-<polygon points="585.0,68.0 668.0,68.0 675.0,75.0 668.0,82.0 585.0,82.0" fill="#cfe3ea" />
-<polygon points="300.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 300.0,104.0" fill="#b3a4e6" />
-<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
-<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
-<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
-<line x1="520" y1="140" x2="520" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="760" y1="140" x2="760" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="600" y1="155" x2="680" y2="155" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="680.0,148.0 743.0,148.0 750.0,155.0 743.0,162.0 680.0,162.0" fill="#e76f51" />
-<polygon points="600.0,148.0 537.0,148.0 530.0,155.0 537.0,162.0 600.0,162.0" fill="#e76f51" />
-<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
-<polygon points="705.0,174.0 753.0,174.0 760.0,181.0 753.0,188.0 705.0,188.0" fill="#cfe3ea" />
-<rect x="760" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<text x="801" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
-<polygon points="520.0,174.0 548.0,174.0 555.0,181.0 548.0,188.0 520.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="514" y="186" text-anchor="end" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
-<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
-<polygon points="420.0,200.0 513.0,200.0 520.0,207.0 513.0,214.0 420.0,214.0" fill="#b3a4e6" />
-<polygon points="520.0,200.0 753.0,200.0 760.0,207.0 753.0,214.0 520.0,214.0" fill="#b3a4e6" />
-<line x1="760" y1="214" x2="520" y2="226" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="520.0,226.0 753.0,226.0 760.0,233.0 753.0,240.0 520.0,240.0" fill="#b3a4e6" />
-<line x1="760" y1="226" x2="760" y2="214" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="760.0,200.0 873.0,200.0 880.0,207.0 873.0,214.0 760.0,214.0" fill="#b3a4e6" />
-<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
-<rect x="250" y="246" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="385.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="520" y="246" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="640.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="760" y="246" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="895.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<polygon points="250,330 250,304 520,304 520,291 760,291 760,304 1030,304 1030,330" fill="#3d4d59"/>
-<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
-</svg></div>
-
-<div class="cols three small">
-<div>
-<p><strong>Pairs</strong> crossing the join between the two copies align <strong>facing outwards</strong> (← →) instead of inwards.</p>
-</div>
-<div>
-<p><strong>Split reads</strong> run off the end of B and continue at the <strong>start</strong> of B.</p>
-</div>
-<div>
-<p><strong>Depth</strong> over B rises by half (three copies instead of two). A <strong>long read</strong> aligns across B, then again across B.</p>
-</div>
-</div>
-<aside class="notes"><p>The only new join in the sample is "end of B next to start of B". A pair across it has its forward read near the end of B and its reverse read near the start of the next copy; the reference has only one B, so the reverse read lands to the left of the forward read. That everted orientation is the duplication signature.</p></aside>
-</section>
-<section>
-<h2>Inversion</h2>
-<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
-<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
-<rect x="130" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="305.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="480" y="10" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="620.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
-<rect x="760" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="975.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<line x1="440" y1="53" x2="540" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="370.0,46.0 433.0,46.0 440.0,53.0 433.0,60.0 370.0,60.0" fill="#cfe3ea" />
-<polygon points="610.0,46.0 547.0,46.0 540.0,53.0 547.0,60.0 610.0,60.0" fill="#cfe3ea" />
-<polygon points="430.0,68.0 513.0,68.0 520.0,75.0 513.0,82.0 430.0,82.0" fill="#cfe3ea" />
-<polygon points="250.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 250.0,104.0" fill="#b3a4e6" />
-<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
-<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
-<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
-<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="440" y1="155" x2="630" y2="155" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="370.0,148.0 433.0,148.0 440.0,155.0 433.0,162.0 370.0,162.0" fill="#e76f51" />
-<polygon points="630.0,148.0 693.0,148.0 700.0,155.0 693.0,162.0 630.0,162.0" fill="#e76f51" />
-<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
-<polygon points="430.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 430.0,188.0" fill="#cfe3ea" />
-<rect x="480" y="174" width="40" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<text x="526" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
-<polygon points="760.0,174.0 727.0,174.0 720.0,181.0 727.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="766" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
-<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
-<polygon points="250.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 250.0,214.0" fill="#b3a4e6" />
-<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="760.0,200.0 487.0,200.0 480.0,207.0 487.0,214.0 760.0,214.0" fill="#8474c9" />
-<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="760.0,200.0 993.0,200.0 1000.0,207.0 993.0,214.0 760.0,214.0" fill="#b3a4e6" />
-<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
-<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<polygon points="130,330 130,304 1190,304 1190,330" fill="#3d4d59"/>
-<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
-</svg></div>
-
-<div class="cols three small">
-<div>
-<p><strong>Pairs</strong> crossing either breakpoint align on the <strong>same strand</strong> (→ → or ← ←), with the mate far away inside B.</p>
-</div>
-<div>
-<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns at the other end of B, on the opposite strand.</p>
-</div>
-<div>
-<p><strong>Depth</strong> is flat: nothing is gained or lost. A <strong>long read</strong> aligns forward, reversed, then forward again.</p>
-</div>
-</div>
-<aside class="notes"><p>Depth-based (copy number) methods cannot see an inversion at all, which is why pairs and split reads matter. In the long read, the middle piece is drawn paler: it aligns to the reverse strand.</p></aside>
-</section>
-<section>
-<h2>Translocation</h2>
-<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
-<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
-<rect x="340" y="10" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="470.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="600" y="10" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="740.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
-<line x1="540" y1="53" x2="660" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
-<polygon points="470.0,46.0 533.0,46.0 540.0,53.0 533.0,60.0 470.0,60.0" fill="#cfe3ea" />
-<polygon points="730.0,46.0 667.0,46.0 660.0,53.0 667.0,60.0 730.0,60.0" fill="#cfe3ea" />
-<polygon points="545.0,68.0 628.0,68.0 635.0,75.0 628.0,82.0 545.0,82.0" fill="#cfe3ea" />
-<polygon points="400.0,90.0 813.0,90.0 820.0,97.0 813.0,104.0 400.0,104.0" fill="#b3a4e6" />
-<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
-<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
-<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
-<line x1="390" y1="140" x2="390" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="910" y1="140" x2="910" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="330" y1="155" x2="970" y2="155" stroke="#e76f51" stroke-width="1.5"/>
-<polygon points="260.0,148.0 323.0,148.0 330.0,155.0 323.0,162.0 260.0,162.0" fill="#e76f51" />
-<polygon points="1040.0,148.0 977.0,148.0 970.0,155.0 977.0,162.0 1040.0,162.0" fill="#e76f51" />
-<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
-<polygon points="335.0,174.0 383.0,174.0 390.0,181.0 383.0,188.0 335.0,188.0" fill="#cfe3ea" />
-<rect x="390" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
-<text x="431" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
-<polygon points="910.0,174.0 938.0,174.0 945.0,181.0 938.0,188.0 910.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="951" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
-<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
-<polygon points="190.0,200.0 383.0,200.0 390.0,207.0 383.0,214.0 190.0,214.0" fill="#b3a4e6" />
-<path d="M390,200 Q650.0,178 910,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
-<polygon points="910.0,200.0 1123.0,200.0 1130.0,207.0 1123.0,214.0 910.0,214.0" fill="#b3a4e6" />
-<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
-<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
-<rect x="130" y="246" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="260.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
-<rect x="390" y="246" width="210" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="495.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
-<rect x="700" y="246" width="210" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="805.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
-<rect x="910" y="246" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
-<text x="1050.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
-<polygon points="130,330 130,304 600,304 700,304 1190,304 1190,330" fill="#3d4d59"/>
-<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
-<text x="365" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr12</text><text x="945" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr15</text>
-</svg></div>
-
-<div class="cols three small">
-<div>
-<p><strong>Pairs</strong>: one mate on chr12, the other on <strong>chr15</strong>.</p>
-</div>
-<div>
-<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns on the other chromosome.</p>
-</div>
-<div>
-<p><strong>Depth</strong> is flat if the exchange is balanced. A <strong>long read</strong> starts on one chromosome and finishes on the other.</p>
-</div>
-</div>
-<aside class="notes"><p>Only one of the two rearranged chromosomes is drawn; in a balanced translocation the reciprocal join (C next to B) exists too, with the mirror-image evidence. A few pairs with mates on other chromosomes are normal noise (chimeric library molecules, repeats): a real translocation has many, with clips at one shared position.</p></aside>
-</section>
-<section>
-<h2>SV signals at a glance</h2>
+<h2>Yesterday's signals, in today's files</h2>
 <div class="cols wide-left">
 <div class="small">
 <table>
 <thead>
 <tr>
-<th>Variant</th>
-<th>Depth</th>
-<th>Read pairs</th>
-<th>Split / clipped reads</th>
+<th>What you saw in the reads (Day 3)</th>
+<th>Where the BAM records it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SNV, small indel</td>
-<td>flat</td>
-<td>normal</td>
-<td>mismatch / I / D inside the read</td>
+<td>A column of mismatches (SNV)</td>
+<td>the read's bases in <code>SEQ</code>, their confidence in <code>QUAL</code></td>
 </tr>
 <tr>
-<td><strong>Deletion</strong></td>
-<td>↓</td>
-<td>too far apart</td>
-<td>clipped at both edges</td>
+<td>A small gap or extra bases (indel)</td>
+<td><code>D</code> or <code>I</code> in the <strong>CIGAR</strong></td>
 </tr>
 <tr>
-<td><strong>Insertion</strong></td>
-<td>flat</td>
-<td>mate unaligned</td>
-<td>clipped at one position, both sides</td>
+<td>A pair too far apart, facing the wrong way, or on two chromosomes</td>
+<td><strong>FLAG</strong> (proper-pair bit off; strand bits), mate position <code>RNEXT</code> <code>PNEXT</code>, template length <code>TLEN</code></td>
 </tr>
 <tr>
-<td><strong>Duplication</strong></td>
-<td>↑</td>
-<td>facing outwards</td>
-<td>clipped, continue at the start of the copy</td>
+<td>A clipped read</td>
+<td><code>S</code> in the <strong>CIGAR</strong></td>
 </tr>
 <tr>
-<td><strong>Inversion</strong></td>
-<td>flat</td>
-<td>same strand (→→ / ←←)</td>
-<td>clipped, rest on the other strand</td>
+<td>The rest of a split read, aligned elsewhere</td>
+<td>a <strong>supplementary</strong> record (FLAG 2048) and the <code>SA</code> tag</td>
 </tr>
 <tr>
-<td><strong>Translocation</strong></td>
-<td>flat</td>
-<td>mate on another chromosome</td>
-<td>rest on another chromosome</td>
+<td>A pale read that fits in several places</td>
+<td><strong>MAPQ 0</strong></td>
+</tr>
+<tr>
+<td>A copy of another fragment</td>
+<td>duplicate bit (FLAG 1024)</td>
+</tr>
+<tr>
+<td>Depth</td>
+<td>how many records cover the position</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div>
 <div class="why">
-<p>Short reads see SVs only indirectly, through these signals. Long reads usually <strong>span</strong> them, which is why SV calling is where long reads shine.</p>
+<p>A variant caller sees only these fields. Each picture from Day 3 is a pattern in columns you can now read.</p>
 </div>
+<p><a class="btn" href="genome-explorer.html?set=short" target="_blank">The Day 3 variants in GW</a></p>
 <div class="q small">
-<p>Which of these would a method that only measures depth miss?
-<span class="fragment"><br>→ insertions, inversions and balanced translocations</span></p>
+<p>Which fields would you check for a tandem duplication?
+<span class="fragment"><br>→ pairs facing outwards (strand bits in FLAG, negative-looking <code>TLEN</code>), clipped reads with an <code>SA</code> tag pointing back to the start of the copy, and higher depth</span></p>
 </div>
 </div>
 </div>
-<aside class="notes"><p>Keep this slide in mind for the next two: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.</p></aside>
-</section>
-<section>
-<h2>Structural variants in paired-end reads</h2>
-<div class="gw-embed" data-views="del,del-bp,dup,inv,tra"></div>
-<aside class="notes"><p>What each button shows:</p>
-<ul>
-<li>Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.</li>
-<li>Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.</li>
-<li>Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.</li>
-<li>Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.</li>
-</ul>
-<p>A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.</p></aside>
-</section>
-<section>
-<h2>The same variants in long reads</h2>
-<div class="gw-embed" data-views="kras-hifi,smad4-hifi,del-hifi,dup-hifi,inv-hifi,tra-hifi"></div>
-<aside class="notes"><p>You met short and long reads side by side on Day 3; now with the SV signals in mind. PacBio HiFi reads are 15–25 kb at &gt;99.9% accuracy. SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.</p></aside>
-</section>
-<section>
-<h2>Hard places for short reads</h2>
-<div class="gw-embed" data-set="tricky"></div>
-<aside class="notes"><p>Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina reads in the chr1 subtelomere and ~80% across SMN1/SMN2 have MAPQ 0; no HiFi reads do. GW draws MAPQ-0 reads pale. Callers skip them by default, so variants here are invisible to a standard short-read pipeline: the near-identical genes from Day 1 (SMN1/SMN2; also PMS2, GBA1, CYP2D6). Repeat expansions (HTT, FMR1, C9orf72) need reads, or methods, longer than the repeat.</p></aside>
+<aside class="notes"><p>The Day 3 slides on what each variant type looks like (deletion, insertion, duplication, inversion, translocation, and the hard regions) are the reference for the practical at the end of this session. Day 3 also has the depth simulator: at 10× with a 3-read minimum about 5% of true heterozygotes are missed, which is why a caller also needs to know the depth before it can say a variant is absent.</p></aside>
 </section>
 <section>
 <h2>How a variant caller thinks</h2>
@@ -1675,7 +1182,7 @@ A caveat: these reports are made from the read pairs in our teaching bundle (abo
 </div>
 </div>
 </div>
-<aside class="notes"><p>Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, Sniffles) use the depth, pair and split-read signals from the previous slides.</p></aside>
+<aside class="notes"><p>Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, dysgu, Sniffles) use the depth, pair and split-read signals from Day 3.</p></aside>
 </section>
 <section>
 <h2>Benchmarks: how do we know a pipeline works?</h2>
@@ -1964,11 +1471,11 @@ Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are brie
 </div>
 <div class="card coral">
 <h3>Day 3</h3>
-<p>Allele frequency and ACMG evidence. How reads are made: short, long, modified bases, single-cell, spatial, ctDNA.</p>
+<p>How reads are made: libraries, short and long reads, errors, modified bases. Choosing an assay. What SNVs and structural variants look like in reads.</p>
 </div>
 <div class="card plum">
 <h3>Day 4</h3>
-<p>The files, opened: FASTQ, BAM, VCF. samtools. How reads reveal SNVs and structural variants; callers and benchmarks.</p>
+<p>The files, opened: FASTQ, BAM, VCF. samtools. The workflow from reads to calls; callers and benchmarks; checking calls against the reads.</p>
 </div>
 </div>
 <div class="why">
@@ -1987,7 +1494,9 @@ Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are brie
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/deck.js?v=1796392126"></script>
-<script type="module" src="assets/gw-views.js?v=1796392126"></script>
+<script src="assets/seq-anim.js?v=1796823747"></script>
+<script src="assets/deck.js?v=1796823747"></script>
+<script src="assets/mynotes.js?v=1796823747"></script>
+<script type="module" src="assets/gw-views.js?v=1796823747"></script>
 </body>
 </html>

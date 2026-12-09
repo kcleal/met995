@@ -10,488 +10,103 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796391397">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796391397">
+<link rel="stylesheet" href="assets/theme.css?v=1796823747">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796823747">
 </head>
 <body>
 <div class="reveal">
-<div class="deck-footer">MET995 Next Generation Sequencing I · Day 3 · Overview of Genomics III</div>
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>MET995 Next Generation Sequencing I · Day 3 · Overview of Genomics III</div>
 <div class="slides">
 <section class="title">
 <div class="cols wide-left middle">
 <div>
 <div class="kicker">MET995 · Day 3 of 4</div>
 <h1>Overview of Genomics III</h1>
-<p class="sub">From a variant to a diagnosis, and from a tube of DNA to data: the evidence we weigh, and the machines that produce it.</p>
-<div class="chips"><span class="chip">gnomAD</span><span class="chip">ClinVar</span><span class="chip">ACMG/AMP</span><span class="chip">Illumina</span><span class="chip">PacBio · Nanopore</span><span class="chip">single-cell · spatial · ctDNA</span></div>
+<p class="sub">Sequencing technologies: how a tube of DNA becomes reads, what each machine gets right and wrong, and what variants look like in the result.</p>
+<div class="chips"><span class="chip">Illumina</span><span class="chip">Element · MGI · Ultima</span><span class="chip">PacBio HiFi</span><span class="chip">Oxford Nanopore</span><span class="chip">base modifications</span><span class="chip">single-cell · spatial · ctDNA</span><span class="chip">SVs in reads</span></div>
 </div>
 <figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="An Illumina NovaSeq flow cell" style="border-radius:8px"><figcaption>An Illumina NovaSeq flow cell: billions of DNA fragments are read in these four lanes. Ciro Santilli, CC BY-SA 4.0</figcaption></figure>
 </div>
 </section>
 <section>
-<h2>Warm-up: three questions from Day 2</h2>
-<div class="tasks">
-<div class="task">
-<p>A VCF says <code>chr11 5227002 T A</code> and the report says <em>HBB</em> <code>c.20A&gt;T</code>. Contradiction? <span class="fragment">→ no: <em>HBB</em> is on the minus strand, so the coding change is the complement</span></p>
+<h2>Day 2 in pictures</h2>
+<div class="cols wide-left middle">
+<div>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="260" class="diagram" viewBox="0 0 1200 260" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<text x="20" y="40" font-size="20" font-weight="700" fill="#5cc4be">1-based (VCF, GFF/GTF, SAM text, HGVS, genome browser display)</text>
+<g font-family="JetBrains Mono, monospace" font-size="30" font-weight="600">
+<rect x="160" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="198" y="122">A</text>
+<rect x="260" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="298" y="122">C</text>
+<rect x="360" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="398" y="122">G</text>
+<rect x="460" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="498" y="122">T</text>
+<rect x="560" y="80" width="100" height="60" fill="#3a2420" stroke="#e76f51" stroke-width="3"/><text x="598" y="122">A</text>
+<rect x="660" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="698" y="122">C</text>
+<rect x="760" y="80" width="100" height="60" fill="#1a232b" stroke="#9aa5ad"/><text x="798" y="122">G</text>
+</g>
+<g font-size="20" fill="#2a8c8c" font-weight="600"><text x="203" y="70">1</text><text x="303" y="70">2</text><text x="403" y="70">3</text><text x="503" y="70">4</text><text x="603" y="70">5</text><text x="703" y="70">6</text><text x="803" y="70">7</text></g>
+<g font-size="20" fill="#6d5ba8" font-weight="600"><text x="153" y="170">0</text><text x="253" y="170">1</text><text x="353" y="170">2</text><text x="453" y="170">3</text><text x="553" y="170">4</text><text x="653" y="170">5</text><text x="753" y="170">6</text><text x="853" y="170">7</text></g>
+<text x="20" y="215" font-size="20" font-weight="700" fill="#b3a4e6">0-based, half-open (BED, BAM internals, UCSC tables, most programming languages)</text>
+<text x="900" y="105" font-size="21" fill="#cfe3ea">"GTA" = </text>
+<text x="900" y="135" font-size="21" fill="#5cc4be" font-weight="700">1-based: 3–5</text>
+<text x="900" y="165" font-size="21" fill="#b3a4e6" font-weight="700">BED: 2  5</text>
+</svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="300" class="diagram" viewBox="0 0 1200 300" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2a8c8c"/><stop offset="0.5" stop-color="#e9a23b"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
+<rect x="40" y="120" width="1120" height="16" rx="8" fill="url(#g)"/>
+<g font-size="17" fill="#9aa8b2"><text x="40" y="160">1 bp</text><text x="230" y="160">10 bp</text><text x="410" y="160">50 bp</text><text x="590" y="160">1 kb</text><text x="770" y="160">100 kb</text><text x="950" y="160">10 Mb</text><text x="1080" y="160">chromosome</text></g>
+<g font-size="19" font-weight="700"><text x="40" y="60" fill="#5cc4be">SNV</text><text x="40" y="84" font-size="15" font-weight="400" fill="#cfe3ea">1 base swapped</text>
+<text x="200" y="60" fill="#5cc4be">Indel</text><text x="200" y="84" font-size="15" font-weight="400" fill="#cfe3ea">&lt;50 bp in/del</text>
+<text x="420" y="60" fill="#f0c478">Structural variants (≥50 bp)</text><text x="420" y="84" font-size="15" font-weight="400" fill="#cfe3ea">deletions, duplications (CNVs), inversions, insertions, translocations</text>
+<text x="980" y="60" fill="#e76f51">Aneuploidy</text><text x="980" y="84" font-size="15" font-weight="400" fill="#cfe3ea">e.g. trisomy 21</text></g>
+<g font-size="16" fill="#cfe3ea">
+<rect x="40" y="195" width="560" height="34" rx="6" fill="#173a3b"/><text x="52" y="218">Short reads (Illumina): excellent</text>
+<rect x="380" y="240" width="700" height="34" rx="6" fill="#2a2540"/><text x="392" y="263">Long reads (PacBio, ONT): best for SVs, repeats, phasing</text>
+<rect x="760" y="195" width="400" height="34" rx="6" fill="#3a2420"/><text x="772" y="218">Arrays, karyotype, read depth</text>
+</g>
+</svg></div>
 </div>
-<div class="task">
-<p>A healthy person's genome has about how many predicted loss-of-function variants? <span class="fragment">→ ~100. Damaging to a protein is not the same as causing disease</span></p>
+<figure><img src="img/seq/browser_het_snp.png" alt="Reads in a genome browser with a heterozygous variant" style="max-height:440px"></figure>
 </div>
-<div class="task">
-<p>A variant is in 18% of reads from a blood sample. Name two explanations. <span class="fragment">→ mosaicism, clonal haematopoiesis, contamination or an artefact</span></p>
-</div>
-</div>
+<aside class="notes"><p>A reminder of Day 2, in place of questions: reference coordinates and the two ways of counting them; the classes of variant, from a single base to whole chromosomes; and what a heterozygous variant looks like in aligned reads.</p></aside>
 </section>
 <section>
 <h2>Today</h2>
 <div class="cols">
 <div class="card teal">
 <h3>Session 1</h3>
-<p><strong>From variant to diagnosis</strong></p>
+<p><strong>How sequencers work</strong></p>
 <ul>
-<li>Filtering 25,000 variants down to one</li>
-<li>Allele frequency: the strongest filter</li>
-<li>Population, computational and clinical evidence</li>
-<li>ACMG/AMP classification, penetrance</li>
-<li>Practical: <em>Diagnostic detectives</em> (group cases)</li>
+<li>Sanger, then the massively parallel idea</li>
+<li>Libraries, indexes, and Illumina in detail</li>
+<li>Other short-read platforms</li>
+<li>Long reads: PacBio HiFi and Oxford Nanopore</li>
+<li>Error profiles and base modifications</li>
+<li>Practical: <em>Which platform made these reads?</em></li>
 </ul>
 </div>
 <div class="card coral">
 <h3>Session 2</h3>
-<p><strong>Sequencing technologies</strong></p>
+<p><strong>What to sequence, and what variants look like</strong></p>
 <ul>
-<li>Sanger to short reads: how a read is made</li>
-<li>Long reads, and short vs long side by side</li>
-<li>Base modifications</li>
-<li>Single-cell, spatial and cell-free DNA assays</li>
+<li>Panels, exomes, genomes; enrichment and depth</li>
+<li>RNA, single cells, tissue sections, cell-free DNA</li>
+<li>SNVs and indels in real reads</li>
+<li>Structural variants: how reads give them away</li>
 <li>Practical: <em>Design a sequencing strategy</em></li>
 </ul>
 </div>
 </div>
 <div class="why">
-<p>Session 1 finishes the story of Day 2: what a variant <em>means</em>. Session 2 turns to how the data are produced, which leads into Day 4: the files and the workflow.</p>
+<p>Day 2 ended with variants as records in a table. Today is where the reads behind them come from, and what a variant looks like in those reads. Day 4 opens the files and runs the workflow.</p>
 </div>
 </section>
 <section class="divider" data-background-color="#1f6468">
 <div class="kicker">Session 1 · Lecture</div>
 
-<h2>From variant to diagnosis</h2>
-<p>Turning an evidence pile into a structured, defensible judgement.</p>
-</section>
-<section>
-<h2>Why this matters</h2>
-<div class="stats">
-<div class="stat"><b>&gt;7,000</b><span>known rare diseases, ~80% with a genetic cause</span></div>
-<div class="stat coral"><b>1 in 17</b><span>people in the UK will have a rare disease at some point</span></div>
-<div class="stat gold"><b>~5 years</b><span>average "diagnostic odyssey" before a diagnosis</span></div>
-<div class="stat plum"><b>~25%</b><span>new diagnoses from WGS in the 100,000 Genomes Project rare-disease pilot (NEJM 2021)</span></div>
-</div>
-
-<div class="cols">
-<div class="why">
-<p>Since 2018 the <strong>NHS Genomic Medicine Service</strong> has offered WGS for specific rare diseases and cancers, the first national health system to do so. The <strong>Generation Study</strong> (from 2024) aims to sequence <strong>100,000 newborns</strong>.</p>
-</div>
-<div class="card teal">
-<p>Most of the work in a genomic diagnosis is <strong>not</strong> sequencing or variant calling. It's <em>interpretation</em>: the subject of this session.</p>
-</div>
-</div>
-</section>
-<section>
-<h2>The filtering funnel</h2>
-<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="380" class="diagram" viewBox="0 0 1200 380" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
-
-<g font-size="21" font-weight="600">
-<path d="M80,20 L1120,20 L1040,80 L160,80 Z" fill="#bfe6e3"/><text x="600" y="58" text-anchor="middle" fill="#143f42">~4–5 million variants vs reference (genome) · ~25,000 (exome)</text>
-<path d="M160,90 L1040,90 L960,150 L240,150 Z" fill="#8fd0cb"/><text x="600" y="128" text-anchor="middle" fill="#143f42">Good quality calls (QC filters, depth, genotype quality)</text>
-<path d="M240,160 L960,160 L880,220 L320,220 Z" fill="#2a8c8c"/><text x="600" y="198" text-anchor="middle" fill="white">Rare in the right population (gnomAD) → a few thousand</text>
-<path d="M320,230 L880,230 L800,290 L400,290 Z" fill="#e9a23b"/><text x="600" y="267" text-anchor="middle" font-size="16" fill="#3b2a0b">Protein-altering or splice, in genes that fit the phenotype</text>
-<path d="M400,300 L800,300 L730,360 L470,360 Z" fill="#e76f51"/><text x="600" y="338" text-anchor="middle" fill="white">Fits inheritance → 1–2</text>
-</g>
-</svg></div>
-
-<div class="small muted center">Each step can throw away the answer. Every filter must be justified, which is exactly what your coursework asks you to do.</div>
-
-<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a> <a href="https://hpo.jax.org/" target="_blank">Human Phenotype Ontology</a> <a href="https://panelapp.genomicsengland.co.uk/" target="_blank">PanelApp</a></p>
-</section>
-<section>
-<h2>Allele frequency: how common is this variant?</h2>
-<div class="cols">
-<div>
-<p>Count alleles, not people. In 1,000 people at one site:</p>
-<table>
-<thead>
-<tr>
-<th>Genotype</th>
-<th>People</th>
-<th>Copies of <strong>a</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>AA</td>
-<td>640</td>
-<td>0</td>
-</tr>
-<tr>
-<td>Aa</td>
-<td>320</td>
-<td>320</td>
-</tr>
-<tr>
-<td>aa</td>
-<td>40</td>
-<td>80</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Allele number (AN)</strong> = 2 × 1,000 = 2,000 chromosomes</li>
-<li><strong>Allele count (AC)</strong> = 400</li>
-<li><strong>Allele frequency (AF)</strong> = AC / AN = <strong>0.2</strong></li>
-</ul>
-</div>
-<div>
-<div class="card teal">
-<h3>Frequency depends on ancestry</h3>
-<ul>
-<li>Humans left Africa in small groups, each carrying a <strong>subset</strong> of the variation</li>
-<li>So a variant rare in one ancestry group can be common in another</li>
-<li>Databases report AF <strong>per genetic ancestry group</strong>, plus the number of <strong>homozygotes</strong></li>
-</ul>
-</div>
-<div class="why small">
-<p>A variant too common to cause a rare disease can be discarded. That single idea removes most of the 25,000, <strong>if</strong> the database represents the patient's ancestry.</p>
-</div>
-</div>
-</div>
-<aside class="notes"><p>This is the one piece of population genetics this session needs; MET996 covers Hardy–Weinberg, linkage disequilibrium and GWAS. Under random mating, q = 0.2 predicts 4% homozygotes (q²), which is what the table shows.</p></aside>
-</section>
-<section>
-<h2>Common does not mean harmless</h2>
-<div class="cols three">
-<div class="card teal">
-<h3>Recessive carriers</h3>
-<p>A recessive disease needs two copies, so the allele hides in healthy carriers.</p>
-<p>Cystic fibrosis: ~1 in 2,500 births in N. Europeans, yet <strong>~1 in 25</strong> people carry a pathogenic <em>CFTR</em> variant.</p>
-</div>
-<div class="card coral">
-<h3>Selection</h3>
-<p>The sickle-cell allele (Day 2) protects carriers from severe malaria.</p>
-<p>Its frequency is <strong>above 1%</strong>, in places above 10%, where malaria is or was common.</p>
-</div>
-<div class="card plum">
-<h3>Founders</h3>
-<p>A population that grew from a few ancestors keeps their rare variants.</p>
-<p>About <strong>1 in 40</strong> people of Ashkenazi Jewish ancestry carry one of three <em>BRCA1/2</em> variants.</p>
-</div>
-</div>
-<div class="why">
-<p>A blanket "discard anything above 1%" would throw away the best-known pathogenic variant in the world. Thresholds must fit the <strong>disease</strong> (how common, which inheritance) and the <strong>ancestry group</strong>.</p>
-</div>
-</section>
-<section>
-<h2>Types of evidence</h2>
-<div class="cols four">
-<div class="card teal">
-<h3>Population</h3>
-<p>gnomAD frequency, homozygote counts, gene <strong>constraint</strong> (pLI, LOEUF)</p>
-</div>
-<div class="card plum">
-<h3>Computational</h3>
-<p>Conservation, CADD, REVEL, <strong>AlphaMissense</strong>, <strong>SpliceAI</strong></p>
-</div>
-<div class="card gold">
-<h3>Segregation &amp; de novo</h3>
-<p>Does it track with disease in the family? Is it new in an affected child?</p>
-</div>
-<div class="card coral">
-<h3>Functional &amp; clinical</h3>
-<p>Lab assays, RNA evidence, ClinVar, literature, phenotype match</p>
-</div>
-</div>
-<div class="why">
-<p>No single line of evidence decides. A calibrated predictor such as <strong>AlphaMissense</strong> or <strong>REVEL</strong> can carry real weight, but it still has to agree with frequency, family and clinical data.</p>
-</div>
-<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a> <a href="https://cadd.gs.washington.edu/" target="_blank">CADD</a> <a href="https://alphamissense.hegelab.org/" target="_blank">AlphaMissense</a> <a href="https://spliceailookup.broadinstitute.org/" target="_blank">SpliceAI lookup</a> <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a></p>
-</section>
-<section>
-<h2>gnomAD: what healthy-ish people carry</h2>
-<div class="cols">
-<div>
-<ul>
-<li><strong>gnomAD</strong>: exomes and genomes from <strong>~800,000</strong> people</li>
-<li>Not disease-free, but severe childhood disease is depleted</li>
-<li>AF per ancestry group, homozygotes, quality flags</li>
-<li><strong>Constraint</strong>: how many loss-of-function (LoF) variants a gene <em>should</em> show in this many people vs how many it <em>does</em>. Far fewer than expected (low <strong>LOEUF</strong> score) means the gene does not tolerate LoF, so a LoF variant there is suspicious</li>
-</ul>
-</div>
-<div>
-<div class="card coral">
-<h3>Classic mistakes</h3>
-<ul>
-<li>"Absent from gnomAD" <strong>≠</strong> pathogenic. Most private variants are benign</li>
-<li>"Present in gnomAD" <strong>≠</strong> benign, for recessive or low-penetrance conditions</li>
-<li>Using the <strong>global</strong> AF when the patient's ancestry group is very different</li>
-<li>Ignoring gnomAD's <strong>filter flags</strong> (the call itself may be poor)</li>
-</ul>
-</div>
-</div>
-</div>
-<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD browser</a> <a href="https://gnomad.broadinstitute.org/gene/ENSG00000012048?dataset=gnomad_r4" target="_blank">a gene page: BRCA1 constraint</a> <a href="https://gnomad.broadinstitute.org/help" target="_blank">gnomAD help</a></p>
-</section>
-<section>
-<h2>ClinVar: the shared memory of clinical labs</h2>
-<div class="cols">
-<div>
-<p>Five-tier classification:</p>
-<div class="chips">
-<span class="chip coral">Pathogenic</span><span class="chip coral">Likely pathogenic</span><span class="chip gold">Uncertain significance (VUS)</span><span class="chip">Likely benign</span><span class="chip">Benign</span>
-</div>
-<ul>
-<li><strong>Review status</strong> stars (0–4): from "no assertion criteria" to "practice guideline"</li>
-<li><strong>Conflicting interpretations</strong> are common, and informative</li>
-<li>Classifications <strong>change</strong>: VUS are frequently reclassified as evidence accumulates</li>
-</ul>
-</div>
-<div>
-<div class="fact">
-<p><strong>Ancestry bias has caused real misdiagnoses.</strong> Manrai et al. (NEJM 2016) found variants classified "pathogenic" for hypertrophic cardiomyopathy that were in fact <strong>common benign variants in Black Americans</strong>. They had looked rare only because early studies were mostly European.</p>
-</div>
-</div>
-</div>
-<p class="links">Open: <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a> <a href="https://clinicalgenome.org/" target="_blank">ClinGen</a> <a href="https://www.omim.org/" target="_blank">OMIM</a> <a href="https://www.deciphergenomics.org/" target="_blank">DECIPHER</a></p>
-</section>
-<section>
-<h2>ACMG/AMP: structured judgement</h2>
-<div class="cols wide-left">
-<div class="small">
-<p><strong>28 criteria</strong> (Richards et al. 2015), each with a direction and strength:</p>
-<table>
-<thead>
-<tr>
-<th>Code</th>
-<th>Strength</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>PVS1</strong></td>
-<td>Very strong (P)</td>
-<td>Null variant (nonsense, frameshift, ±1/2 splice) in a gene where LoF causes disease</td>
-</tr>
-<tr>
-<td><strong>PS2</strong></td>
-<td>Strong (P)</td>
-<td>Confirmed <strong>de novo</strong> in a patient with the disease</td>
-</tr>
-<tr>
-<td><strong>PM2</strong></td>
-<td>Moderate→Supporting (P)</td>
-<td>Absent / extremely rare in population databases</td>
-</tr>
-<tr>
-<td><strong>PP3 / BP4</strong></td>
-<td>Supporting (up to Strong if calibrated)</td>
-<td>Computational evidence for / against</td>
-</tr>
-<tr>
-<td><strong>BA1</strong></td>
-<td>Stand-alone (B)</td>
-<td>Allele frequency &gt; 5%</td>
-</tr>
-<tr>
-<td><strong>BS1</strong></td>
-<td>Strong (B)</td>
-<td>Frequency greater than expected for the disorder</td>
-</tr>
-</tbody>
-</table>
-<p>Combined by rules into the five classes. UK labs follow <strong>ACGS Best Practice</strong> guidelines; ClinGen expert panels refine rules per gene.</p>
-</div>
-<div>
-<div class="why">
-<p><strong>VEP</strong> (Day 2) provides much of the raw material: consequence, gnomAD AF, CADD/REVEL/SpliceAI, ClinVar. The <em>judgement</em> is yours.</p>
-</div>
-<div class="q small">
-<p>A novel frameshift in <em>BRCA1</em>, absent from gnomAD, in a woman with early-onset breast cancer. Which codes?
-<span class="fragment"><br>→ PVS1 + PM2 (supporting) + case evidence → likely pathogenic / pathogenic</span></p>
-</div>
-</div>
-</div>
-<p class="links">Open: <a href="https://doi.org/10.1038/gim.2015.30" target="_blank">Richards et al. 2015</a> <a href="https://www.acgs.uk.com/quality/best-practice-guidelines/" target="_blank">ACGS best practice guidelines</a> <a href="https://cspec.genome.network/cspec/ui/svi/" target="_blank">ClinGen criteria specifications</a></p>
-<aside class="notes"><p>Under ClinGen SVI calibration (Pejaver et al. 2022 AJHG) and the ACGS 2024 UK guidelines, well-calibrated computational tools (REVEL, AlphaMissense, SpliceAI) can reach Moderate or Strong weight at extreme score thresholds rather than being capped at Supporting. The upcoming ACMG/AMP v4 framework formalises all criteria on a Bayesian point scale (Tavtigian et al. 2020).</p></aside>
-</section>
-<section>
-<h2>Penetrance and expressivity</h2>
-<div class="cols">
-<div>
-<ul>
-<li><strong>Penetrance</strong>: the chance that a genotype causes disease at all</li>
-<li><strong>Expressivity</strong>: how severe, in those affected</li>
-</ul>
-<div class="small">
-<table>
-<thead>
-<tr>
-<th>Variant</th>
-<th>Penetrance</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><em>HTT</em> CAG ≥40 (Huntington)</td>
-<td>~100%</td>
-</tr>
-<tr>
-<td><em>BRCA1</em> pathogenic (breast cancer by 80)</td>
-<td>~70%</td>
-</tr>
-<tr>
-<td><em>HFE</em> C282Y homozygous (iron overload disease)</td>
-<td>low: most never develop serious disease</td>
-</tr>
-<tr>
-<td><em>APOE</em> ε4/ε4 (Alzheimer's)</td>
-<td>high risk, not destiny</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<div class="fact myth">
-<p>"A nonsense variant means a broken gene, so disease." Not necessarily. <strong><em>ACTN3</em> R577X</strong> is a stop-gained variant, and <strong>~18% of people worldwide are homozygous</strong> with no disease (a paralogue, <em>ACTN2</em>, compensates). But very few <strong>elite sprinters</strong> carry two copies.</p>
-</div>
-<div class="why small">
-<p>Population databases are full of incompletely penetrant pathogenic variants. That's why gnomAD presence is <em>evidence</em>, not a verdict.</p>
-</div>
-</div>
-</div>
-</section>
-<section>
-<h2>Not just rare disease</h2>
-<div class="cols three">
-<div class="card coral">
-<h3>Cancer (somatic)</h3>
-<ul>
-<li><strong>Tumour–normal</strong> pairs separate somatic from germline</li>
-<li>Allele fraction reflects <strong>purity</strong> and subclones (Day 1), not 50/100%</li>
-<li>Tiered by <strong>actionability</strong> (AMP/ASCO/CAP 2017): e.g. <em>BRAF</em> V600E, <em>EGFR</em> exon 19 del</li>
-</ul>
-<p><span class="small">→ Day 4: the <strong>HG008</strong> tumour and matched normal.</span></p>
-</div>
-<div class="card teal">
-<h3>Pharmacogenomics</h3>
-<ul>
-<li><strong><em>DPYD</em></strong>: NHS tests before fluoropyrimidine chemotherapy (5-FU, capecitabine) to avoid severe toxicity</li>
-<li><strong><em>HLA-B*57:01</em></strong>: abacavir hypersensitivity</li>
-<li><strong><em>CYP2D6</em></strong>: codeine to morphine conversion. Ultra-rapid metabolisers are at risk</li>
-</ul>
-</div>
-<div class="card plum">
-<h3>Ethics</h3>
-<ul>
-<li><strong>Secondary findings</strong>: ACMG list of 80+ actionable genes</li>
-<li><strong>Re-identification</strong>: a genome identifies a person, and says something about their relatives, who never consented</li>
-<li><strong>Equity</strong>: databases skewed to European ancestry give other patients more uncertain results</li>
-</ul>
-</div>
-</div>
-<p class="links">Open: <a href="https://cancer.sanger.ac.uk/cosmic" target="_blank">COSMIC</a> <a href="https://www.oncokb.org/" target="_blank">OncoKB</a> <a href="https://cpicpgx.org/" target="_blank">CPIC</a> <a href="https://www.pharmgkb.org/" target="_blank">PharmGKB</a> <a href="https://www.ncbi.nlm.nih.gov/clinvar/docs/acmg/" target="_blank">ACMG secondary findings</a></p>
-</section>
-<section>
-<h2>Checkpoint</h2>
-<div class="tasks">
-<div class="task fragment">
-<p>A variant has AF = 4% in gnomAD's African/African-American group, 0.01% overall. Benign? <span class="fragment">→ depends: sickle cell HbS looks like this. Use group-specific AF and disease-specific thresholds</span></p>
-</div>
-<div class="task fragment">
-<p>De novo missense in a constrained gene, REVEL 0.92, in a child with matching phenotype. Codes? <span class="fragment">→ PS2 (+PM2, PP3…) → likely pathogenic</span></p>
-</div>
-<div class="task fragment">
-<p>Why does a 4-star ClinVar entry carry more weight than a 0-star one? <span class="fragment">→ expert panel / practice guideline review vs a single unreviewed submission</span></p>
-</div>
-</div>
-</section>
-<section class="divider practical" data-background-color="#c4553a">
-<div class="kicker">Session 1 · Practical · 30 min</div>
-
-<h2>Diagnostic detectives</h2>
-<p>Each group gets a patient and a shortlist of variants from their exome. Rank them, justify, present.</p>
-</section>
-<section>
-<h2>The cases <span class="timer" data-min="20"></span></h2>
-<div class="cols three">
-<div class="card teal">
-<h3>Case A</h3>
-<p>8-year-old. Recurrent chest infections, poor weight gain, salty-tasting skin.</p>
-<ul>
-<li>rs113993960 (het)</li>
-<li>rs78655421 (het)</li>
-<li>rs1815739 (hom)</li>
-<li>rs1801133 (hom)</li>
-<li>rs1799945 (het)</li>
-</ul>
-</div>
-<div class="card coral">
-<h3>Case B</h3>
-<p>35-year-old woman. Mother and aunt had breast cancer before 45.</p>
-<ul>
-<li>rs80357914 (het)</li>
-<li>rs1042522 (hom)</li>
-<li>rs1799943 (het)</li>
-<li>rs555607708 (het)</li>
-<li>rs429358 (het)</li>
-</ul>
-</div>
-<div class="card plum">
-<h3>Case C</h3>
-<p>45-year-old man. Fatigue, joint pain, abnormal liver tests, high ferritin.</p>
-<ul>
-<li>rs1800562 (hom)</li>
-<li>rs4988235 (hom)</li>
-<li>rs6025 (het)</li>
-<li>rs334 (het)</li>
-<li>rs1815739 (het)</li>
-</ul>
-</div>
-</div>
-<p class="small">For each variant: gene · consequence (VEP) · gnomAD AF (right ancestry) · ClinVar classification and stars · fits phenotype/inheritance? Then <strong>rank</strong>, name the <strong>ACMG codes</strong>, and flag anything you'd report as a <strong>secondary finding</strong>.</p>
-
-<p><a class="btn" href="https://www.ensembl.org/Homo_sapiens/Tools/VEP" target="_blank">VEP</a><a class="btn" href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a><a class="btn" href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a><a class="btn ghost" href="https://panelapp.genomicsengland.co.uk/" target="_blank">PanelApp</a><a class="btn ghost" href="https://www.omim.org/" target="_blank">OMIM</a></p>
-<aside class="notes"><p>Answers (try the cases first; ClinVar classifications change over time, so check the current entries):</p>
-<p>Case A (cystic fibrosis): CFTR F508del (rs113993960) + CFTR R117H (rs78655421). Two different CFTR variants = possible compound heterozygote; a good answer says that parental testing is needed to confirm they are in trans. R117H has variable penetrance (depends on the poly-T tract). Distractors: ACTN3 R577X hom (common, benign), MTHFR c.665C&gt;T (legacy "C677T", common, over-hyped, not diagnostic), HFE H63D het (common, low penetrance).</p>
-<p>Case B (hereditary breast/ovarian cancer): BRCA1 c.68_69del (rs80357914): pathogenic frameshift, Ashkenazi founder. CHEK2 c.1100delC (rs555607708): moderate penetrance, pathogenic/risk. TP53 p.Pro72Arg (rs1042522): common polymorphism, benign. BRCA2 c.-26G&gt;A (rs1799943): common 5'UTR, benign. APOE rs429358 het (ε4 carrier): discuss whether to report, which is a secondary-finding / consent discussion.</p>
-<p>Case C (hereditary haemochromatosis): HFE C282Y hom (rs1800562): fits phenotype; discuss low penetrance (the phenotype is present here). Incidental: F5 Leiden het (rs6025, thrombophilia risk: actionable? context), HBB rs334 het (sickle cell trait, relevant for family planning), LCT persistence and ACTN3 are irrelevant.</p></aside>
-</section>
-<section>
-<h2>Present: two minutes per group <span class="timer" data-min="10"></span></h2>
-<div class="cols">
-<div>
-<ol>
-<li>Your <strong>top-ranked</strong> variant and the <strong>evidence</strong> for it</li>
-<li>The variant you <strong>ruled out</strong> with most confidence, and why</li>
-<li>Anything you'd <strong>report as a secondary finding</strong>, or deliberately <em>not</em> report</li>
-<li>What <strong>extra data</strong> would change your mind? (parents? RNA? another tissue?)</li>
-</ol>
-</div>
-<div>
-<figure class="img-md"><img src="img/bioart/scientists_collab.jpeg" alt="Two scientists discussing"><figcaption>NIAID BioArt</figcaption></figure>
-</div>
-</div>
-</section>
-<section class="divider" data-background-color="#264653">
-<div class="kicker">Break · 15 min</div>
-
-<h2>Coffee break</h2>
-<p>Back at <strong>10:45</strong> for Session 2: <em>Sequencing technologies</em>.</p>
-</section>
-<section class="divider" data-background-color="#1f6468">
-<div class="kicker">Session 2 · Lecture</div>
-
-<h2>Sequencing technologies</h2>
-<p>Every case this morning began as a tube of DNA. How does it become data, and which machine would you choose?</p>
+<h2>How sequencers work</h2>
+<p>Every dataset in this module began as a tube of DNA. Three ways to read it, and what each one gets wrong.</p>
 </section>
 <section>
 <h2>Faster than Moore's law</h2>
@@ -518,80 +133,129 @@
 </div>
 </div>
 </div>
-</section>
-<section>
-<h2>The NGS idea: massively parallel</h2>
-<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="270" class="diagram" viewBox="0 0 1200 270" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
-
-<g font-size="18" font-weight="600" fill="#cfe3ea">
-<text x="30" y="30">1 · Extract DNA</text><text x="300" y="30">2 · Fragment</text><text x="560" y="30">3 · Add adapters + index</text><text x="900" y="30">4 · Amplify → library</text>
-</g>
-<path d="M40,80 C90,40 140,120 190,80 S250,40 260,90" stroke="#2a8c8c" stroke-width="7" fill="none"/>
-<g stroke="#2a8c8c" stroke-width="7"><line x1="300" y1="60" x2="380" y2="60"/><line x1="400" y1="60" x2="470" y2="60"/><line x1="320" y1="95" x2="410" y2="95"/><line x1="430" y1="95" x2="500" y2="95"/><line x1="310" y1="130" x2="390" y2="130"/></g>
-<g stroke-width="7"><line x1="600" y1="70" x2="620" y2="70" stroke="#e76f51"/><line x1="620" y1="70" x2="610" y2="70" stroke="#e9a23b"/><line x1="630" y1="70" x2="760" y2="70" stroke="#2a8c8c"/><line x1="760" y1="70" x2="790" y2="70" stroke="#e76f51"/>
-<line x1="590" y1="70" x2="610" y2="70" stroke="#e9a23b"/>
-<line x1="600" y1="115" x2="630" y2="115" stroke="#e76f51"/><line x1="630" y1="115" x2="730" y2="115" stroke="#2a8c8c"/><line x1="730" y1="115" x2="760" y2="115" stroke="#e76f51"/><line x1="580" y1="115" x2="600" y2="115" stroke="#6d5ba8"/></g>
-<text x="560" y="160" font-size="15" fill="#9aa8b2">adapter (coral) · index/barcode (gold/purple) · insert (teal)</text>
-<g stroke-width="6"><line x1="900" y1="60" x2="1100" y2="60" stroke="#2a8c8c"/><line x1="900" y1="80" x2="1100" y2="80" stroke="#2a8c8c"/><line x1="900" y1="100" x2="1100" y2="100" stroke="#2a8c8c"/><line x1="900" y1="120" x2="1100" y2="120" stroke="#2a8c8c"/><line x1="900" y1="140" x2="1100" y2="140" stroke="#2a8c8c"/></g>
-<g font-size="17" fill="#cfe3ea">
-<text x="30" y="215">Billions of fragments sequenced <tspan font-weight="700" fill="#5cc4be">at the same time</tspan>, each producing a short read.</text>
-<text x="30" y="245"><tspan font-weight="700" fill="#e9a23b">Indexes</tspan> let many samples share one run (multiplexing), then get split apart again (demultiplexing).</text>
-</g>
-</svg></div>
-
-<div class="cols small">
-<div>
-<p><strong>Targeted</strong> libraries add a step: <strong>hybrid capture</strong> (exome kits: biotinylated baits pull down exons) or <strong>amplicon PCR</strong> (panels, 16S).</p>
-</div>
 <div class="why">
-<p><strong>PCR duplicates</strong> (copies of the same original molecule) inflate apparent evidence. That's why we <strong>mark duplicates</strong> in the exome block.</p>
-</div>
+<p>Sanger reads one fragment per capillary. Everything since reads <strong>millions of fragments side by side</strong>, and needs three things: a <strong>library</strong> (fragments with known ends), a <strong>signal</strong> from each fragment, and a surface to read them all at once.</p>
 </div>
 </section>
 <section>
-<h2>Illumina: sequencing by synthesis</h2>
-<div class="cols four">
-<figure><img src="img/seq/library_prep.png" alt="Genomic DNA fragmented, adapters ligated, giving a sequencing library"><figcaption><b>1 · Library</b>: fragment DNA, ligate adapters</figcaption></figure>
-<figure><img src="img/seq/cluster_amplification.png" alt="Fragments bind the flow cell and are bridge-amplified into clusters"><figcaption><b>2 · Clusters</b>: each fragment is copied ~1,000× in place on the flow cell</figcaption></figure>
-<figure><img src="img/seq/sbs_cycles.png" alt="Each cycle adds one fluorescent base; the flow cell is imaged"><figcaption><b>3 · Cycles</b>: add one labelled, blocked base; image; unblock; repeat</figcaption></figure>
-<figure><img src="img/seq/flowcell_clusters.jpeg" alt="Fluorescence image of clusters on a flow cell"><figcaption><b>4 · Images → bases</b>: each spot is a cluster (20 µm box)</figcaption></figure>
-</div>
+<h2>Making a library</h2>
+<div class="widget-anim" data-anim="library"></div>
+
 <div class="cols">
 <div class="small">
 <ul>
-<li>150 cycles → a 150-base read from every cluster, billions at once</li>
-<li>Errors are mostly <strong>substitutions</strong>, about 1 in 1,000 bases</li>
+<li><em>Tagmentation</em> does the first two steps at once: a transposase cuts the DNA and attaches adapters</li>
+<li>With plenty of DNA (about 1 µg) the PCR step can be skipped: a <strong>PCR-free</strong> library</li>
 </ul>
 </div>
 <div class="why small">
-<p><strong>Why clusters?</strong> One molecule is too faint to image; ~1,000 copies glow together. As copies fall out of step the signal blurs, so <strong>quality drops along the read</strong>.</p>
+<p>Three things in every file you will open come from this step: <strong>adapter</strong> sequence at read ends, the <strong>distance between the two reads of a pair</strong> (the insert size), and <strong>PCR duplicates</strong> (copies of one molecule counted as several).</p>
 </div>
 </div>
-<aside class="notes"><p>Figures from the ME3036 lecture (after Illumina's "Introduction to NGS"). Reversible terminators: each nucleotide carries a dye and a blocking group, so exactly one base is added per cycle. Phasing/pre-phasing (copies falling out of sync) is the main reason base quality declines with cycle number. A NovaSeq X run yields up to ~16 Tb.</p></aside>
+<aside class="notes"><p>P5 and P7 are the names of the two short sequences that bind the oligos on an Illumina flow cell. Other platforms use the same design with their own adapter sequences. If the insert is shorter than the read length, the read runs through the insert into the adapter on the far side: that is the "adapter content" in a QC report (Day 4). PCR-free libraries are standard for clinical whole genomes; exomes, panels, low-input and cell-free DNA libraries all need PCR. The finished molecule is also in <code>figures/library_molecule.svg</code> as a still picture.</p></aside>
+</section>
+<section>
+<h2>Indexes: many samples on one run</h2>
+<div class="cols">
+<div>
+<ul>
+<li>One large flow cell gives enough reads for about <strong>60 human genomes at 30×</strong>, or thousands of panels</li>
+<li>So samples are <strong>pooled</strong> (multiplexed): each library gets its own index, the pool is sequenced together</li>
+<li>The indexes are read in short extra reads. Software then sorts every read into a per-sample file: <strong>demultiplexing</strong></li>
+<li><strong>Unique dual indexes</strong>: each sample has its own pair (i5 + i7), used by no other sample</li>
+</ul>
+</div>
+<div>
+<div class="card coral">
+<h3>Index hopping</h3>
+<ul>
+<li>On patterned flow cells, a small share of molecules (roughly 0.1–1%) pick up the <strong>index of another sample</strong> in the pool</li>
+<li>With unique dual indexes a hopped read has a pair of indexes that matches no sample, so it is <strong>thrown away</strong> instead of landing in the wrong file</li>
+</ul>
+</div>
+<div class="why small">
+<p>A read filed under the wrong sample looks like low-level contamination. It matters most where the real signal is small: tumours, mosaics, cell-free DNA.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>NovaSeq X 25B flow cell: about 26 billion clusters, up to 8 Tb of 2 × 150 bp data. Demultiplexing software: Illumina BCL Convert (formerly bcl2fastq). The output is the pair of FASTQ files per sample that Day 4 starts from. Single-cell and spatial methods (Session 2) use the same trick at a second level: a barcode per cell or per position, inside the read.</p></aside>
+</section>
+<section>
+<h2>Illumina: one molecule becomes a cluster</h2>
+<div class="widget-anim" data-anim="cluster"></div>
+
+<div class="cols small">
+<div>
+<ul>
+<li>A single molecule is far too faint to photograph. A thousand copies in one spot, all lighting up together, are not</li>
+<li>Newer flow cells are <strong>patterned</strong>: billions of tiny wells in a grid, one cluster per well, so clusters can be packed closer</li>
+</ul>
+</div>
+<div class="why">
+<p>Each cluster started as <strong>one library molecule</strong>, so each cluster gives <strong>one read</strong> (or one pair). The number of clusters on a flow cell is the number of reads you get.</p>
+</div>
+</div>
+<aside class="notes"><p>Patterned flow cells (NovaSeq, NovaSeq X) use a faster variant called exclusion amplification, but the result is the same: a clonal cluster per well. Occasionally one library molecule seeds two neighbouring wells, giving a second kind of duplicate read that did not come from PCR in the library.</p></aside>
+</section>
+<section>
+<h2>Illumina: sequencing by synthesis</h2>
+<div class="widget-anim" data-anim="sbs"></div>
+
+<div class="cols small">
+<div>
+<ul>
+<li>Every cluster on the flow cell goes through the same cycle at the same time: <strong>billions of reads in parallel</strong></li>
+<li>The usual mistake is calling the <strong>wrong base</strong>, a substitution: about 1 base in 1,000</li>
+</ul>
+</div>
+<div class="q">
+<p>Why is one cycle exactly one base, even in a run like AAAA?
+<span class="fragment"><br>→ the blocker: nothing more can be added until it is removed, so a run of four A's takes four cycles and its length is counted, not estimated</span></p>
+</div>
+</div>
+<aside class="notes"><p>The chemistry is called reversible-terminator sequencing: each nucleotide carries a dye and a blocking group, and both can be removed. Everything in the animation happens to all ~1,000 strands of a cluster together; the camera sees the cluster as one coloured spot. A NovaSeq X run yields up to ~16 Tb.</p></aside>
+</section>
+<section>
+<h2>Illumina: what limits a read</h2>
+<div class="cols three">
+<div class="card teal small">
+<h3>Copying</h3>
+<p>Library PCR and cluster growth copy some sequences better than others. Very <strong>GC-rich or AT-rich</strong> DNA ends up with low coverage.</p>
+<p>A mistake made in an early copy is in every later copy of that molecule.</p>
+</div>
+<div class="card gold small">
+<h3>Colours</h3>
+<p>Four dyes, one per base, need four images per cycle. Most current machines use <strong>two colours</strong>: each base is a combination, and <strong>G is "no signal"</strong>.</p>
+<p>A cluster that has died also gives no signal, so it reads as <strong>GGGGGG…</strong> with high quality.</p>
+</div>
+<div class="card coral small">
+<h3>Staying in step</h3>
+<p>In each cycle a few copies in a cluster fail to extend, or extend twice. The cluster drifts <strong>out of phase</strong> and the colours mix.</p>
+<p>This sets the limit of about <strong>150–300 bases</strong>, and is why read 2 is usually a little worse than read 1.</p>
+</div>
+</div>
+<div class="q small">
+<p>Many reads in a FASTQ end in a long run of G with good quality scores. A real sequence?
+<span class="fragment"><br>→ almost certainly dark clusters on a two-colour machine. Trimming tools have a "poly-G" option for exactly this.</span></p>
+</div>
+<aside class="notes"><p>Two-colour chemistry: NextSeq, NovaSeq 6000 and NovaSeq X; MiSeq and HiSeq were four-colour. The newest MiSeq i100 and some iSeq models use one dye with chemistry steps between images. Errors are also more common after particular motifs (e.g. GGC); these are systematic, which matters later in this session.</p></aside>
 </section>
 <section>
 <h2>Paired-end reads</h2>
-<div class="cols wide-left middle">
+<div class="widget-anim" data-anim="paired"></div>
+
+<div class="cols three small">
 <div>
-<ul>
-<li>After read 1, the fragment is <strong>flipped</strong> on the flow cell and read from its <strong>other end</strong>: read 2</li>
-<li>The two reads point <strong>towards each other</strong>, with <strong>unread DNA in the middle</strong></li>
-<li>The fragment (insert) is roughly <strong>300–500 bp</strong>, so the two reads should align about that far apart, facing each other</li>
-</ul>
-<figure><img src="img/seq/paired_end_alignment.png" alt="Read 1 and read 2 from each end of a fragment, aligned to the reference" style="max-height:150px"></figure>
+<p><strong>Repeats</strong> (Day 1): if one read falls in an <em>Alu</em>, its mate in unique DNA anchors it.</p>
 </div>
 <div>
-<div class="card teal">
-<h3>Why pairs are worth it</h3>
-<ul>
-<li><strong>Repeats</strong> (Day 1): if one read falls in an <em>Alu</em>, its mate in unique DNA anchors it</li>
-<li><strong>Structural variants</strong> (Day 2): pairs too far apart, too close, or facing the wrong way reveal deletions, insertions and inversions</li>
-<li><strong>Duplicates</strong>: identical pair positions flag PCR copies</li>
-</ul>
+<p><strong>Structural variants</strong> (Day 2): pairs too far apart, too close, or facing the wrong way. Session 2 goes through each.</p>
+</div>
+<div>
+<p><strong>Duplicates</strong>: two pairs with identical positions at both ends are probably copies of one molecule.</p>
 </div>
 </div>
-</div>
-<aside class="notes"><p>"Insert" historically meant the DNA inserted between adapters. A 30× genome is roughly 300 million read pairs. Day 4 shows where the pairing is recorded in the alignment file (FLAG, mate position, template length).</p></aside>
+<aside class="notes"><p>The fragment (insert) is roughly 300–500 bp, so the two 150-base reads should align about that far apart, facing each other, with unread DNA between them. A 30× genome is roughly 300 million read pairs. Day 4 shows where the pairing is recorded in the alignment file (FLAG, mate position, template length).</p></aside>
 </section>
 <section>
 <h2>Other short-read platforms</h2>
@@ -600,48 +264,93 @@
 <thead>
 <tr>
 <th>Platform</th>
-<th>Chemistry</th>
-<th>Notes</th>
+<th>How a base is read</th>
+<th>What is different</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Illumina</strong> (NovaSeq X, NextSeq, MiSeq)</td>
-<td>Reversible-terminator SBS</td>
-<td>Market leader; the default for clinical WGS/WES in the UK</td>
+<td>One blocked, dye-labelled base per cycle, on PCR clusters</td>
+<td>Market leader; the default for clinical genomes and exomes in the UK</td>
 </tr>
 <tr>
 <td><strong>MGI / Complete Genomics</strong> (DNBSEQ)</td>
-<td>DNA nanoballs + SBS</td>
-<td>Fewer PCR duplicates; low cost</td>
+<td>The same idea, on <strong>DNA nanoballs</strong>: each library molecule is a circle copied end to end into a ball</td>
+<td>Every copy is made from the original circle, so a copying error is not copied again. Fewer duplicates, little index hopping</td>
 </tr>
 <tr>
 <td><strong>Element</strong> (AVITI)</td>
-<td>Avidity sequencing</td>
-<td>Very high base quality</td>
+<td><strong>Avidity</strong>: a dye-carrying particle binds many copies at once to show the base; unlabelled bases then extend the strand</td>
+<td>Very high base quality (most bases Q40 or better); low running cost on a benchtop</td>
 </tr>
 <tr>
 <td><strong>Ultima</strong> (UG100)</td>
-<td>Mostly-natural flow chemistry on a spinning wafer</td>
-<td>Aims at the "$100 genome"</td>
+<td><strong>Flow</strong>: only one kind of nucleotide is offered at a time, unblocked, on a spinning silicon wafer. A run such as AAAA is added in one go and its length judged from signal strength</td>
+<td>Very cheap per genome; single reads of ~300 bases; errors in homopolymer length</td>
+</tr>
+<tr>
+<td><strong>Roche</strong> (AXELIOS 1)</td>
+<td><strong>Sequencing by expansion (SBX)</strong>: the DNA is first copied into a much longer stand-in molecule with a bulky reporter for each base, which is then read through a nanopore</td>
+<td>Launched in 2026. Very fast: a human genome in a few hours. Built for high-throughput clinical labs</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="why">
-<p>The <strong>analysis is the same</strong> on all of them: reads are aligned, then variants are called (Day 4). But each platform has its own <strong>error profile</strong>, and callers and filters need to know it.</p>
+<p>All of them produce the same thing: FASTQ files of short reads. The analysis is the same too (Day 4). What differs is <strong>cost, read length, and which errors to expect</strong>.</p>
 </div>
+<aside class="notes"><p>DNA nanoballs are made by rolling-circle amplification: the polymerase goes round the circle many times, always copying the original template. Element also uses rolling-circle copies ("polonies") on its flow cell. Ultima's output is single-end, so there is no read pair to help with structural variants. Roche's stand-in molecule is called an Xpandomer: because its reporters are large and well separated, the nanopore signal is much cleaner than for native DNA, at the cost of reading a copy and not the original molecule (so no base modifications). All of these have been run on HG008, the sample used later today, so they can be compared directly.</p></aside>
+</section>
+<section>
+<h2>PacBio: the library is a closed loop</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<text x="20" y="28" font-size="18" font-weight="600" fill="#cfe3ea">1 · Long fragments</text><line x1="40" y1="104" x2="340" y2="104" stroke="#2a8c8c" stroke-width="6"/><line x1="40" y1="116" x2="340" y2="116" stroke="#7fc8c8" stroke-width="6"/><text x="190" y="88" font-size="14" text-anchor="middle" fill="#9aa8b2">15–20 kb, double-stranded</text><text x="40" y="140" font-size="13" fill="#2a8c8c">forward strand</text><text x="340" y="140" font-size="13" text-anchor="end" fill="#7fc8c8">reverse strand</text><text x="20" y="196" font-size="14.5" fill="#e6ecef">Shear gently to 15–20 kb</text><text x="20" y="216" font-size="14.5" fill="#9aa8b2">Needs long, undamaged DNA to start with</text><text x="20" y="236" font-size="14.5" fill="#9aa8b2">No PCR: the original molecules are sequenced</text><path d="M370,110 h34 m-9,-7 l9,7 l-9,7" stroke="#9aa8b2" stroke-width="3" fill="none"/><text x="420" y="28" font-size="18" font-weight="600" fill="#cfe3ea">2 · Hairpin adapters</text><line x1="480" y1="104" x2="720" y2="104" stroke="#2a8c8c" stroke-width="6"/><line x1="480" y1="116" x2="720" y2="116" stroke="#7fc8c8" stroke-width="6"/><path d="M480,104 h-18 C424,86 424,134 462,116 h18" stroke="#e76f51" stroke-width="6" fill="none"/><path d="M720,104 h18 C776,86 776,134 738,116 h-18" stroke="#e76f51" stroke-width="6" fill="none"/><text x="600" y="88" font-size="14" text-anchor="middle" fill="#e76f51">a hairpin joins the two strands at each end</text><text x="420" y="196" font-size="14.5" fill="#e6ecef">A hairpin adapter is ligated to each end</text><text x="420" y="216" font-size="14.5" fill="#9aa8b2">The two strands are now one closed loop:</text><text x="420" y="236" font-size="14.5" fill="#9aa8b2">the "SMRTbell"</text><path d="M770,110 h34 m-9,-7 l9,7 l-9,7" stroke="#9aa8b2" stroke-width="3" fill="none"/><text x="820" y="28" font-size="18" font-weight="600" fill="#cfe3ea">3 · Primer and polymerase</text><line x1="900" y1="104" x2="1120" y2="104" stroke="#2a8c8c" stroke-width="6"/><line x1="900" y1="116" x2="1120" y2="116" stroke="#7fc8c8" stroke-width="6"/><path d="M900,104 h-18 C844,86 844,134 882,116 h18" stroke="#e76f51" stroke-width="6" fill="none"/><path d="M1120,104 h18 C1176,86 1176,134 1138,116 h-18" stroke="#e76f51" stroke-width="6" fill="none"/><ellipse cx="862" cy="110" rx="20" ry="15" fill="#e9a23b"/><text x="862" y="70" font-size="14" text-anchor="middle" fill="#e9a23b">polymerase</text><path d="M1030,74 a112,60 0 0 1 150,36" stroke="#9aa8b2" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ahm)"/><text x="1040" y="64" font-size="13" fill="#9aa8b2">round and round</text><text x="820" y="196" font-size="14.5" fill="#e6ecef">A primer and one polymerase bind a hairpin</text><text x="820" y="216" font-size="14.5" fill="#9aa8b2">One loaded loop drops into each well</text><text x="820" y="236" font-size="14.5" fill="#9aa8b2">The polymerase can lap the loop many times</text>
+</svg></div>
+
+<div class="cols small">
+<div>
+<ul>
+<li>The same idea as an Illumina library, <strong>known sequence added to both ends</strong>, but the adapters are hairpins</li>
+<li>No amplification on the instrument either: no clusters. <strong>One molecule, one well, one read</strong></li>
+</ul>
+</div>
+<div class="why">
+<p>Because the loop has no end, the polymerase reads the forward strand, a hairpin, the reverse strand, the other hairpin, and round again. The next slide shows why that matters.</p>
+</div>
+</div>
+<aside class="notes"><p>The loop is called a SMRTbell. Preparation takes a few micrograms of high-molecular-weight DNA: shear, repair the ends, ligate the hairpin adapters, digest anything that did not become a closed loop, and select for size. Samples can be given barcodes in the adapters, as with Illumina indexes. Because nothing is copied by PCR, chemical modifications on the bases are still there when the molecule is sequenced (later this session).</p></aside>
 </section>
 <section>
 <h2>Long reads I: PacBio HiFi</h2>
+<div class="widget-anim" data-anim="hifi"></div>
+
+<div class="cols small">
+<div>
+<ul>
+<li><strong>Single-molecule, real-time (SMRT)</strong> sequencing: no amplification, no cycles. One polymerase is simply watched as it works</li>
+<li>A SMRT cell has <strong>25 million</strong> such wells</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>The trade-off: a polymerase only lasts so long. <strong>Longer inserts get fewer passes</strong>, which is why HiFi reads are 15–25 kb and not 100 kb</li>
+</ul>
+</div>
+</div>
+<aside class="notes"><p>The wells are zero-mode waveguides (ZMWs): holes about 100 nm across, narrower than the wavelength of light, so light cannot travel up them and only the bottom few nanometres are illuminated. The consensus step is called circular consensus sequencing (CCS); a real HiFi read uses ten or more passes, not the four drawn. Instruments: Revio (25 million ZMWs per SMRT cell, about a 30× human genome per cell) and the smaller Vega. A still version of this picture is in <code>figures/hifi_ccs.svg</code>.</p></aside>
+</section>
+<section>
+<h2>PacBio HiFi: what you get</h2>
 <div class="cols">
 <div>
 <ul>
-<li><strong>Single-molecule real-time (SMRT)</strong> sequencing: one polymerase at the bottom of a tiny well, watched as it adds fluorescent nucleotides</li>
-<li>No amplification: the read comes from <strong>one original molecule</strong></li>
-<li><strong>HiFi</strong>: the template is a circle, read many times round, then merged into a consensus</li>
-<li><strong>15–25 kb reads at &gt;99.9% accuracy</strong></li>
+<li><strong>15–25 kb reads at &gt;99.9% accuracy</strong>: long and accurate in the same read</li>
+<li>Remaining errors are mostly small <strong>indels in homopolymers</strong></li>
 <li>The polymerase <strong>slows down at modified bases</strong>, so DNA methylation comes with every run</li>
+<li>About one 30× human genome per SMRT cell; cost per genome several times that of short reads</li>
 </ul>
 </div>
 <div>
@@ -659,45 +368,138 @@
 </div>
 </section>
 <section>
-<h2>Long reads II: Oxford Nanopore</h2>
-<div class="cols">
+<h2>Nanopore: the library carries its own motor</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<text x="20" y="28" font-size="18" font-weight="600" fill="#cfe3ea">1 · Long DNA, as extracted</text><line x1="40" y1="104" x2="340" y2="104" stroke="#2a8c8c" stroke-width="6"/><line x1="40" y1="116" x2="340" y2="116" stroke="#7fc8c8" stroke-width="6"/><text x="190" y="88" font-size="14" text-anchor="middle" fill="#9aa8b2">10 kb to over 100 kb</text><text x="20" y="196" font-size="14.5" fill="#e6ecef">No need to fragment: longer DNA, longer reads</text><text x="20" y="216" font-size="14.5" fill="#9aa8b2">Ends are repaired so adapters can attach</text><text x="20" y="236" font-size="14.5" fill="#9aa8b2">No PCR: the original molecules are sequenced</text><path d="M370,110 h34 m-9,-7 l9,7 l-9,7" stroke="#9aa8b2" stroke-width="3" fill="none"/><text x="420" y="28" font-size="18" font-weight="600" fill="#cfe3ea">2 · Adapters with a motor</text><line x1="480" y1="104" x2="720" y2="104" stroke="#2a8c8c" stroke-width="6"/><line x1="480" y1="116" x2="720" y2="116" stroke="#7fc8c8" stroke-width="6"/><path d="M480,104 l-34,-24 M480,116 l-34,24 M720,104 l34,-24 M720,116 l34,24" stroke="#e76f51" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="456" cy="86" r="13" fill="#e9a23b"/><circle cx="744" cy="134" r="13" fill="#e9a23b"/><text x="600" y="72" font-size="14" text-anchor="middle" fill="#e76f51">forked adapter on each end</text><text x="600" y="150" font-size="14" text-anchor="middle" fill="#e9a23b">motor protein, already attached</text><text x="420" y="196" font-size="14.5" fill="#e6ecef">An adapter is ligated to each end</text><text x="420" y="216" font-size="14.5" fill="#9aa8b2">It carries the motor protein, parked</text><text x="420" y="236" font-size="14.5" fill="#9aa8b2">and waiting, on one strand</text><path d="M770,110 h34 m-9,-7 l9,7 l-9,7" stroke="#9aa8b2" stroke-width="3" fill="none"/><text x="820" y="28" font-size="18" font-weight="600" fill="#cfe3ea">3 · At the pore</text><rect x="860" y="118" width="128" height="18" rx="4" fill="#33424d"/><rect x="1012" y="118" width="128" height="18" rx="4" fill="#33424d"/><path d="M972,96 h18 l4,62 h-18 z M1028,96 h-18 l-4,62 h18 z" fill="#6d5ba8"/><path d="M930,44 C960,50 1000,60 1000,84 V176" stroke="#2a8c8c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M936,36 C980,40 1010,56 1060,52 S1130,40 1150,58" stroke="#7fc8c8" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="1000" cy="84" rx="22" ry="13" fill="#e9a23b"/><text x="1036" y="90" font-size="13" fill="#e9a23b">motor unzips the DNA</text><text x="1180" y="28" font-size="13" text-anchor="end" fill="#7fc8c8">other strand stays outside</text><text x="866" y="152" font-size="13" fill="#9aa8b2">membrane</text><text x="1036" y="170" font-size="13" fill="#a99be0">pore</text><text x="820" y="196" font-size="14.5" fill="#e6ecef">The adapter finds a pore; the motor starts</text><text x="820" y="216" font-size="14.5" fill="#9aa8b2">It feeds one strand through at a steady rate</text><text x="820" y="236" font-size="14.5" fill="#9aa8b2">When it finishes, the pore takes the next molecule</text>
+</svg></div>
+
+<div class="cols small">
 <div>
 <ul>
-<li>A strand of DNA (or <strong>RNA directly</strong>) is pulled through a <strong>protein pore</strong> in a membrane</li>
-<li>The bases inside the pore change the <strong>electrical current</strong>; a neural network turns the signal into sequence</li>
-<li>Read length = molecule length: routinely 10–100 kb, the longest over 1 Mb</li>
-<li><strong>Real-time</strong>: reads can be analysed as they arrive, and unwanted molecules ejected (<em>adaptive sampling</em>)</li>
-<li>Modified bases change the current too, so they are read <strong>directly</strong></li>
+<li>Again <strong>adapters on both ends</strong>, but here the adapter's job is to deliver the strand to a pore and control its speed</li>
+<li>The quickest kits use a transposase to cut and attach adapters in one step: <strong>a library in about ten minutes</strong></li>
 </ul>
 </div>
-<div>
-<div class="card plum">
-<h3>Best for</h3>
-<ul>
-<li>The longest reads: assembly, large rearrangements</li>
-<li><strong>Speed</strong>: a diagnostic genome within hours</li>
-<li>Small, portable instruments: outbreak tracking in the field</li>
-<li>Base modifications in DNA and RNA</li>
-</ul>
-</div>
-<div class="why small">
-<p>Errors are mostly small <strong>insertions and deletions</strong>, especially in homopolymers (AAAAAA). Accuracy has improved quickly: check the chemistry and basecaller version of any dataset.</p>
+<div class="why">
+<p>Without the motor, DNA would shoot through the pore far too fast to read. The motor ratchets it through at about 400 bases per second, and the next slide shows what the pore senses as it passes.</p>
 </div>
 </div>
-</div>
+<aside class="notes"><p>The standard (ligation) preparation takes about an hour and around a microgram of DNA: repair the ends, add a single A overhang, ligate the adapter. The rapid (transposase) kit is faster but cuts the DNA, so reads are somewhat shorter. For the longest reads the limit is the extraction, not the library: pipetting alone breaks very long molecules. RNA can be prepared the same way and sequenced directly, without making cDNA. As with PacBio, no PCR means base modifications survive.</p></aside>
 </section>
 <section>
-<h2>Short and long reads, side by side</h2>
-<div class="gw-embed" data-set="versus"></div>
-<aside class="notes"><p>Same sample throughout (HG008 tumour; the last two views use the normal). Reading the display was introduced on Day 2: grey bars are reads, the histogram is coverage, coloured letters are mismatches, pale reads are ones the aligner could not place (mapping quality 0).</p>
+<h2>Long reads II: Oxford Nanopore</h2>
+<div class="widget-anim" data-anim="nanopore"></div>
+
+<div class="cols small">
+<div>
 <ul>
-<li>Read length: same depth, very different pieces. It takes about 100 short reads to cover one long read.</li>
-<li>SNV: no real difference. This is why short reads remain the workhorse for small variants.</li>
-<li>Deletion: short reads show a hole plus a few pairs spanning it; a long read simply contains the junction.</li>
-<li>Inversion: coverage is flat; the short-read evidence is indirect. Day 4 goes through these signals properly.</li>
-<li>Near-identical genes (SMN1/SMN2) and the HTT repeat: where short reads cannot be placed or cannot span.</li>
+<li>The <strong>original strand</strong> of DNA, or <strong>RNA</strong>, is read: nothing is copied</li>
+<li><strong>Read length = molecule length</strong>: routinely 10–100 kb, the longest over 1 Mb. The limit is how gently the DNA was extracted</li>
 </ul>
-<p>Technology: Illumina 2 × 150 bp at ~40×, PacBio Revio HiFi at ~30×.</p></aside>
+</div>
+<div class="why">
+<p>Typical errors are small <strong>insertions and deletions</strong>, mostly in homopolymers and short repeats, for the reason the animation shows.</p>
+</div>
+</div>
+<aside class="notes"><p>A flow cell holds thousands of pores (MinION about 2,000; PromethION about 10,000), each reading one molecule after another at roughly 400 bases per second. The current R10.4.1 pore has two narrow points, which helps with homopolymers. The raw signal is saved (POD5 files) and can be basecalled again later with a better model; basecalling is done on GPUs with ONT's Dorado software, with "fast", "hac" and "sup" models trading speed for accuracy. A still version of this picture is in <code>figures/nanopore_signal.svg</code>.</p></aside>
+</section>
+<section>
+<h2>Nanopore: what the design allows</h2>
+<div class="cols four">
+<div class="card teal small">
+<h3>Ultra-long reads</h3>
+<p>With careful extraction, half the data can be in reads over <strong>100 kb</strong>. These crossed the centromeres and finished the T2T genome (Day 2).</p>
+</div>
+<div class="card gold small">
+<h3>Real time</h3>
+<p>Reads arrive while the run continues. <strong>Adaptive sampling</strong>: software reads the first few hundred bases, and if the molecule is not wanted, reverses the voltage and <strong>ejects</strong> it. Targeting with no lab step.</p>
+</div>
+<div class="card coral small">
+<h3>Native molecules</h3>
+<p><strong>Modified bases</strong> change the current, so 5mC and others are read directly. <strong>Direct RNA</strong>: the RNA itself, with its modifications and poly-A tail, no conversion to cDNA.</p>
+</div>
+<div class="card plum small">
+<h3>Any scale</h3>
+<p>From a USB-powered MinION to a PromethION running 48 flow cells. Outbreak sequencing in the field; a diagnostic genome in <strong>hours</strong>.</p>
+</div>
+</div>
+<div class="why">
+<p>Per-read accuracy is now above 99%, lower than Illumina or HiFi, and it has changed with every pore and basecaller release. For any Nanopore dataset, check the <strong>chemistry and basecaller version</strong> before you judge its errors.</p>
+</div>
+<aside class="notes"><p>Records: a rapid nanopore genome diagnosed a critically ill patient in under 8 hours (Gorzynski et al. 2022, NEJM). "Duplex" reads sequence both strands of one molecule and combine them, reaching about Q30. Adaptive sampling enriches a target roughly 5–10 fold, because rejected molecules still occupy the pore briefly.</p></aside>
+</section>
+<section>
+<h2>Every platform has its own errors</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Typical error per base</th>
+<th>Mostly</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Illumina</strong></td>
+<td>~0.1–0.5%</td>
+<td>substitutions</td>
+<td>read ends, read 2, after some motifs, GC-extreme DNA; poly-G tails</td>
+</tr>
+<tr>
+<td><strong>Element</strong></td>
+<td>below 0.1%</td>
+<td>substitutions</td>
+<td>as Illumina, less often</td>
+</tr>
+<tr>
+<td><strong>Ultima</strong></td>
+<td>~0.1–1%</td>
+<td>indels</td>
+<td>homopolymers</td>
+</tr>
+<tr>
+<td><strong>PacBio HiFi</strong></td>
+<td>~0.1% or less</td>
+<td>indels</td>
+<td>homopolymers</td>
+</tr>
+<tr>
+<td><strong>Nanopore</strong> (R10.4.1)</td>
+<td>~1%</td>
+<td>indels, some substitutions</td>
+<td>homopolymers, short tandem repeats, some methylated motifs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cols">
+<div class="card teal small">
+<h3>Random errors</h3>
+<p>A different base is wrong in each read. At 30× depth, one read disagrees and 29 outvote it. <strong>More depth fixes it.</strong></p>
+</div>
+<div class="card coral small">
+<h3>Systematic errors</h3>
+<p>The same base is wrong in many reads, because the sequence itself causes the error. It looks like a variant, and <strong>more depth makes it look more convincing</strong>.</p>
+</div>
+</div>
+<div class="why small">
+<p>This is why variant callers are trained or tuned <strong>per platform</strong>, and why a call in a homopolymer or a repeat deserves a second look whatever the quality score says.</p>
+</div>
+<aside class="notes"><p>Figures are rounded and change with each chemistry release; treat them as orders of magnitude. Phred quality scores (Day 4) express the same numbers on a log scale: Q20 = 1%, Q30 = 0.1%, Q40 = 0.01%. A second sequencing technology is a good check on a doubtful call precisely because its systematic errors fall in different places.</p></aside>
+</section>
+<section>
+<h2>Three platforms, one locus</h2>
+<div class="gw-embed" data-set="platforms"></div>
+<aside class="notes"><p>The same sample throughout (the HG008 tumour, introduced in Session 2), in three tracks: Illumina 2 × 150 bp at ~40×, PacBio Revio HiFi at ~30×, Oxford Nanopore R10.4.1 at ~30×. Reading the display was introduced on Day 2: grey bars are reads, the histogram is coverage, coloured letters are mismatches, gaps and purple marks are deletions and insertions inside a read.</p>
+<ul>
+<li>Read length: the same depth of coverage, in very different pieces. It takes about 100 short reads to cover one HiFi read; some Nanopore reads are longer than the window.</li>
+<li>An SNV: all three agree. For a single-base change in unique sequence the platform hardly matters, which is why short reads remain the workhorse for small variants.</li>
+<li>A homopolymer (twelve A's): every Illumina read matches the reference; about one HiFi read in five is a base out; about four Nanopore reads in five are, and they disagree with each other about the length of the run. No variant is present here: this is error, and it is systematic.</li>
+</ul></aside>
 </section>
 <section>
 <h2>Platforms side by side</h2>
@@ -780,7 +582,7 @@
 <div class="why">
 <p>A standard variant pipeline reports none of this. Whether you can see modifications is decided when you choose the assay.</p>
 </div>
-<aside class="notes"><p>Other modifications: 5hmC (brain, stem cells), 6mA (mainly bacteria), and many RNA modifications such as m6A. MGMT promoter methylation predicts response to temozolomide in glioblastoma. 5mC = a methyl group on carbon 5 of cytosine, added by DNMT enzymes; DNMT1 copies the pattern onto the new strand after replication. Imprinting disorders: Beckwith–Wiedemann, Silver–Russell, Prader–Willi, Angelman. Tissue-of-origin from methylation is the basis of several cell-free DNA tests (later in this session).</p></aside>
+<aside class="notes"><p>Other modifications: 5hmC (brain, stem cells), 6mA (mainly bacteria), and many RNA modifications such as m6A. MGMT promoter methylation predicts response to temozolomide in glioblastoma. 5mC = a methyl group on carbon 5 of cytosine, added by DNMT enzymes; DNMT1 copies the pattern onto the new strand after replication. Imprinting disorders: Beckwith–Wiedemann, Silver–Russell, Prader–Willi, Angelman. Tissue-of-origin from methylation is the basis of several cell-free DNA tests (Session 2).</p></aside>
 </section>
 <section>
 <h2>How modifications are read</h2>
@@ -847,6 +649,100 @@
 Normally the paternal H19 control region is methylated (we can't tell which haplotype is paternal without the parents). Loss or gain of methylation here causes Beckwith–Wiedemann and Silver–Russell syndromes.</p></aside>
 </section>
 <section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>Why does base quality fall towards the end of an Illumina read? <span class="fragment">→ the ~1,000 copies in a cluster drift out of step, blurring the signal</span></p>
+</div>
+<div class="task fragment">
+<p>One pass of a PacBio polymerase is ~88% accurate; a HiFi read is &gt;99.9%. How? <span class="fragment">→ the same molecule is read many times round a circle; random errors are outvoted</span></p>
+</div>
+<div class="task fragment">
+<p>A caller reports a 1-base deletion in a run of twelve T's, in Nanopore data, in 40% of reads. Your first thought? <span class="fragment">→ a systematic homopolymer error until shown otherwise: check another platform</span></p>
+</div>
+<div class="task fragment">
+<p>Two samples in one pool. Sample A carries a variant; a trace of it appears in sample B. Name a cause that happened inside the sequencer. <span class="fragment">→ index hopping (unique dual indexes remove it)</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Session 1 · Practical · 20 min</div>
+
+<h2>Which platform made these reads?</h2>
+<p>One tumour, one region, three sequencers. The track names have been removed.</p>
+<p><a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?view=mystery-reads" target="_blank">Open the reads in GW</a></p>
+</section>
+<section>
+<h2>Your turn <span class="timer" data-min="20"></span></h2>
+<div class="cols wide-left">
+<div class="tasks small">
+<div class="task">
+<p><strong>The reads.</strong> Tracks <strong>A</strong>, <strong>B</strong> and <strong>C</strong> are Illumina, PacBio HiFi and Nanopore, in some order. Which is which? Give <strong>two</strong> pieces of evidence for each.</p>
+</div>
+<div class="task">
+<p><strong>Measure.</strong> Click a read to see its details. Roughly how long are the reads in each track? What is the longest read you can find?</p>
+</div>
+<div class="task">
+<p><strong>Homopolymers.</strong> The second view shows two runs of T. Which track disagrees with the reference most, and how? <strong>One</strong> of the two runs holds a real variant: which, and how do you know?</p>
+</div>
+<div class="task">
+<p><strong>A real variant.</strong> The third view is <em>KRAS</em> G12V. What fraction of reads carry it in each track? Do the platforms agree?</p>
+</div>
+<div class="task">
+<p><strong>Modified bases.</strong> In the fourth view, which tracks show methylation marks? Why does the other one show none?</p>
+</div>
+</div>
+<div>
+<p><a class="btn" href="genome-explorer.html?view=mystery-reads" target="_blank">Open GW</a></p>
+<div class="card teal small">
+<h3>Moving around in GW</h3>
+<ul>
+<li>Buttons along the top switch view</li>
+<li>Scroll or drag to pan; arrow keys up and down to zoom</li>
+<li>Click a read for its name, length and position</li>
+<li>Click the viewer, type <code>/</code> then a position to jump</li>
+</ul>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Answers (try it first).</p>
+<ol>
+<li>A is Nanopore, B is Illumina, C is PacBio HiFi. Illumina: every read is 150 bases and reads come in pairs. HiFi: reads of 10–25 kb, similar to one another in length, very few differences from the reference. Nanopore: the widest spread of lengths, including the longest reads, and many small gaps and insertions scattered along each read.</li>
+<li>Illumina 150 bases; HiFi 3–34 kb, typically about 18 kb; Nanopore from about 200 bases to 111 kb, typically about 29 kb.</li>
+<li>Nanopore (track A). In the left-hand run (thirteen T's) about two thirds of its reads are a base or two short or long, and they disagree with each other; HiFi is off in about one read in five; Illumina matches the reference in every read. That is error. In the right-hand run (ten T's) nearly every read in all three tracks has the same one-base deletion: a real variant, on both chromosome copies. The test is agreement: a real variant shows the same change on every platform, in a fraction that makes sense (about half the reads, or all of them, for an inherited variant).</li>
+<li>Roughly half to three quarters of reads in each (A about 27 of 35, B 44 of 66, C 22 of 43). The differences are sampling, with only 35–65 reads each; all three show the same base change. For a single-base change in unique sequence the platform does not matter.</li>
+<li>HiFi and Nanopore both carry methylation calls (stored with the reads). Illumina cannot: its library was copied by PCR and by cluster amplification, and copies do not carry the methyl groups. Seeing methylation with short reads needs a conversion step (bisulfite or EM-seq) before the library is made.</li>
+</ol></aside>
+</section>
+<section>
+<h2>Debrief</h2>
+<div class="cols">
+<div>
+<ul>
+<li>What was the <strong>quickest</strong> way to tell the three apart?</li>
+<li>In the homopolymer, how did you decide it was <strong>error and not a variant</strong>?</li>
+<li>The SNV looked the same in all three. So why would anyone pay for long reads?</li>
+<li>What would the Illumina track look like if the library had been <strong>PCR-free</strong>? <span class="fragment">→ the same: the clusters are still copies. Methylation is lost either way</span></li>
+</ul>
+</div>
+<div class="why">
+<p>You have just done by eye what a variant caller has to be told: <strong>which machine made the reads</strong>, and so which disagreements with the reference to trust.</p>
+</div>
+</div>
+</section>
+<section class="divider" data-background-color="#264653">
+<div class="kicker">Break · 15 min</div>
+
+<h2>Coffee break</h2>
+<p>After the break, Session 2: <em>What to sequence, and what variants look like</em>.</p>
+</section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 2 · Lecture</div>
+
+<h2>What to sequence, and what variants look like</h2>
+<p>Choosing the assay comes first. Then the same tumour and normal you will use for coursework, one variant type at a time.</p>
+</section>
+<section>
 <h2>What to sequence: choosing an assay</h2>
 <div class="cols four">
 <div class="card teal">
@@ -867,8 +763,34 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 </div>
 </div>
 <div class="why">
-<p>All four usually start from <strong>bulk</strong> tissue: millions of cells averaged (Day 1: every assay is a slice). The rest of this session covers assays that change <strong>what is sampled</strong>: single cells, tissue sections, and DNA floating in blood.</p>
+<p>All four usually start from <strong>bulk</strong> tissue: millions of cells averaged (Day 1: every assay is a slice). Next: how a target is pulled out, how deep to sequence, and assays that change <strong>what is sampled</strong>: single cells, tissue sections, DNA floating in blood.</p>
 </div>
+</section>
+<section>
+<h2>Target enrichment: capture or amplicon</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="335" class="diagram" viewBox="0 0 1200 335" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<g font-size="19" font-weight="600" fill="#cfe3ea"><text x="20" y="26">Hybrid capture (exomes, large panels)</text><text x="640" y="26">Amplicon PCR (small panels, 16S)</text></g><line x1="600" y1="10" x2="600" y2="330" stroke="#2a353e" stroke-width="2"/><path d="M30,118 L30,118.0 L32,118.0 L34,118.0 L36,118.0 L38,118.0 L40,118.0 L42,118.0 L44,118.0 L46,118.0 L48,118.0 L50,118.0 L52,118.0 L54,118.0 L56,118.0 L58,118.0 L60,118.0 L62,118.0 L64,118.0 L66,118.0 L68,118.0 L70,118.0 L72,118.0 L74,118.0 L76,118.0 L78,118.0 L80,118.0 L82,118.0 L84,118.0 L86,118.0 L88,118.0 L90,118.0 L92,118.0 L94,118.0 L96,118.0 L98,118.0 L100,118.0 L102,118.0 L104,118.0 L106,118.0 L108,118.0 L110,118.0 L112,118.0 L114,118.0 L116,117.6 L118,117.2 L120,116.5 L122,115.7 L124,114.8 L126,114.0 L128,112.7 L130,111.5 L132,110.2 L134,109.3 L136,108.5 L138,107.9 L140,107.4 L142,107.0 L144,106.6 L146,106.4 L148,106.2 L150,105.5 L152,104.7 L154,103.9 L156,103.0 L158,102.2 L160,101.3 L162,100.3 L164,99.4 L166,98.6 L168,98.2 L170,97.9 L172,97.1 L174,96.3 L176,95.4 L178,94.4 L180,93.5 L182,92.7 L184,91.8 L186,91.0 L188,90.1 L190,89.7 L192,89.3 L194,88.9 L196,88.7 L198,88.4 L200,88.2 L202,88.0 L204,87.8 L206,87.4 L208,87.4 L210,87.4 L212,87.2 L214,87.0 L216,86.8 L218,86.5 L220,86.3 L222,86.1 L224,86.1 L226,86.1 L228,86.1 L230,86.5 L232,86.5 L234,86.1 L236,85.7 L238,85.3 L240,85.1 L242,85.3 L244,85.3 L246,85.1 L248,84.6 L250,84.4 L252,84.2 L254,83.8 L256,83.6 L258,83.2 L260,82.3 L262,81.5 L264,80.4 L266,79.2 L268,77.9 L270,77.0 L272,76.2 L274,74.9 L276,73.7 L278,72.6 L280,71.8 L282,71.6 L284,71.3 L286,71.3 L288,71.3 L290,71.8 L292,72.6 L294,73.5 L296,73.9 L298,74.3 L300,74.5 L302,74.7 L304,74.9 L306,74.9 L308,74.7 L310,74.1 L312,73.5 L314,73.0 L316,72.4 L318,71.8 L320,71.3 L322,70.9 L324,70.9 L326,70.5 L328,70.3 L330,70.1 L332,69.7 L334,69.0 L336,68.4 L338,68.0 L340,67.5 L342,66.9 L344,66.7 L346,66.7 L348,66.7 L350,67.1 L352,67.8 L354,68.6 L356,69.2 L358,69.9 L360,71.1 L362,72.4 L364,73.7 L366,74.9 L368,76.0 L370,77.0 L372,77.9 L374,79.2 L376,80.4 L378,81.1 L380,82.1 L382,83.2 L384,84.4 L386,85.9 L388,87.4 L390,89.1 L392,90.6 L394,92.0 L396,93.5 L398,94.6 L400,95.4 L402,96.0 L404,96.7 L406,97.5 L408,98.2 L410,99.0 L412,100.1 L414,101.1 L416,102.2 L418,103.2 L420,104.3 L422,105.1 L424,105.8 L426,106.6 L428,107.0 L430,107.2 L432,107.4 L434,107.7 L436,107.9 L438,108.5 L440,109.1 L442,110.2 L444,111.0 L446,111.9 L448,112.7 L450,113.8 L452,114.8 L454,115.9 L456,116.5 L458,117.2 L460,117.4 L462,117.6 L464,117.8 L466,118.0 L468,118.0 L470,118.0 L472,118.0 L474,118.0 L476,118.0 L478,118.0 L480,118.0 L482,118.0 L484,118.0 L486,118.0 L488,118.0 L490,118.0 L492,118.0 L494,118.0 L496,118.0 L498,118.0 L500,118.0 L502,118.0 L504,118.0 L506,118.0 L508,118.0 L510,118.0 L512,118.0 L514,118.0 L516,118.0 L518,118.0 L520,118.0 L522,118.0 L524,118.0 L526,118.0 L528,118.0 L530,118.0 L532,118.0 L534,118.0 L536,118.0 L538,118.0 L540,118.0 L542,118.0 L544,118.0 L546,118.0 L548,118.0 L550,118.0 L552,118.0 L554,118.0 L556,118.0 L558,118.0 L560,118.0 L560,118 z" fill="#2a8c8c" opacity="0.55"/><line x1="30" y1="118" x2="560" y2="118" stroke="#55646f" stroke-width="1.5"/><text x="30" y="58" font-size="14" fill="#9aa8b2">coverage</text><text x="414" y="62" font-size="14" fill="#7fc8c8">a mountain: highest mid-exon,</text><text x="414" y="80" font-size="14" fill="#7fc8c8">sloping away past the edges</text><line x1="30" y1="150" x2="560" y2="150" stroke="#55646f" stroke-width="4"/><rect x="220" y="140" width="150" height="20" fill="#e9a23b"/><text x="295" y="155" font-size="13.5" font-weight="700" text-anchor="middle" fill="#12191f">exon (target)</text><rect x="225" y="170" width="65" height="8" fill="#6d5ba8"/><rect x="298" y="170" width="65" height="8" fill="#6d5ba8"/><circle cx="222" cy="174" r="5" fill="#e76f51"/><circle cx="295" cy="174" r="5" fill="#e76f51"/><text x="380" y="179" font-size="14" fill="#a99be0">baits (biotin-tagged probes)</text><line x1="180" y1="196" x2="287" y2="196" stroke="#2a8c8c" stroke-width="6"/><line x1="271" y1="207" x2="391" y2="207" stroke="#2a8c8c" stroke-width="6"/><line x1="259" y1="218" x2="387" y2="218" stroke="#2a8c8c" stroke-width="6"/><line x1="153" y1="229" x2="267" y2="229" stroke="#2a8c8c" stroke-width="6"/><line x1="214" y1="240" x2="331" y2="240" stroke="#2a8c8c" stroke-width="6"/><line x1="274" y1="251" x2="389" y2="251" stroke="#2a8c8c" stroke-width="6"/><line x1="241" y1="262" x2="367" y2="262" stroke="#2a8c8c" stroke-width="6"/><line x1="280" y1="273" x2="398" y2="273" stroke="#2a8c8c" stroke-width="6"/><line x1="268" y1="284" x2="366" y2="284" stroke="#2a8c8c" stroke-width="6"/><line x1="136" y1="295" x2="249" y2="295" stroke="#2a8c8c" stroke-width="6"/><text x="30" y="220" font-size="14.5" fill="#e6ecef">Library made first,</text><text x="30" y="240" font-size="14.5" fill="#e6ecef">then fragments that</text><text x="30" y="260" font-size="14.5" fill="#e6ecef">stick to a bait are</text><text x="30" y="280" font-size="14.5" fill="#e6ecef">pulled out</text><text x="30" y="322" font-size="14.5" fill="#9aa8b2">Reads start at random places and spill past the exon edges; coverage is uneven</text><path d="M810,118 V48 H1020 V118 z" fill="#2a8c8c" opacity="0.55"/><line x1="650" y1="118" x2="1180" y2="118" stroke="#55646f" stroke-width="1.5"/><text x="650" y="58" font-size="14" fill="#9aa8b2">coverage</text><text x="1034" y="62" font-size="14" fill="#7fc8c8">a block: full depth</text><text x="1034" y="80" font-size="14" fill="#7fc8c8">between the primers,</text><text x="1034" y="98" font-size="14" fill="#7fc8c8">nothing outside</text><line x1="650" y1="150" x2="1180" y2="150" stroke="#55646f" stroke-width="4"/><rect x="840" y="140" width="150" height="20" fill="#e9a23b"/><text x="915" y="155" font-size="13.5" font-weight="700" text-anchor="middle" fill="#12191f">target</text><line x1="810" y1="174" x2="845" y2="174" stroke="#e76f51" stroke-width="5" marker-end="url(#ahc)"/><line x1="1020" y1="174" x2="985" y2="174" stroke="#e76f51" stroke-width="5" marker-end="url(#ahc)"/><text x="1035" y="179" font-size="14" fill="#e76f51">primer pair</text><line x1="810" y1="196" x2="1020" y2="196" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="207" x2="1020" y2="207" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="218" x2="1020" y2="218" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="229" x2="1020" y2="229" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="240" x2="1020" y2="240" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="251" x2="1020" y2="251" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="262" x2="1020" y2="262" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="273" x2="1020" y2="273" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="284" x2="1020" y2="284" stroke="#2a8c8c" stroke-width="6"/><line x1="810" y1="295" x2="1020" y2="295" stroke="#2a8c8c" stroke-width="6"/><text x="650" y="220" font-size="14.5" fill="#e6ecef">PCR copies only</text><text x="650" y="240" font-size="14.5" fill="#e6ecef">the stretch between</text><text x="650" y="260" font-size="14.5" fill="#e6ecef">two primers</text><text x="650" y="322" font-size="14.5" fill="#9aa8b2">Every read starts and ends at the same base: duplicates cannot be told apart</text>
+</svg></div>
+
+<div class="cols small">
+<div>
+<ul>
+<li>Typically <strong>60–80% of reads on target</strong>; the rest are wasted</li>
+<li>A bait still binds a fragment that carries a variant, so new variants are found</li>
+<li>Baits cannot tell <strong>near-identical genes</strong> apart (Day 1)</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>Works from <strong>tiny or damaged</strong> samples: fixed tissue, cell-free DNA</li>
+<li>A variant <strong>under a primer</strong> can stop one allele amplifying: <em>allele dropout</em></li>
+<li>Copies of one molecule look identical, so duplicates cannot be marked. <strong>UMIs</strong> (later this session) solve that</li>
+</ul>
+</div>
+</div>
+<aside class="notes"><p>Exome kits use hundreds of thousands of baits, each about 120 bases, and different kits target slightly different regions: always record which kit was used, because its BED file (Day 4) defines where a variant could have been seen at all. A third route needs no lab step: nanopore adaptive sampling (Session 1). CRISPR–Cas9 cutting followed by long-read sequencing is used for repeat expansions.</p></aside>
 </section>
 <section>
 <h2>Depth and coverage</h2>
@@ -919,7 +841,48 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <div class="why">
 <p>Depth follows from the <strong>lowest allele fraction you need to detect</strong>: 50% for an inherited heterozygote, a few percent in a tumour, 0.01% in plasma.</p>
 </div>
-<aside class="notes"><p>The statistics of sampling a heterozygote at different depths is an interactive slide on Day 4, with variant calling.</p></aside>
+<aside class="notes"><p>The next slide shows the statistics behind the first row of the table.</p></aside>
+</section>
+<section>
+<h2>Why depth matters: sampling a heterozygote</h2>
+<div class="widget widget-depth" data-depth="10"></div>
+
+<p class="small muted">Each read samples one of the two chromosome copies at random, like a coin flip. At low depth, a real heterozygote can easily show too few ALT reads to call. Drag the sliders.</p>
+<aside class="notes"><p>At 10× with a 3-read minimum, ~5.5% of true hets would be missed; at 30× it's negligible. This is the statistical reason behind the depth targets on the previous slide. Callers use genotype likelihoods rather than a hard cut-off, but the intuition is the same.</p></aside>
+</section>
+<section>
+<h2>Sequencing RNA</h2>
+<div class="cols three">
+<div class="card teal small">
+<h3>Short-read RNA-seq</h3>
+<p>RNA is copied into <strong>cDNA</strong>, fragmented and sequenced on Illumina.</p>
+<ul>
+<li>First choose which RNA: <strong>poly-A selection</strong> (mRNA) or <strong>rRNA depletion</strong> (everything else, including degraded samples)</li>
+<li>20–50 million reads per sample</li>
+<li>Result: <strong>counts per gene</strong></li>
+</ul>
+</div>
+<div class="card plum small">
+<h3>Long-read cDNA</h3>
+<p>A whole transcript, from cap to tail, in <strong>one read</strong> (PacBio or Nanopore).</p>
+<ul>
+<li>No guessing which exons go together: the <strong>isoform</strong> is read directly (Day 1: alternative splicing)</li>
+<li>Fewer reads, so less precise counts</li>
+</ul>
+</div>
+<div class="card coral small">
+<h3>Direct RNA</h3>
+<p>Nanopore only: the <strong>RNA molecule itself</strong> goes through the pore.</p>
+<ul>
+<li>Modified bases (e.g. m6A) and poly-A tail length</li>
+<li>Lower yield and accuracy than cDNA</li>
+</ul>
+</div>
+</div>
+<div class="why">
+<p>For a genome scientist RNA is also <strong>evidence about DNA variants</strong>: does a splice variant change splicing, is one allele silent, has a rearrangement fused two genes? Expression analysis itself is in MET998.</p>
+</div>
+<aside class="notes"><p>Ribosomal RNA is over 80% of the RNA in a cell, so it has to be removed or avoided. "Stranded" library kits keep track of which DNA strand the RNA came from. Short RNA reads that cross an exon–exon junction do not match the genome in one piece, which is why RNA needs its own aligners (Day 4).</p></aside>
 </section>
 <section>
 <h2>Single cells: scRNA-seq and snRNA-seq</h2>
@@ -1001,6 +964,101 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <aside class="notes"><p>The trade-off is resolution × number of genes × area × cost. Sequencing-based spots are often deconvolved into cell-type mixtures using a matched single-cell reference. Analysis belongs to MET998; the point here is what the assay samples and what files it produces (FASTQ plus an image and a barcode-to-position table).</p></aside>
 </section>
 <section>
+<h2>Spatial transcriptomics: what the data look like</h2>
+<figure class="struct"><img src="img/photo/visium_mouse_brain.png" alt="A mouse brain section: stained tissue, expression of two genes at each spot, and spots grouped by expression profile" style="max-height:330px;border-radius:8px"><figcaption>One section of mouse brain on a capture slide: 2,702 spots of 55 µm, about 32,000 genes measured at each. Drawn from the 10x Genomics Visium "Mouse Brain Section (Coronal)" demonstration dataset, CC BY 4.0</figcaption></figure>
+
+<div class="cols small">
+<div>
+<ul>
+<li><strong><em>Hpca</em></strong> is switched on in the hippocampus; <strong><em>Mbp</em></strong> (myelin) follows the white-matter tracts</li>
+<li>Grouping spots by their <strong>whole expression profile</strong>, with no knowledge of position, redraws the brain's anatomy</li>
+</ul>
+</div>
+<div class="why">
+<p>Each dot is a sequencing library of its own, told apart by a barcode: the same trick as sample indexes, used for <strong>position</strong>.</p>
+</div>
+</div>
+<aside class="notes"><p>The grouping is a simple one (k-means on the main axes of variation of 2,000 variable genes); the methods used in practice are covered in MET998. The picture is made by <code>src/figures/spatial_visium.py</code>.</p></aside>
+</section>
+<section>
+<h2>ChIP-seq and ATAC-seq: reading the state of chromatin</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="330" class="diagram" viewBox="0 0 1200 330" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<text x="20" y="26" font-size="19" font-weight="600" fill="#cfe3ea">In the nucleus</text><line x1="150" y1="78" x2="1180" y2="78" stroke="#55646f" stroke-width="4"/><circle cx="170" cy="78" r="19" fill="#6d5ba8"/><path d="M151,73 q19,-12 38,0 M151,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="214" cy="78" r="19" fill="#6d5ba8"/><path d="M195,73 q19,-12 38,0 M195,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="258" cy="78" r="19" fill="#6d5ba8"/><path d="M239,73 q19,-12 38,0 M239,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="302" cy="78" r="19" fill="#6d5ba8"/><path d="M283,73 q19,-12 38,0 M283,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="346" cy="78" r="19" fill="#6d5ba8"/><path d="M327,73 q19,-12 38,0 M327,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="390" cy="78" r="19" fill="#6d5ba8"/><path d="M371,73 q19,-12 38,0 M371,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="434" cy="78" r="19" fill="#6d5ba8"/><path d="M415,73 q19,-12 38,0 M415,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="478" cy="78" r="19" fill="#6d5ba8"/><path d="M459,73 q19,-12 38,0 M459,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="800" cy="78" r="19" fill="#6d5ba8"/><path d="M781,73 q19,-12 38,0 M781,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="844" cy="78" r="19" fill="#6d5ba8"/><path d="M825,73 q19,-12 38,0 M825,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="888" cy="78" r="19" fill="#6d5ba8"/><path d="M869,73 q19,-12 38,0 M869,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="932" cy="78" r="19" fill="#6d5ba8"/><path d="M913,73 q19,-12 38,0 M913,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="976" cy="78" r="19" fill="#6d5ba8"/><path d="M957,73 q19,-12 38,0 M957,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="1020" cy="78" r="19" fill="#6d5ba8"/><path d="M1001,73 q19,-12 38,0 M1001,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="1064" cy="78" r="19" fill="#6d5ba8"/><path d="M1045,73 q19,-12 38,0 M1045,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="1108" cy="78" r="19" fill="#6d5ba8"/><path d="M1089,73 q19,-12 38,0 M1089,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><circle cx="1152" cy="78" r="19" fill="#6d5ba8"/><path d="M1133,73 q19,-12 38,0 M1133,84 q19,-12 38,0" stroke="#55646f" stroke-width="3" fill="none"/><path d="M606,72 q34,-44 68,0 q-34,22 -68,0 z" fill="#e76f51"/><text x="640" y="42" font-size="14" text-anchor="middle" fill="#e76f51">transcription factor</text><text x="20" y="74" font-size="14" fill="#a99be0">nucleosomes:</text><text x="20" y="92" font-size="14" fill="#a99be0">DNA wrapped up</text><path d="M508,108 v8 H772 v-8" stroke="#e9a23b" stroke-width="2" fill="none"/><text x="640" y="136" font-size="14.5" text-anchor="middle" fill="#e9a23b">open chromatin: no nucleosomes, DNA exposed</text><text x="20" y="193" font-size="16.5" font-weight="600" fill="#e76f51">ChIP-seq</text><text x="20" y="212" font-size="13.5" fill="#9aa8b2">antibody pull-down</text><path d="M150,215 L150,213.6 L154,213.3 L158,212.1 L162,213.6 L166,213.4 L170,213.2 L174,214.4 L178,213.4 L182,213.0 L186,212.5 L190,214.7 L194,214.1 L198,214.7 L202,212.5 L206,212.9 L210,214.9 L214,212.0 L218,212.0 L222,213.0 L226,213.1 L230,214.5 L234,215.0 L238,213.4 L242,214.8 L246,214.4 L250,214.2 L254,214.9 L258,213.6 L262,213.6 L266,212.4 L270,213.4 L274,213.0 L278,213.5 L282,212.9 L286,213.6 L290,214.1 L294,211.9 L298,211.9 L302,212.4 L306,212.8 L310,214.0 L314,214.3 L318,214.1 L322,214.8 L326,212.6 L330,213.8 L334,212.4 L338,213.8 L342,212.0 L346,212.4 L350,215.0 L354,214.3 L358,212.2 L362,213.5 L366,212.0 L370,213.8 L374,214.8 L378,213.0 L382,212.6 L386,214.2 L390,214.7 L394,214.0 L398,212.0 L402,212.7 L406,214.6 L410,214.2 L414,214.7 L418,214.8 L422,212.5 L426,214.4 L430,213.3 L434,213.6 L438,214.4 L442,212.7 L446,214.6 L450,213.0 L454,214.6 L458,213.7 L462,214.3 L466,214.2 L470,212.0 L474,212.5 L478,214.1 L482,212.3 L486,214.3 L490,213.8 L494,212.4 L498,213.0 L502,214.7 L506,211.9 L510,214.3 L514,214.2 L518,212.6 L522,214.0 L526,214.1 L530,214.8 L534,214.7 L538,213.2 L542,214.2 L546,213.1 L550,213.8 L554,213.5 L558,211.8 L562,213.2 L566,212.7 L570,211.4 L574,213.0 L578,212.3 L582,208.8 L586,207.5 L590,207.1 L594,204.5 L598,199.2 L602,194.3 L606,191.6 L610,183.6 L614,177.7 L618,172.3 L622,166.8 L626,162.3 L630,158.0 L634,151.9 L638,152.5 L642,151.0 L646,154.1 L650,155.6 L654,160.8 L658,167.2 L662,173.7 L666,178.2 L670,186.3 L674,191.5 L678,195.5 L682,198.9 L686,203.2 L690,207.0 L694,207.2 L698,211.0 L702,212.7 L706,212.7 L710,212.7 L714,214.3 L718,214.1 L722,213.7 L726,213.1 L730,214.5 L734,213.8 L738,212.2 L742,212.0 L746,213.0 L750,212.9 L754,213.2 L758,214.6 L762,214.9 L766,214.9 L770,212.2 L774,212.8 L778,212.0 L782,214.9 L786,213.0 L790,213.5 L794,212.7 L798,214.0 L802,211.9 L806,214.8 L810,213.3 L814,212.7 L818,212.2 L822,212.7 L826,212.8 L830,212.5 L834,212.2 L838,213.9 L842,212.9 L846,212.2 L850,212.3 L854,213.7 L858,212.5 L862,212.3 L866,213.2 L870,213.1 L874,213.8 L878,213.2 L882,213.1 L886,214.8 L890,213.0 L894,211.9 L898,212.3 L902,212.7 L906,213.8 L910,212.7 L914,213.2 L918,213.6 L922,212.4 L926,214.7 L930,212.7 L934,214.9 L938,213.1 L942,213.5 L946,214.3 L950,212.8 L954,213.5 L958,213.1 L962,212.1 L966,214.2 L970,215.0 L974,214.1 L978,212.9 L982,214.4 L986,214.5 L990,212.2 L994,213.0 L998,213.6 L1002,212.2 L1006,214.0 L1010,212.9 L1014,214.4 L1018,213.7 L1022,212.5 L1026,212.2 L1030,212.3 L1034,213.8 L1038,213.2 L1042,214.0 L1046,214.6 L1050,213.5 L1054,212.4 L1058,212.4 L1062,212.8 L1066,212.1 L1070,214.1 L1074,214.5 L1078,213.6 L1082,214.1 L1086,214.3 L1090,213.7 L1094,213.1 L1098,213.5 L1102,214.0 L1106,212.4 L1110,212.0 L1114,213.6 L1118,214.8 L1122,214.9 L1126,212.3 L1130,214.9 L1134,212.8 L1138,213.2 L1142,214.0 L1146,212.5 L1150,214.9 L1154,214.6 L1158,213.6 L1162,214.9 L1166,212.4 L1170,214.3 L1174,214.6 L1178,214.9 L1180,215 z" fill="#e76f51" opacity="0.75"/><line x1="150" y1="215" x2="1180" y2="215" stroke="#55646f" stroke-width="1.5"/><text x="1180" y="175" font-size="14" text-anchor="end" fill="#e6ecef">a sharp peak: this protein was bound here</text><text x="20" y="278" font-size="16.5" font-weight="600" fill="#e9a23b">ATAC-seq</text><text x="20" y="297" font-size="13.5" fill="#9aa8b2">transposase tagging</text><path d="M150,300 L150,298.0 L154,298.6 L158,298.0 L162,298.0 L166,297.5 L170,297.0 L174,297.9 L178,299.4 L182,298.5 L186,299.4 L190,300.0 L194,298.5 L198,297.8 L202,299.4 L206,299.2 L210,298.9 L214,297.8 L218,298.4 L222,298.1 L226,297.7 L230,298.8 L234,297.5 L238,297.2 L242,299.7 L246,297.1 L250,297.8 L254,299.6 L258,298.6 L262,298.1 L266,297.2 L270,298.8 L274,298.2 L278,297.3 L282,297.5 L286,297.1 L290,298.6 L294,298.0 L298,299.4 L302,297.8 L306,297.5 L310,298.0 L314,297.8 L318,299.3 L322,297.2 L326,297.0 L330,297.0 L334,298.3 L338,297.5 L342,299.0 L346,297.2 L350,297.3 L354,298.9 L358,299.7 L362,298.6 L366,298.3 L370,297.6 L374,298.5 L378,299.9 L382,297.5 L386,299.8 L390,297.5 L394,299.4 L398,298.9 L402,297.5 L406,299.5 L410,299.5 L414,298.3 L418,297.7 L422,297.3 L426,297.7 L430,296.9 L434,298.3 L438,296.8 L442,299.5 L446,299.0 L450,298.0 L454,298.6 L458,297.1 L462,297.3 L466,297.4 L470,296.2 L474,296.9 L478,297.3 L482,296.7 L486,294.7 L490,293.9 L494,295.2 L498,292.2 L502,290.6 L506,290.5 L510,288.5 L514,287.5 L518,283.8 L522,280.9 L526,277.2 L530,275.1 L534,267.9 L538,264.7 L542,260.1 L546,253.7 L550,249.2 L554,244.3 L558,238.6 L562,235.8 L566,230.1 L570,226.9 L574,222.2 L578,220.2 L582,220.9 L586,219.9 L590,221.4 L594,221.8 L598,222.8 L602,225.6 L606,231.0 L610,236.6 L614,243.0 L618,248.7 L622,255.4 L626,265.6 L630,270.6 L634,278.4 L638,281.1 L642,281.4 L646,277.7 L650,274.2 L654,267.8 L658,260.0 L662,254.5 L666,245.9 L670,241.9 L674,235.7 L678,232.3 L682,229.0 L686,225.2 L690,223.4 L694,222.3 L698,221.6 L702,221.5 L706,223.8 L710,225.6 L714,227.0 L718,230.4 L722,234.8 L726,238.4 L730,244.0 L734,248.4 L738,255.5 L742,259.0 L746,263.8 L750,268.1 L754,274.2 L758,278.1 L762,279.7 L766,284.9 L770,285.1 L774,287.7 L778,291.8 L782,293.0 L786,292.8 L790,295.2 L794,296.6 L798,294.9 L802,296.7 L806,296.0 L810,298.3 L814,297.7 L818,297.1 L822,299.3 L826,298.8 L830,297.5 L834,296.8 L838,296.7 L842,299.4 L846,298.2 L850,297.5 L854,298.3 L858,297.8 L862,299.3 L866,299.7 L870,299.6 L874,299.8 L878,298.3 L882,298.4 L886,298.2 L890,299.5 L894,299.4 L898,299.4 L902,297.4 L906,296.9 L910,297.1 L914,299.7 L918,299.8 L922,297.0 L926,298.6 L930,297.6 L934,299.0 L938,298.6 L942,298.4 L946,298.7 L950,298.1 L954,300.0 L958,297.8 L962,297.4 L966,299.4 L970,298.6 L974,297.7 L978,298.7 L982,299.4 L986,299.5 L990,298.4 L994,300.0 L998,297.2 L1002,297.5 L1006,297.8 L1010,297.3 L1014,298.0 L1018,298.7 L1022,298.1 L1026,298.4 L1030,297.0 L1034,297.5 L1038,299.2 L1042,297.2 L1046,297.7 L1050,297.6 L1054,297.5 L1058,298.7 L1062,297.2 L1066,297.3 L1070,297.8 L1074,297.6 L1078,297.6 L1082,298.7 L1086,297.8 L1090,299.8 L1094,298.9 L1098,298.5 L1102,300.0 L1106,298.9 L1110,298.0 L1114,298.1 L1118,299.3 L1122,297.1 L1126,297.9 L1130,299.0 L1134,298.0 L1138,298.2 L1142,298.3 L1146,298.8 L1150,296.9 L1154,298.0 L1158,297.8 L1162,297.6 L1166,297.0 L1170,299.9 L1174,298.1 L1178,297.7 L1180,300 z" fill="#e9a23b" opacity="0.75"/><line x1="150" y1="300" x2="1180" y2="300" stroke="#55646f" stroke-width="1.5"/><text x="1180" y="260" font-size="14" text-anchor="end" fill="#e6ecef">a broader peak: the DNA is accessible here</text><text x="640" y="318" font-size="13" text-anchor="middle" fill="#9aa8b2">dip: the bound protein shields its own site</text><line x1="640" y1="86" x2="640" y2="300" stroke="#55646f" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg></div>
+
+<div class="cols small">
+<div>
+<p><strong>ChIP-seq</strong>: where does one protein sit?</p>
+<ul>
+<li>Fix proteins to the DNA they are touching, fragment the chromatin</li>
+<li>An <strong>antibody</strong> pulls out one chosen protein, and the DNA stuck to it</li>
+<li>Sequence that DNA: reads pile up where the protein was bound</li>
+</ul>
+</div>
+<div>
+<p><strong>ATAC-seq</strong>: where is the DNA accessible?</p>
+<ul>
+<li>Add a <strong>transposase</strong> carrying sequencing adapters to intact nuclei</li>
+<li>It can only cut and paste where DNA is not wrapped up</li>
+<li>Sequence what it tagged: reads pile up at active promoters and enhancers (Day 1)</li>
+</ul>
+</div>
+</div>
+<aside class="notes"><p>Neither assay finds variants: the sequence of the reads is only used to place them on the genome, and the result is the height of the pile at each position. ChIP-seq needs a good antibody and a control ("input") library to show what the pile-up looks like without one; CUT&amp;Tag is a newer variant that works on far fewer cells. The same antibody approach with an antibody to a histone mark (Day 1: H3K27ac, H3K4me3, H3K27me3) maps active and silenced regions. ATAC-seq works from about 50,000 cells, or on single cells. Analysing these data is MET998.</p></aside>
+</section>
+<section>
+<h2>The library decides what a read means</h2>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Assay</th>
+<th>What is put into the library</th>
+<th>A pile of reads means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WGS, exome, panel</strong></td>
+<td>the DNA itself</td>
+<td>sequence and variants</td>
+</tr>
+<tr>
+<td><strong>RNA-seq</strong></td>
+<td>RNA, as cDNA</td>
+<td>this gene is expressed</td>
+</tr>
+<tr>
+<td><strong>ChIP-seq, CUT&amp;Tag</strong></td>
+<td>DNA attached to one chosen protein</td>
+<td>a transcription factor binds here, or a histone carries this mark</td>
+</tr>
+<tr>
+<td><strong>ATAC-seq</strong></td>
+<td>DNA a transposase can reach</td>
+<td>chromatin is open here</td>
+</tr>
+<tr>
+<td><strong>Hi-C</strong></td>
+<td>pairs of DNA segments that were touching in the nucleus, joined together</td>
+<td>these two places are close in 3D: loops and TADs (Day 1)</td>
+</tr>
+<tr>
+<td><strong>Bisulfite, EM-seq</strong></td>
+<td>DNA with unmethylated C converted</td>
+<td>this C was methylated (Session 1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="why">
+<p>The sequencer and the files are the same every time. What changes is the experiment done <strong>before</strong> the library is made. Analysing these is MET998; here the point is that "sequencing" is a way of <strong>counting DNA molecules</strong>, whatever they stand for.</p>
+</div>
+<aside class="notes"><p>Hi-C read pairs also carry long-range information about the genome itself: they are used to order assembled contigs into chromosomes, to phase variants, and to find large rearrangements (a translocation shows up as contact between two chromosomes). HG008 has Hi-C data for exactly this reason.</p></aside>
+</section>
+<section>
 <h2>Liquid biopsy: tumour DNA in blood</h2>
 <div class="cols">
 <div>
@@ -1059,11 +1117,602 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 </div>
 <aside class="notes"><p>Poisson: P(0) = e^−1 ≈ 0.37 for a mean of 1; for 16 independent sites e^−16 ≈ 1e−7. Real assays need two or more sites positive to call MRD. Tumour-informed panels: 16–50 variants (bespoke PCR panels) up to thousands (whole-genome tumour-informed methods). Duplex consensus reaches error rates around 1 in 10 million bases.</p></aside>
 </section>
+<section class="divider" data-background-color="#1f6468">
+<div class="kicker">Session 2 · Lecture, continued</div>
+
+<h2>What variants look like in reads</h2>
+<p>A variant call is a claim about a sample. The reads are the evidence.</p>
+</section>
+<section>
+<h2>Our data: one tumour, one normal</h2>
+<div class="cols">
+<div>
+<p><strong>GIAB HG008</strong>, your coursework dataset. <strong>What is this sample?</strong></p>
+<ul>
+<li>The <strong>tumour</strong> is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture</li>
+<li>The <strong>normal</strong> is duodenal tissue from the same patient: a mixture of cell types</li>
+<li>Both were sequenced on many platforms. We use Illumina (short reads) and PacBio HiFi (long reads); this morning's practical was the tumour</li>
+</ul>
+</div>
+<div>
+<div class="card teal">
+<h3>Reading the next slides</h3>
+<ul>
+<li>In <strong>both</strong> samples: <strong>germline</strong>, inherited</li>
+<li>In the tumour only: <strong>somatic</strong>, it arose in the cancer</li>
+<li>A real variant is a <strong>column</strong> of reads that disagree with the reference; a single odd base is an error</li>
+</ul>
+</div>
+<div class="why small">
+<p>Expect allele fractions other than 50% and 100% in the tumour: its chromosomes are gained and lost (Day 1).</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Variants come from the NIST HG008-T somatic draft benchmarks (small variants v0.4, SVs v0.6). Reads are downsampled to ~40× (Illumina) and ~30× (HiFi). HG008 is a Genome in a Bottle reference sample: data and draft benchmark variant sets are public, which is why a real cancer genome can be used for teaching.</p></aside>
+</section>
+<section>
+<h2>SNVs and indels: tumour vs normal</h2>
+<div class="gw-embed" data-views="kras,tp53,smad4"></div>
+<aside class="notes"><p>Three of the four classic pancreatic cancer genes, all somatic (none in the normal):</p>
+<ul>
+<li>KRAS c.35G&gt;T p.Gly12Val: chr12:25,245,350 C&gt;A on the + strand because KRAS is on the − strand. ~70% of tumour reads (more mutant copies than wild-type).</li>
+<li>TP53 c.395A&gt;C p.Lys132Thr: 100% of tumour reads, and tumour depth is half the normal's: one copy mutated, the other lost (loss of heterozygosity, LOH).</li>
+<li>SMAD4 c.153dup p.Asp52ArgfsTer2: a 1 bp insertion (GW draws insertions as purple I); frameshift, again ~100% with LOH.</li>
+</ul>
+<p>The fourth gene, CDKN2A, is on the next slide: deleted outright. "Two hits" (Knudson) for each tumour suppressor.</p></aside>
+</section>
+<section>
+<h2>Structural variants: the sample is rearranged</h2>
+<div><svg class="diagram" viewBox="0 0 1220 200" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="120.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e76f51">Deletion</text>
+<polygon points="6,92 82,92 120,150 44,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="158,92 234,92 196,150 120,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="6" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="44.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="82" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="120.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="158" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="196.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="44" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="82.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="120" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="158.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="364.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#b3a4e6">Insertion</text>
+<polygon points="288,92 364,92 326,150 250,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="364,92 440,92 478,150 402,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="288" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="326.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="364" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="402.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="250" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="288.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="326" y="150" width="76" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="364.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X</text>
+<rect x="402" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="440.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="608.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#5cc4be">Duplication</text>
+<polygon points="522,92 579,92 551,150 494,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="579,92 636,92 608,150 551,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="579,92 636,92 665,150 608,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="636,92 693,92 722,150 665,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="522" y="68" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="550.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="579" y="68" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="607.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="636" y="68" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="664.5" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="494" y="150" width="57" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="522.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="551" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="579.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="608" y="150" width="57" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="636.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="665" y="150" width="57" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="693.5" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="852.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#e9a23b">Inversion</text>
+<polygon points="738,92 814,92 814,150 738,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="814,92 890,92 814,150 890,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="890,92 966,92 966,150 890,150" fill="#d5cdee" fill-opacity="0.55"/>
+<rect x="738" y="68" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="776.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="814" y="68" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="852.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="890" y="68" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="928.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="738" y="150" width="76" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="776.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="814" y="150" width="76" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="852.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
+<rect x="890" y="150" width="76" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="928.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<text x="1096.0" y="24" text-anchor="middle" font-weight="700" font-size="19" fill="#cfe3ea">Translocation</text>
+<polygon points="982,92 1036,92 1036,150 982,150" fill="#bfe6e3" fill-opacity="0.55"/>
+<polygon points="1036,92 1090,92 1210,150 1156,150" fill="#f6d9a6" fill-opacity="0.55"/>
+<polygon points="1102,92 1156,92 1156,150 1102,150" fill="#d5cdee" fill-opacity="0.55"/>
+<polygon points="1156,92 1210,92 1090,150 1036,150" fill="#f7c9bc" fill-opacity="0.55"/>
+<rect x="982" y="68" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1009.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="1036" y="68" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1063.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="1102" y="68" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1129.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="1156" y="68" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1183.0" y="85.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<rect x="982" y="150" width="54" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1009.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="1036" y="150" width="54" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1063.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<rect x="1102" y="150" width="54" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1129.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="1156" y="150" width="54" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1183.0" y="167.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<text x="1036" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr12</text><text x="1156" y="60" text-anchor="middle" font-size="13" fill="#9aa8b2">chr15</text>
+<text x="6" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="6" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="250" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="250" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="494" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="494" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="738" y="60" font-size="13" fill="#9aa8b2">Reference</text>
+<text x="738" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+<text x="982" y="46" font-size="13" fill="#9aa8b2"></text>
+<text x="982" y="192" font-size="13" fill="#9aa8b2">Sample</text>
+</svg></div>
+
+<div class="cols">
+<div class="small">
+<ul>
+<li>A <strong>structural variant (SV)</strong> changes 50 bp or more: a block of sequence is lost, gained, copied, flipped or moved</li>
+<li>The reads come from the <strong>sample's</strong> chromosome, but the aligner can only place them on the <strong>reference</strong></li>
+</ul>
+</div>
+<div class="why small">
+<p>So an SV never appears as a neat picture. It appears as reads that <strong>do not fit</strong>: pairs in the wrong place, reads that stop matching half-way, depth that changes. The next slides take one type at a time.</p>
+</div>
+</div>
+<aside class="notes"><p>Read each panel top to bottom: reference above, this sample's chromosome below, ribbons joining the blocks they share. Deletion: B is gone and A now touches C. Insertion: new sequence X sits between A and C. Duplication (tandem): B is there twice in a row. Inversion: B is present but back to front. Translocation: chr12 and chr15 have swapped ends. The new joins (A next to C, B next to B, and so on) are the breakpoints, and reads that cross a breakpoint are the evidence.</p></aside>
+</section>
+<section>
+<h2>How reads give an SV away</h2>
+<div class="cols wide-left">
+<div><svg class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">
+<text x="20" y="20" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start">A proper pair</text>
+<line x1="250" y1="43" x2="370" y2="43" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="180.0,36.0 243.0,36.0 250.0,43.0 243.0,50.0 180.0,50.0" fill="#cfe3ea" />
+<polygon points="440.0,36.0 377.0,36.0 370.0,43.0 377.0,50.0 440.0,50.0" fill="#cfe3ea" />
+<rect x="20" y="58" width="580" height="8" fill="#3d4d59"/>
+<text x="310" y="32" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle">~400 bp</text>
+<text x="460" y="48" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">facing each other, the expected distance apart</text>
+<text x="20" y="98" font-size="17" font-weight="700" fill="#e76f51" text-anchor="start">Discordant pairs</text>
+<line x1="130" y1="121" x2="470" y2="121" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="60.0,114.0 123.0,114.0 130.0,121.0 123.0,128.0 60.0,128.0" fill="#e76f51" />
+<polygon points="540.0,114.0 477.0,114.0 470.0,121.0 477.0,128.0 540.0,128.0" fill="#e76f51" />
+<rect x="20" y="136" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="126" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">too far apart</text>
+<line x1="250" y1="163" x2="370" y2="163" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="180.0,156.0 243.0,156.0 250.0,163.0 243.0,170.0 180.0,170.0" fill="#e76f51" />
+<polygon points="370.0,156.0 433.0,156.0 440.0,163.0 433.0,170.0 370.0,170.0" fill="#e76f51" />
+<rect x="20" y="178" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="168" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">same direction, or facing outwards</text>
+<polygon points="180.0,198.0 243.0,198.0 250.0,205.0 243.0,212.0 180.0,212.0" fill="#e76f51" />
+<line x1="250" y1="205" x2="300" y2="205" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="308" y="210" font-size="14" font-weight="700" fill="#e76f51" text-anchor="start">chr15</text>
+<rect x="20" y="220" width="580" height="8" fill="#3d4d59"/>
+<text x="620" y="210" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">mate on another chromosome</text>
+<text x="20" y="262" font-size="17" font-weight="700" fill="#b3a4e6" text-anchor="start">A soft-clipped (split) read</text>
+<polygon points="180.0,278.0 293.0,278.0 300.0,285.0 293.0,292.0 180.0,292.0" fill="#cfe3ea" />
+<rect x="300" y="278" width="80" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<line x1="300" y1="270" x2="300" y2="312" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="20" y="300" width="580" height="8" fill="#3d4d59"/>
+<text x="240" y="332" font-size="14" font-weight="400" fill="#cfe3ea" text-anchor="middle">90 bases aligned</text>
+<text x="340" y="332" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle">61 clipped</text>
+<text x="620" y="284" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">CIGAR 90M61S: the read fits the reference</text>
+<text x="620" y="304" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">up to a point, then stops matching.</text>
+<text x="620" y="330" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start">The clipped bases are still in the BAM.</text>
+</svg></div>
+<div class="small">
+<p>Three kinds of evidence:</p>
+<ol>
+<li><strong>Discordant pairs</strong>: the two mates align at a distance or in an orientation the library cannot produce</li>
+<li><strong>Soft-clipped (split) reads</strong>: a read crosses a breakpoint, so only part of it matches here. The aligner <strong>clips</strong> the rest: the bases are kept but marked as not aligned. If the clipped part matches somewhere else, that is recorded as a second alignment of the same read</li>
+<li><strong>Depth</strong>: more or fewer reads than the neighbours</li>
+</ol>
+<div class="why">
+<p>Long reads usually cross the whole event, so one read shows it directly.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement. Day 4 shows how the alignment file records each of these: the clip in the CIGAR string, the second alignment as a "supplementary" record, the pair's distance and orientation in the mate fields.</p></aside>
+</section>
+<section>
+<h2>Deletion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="270" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="445.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="620" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="835.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="570" y1="53" x2="680" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="500.0,46.0 563.0,46.0 570.0,53.0 563.0,60.0 500.0,60.0" fill="#cfe3ea" />
+<polygon points="750.0,46.0 687.0,46.0 680.0,53.0 687.0,60.0 750.0,60.0" fill="#cfe3ea" />
+<polygon points="560.0,68.0 643.0,68.0 650.0,75.0 643.0,82.0 560.0,82.0" fill="#cfe3ea" />
+<polygon points="360.0,90.0 893.0,90.0 900.0,97.0 893.0,104.0 360.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="430" y1="155" x2="820" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="360.0,148.0 423.0,148.0 430.0,155.0 423.0,162.0 360.0,162.0" fill="#e76f51" />
+<polygon points="890.0,148.0 827.0,148.0 820.0,155.0 827.0,162.0 890.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="420.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 420.0,188.0" fill="#cfe3ea" />
+<rect x="480" y="174" width="30" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="516" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="760.0,174.0 783.0,174.0 790.0,181.0 783.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="796" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="220.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 220.0,214.0" fill="#b3a4e6" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 1033.0,200.0 1040.0,207.0 1033.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="130,330 130,304 480,304 480,317 760,317 760,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> straddling the join align <strong>too far apart</strong>: by the length of the deleted block.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped exactly at the edge of B; the clipped part aligns at the far edge.</p>
+</div>
+<div>
+<p><strong>Depth</strong> over B falls: by half if one chromosome copy has the deletion, to zero if both do. A <strong>long read</strong> aligns in two pieces with B missing.</p>
+</div>
+</div>
+<aside class="notes"><p>Top: the sample's chromosome, with A joined directly to C. Middle: where each of those reads lands on the reference. The pair was ~250 bp apart in the sample; on the reference B is still there, so the mates end up 250 bp plus the length of B apart. A long read is often written as one alignment with a long gap in it instead of two pieces.</p></aside>
+</section>
+<section>
+<h2>Insertion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="170" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="345.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="520" y="10" width="180" height="24" fill="#f0a08b" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="610.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">X (new)</text>
+<rect x="700" y="10" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="875.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="470" y1="53" x2="570" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="400.0,46.0 463.0,46.0 470.0,53.0 463.0,60.0 400.0,60.0" fill="#cfe3ea" />
+<polygon points="640.0,46.0 577.0,46.0 570.0,53.0 577.0,60.0 640.0,60.0" fill="#cfe3ea" />
+<polygon points="465.0,68.0 548.0,68.0 555.0,75.0 548.0,82.0 465.0,82.0" fill="#cfe3ea" />
+<polygon points="250.0,90.0 943.0,90.0 950.0,97.0 943.0,104.0 250.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="600" y1="140" x2="600" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="480.0,148.0 543.0,148.0 550.0,155.0 543.0,162.0 480.0,162.0" fill="#e76f51" />
+<rect x="576" y="148" width="70" height="14" fill="none" stroke="#e76f51" stroke-dasharray="4 3" stroke-width="1.5"/>
+<text x="654" y="160" font-size="14" fill="#e76f51">mate does not align</text>
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="545.0,174.0 593.0,174.0 600.0,181.0 593.0,188.0 545.0,188.0" fill="#cfe3ea" />
+<rect x="600" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="641" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="330.0,200.0 593.0,200.0 600.0,207.0 593.0,214.0 330.0,214.0" fill="#b3a4e6" />
+<path d="M591,197 L600,217 L609,197 Z" fill="#b3a4e6"/>
+<text x="610" y="231" font-size="14" fill="#b3a4e6">extra bases inside the read (I in the CIGAR)</text>
+<polygon points="600.0,200.0 843.0,200.0 850.0,207.0 843.0,214.0 600.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="250" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="425.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="600" y="246" width="350" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="775.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="250,330 250,304 950,304 950,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong>: a mate that falls inside the new sequence has nowhere to align (or aligns to another copy of it, if X is a repeat such as an Alu).</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at one position, from both sides. The clipped bases are the start and end of X.</p>
+</div>
+<div>
+<p><strong>Depth</strong> barely changes. A <strong>long read</strong> carries all of X inside it. Short reads often miss insertions longer than a read.</p>
+</div>
+</div>
+<aside class="notes"><p>Insertions are the SV type short reads are worst at, because the new sequence is not in the reference for anything to align to. Most insertions in a human genome are mobile elements (Alu, L1) or expansions of tandem repeats (Day 1); long reads roughly doubled the number of SVs found per genome, mostly insertions.</p></aside>
+</section>
+<section>
+<h2>Tandem duplication</h2>
+<div><svg class="diagram" viewBox="0 0 1220 360" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="130" y="10" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="265.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="400" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="520.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="640" y="10" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="760.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="880" y="10" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1015.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="630" y1="53" x2="650" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="560.0,46.0 623.0,46.0 630.0,53.0 623.0,60.0 560.0,60.0" fill="#cfe3ea" />
+<polygon points="720.0,46.0 657.0,46.0 650.0,53.0 657.0,60.0 720.0,60.0" fill="#cfe3ea" />
+<polygon points="585.0,68.0 668.0,68.0 675.0,75.0 668.0,82.0 585.0,82.0" fill="#cfe3ea" />
+<polygon points="300.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 300.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="520" y1="140" x2="520" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="354" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="600" y1="155" x2="680" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="680.0,148.0 743.0,148.0 750.0,155.0 743.0,162.0 680.0,162.0" fill="#e76f51" />
+<polygon points="600.0,148.0 537.0,148.0 530.0,155.0 537.0,162.0 600.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="705.0,174.0 753.0,174.0 760.0,181.0 753.0,188.0 705.0,188.0" fill="#cfe3ea" />
+<rect x="760" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="801" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="520.0,174.0 548.0,174.0 555.0,181.0 548.0,188.0 520.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="514" y="186" text-anchor="end" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="420.0,200.0 513.0,200.0 520.0,207.0 513.0,214.0 420.0,214.0" fill="#b3a4e6" />
+<polygon points="520.0,200.0 753.0,200.0 760.0,207.0 753.0,214.0 520.0,214.0" fill="#b3a4e6" />
+<line x1="760" y1="214" x2="520" y2="226" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="520.0,226.0 753.0,226.0 760.0,233.0 753.0,240.0 520.0,240.0" fill="#b3a4e6" />
+<line x1="760" y1="226" x2="760" y2="214" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 873.0,200.0 880.0,207.0 873.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="250" y="246" width="270" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="385.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="520" y="246" width="240" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="640.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="270" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="895.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="250,330 250,304 520,304 520,291 760,291 760,304 1030,304 1030,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> crossing the join between the two copies align <strong>facing outwards</strong> (← →) instead of inwards.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> run off the end of B and continue at the <strong>start</strong> of B.</p>
+</div>
+<div>
+<p><strong>Depth</strong> over B rises by half (three copies instead of two). A <strong>long read</strong> aligns across B, then again across B.</p>
+</div>
+</div>
+<aside class="notes"><p>The only new join in the sample is "end of B next to start of B". A pair across it has its forward read near the end of B and its reverse read near the start of the next copy; the reference has only one B, so the reverse read lands to the left of the forward read. That everted orientation is the duplication signature.</p></aside>
+</section>
+<section>
+<h2>Inversion</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="130" y="10" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="10" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">← B</text>
+<rect x="760" y="10" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<line x1="440" y1="53" x2="540" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="370.0,46.0 433.0,46.0 440.0,53.0 433.0,60.0 370.0,60.0" fill="#cfe3ea" />
+<polygon points="610.0,46.0 547.0,46.0 540.0,53.0 547.0,60.0 610.0,60.0" fill="#cfe3ea" />
+<polygon points="430.0,68.0 513.0,68.0 520.0,75.0 513.0,82.0 430.0,82.0" fill="#cfe3ea" />
+<polygon points="250.0,90.0 993.0,90.0 1000.0,97.0 993.0,104.0 250.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="480" y1="140" x2="480" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="760" y1="140" x2="760" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="440" y1="155" x2="630" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="370.0,148.0 433.0,148.0 440.0,155.0 433.0,162.0 370.0,162.0" fill="#e76f51" />
+<polygon points="630.0,148.0 693.0,148.0 700.0,155.0 693.0,162.0 630.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="430.0,174.0 473.0,174.0 480.0,181.0 473.0,188.0 430.0,188.0" fill="#cfe3ea" />
+<rect x="480" y="174" width="40" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="526" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="760.0,174.0 727.0,174.0 720.0,181.0 727.0,188.0 760.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="766" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="250.0,200.0 473.0,200.0 480.0,207.0 473.0,214.0 250.0,214.0" fill="#b3a4e6" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 487.0,200.0 480.0,207.0 487.0,214.0 760.0,214.0" fill="#8474c9" />
+<path d="M480,200 Q620.0,178 760,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="760.0,200.0 993.0,200.0 1000.0,207.0 993.0,214.0 760.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="350" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="305.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="480" y="246" width="280" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="620.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="760" y="246" width="430" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="975.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<polygon points="130,330 130,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong> crossing either breakpoint align on the <strong>same strand</strong> (→ → or ← ←), with the mate far away inside B.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns at the other end of B, on the opposite strand.</p>
+</div>
+<div>
+<p><strong>Depth</strong> is flat: nothing is gained or lost. A <strong>long read</strong> aligns forward, reversed, then forward again.</p>
+</div>
+</div>
+<aside class="notes"><p>Depth-based (copy number) methods cannot see an inversion at all, which is why pairs and split reads matter. In the long read, the middle piece is drawn paler: it aligns to the reverse strand.</p></aside>
+</section>
+<section>
+<h2>Translocation</h2>
+<div><svg class="diagram" viewBox="0 0 1220 340" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<text x="8" y="27" font-weight="700" fill="#cfe3ea">Sample</text>
+<rect x="340" y="10" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="470.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="600" y="10" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="740.0" y="27.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<line x1="540" y1="53" x2="660" y2="53" stroke="#cfe3ea" stroke-width="1.5"/>
+<polygon points="470.0,46.0 533.0,46.0 540.0,53.0 533.0,60.0 470.0,60.0" fill="#cfe3ea" />
+<polygon points="730.0,46.0 667.0,46.0 660.0,53.0 667.0,60.0 730.0,60.0" fill="#cfe3ea" />
+<polygon points="545.0,68.0 628.0,68.0 635.0,75.0 628.0,82.0 545.0,82.0" fill="#cfe3ea" />
+<polygon points="400.0,90.0 813.0,90.0 820.0,97.0 813.0,104.0 400.0,104.0" fill="#b3a4e6" />
+<text x="8" y="58" font-weight="400" fill="#9aa8b2">Read pair</text>
+<text x="8" y="80" font-weight="400" fill="#9aa8b2">One short read</text>
+<text x="8" y="102" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="660" y="130" text-anchor="middle" font-size="14" fill="#9aa8b2">↓  the aligner places each read where it matches the reference  ↓</text>
+<line x1="390" y1="140" x2="390" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="910" y1="140" x2="910" y2="334" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="330" y1="155" x2="970" y2="155" stroke="#e76f51" stroke-width="1.5"/>
+<polygon points="260.0,148.0 323.0,148.0 330.0,155.0 323.0,162.0 260.0,162.0" fill="#e76f51" />
+<polygon points="1040.0,148.0 977.0,148.0 970.0,155.0 977.0,162.0 1040.0,162.0" fill="#e76f51" />
+<text x="8" y="160" font-weight="400" fill="#9aa8b2">Read pair</text>
+<polygon points="335.0,174.0 383.0,174.0 390.0,181.0 383.0,188.0 335.0,188.0" fill="#cfe3ea" />
+<rect x="390" y="174" width="35" height="14" fill="#e76f51" fill-opacity="0.55" stroke="#e76f51" stroke-width="1.5"/>
+<text x="431" y="186" text-anchor="start" font-size="14" fill="#e76f51">soft clip</text>
+<polygon points="910.0,174.0 938.0,174.0 945.0,181.0 938.0,188.0 910.0,188.0" fill="#12191f" stroke="#cfe3ea" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="951" y="186" text-anchor="start" font-size="14" fill="#9aa8b2">where the clipped part aligns</text>
+<text x="8" y="186" font-weight="400" fill="#9aa8b2">One short read</text>
+<polygon points="190.0,200.0 383.0,200.0 390.0,207.0 383.0,214.0 190.0,214.0" fill="#b3a4e6" />
+<path d="M390,200 Q650.0,178 910,200" fill="none" stroke="#b3a4e6" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="910.0,200.0 1123.0,200.0 1130.0,207.0 1123.0,214.0 910.0,214.0" fill="#b3a4e6" />
+<text x="8" y="212" font-weight="400" fill="#9aa8b2">Long read</text>
+<text x="8" y="263" font-weight="700" fill="#cfe3ea">Reference</text>
+<rect x="130" y="246" width="260" height="24" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="260.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">A →</text>
+<rect x="390" y="246" width="210" height="24" fill="#f6d9a6" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="495.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">B →</text>
+<rect x="700" y="246" width="210" height="24" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="805.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">C →</text>
+<rect x="910" y="246" width="280" height="24" fill="#f7c9bc" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="1050.0" y="263.5" text-anchor="middle" font-weight="700" fill="#1d2b36">D →</text>
+<polygon points="130,330 130,304 600,304 700,304 1190,304 1190,330" fill="#3d4d59"/>
+<text x="8" y="318" font-weight="700" fill="#cfe3ea">Depth</text>
+<text x="365" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr12</text><text x="945" y="286" text-anchor="middle" font-size="14" fill="#9aa8b2">chr15</text>
+</svg></div>
+
+<div class="cols three small">
+<div>
+<p><strong>Pairs</strong>: one mate on chr12, the other on <strong>chr15</strong>.</p>
+</div>
+<div>
+<p><strong>Split reads</strong> are clipped at the breakpoint; the clipped part aligns on the other chromosome.</p>
+</div>
+<div>
+<p><strong>Depth</strong> is flat if the exchange is balanced. A <strong>long read</strong> starts on one chromosome and finishes on the other.</p>
+</div>
+</div>
+<aside class="notes"><p>Only one of the two rearranged chromosomes is drawn; in a balanced translocation the reciprocal join (C next to B) exists too, with the mirror-image evidence. A few pairs with mates on other chromosomes are normal noise (chimeric library molecules, repeats): a real translocation has many, with clips at one shared position.</p></aside>
+</section>
+<section>
+<h2>SV signals at a glance</h2>
+<div class="cols wide-left">
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Depth</th>
+<th>Read pairs</th>
+<th>Split / clipped reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNV, small indel</td>
+<td>flat</td>
+<td>normal</td>
+<td>mismatch / I / D inside the read</td>
+</tr>
+<tr>
+<td><strong>Deletion</strong></td>
+<td>↓</td>
+<td>too far apart</td>
+<td>clipped at both edges</td>
+</tr>
+<tr>
+<td><strong>Insertion</strong></td>
+<td>flat</td>
+<td>mate unaligned</td>
+<td>clipped at one position, both sides</td>
+</tr>
+<tr>
+<td><strong>Duplication</strong></td>
+<td>↑</td>
+<td>facing outwards</td>
+<td>clipped, continue at the start of the copy</td>
+</tr>
+<tr>
+<td><strong>Inversion</strong></td>
+<td>flat</td>
+<td>same strand (→→ / ←←)</td>
+<td>clipped, rest on the other strand</td>
+</tr>
+<tr>
+<td><strong>Translocation</strong></td>
+<td>flat</td>
+<td>mate on another chromosome</td>
+<td>rest on another chromosome</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<div class="why">
+<p>Short reads see SVs only indirectly, through these signals. Long reads usually <strong>span</strong> them, which is why SV calling is where long reads shine.</p>
+</div>
+<div class="q small">
+<p>Which of these would a method that only measures depth miss?
+<span class="fragment"><br>→ insertions, inversions and balanced translocations</span></p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>Keep this slide in mind for the next two: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.</p></aside>
+</section>
+<section>
+<h2>Structural variants in paired-end reads</h2>
+<div class="gw-embed" data-views="del,del-bp,dup,inv,tra"></div>
+<aside class="notes"><p>What each button shows:</p>
+<ul>
+<li>Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.</li>
+<li>Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.</li>
+<li>Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.</li>
+<li>Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.</li>
+</ul>
+<p>A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.</p></aside>
+</section>
+<section>
+<h2>The same variants in long reads</h2>
+<div class="gw-embed" data-views="kras-hifi,smad4-hifi,del-hifi,dup-hifi,inv-hifi,tra-hifi"></div>
+<aside class="notes"><p>The same loci as the previous slide, now in PacBio HiFi reads (15–25 kb, &gt;99.9% accurate). SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.</p></aside>
+</section>
+<section>
+<h2>Hard places for short reads</h2>
+<div class="gw-embed" data-set="tricky"></div>
+<aside class="notes"><p>Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina reads in the chr1 subtelomere and ~80% across SMN1/SMN2 have MAPQ 0; no HiFi reads do. GW draws MAPQ-0 reads pale. Callers skip them by default, so variants here are invisible to a standard short-read pipeline: the near-identical genes from Day 1 (SMN1/SMN2; also PMS2, GBA1, CYP2D6). Repeat expansions (HTT, FMR1, C9orf72) need reads, or methods, longer than the repeat.</p></aside>
+</section>
 <section>
 <h2>Checkpoint</h2>
 <div class="tasks">
 <div class="task fragment">
-<p>Why does base quality fall towards the end of an Illumina read? <span class="fragment">→ the ~1,000 copies in a cluster drift out of step, blurring the signal</span></p>
+<p>Depth falls to about half over 8 kb, and pairs at its edges align 8 kb apart. What is it? <span class="fragment">→ a deletion on one of the two chromosome copies</span></p>
 </div>
 <div class="task fragment">
 <p>A 3 kb inversion with flat coverage. Which data would show it most directly? <span class="fragment">→ long reads that contain the inverted segment; short reads only through odd pairs at the breakpoints</span></p>
@@ -1080,45 +1729,55 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <div class="kicker">Session 2 · Practical · 30 min</div>
 
 <h2>Design a sequencing strategy</h2>
-<p>You are the genomics core. Six requests have arrived. Choose, justify, cost.</p>
+<p>You are the genomics core. Eight requests have arrived. Choose, justify, cost.</p>
 </section>
 <section>
 <h2>The requests <span class="timer" data-min="18"></span></h2>
-<div class="cols three">
-<div class="card teal">
+<div class="cols four">
+<div class="card teal small">
 <h3>1 · Rare disease</h3>
 <p>A child with developmental delay and seizures; parents unaffected. Previous gene panel negative.</p>
 </div>
-<div class="card coral">
+<div class="card coral small">
 <h3>2 · Tumour</h3>
-<p>Lung adenocarcinoma biopsy: small, formalin-fixed, little DNA. Oncologist needs treatable variants in <strong>10 days</strong>.</p>
+<p>Lung adenocarcinoma biopsy: small, formalin-fixed, little DNA. Treatable variants needed in <strong>10 days</strong>.</p>
 </div>
-<div class="card plum">
+<div class="card plum small">
 <h3>3 · Repeat disorder</h3>
-<p>Adult with suspected hereditary ataxia; family history; a repeat expansion is suspected but the gene is unknown.</p>
+<p>Adult with suspected hereditary ataxia; a repeat expansion is suspected but the gene is unknown.</p>
 </div>
-<div class="card gold">
+<div class="card gold small">
 <h3>4 · Intensive care</h3>
 <p>Critically ill newborn. Result needed in <strong>under 3 days</strong> to guide treatment.</p>
 </div>
-<div class="card teal">
+<div class="card teal small">
 <h3>5 · After surgery</h3>
-<p>Bowel cancer removed three weeks ago; tumour tissue is stored. Is any cancer left, and will it come back?</p>
+<p>Bowel cancer removed three weeks ago; tumour tissue is stored. Is any cancer left?</p>
 </div>
-<div class="card coral">
+<div class="card coral small">
 <h3>6 · Brain bank</h3>
 <p>Frozen cortex from donors with and without Alzheimer's. Which cell types change, and where in the tissue?</p>
+</div>
+<div class="card plum small">
+<h3>7 · The missing second hit</h3>
+<p>A recessive disease. The exome found <strong>one</strong> pathogenic variant in the right gene; the second copy looks normal.</p>
+</div>
+<div class="card gold small">
+<h3>8 · Normal sequence</h3>
+<p>A child with overgrowth; an imprinting disorder is suspected. Sequencing of the region found no variant.</p>
 </div>
 </div>
 <p class="small">For your request: <strong>assay</strong> · <strong>platform</strong> · <strong>depth / read length</strong> · <strong>samples</strong> (trio? tumour plus normal?) · <strong>relative cost</strong> (£ → ££££) · <strong>what it will miss</strong> · <strong>one question for the requester</strong>.</p>
 <aside class="notes"><p>Suggested answers (there are several defensible ones):</p>
 <ol>
 <li>Trio exome or, better, trio genome (new mutations absent from both parents, copy-number changes, non-coding variants); the NHS uses genome sequencing for this indication.</li>
-<li>Targeted DNA + RNA panel (fusions) on Illumina, deep; tumour plus normal, or tumour-only with a germline filter; formalin damage causes C&gt;T artefacts; fast turnaround favours panels.</li>
+<li>Targeted DNA + RNA panel (fusions) on Illumina, deep; amplicon or capture designed for fixed tissue; tumour plus normal, or tumour-only with a germline filter; formalin damage causes C&gt;T artefacts; fast turnaround favours panels.</li>
 <li>Long-read genome (PacBio HiFi or Nanopore) to size expansions and find the gene; or Nanopore adaptive sampling over known ataxia loci. Methylation comes free.</li>
 <li>Rapid trio genome (Illumina rapid run or Nanopore); the bottleneck is analysis and interpretation, not sequencing.</li>
 <li>Tumour-informed ctDNA MRD: exome or genome of the stored tumour plus a blood normal, then a personalised panel on plasma at very high depth with UMIs, repeated every few months. White cells sequenced to exclude clonal haematopoiesis. Tumour-agnostic panel if tissue were unavailable.</li>
 <li>Single-nucleus RNA-seq (frozen brain; cells cannot be dissociated) for cell types, plus spatial transcriptomics on sections for location. Bulk RNA-seq would confound cell composition with expression.</li>
+<li>The second variant is probably one an exome cannot see: a structural variant (a deleted exon, an inversion), a deep intronic variant that changes splicing, or a variant in a region where short reads cannot be placed. Short-read genome first (pairs, split reads and depth across the gene), or a long-read genome, which also phases the two variants onto different copies. RNA-seq from a relevant tissue shows whether the second copy is spliced or expressed abnormally.</li>
+<li>The sequence is normal because the fault is in methylation, not sequence (Session 1: H19/IGF2). Long reads give methylation per parental copy from one library; a targeted methylation test or a methylation array is the cheaper routine choice. Ask which tissue is available: methylation changes can be mosaic.</li>
 </ol></aside>
 </section>
 <section>
@@ -1133,7 +1792,7 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 </ul>
 </div>
 <div class="why">
-<p>There's rarely one right answer. Real decisions balance <strong>question, sample, time, money, and what's already been done</strong>, and that is what your coursework design section should show.</p>
+<p>There's rarely one right answer. Real decisions balance <strong>question, sample, time, money, and what's already been done</strong>, and that is the reasoning your coursework report should show.</p>
 </div>
 </div>
 </section>
@@ -1142,12 +1801,12 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <div class="cols">
 <div>
 <ul>
-<li><strong>Allele frequency</strong> is the strongest filter, with the right ancestry group and a disease-specific threshold</li>
-<li>Interpretation is <strong>structured evidence</strong> (ACMG/AMP)</li>
+<li>Every platform needs a <strong>library</strong>, a <strong>signal</strong> and <strong>parallelism</strong>; they differ in read length, cost and errors</li>
 <li><strong>Short reads</strong>: cheap, accurate, the default for small variants</li>
 <li><strong>Long reads</strong> span SVs and repeats, phase haplotypes, read methylation</li>
-<li>Assays differ in <strong>what they sample</strong>: bulk, single cells, sections, cfDNA</li>
-<li><strong>Depth</strong> follows from the lowest allele fraction you must detect</li>
+<li><strong>Random</strong> errors fade with depth; <strong>systematic</strong> ones do not</li>
+<li>The <strong>library</strong> decides what a read means; <strong>depth</strong> follows from the lowest allele fraction you must detect</li>
+<li>Structural variants show up as <strong>pairs, split reads and depth</strong> that do not fit the reference</li>
 </ul>
 </div>
 <div>
@@ -1155,7 +1814,7 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <h3>Before Day 4</h3>
 <ul>
 <li>Open the <a href="samtools.html" target="_blank">samtools sandbox</a> once, so your browser has it ready</li>
-<li>Optional: Richards et al. (2015) <em>Genet Med</em> 17:405 (ACMG/AMP); Logsdon et al. (2020) <em>Nat Rev Genet</em> 21:597 (long reads)</li>
+<li>Optional: Goodwin, McPherson &amp; McCombie (2016) <em>Nat Rev Genet</em> 17:333 (platforms); Logsdon et al. (2020) <em>Nat Rev Genet</em> 21:597 (long reads)</li>
 </ul>
 </div>
 </div>
@@ -1170,7 +1829,9 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/deck.js?v=1796391397"></script>
-<script type="module" src="assets/gw-views.js?v=1796391397"></script>
+<script src="assets/seq-anim.js?v=1796823747"></script>
+<script src="assets/deck.js?v=1796823747"></script>
+<script src="assets/mynotes.js?v=1796823747"></script>
+<script type="module" src="assets/gw-views.js?v=1796823747"></script>
 </body>
 </html>

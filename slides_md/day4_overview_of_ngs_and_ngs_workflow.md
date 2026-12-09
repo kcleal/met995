@@ -21,13 +21,21 @@ footer: MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS 
 
 ---
 
-## Warm-up: three questions from Day 3
+## Day 3 in pictures
 
-<div class="tasks" markdown="1">
-<div class="task" markdown="1">A variant has allele frequency 4% in one ancestry group and 0.01% overall. Safe to discard? <span class="fragment">→ not without thinking: the sickle-cell allele looks like this</span></div>
-<div class="task" markdown="1">Two reads of a pair align 20 kb apart instead of ~400 bp. What might that mean? <span class="fragment">→ a deletion between them in this sample</span></div>
-<div class="task" markdown="1">Which technology reads DNA methylation without any chemical conversion? <span class="fragment">→ PacBio and Nanopore long reads</span></div>
+<div class="cols wide-left middle" markdown="1">
+<div markdown="1">
+<div class="svgfile" data-file="figures/library_molecule.svg"></div>
+<div class="svgfile" data-file="figures/sv_clues.svg" data-style="max-height:270px"></div>
 </div>
+<div markdown="1">
+<figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="An Illumina flow cell" style="max-height:190px;border-radius:8px"></figure>
+<figure class="struct" style="margin-top:10px"><img src="img/photo/visium_mouse_brain.png" alt="Spatial transcriptomics of a mouse brain section" style="border-radius:8px"></figure>
+</div>
+</div>
+
+Note:
+A reminder of Day 3, in place of questions: what a library molecule is made of; the flow cell it is read on; how read pairs, split reads and depth give a structural variant away; and that the library decides what a read means (here, where in a tissue section an RNA came from).
 
 ---
 
@@ -49,8 +57,7 @@ footer: MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS 
 **The NGS workflow**
 
 - QC, alignment, duplicates
-- Depth; SNVs and indels in real reads
-- Structural variants: how reads give them away
+- Day 3's variant signals, in file terms
 - How variant callers think; benchmarks
 - Reproducibility, Nextflow
 - Practical: *Read the evidence*
@@ -550,7 +557,7 @@ Answers (try the tasks first): (1) `-f` requires bits, `-F` excludes them (and `
 
 ## Coffee break
 
-Back at **10:45** for Session 2: *The NGS workflow*.
+After the break, Session 2: *The NGS workflow*.
 
 ---
 
@@ -638,242 +645,37 @@ GATK pipelines add base quality score recalibration (BQSR) here, correcting syst
 
 ---
 
-## Why depth matters: sampling a heterozygote
-
-<div class="widget widget-depth" data-depth="10"></div>
-
-<p class="small muted">Each read samples one of the two chromosome copies at random, like a coin flip. At low depth, a real heterozygote can easily show too few ALT reads to call. Drag the sliders.</p>
-
-Note:
-At 10× with a 3-read minimum, ~5.5% of true hets would be missed; at 30× it's negligible. This is the statistical reason behind Day 3's depth targets. Callers use genotype likelihoods rather than a hard cut-off, but the intuition is the same.
-
----
-
-## Our data: one tumour, one normal
-
-<div class="cols" markdown="1">
-<div markdown="1">
-
-**GIAB HG008**, your coursework dataset. **What is this sample?**
-
-- The **tumour** is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture
-- The **normal** is duodenal tissue from the same patient: a mixture of cell types
-- Both were sequenced with Illumina (short reads) and PacBio HiFi (long reads)
-</div>
-<div markdown="1">
-<div class="card teal" markdown="1">
-### Reading the next slides
-
-- In **both** samples: **germline**, inherited
-- In the tumour only: **somatic**, it arose in the cancer
-- A real variant is a **column** of reads that disagree with the reference; a single odd base is an error
-</div>
-<div class="why small" markdown="1">
-Expect allele fractions other than 50% and 100% in the tumour: its chromosomes are gained and lost (Day 1).
-</div>
-</div>
-</div>
-
-Note:
-Variants come from the NIST HG008-T somatic draft benchmarks (small variants v0.4, SVs v0.6). Reads are downsampled to ~40× (Illumina) and ~30× (HiFi). You have already looked at these reads in the sandbox, so this is only the framing for the GW views.
-
----
-
-## SNVs and indels: tumour vs normal
-
-<div class="gw-embed" data-views="kras,tp53,smad4"></div>
-
-Note:
-Three of the four classic pancreatic cancer genes, all somatic (none in the normal):
-
-- KRAS c.35G>T p.Gly12Val: chr12:25,245,350 C>A on the + strand because KRAS is on the − strand. ~70% of tumour reads (more mutant copies than wild-type).
-- TP53 c.395A>C p.Lys132Thr: 100% of tumour reads, and tumour depth is half the normal's: one copy mutated, the other lost (loss of heterozygosity, LOH).
-- SMAD4 c.153dup p.Asp52ArgfsTer2: a 1 bp insertion (GW draws insertions as purple I); frameshift, again ~100% with LOH.
-
-The fourth gene, CDKN2A, is on the next slide: deleted outright. "Two hits" (Knudson) for each tumour suppressor.
-
----
-
-## Structural variants: the sample is rearranged
-
-<div class="svgfile" data-file="figures/sv_overview.svg"></div>
-
-<div class="cols" markdown="1">
-<div class="small" markdown="1">
-
-- A **structural variant (SV)** changes 50 bp or more: a block of sequence is lost, gained, copied, flipped or moved
-- The reads come from the **sample's** chromosome, but the aligner can only place them on the **reference**
-</div>
-<div class="why small" markdown="1">
-So an SV never appears as a neat picture. It appears as reads that **do not fit**: pairs in the wrong place, reads that stop matching half-way, depth that changes. The next slides take one type at a time.
-</div>
-</div>
-
-Note:
-Read each panel top to bottom: reference above, this sample's chromosome below, ribbons joining the blocks they share. Deletion: B is gone and A now touches C. Insertion: new sequence X sits between A and C. Duplication (tandem): B is there twice in a row. Inversion: B is present but back to front. Translocation: chr12 and chr15 have swapped ends. The new joins (A next to C, B next to B, and so on) are the breakpoints, and reads that cross a breakpoint are the evidence.
-
----
-
-## How reads give an SV away
-
-<div class="cols wide-left" markdown="1">
-<div class="svgfile" data-file="figures/sv_clues.svg"></div>
-<div class="small" markdown="1">
-
-Three kinds of evidence:
-
-1. **Discordant pairs**: the two mates align at a distance or in an orientation the library cannot produce
-2. **Soft-clipped (split) reads**: a read crosses a breakpoint, so only part of it matches here. The aligner **clips** the rest (`S` in the CIGAR). If the clipped part matches elsewhere, that is stored as a **supplementary** alignment (FLAG 2048), and the `SA` tag points to it
-3. **Depth**: more or fewer reads than the neighbours
-
-<div class="why" markdown="1">
-Long reads usually cross the whole event, so one read shows it directly.
-</div>
-</div>
-</div>
-
-Note:
-A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement.
-
----
-
-## Deletion
-
-<div class="svgfile" data-file="figures/sv_del.svg"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Pairs** straddling the join align **too far apart**: by the length of the deleted block.</div>
-<div markdown="1">**Split reads** are clipped exactly at the edge of B; the clipped part aligns at the far edge.</div>
-<div markdown="1">**Depth** over B falls: by half if one chromosome copy has the deletion, to zero if both do. A **long read** aligns in two pieces with B missing.</div>
-</div>
-
-Note:
-Top: the sample's chromosome, with A joined directly to C. Middle: where each of those reads lands on the reference. The pair was ~250 bp apart in the sample; on the reference B is still there, so the mates end up 250 bp plus the length of B apart. A long read is often written as one alignment with a large D in its CIGAR instead of two pieces.
-
----
-
-## Insertion
-
-<div class="svgfile" data-file="figures/sv_ins.svg"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Pairs**: a mate that falls inside the new sequence has nowhere to align (or aligns to another copy of it, if X is a repeat such as an Alu).</div>
-<div markdown="1">**Split reads** are clipped at one position, from both sides. The clipped bases are the start and end of X.</div>
-<div markdown="1">**Depth** barely changes. A **long read** carries all of X inside it: an `I` in the CIGAR. Short reads often miss insertions longer than a read.</div>
-</div>
-
-Note:
-Insertions are the SV type short reads are worst at, because the new sequence is not in the reference for anything to align to. Most insertions in a human genome are mobile elements (Alu, L1) or expansions of tandem repeats (Day 1); long reads roughly doubled the number of SVs found per genome, mostly insertions.
-
----
-
-## Tandem duplication
-
-<div class="svgfile" data-file="figures/sv_dup.svg"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Pairs** crossing the join between the two copies align **facing outwards** (← →) instead of inwards.</div>
-<div markdown="1">**Split reads** run off the end of B and continue at the **start** of B.</div>
-<div markdown="1">**Depth** over B rises by half (three copies instead of two). A **long read** aligns across B, then again across B.</div>
-</div>
-
-Note:
-The only new join in the sample is "end of B next to start of B". A pair across it has its forward read near the end of B and its reverse read near the start of the next copy; the reference has only one B, so the reverse read lands to the left of the forward read. That everted orientation is the duplication signature.
-
----
-
-## Inversion
-
-<div class="svgfile" data-file="figures/sv_inv.svg"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Pairs** crossing either breakpoint align on the **same strand** (→ → or ← ←), with the mate far away inside B.</div>
-<div markdown="1">**Split reads** are clipped at the breakpoint; the clipped part aligns at the other end of B, on the opposite strand.</div>
-<div markdown="1">**Depth** is flat: nothing is gained or lost. A **long read** aligns forward, reversed, then forward again.</div>
-</div>
-
-Note:
-Depth-based (copy number) methods cannot see an inversion at all, which is why pairs and split reads matter. In the long read, the middle piece is drawn paler: it aligns to the reverse strand.
-
----
-
-## Translocation
-
-<div class="svgfile" data-file="figures/sv_tra.svg"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Pairs**: one mate on chr12, the other on **chr15**.</div>
-<div markdown="1">**Split reads** are clipped at the breakpoint; the clipped part aligns on the other chromosome.</div>
-<div markdown="1">**Depth** is flat if the exchange is balanced. A **long read** starts on one chromosome and finishes on the other.</div>
-</div>
-
-Note:
-Only one of the two rearranged chromosomes is drawn; in a balanced translocation the reciprocal join (C next to B) exists too, with the mirror-image evidence. A few pairs with mates on other chromosomes are normal noise (chimeric library molecules, repeats): a real translocation has many, with clips at one shared position.
-
----
-
-## SV signals at a glance
+## Yesterday's signals, in today's files
 
 <div class="cols wide-left" markdown="1">
 <div class="small" markdown="1">
 
-| Variant | Depth | Read pairs | Split / clipped reads |
-|---|---|---|---|
-| SNV, small indel | flat | normal | mismatch / I / D inside the read |
-| **Deletion** | ↓ | too far apart | clipped at both edges |
-| **Insertion** | flat | mate unaligned | clipped at one position, both sides |
-| **Duplication** | ↑ | facing outwards | clipped, continue at the start of the copy |
-| **Inversion** | flat | same strand (→→ / ←←) | clipped, rest on the other strand |
-| **Translocation** | flat | mate on another chromosome | rest on another chromosome |
+| What you saw in the reads (Day 3) | Where the BAM records it |
+|---|---|
+| A column of mismatches (SNV) | the read's bases in `SEQ`, their confidence in `QUAL` |
+| A small gap or extra bases (indel) | `D` or `I` in the **CIGAR** |
+| A pair too far apart, facing the wrong way, or on two chromosomes | **FLAG** (proper-pair bit off; strand bits), mate position `RNEXT` `PNEXT`, template length `TLEN` |
+| A clipped read | `S` in the **CIGAR** |
+| The rest of a split read, aligned elsewhere | a **supplementary** record (FLAG 2048) and the `SA` tag |
+| A pale read that fits in several places | **MAPQ 0** |
+| A copy of another fragment | duplicate bit (FLAG 1024) |
+| Depth | how many records cover the position |
 
 </div>
 <div markdown="1">
 <div class="why" markdown="1">
-Short reads see SVs only indirectly, through these signals. Long reads usually **span** them, which is why SV calling is where long reads shine.
+A variant caller sees only these fields. Each picture from Day 3 is a pattern in columns you can now read.
 </div>
+<a class="btn" href="genome-explorer.html?set=short" target="_blank">The Day 3 variants in GW</a>
 <div class="q small" markdown="1">
-Which of these would a method that only measures depth miss?
-<span class="fragment"><br>→ insertions, inversions and balanced translocations</span>
+Which fields would you check for a tandem duplication?
+<span class="fragment"><br>→ pairs facing outwards (strand bits in FLAG, negative-looking `TLEN`), clipped reads with an `SA` tag pointing back to the start of the copy, and higher depth</span>
 </div>
 </div>
 </div>
 
 Note:
-Keep this slide in mind for the next two: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.
-
----
-
-## Structural variants in paired-end reads
-
-<div class="gw-embed" data-views="del,del-bp,dup,inv,tra"></div>
-
-Note:
-What each button shows:
-
-- Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.
-- Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.
-- Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.
-- Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.
-
-A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.
-
----
-
-## The same variants in long reads
-
-<div class="gw-embed" data-views="kras-hifi,smad4-hifi,del-hifi,dup-hifi,inv-hifi,tra-hifi"></div>
-
-Note:
-You met short and long reads side by side on Day 3; now with the SV signals in mind. PacBio HiFi reads are 15–25 kb at >99.9% accuracy. SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.
-
----
-
-## Hard places for short reads
-
-<div class="gw-embed" data-set="tricky"></div>
-
-Note:
-Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina reads in the chr1 subtelomere and ~80% across SMN1/SMN2 have MAPQ 0; no HiFi reads do. GW draws MAPQ-0 reads pale. Callers skip them by default, so variants here are invisible to a standard short-read pipeline: the near-identical genes from Day 1 (SMN1/SMN2; also PMS2, GBA1, CYP2D6). Repeat expansions (HTT, FMR1, C9orf72) need reads, or methods, longer than the repeat.
+The Day 3 slides on what each variant type looks like (deletion, insertion, duplication, inversion, translocation, and the hard regions) are the reference for the practical at the end of this session. Day 3 also has the depth simulator: at 10× with a 3-read minimum about 5% of true heterozygotes are missed, which is why a caller also needs to know the depth before it can say a variant is absent.
 
 ---
 
@@ -909,7 +711,7 @@ At each position, weigh the **evidence**:
 </div>
 
 Note:
-Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, Sniffles) use the depth, pair and split-read signals from the previous slides.
+Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, dysgu, Sniffles) use the depth, pair and split-read signals from Day 3.
 
 ---
 
@@ -1180,11 +982,11 @@ Builds and coordinates. Variant classes, consequences, HGVS. VEP, IGV.
 </div>
 <div class="card coral" markdown="1">
 ### Day 3
-Allele frequency and ACMG evidence. How reads are made: short, long, modified bases, single-cell, spatial, ctDNA.
+How reads are made: libraries, short and long reads, errors, modified bases. Choosing an assay. What SNVs and structural variants look like in reads.
 </div>
 <div class="card plum" markdown="1">
 ### Day 4
-The files, opened: FASTQ, BAM, VCF. samtools. How reads reveal SNVs and structural variants; callers and benchmarks.
+The files, opened: FASTQ, BAM, VCF. samtools. The workflow from reads to calls; callers and benchmarks; checking calls against the reads.
 </div>
 </div>
 

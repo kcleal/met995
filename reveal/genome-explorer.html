@@ -18,14 +18,18 @@
     :root:not([data-theme="light"]) { --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; }
   }
   :root[data-theme="dark"] { --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --teal-soft: #173a3b; --teal-dark: #8fd3cf; --navy: #cfe3ea; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.4 var(--sans); }
-  body { display: flex; flex-direction: column; padding: 10px 16px 12px; box-sizing: border-box; }
+  html { margin: 0; height: 100%; background: var(--bg); overflow-y: scroll; scrollbar-color: var(--muted) transparent; }
+  /* The page, not the viewer, scrolls: drag the grip under GW as far as you like and scroll down to follow it.
+     The scrollbar is always shown because the wheel over GW itself zooms and pans the reads. */
+  html::-webkit-scrollbar { width: 14px; } html::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 7px; border: 3px solid var(--bg); }
+  body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.4 var(--sans); }
+  body { display: flex; flex-direction: column; padding: 10px 16px 40px; box-sizing: border-box; }
   header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 8px; }
   header a { color: var(--teal-dark); font-weight: 600; text-decoration: none; }
   header h1 { font: 600 20px var(--display); color: var(--navy); margin: 0; }
   header nav { display: flex; gap: 12px; margin-left: auto; }
   header nav a[aria-current] { text-decoration: underline; }
-  #gw { flex: 1 1 0; min-height: 0; height: auto; }
+  #gw { flex: 1 1 0; min-height: 420px; height: auto; }
   .hint { font-size: 13px; color: var(--muted); }
 </style>
 </head>

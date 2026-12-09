@@ -1,6 +1,6 @@
 {
- "version": "84bdb9340b78",
- "total": 202398765,
+ "version": "1f06ea4170b3",
+ "total": 207669694,
  "files": [
   {
    "path": "gw/embed.js",
@@ -14,12 +14,12 @@
   },
   {
    "path": "gw/gw.js",
-   "size": 276517,
+   "size": 276823,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/gw.wasm",
-   "size": 13950491,
+   "size": 14078484,
    "group": "GW genome viewer"
   },
   {
@@ -458,6 +458,36 @@
    "group": "Long reads (PacBio HiFi, GIAB HG008)"
   },
   {
+   "path": "bundle/reads/mystery.A.bam",
+   "size": 3067301,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
+   "path": "bundle/reads/mystery.A.bam.bai",
+   "size": 14800,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
+   "path": "bundle/reads/mystery.B.bam",
+   "size": 926921,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
+   "path": "bundle/reads/mystery.B.bam.bai",
+   "size": 14256,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
+   "path": "bundle/reads/mystery.C.bam",
+   "size": 1100941,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
+   "path": "bundle/reads/mystery.C.bam.bai",
+   "size": 14176,
+   "group": "Three platforms around KRAS (Day 3 practical)"
+  },
+  {
    "path": "bundle/practice/challenge.vcf",
    "size": 1430,
    "group": "samtools sandbox practice files"
@@ -539,7 +569,7 @@
   },
   {
    "path": "bundle/views.json",
-   "size": 19171,
+   "size": 23406,
    "group": "View definitions"
   }
  ]

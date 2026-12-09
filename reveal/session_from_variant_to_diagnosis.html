@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From variant to diagnosis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
+<link rel="stylesheet" href="assets/theme.css?v=1796823748">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796823748">
+</head>
+<body>
+<div class="reveal">
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>MET995 Next Generation Sequencing I · From variant to diagnosis</div>
+<div class="slides">
+<section class="title">
+<div class="kicker">MET995 · Session</div>
+
+<h1>From variant to diagnosis</h1>
+<p class="sub">Turning a list of variants into a structured, defensible judgement: allele frequency, population and clinical databases, ACMG/AMP classification.</p>
+
+<div class="chips"><span class="chip">allele frequency</span><span class="chip">gnomAD</span><span class="chip">ClinVar</span><span class="chip">ACMG/AMP</span><span class="chip">penetrance</span></div>
+<aside class="notes"><p>This session was Session 1 of Day 3 until December 2026 and now stands alone: one hour of teaching and a 30-minute group practical. It assumes Day 2 (variant classes, consequences, VEP).</p></aside>
+</section>
+<section>
+<h2>Why this matters</h2>
+<div class="stats">
+<div class="stat"><b>&gt;7,000</b><span>known rare diseases, ~80% with a genetic cause</span></div>
+<div class="stat coral"><b>1 in 17</b><span>people in the UK will have a rare disease at some point</span></div>
+<div class="stat gold"><b>~5 years</b><span>average "diagnostic odyssey" before a diagnosis</span></div>
+<div class="stat plum"><b>~25%</b><span>new diagnoses from WGS in the 100,000 Genomes Project rare-disease pilot (NEJM 2021)</span></div>
+</div>
+
+<div class="cols">
+<div class="why">
+<p>Since 2018 the <strong>NHS Genomic Medicine Service</strong> has offered WGS for specific rare diseases and cancers, the first national health system to do so. The <strong>Generation Study</strong> (from 2024) aims to sequence <strong>100,000 newborns</strong>.</p>
+</div>
+<div class="card teal">
+<p>Most of the work in a genomic diagnosis is <strong>not</strong> sequencing or variant calling. It's <em>interpretation</em>: the subject of this session.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>The filtering funnel</h2>
+<div><svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="380" class="diagram" viewBox="0 0 1200 380" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<g font-size="21" font-weight="600">
+<path d="M80,20 L1120,20 L1040,80 L160,80 Z" fill="#bfe6e3"/><text x="600" y="58" text-anchor="middle" fill="#143f42">~4–5 million variants vs reference (genome) · ~25,000 (exome)</text>
+<path d="M160,90 L1040,90 L960,150 L240,150 Z" fill="#8fd0cb"/><text x="600" y="128" text-anchor="middle" fill="#143f42">Good quality calls (QC filters, depth, genotype quality)</text>
+<path d="M240,160 L960,160 L880,220 L320,220 Z" fill="#2a8c8c"/><text x="600" y="198" text-anchor="middle" fill="white">Rare in the right population (gnomAD) → a few thousand</text>
+<path d="M320,230 L880,230 L800,290 L400,290 Z" fill="#e9a23b"/><text x="600" y="267" text-anchor="middle" font-size="16" fill="#3b2a0b">Protein-altering or splice, in genes that fit the phenotype</text>
+<path d="M400,300 L800,300 L730,360 L470,360 Z" fill="#e76f51"/><text x="600" y="338" text-anchor="middle" fill="white">Fits inheritance → 1–2</text>
+</g>
+</svg></div>
+
+<div class="small muted center">Each step can throw away the answer. Every filter must be justified, which is exactly what your coursework asks you to do.</div>
+
+<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a> <a href="https://hpo.jax.org/" target="_blank">Human Phenotype Ontology</a> <a href="https://panelapp.genomicsengland.co.uk/" target="_blank">PanelApp</a></p>
+</section>
+<section>
+<h2>Allele frequency: how common is this variant?</h2>
+<div class="cols">
+<div>
+<p>Count alleles, not people. In 1,000 people at one site:</p>
+<table>
+<thead>
+<tr>
+<th>Genotype</th>
+<th>People</th>
+<th>Copies of <strong>a</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td>640</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Aa</td>
+<td>320</td>
+<td>320</td>
+</tr>
+<tr>
+<td>aa</td>
+<td>40</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Allele number (AN)</strong> = 2 × 1,000 = 2,000 chromosomes</li>
+<li><strong>Allele count (AC)</strong> = 400</li>
+<li><strong>Allele frequency (AF)</strong> = AC / AN = <strong>0.2</strong></li>
+</ul>
+</div>
+<div>
+<div class="card teal">
+<h3>Frequency depends on ancestry</h3>
+<ul>
+<li>Humans left Africa in small groups, each carrying a <strong>subset</strong> of the variation</li>
+<li>So a variant rare in one ancestry group can be common in another</li>
+<li>Databases report AF <strong>per genetic ancestry group</strong>, plus the number of <strong>homozygotes</strong></li>
+</ul>
+</div>
+<div class="why small">
+<p>A variant too common to cause a rare disease can be discarded. That single idea removes most of the 25,000, <strong>if</strong> the database represents the patient's ancestry.</p>
+</div>
+</div>
+</div>
+<aside class="notes"><p>This is the one piece of population genetics this session needs; MET996 covers Hardy–Weinberg, linkage disequilibrium and GWAS. Under random mating, q = 0.2 predicts 4% homozygotes (q²), which is what the table shows.</p></aside>
+</section>
+<section>
+<h2>Common does not mean harmless</h2>
+<div class="cols three">
+<div class="card teal">
+<h3>Recessive carriers</h3>
+<p>A recessive disease needs two copies, so the allele hides in healthy carriers.</p>
+<p>Cystic fibrosis: ~1 in 2,500 births in N. Europeans, yet <strong>~1 in 25</strong> people carry a pathogenic <em>CFTR</em> variant.</p>
+</div>
+<div class="card coral">
+<h3>Selection</h3>
+<p>The sickle-cell allele (Day 2) protects carriers from severe malaria.</p>
+<p>Its frequency is <strong>above 1%</strong>, in places above 10%, where malaria is or was common.</p>
+</div>
+<div class="card plum">
+<h3>Founders</h3>
+<p>A population that grew from a few ancestors keeps their rare variants.</p>
+<p>About <strong>1 in 40</strong> people of Ashkenazi Jewish ancestry carry one of three <em>BRCA1/2</em> variants.</p>
+</div>
+</div>
+<div class="why">
+<p>A blanket "discard anything above 1%" would throw away the best-known pathogenic variant in the world. Thresholds must fit the <strong>disease</strong> (how common, which inheritance) and the <strong>ancestry group</strong>.</p>
+</div>
+</section>
+<section>
+<h2>Types of evidence</h2>
+<div class="cols four">
+<div class="card teal">
+<h3>Population</h3>
+<p>gnomAD frequency, homozygote counts, gene <strong>constraint</strong> (pLI, LOEUF)</p>
+</div>
+<div class="card plum">
+<h3>Computational</h3>
+<p>Conservation, CADD, REVEL, <strong>AlphaMissense</strong>, <strong>SpliceAI</strong></p>
+</div>
+<div class="card gold">
+<h3>Segregation &amp; de novo</h3>
+<p>Does it track with disease in the family? Is it new in an affected child?</p>
+</div>
+<div class="card coral">
+<h3>Functional &amp; clinical</h3>
+<p>Lab assays, RNA evidence, ClinVar, literature, phenotype match</p>
+</div>
+</div>
+<div class="why">
+<p>No single line of evidence decides. A calibrated predictor such as <strong>AlphaMissense</strong> or <strong>REVEL</strong> can carry real weight, but it still has to agree with frequency, family and clinical data.</p>
+</div>
+<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a> <a href="https://cadd.gs.washington.edu/" target="_blank">CADD</a> <a href="https://alphamissense.hegelab.org/" target="_blank">AlphaMissense</a> <a href="https://spliceailookup.broadinstitute.org/" target="_blank">SpliceAI lookup</a> <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a></p>
+</section>
+<section>
+<h2>gnomAD: what healthy-ish people carry</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>gnomAD</strong>: exomes and genomes from <strong>~800,000</strong> people</li>
+<li>Not disease-free, but severe childhood disease is depleted</li>
+<li>AF per ancestry group, homozygotes, quality flags</li>
+<li><strong>Constraint</strong>: how many loss-of-function (LoF) variants a gene <em>should</em> show in this many people vs how many it <em>does</em>. Far fewer than expected (low <strong>LOEUF</strong> score) means the gene does not tolerate LoF, so a LoF variant there is suspicious</li>
+</ul>
+</div>
+<div>
+<div class="card coral">
+<h3>Classic mistakes</h3>
+<ul>
+<li>"Absent from gnomAD" <strong>≠</strong> pathogenic. Most private variants are benign</li>
+<li>"Present in gnomAD" <strong>≠</strong> benign, for recessive or low-penetrance conditions</li>
+<li>Using the <strong>global</strong> AF when the patient's ancestry group is very different</li>
+<li>Ignoring gnomAD's <strong>filter flags</strong> (the call itself may be poor)</li>
+</ul>
+</div>
+</div>
+</div>
+<p class="links">Open: <a href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD browser</a> <a href="https://gnomad.broadinstitute.org/gene/ENSG00000012048?dataset=gnomad_r4" target="_blank">a gene page: BRCA1 constraint</a> <a href="https://gnomad.broadinstitute.org/help" target="_blank">gnomAD help</a></p>
+</section>
+<section>
+<h2>ClinVar: the shared memory of clinical labs</h2>
+<div class="cols">
+<div>
+<p>Five-tier classification:</p>
+<div class="chips">
+<span class="chip coral">Pathogenic</span><span class="chip coral">Likely pathogenic</span><span class="chip gold">Uncertain significance (VUS)</span><span class="chip">Likely benign</span><span class="chip">Benign</span>
+</div>
+<ul>
+<li><strong>Review status</strong> stars (0–4): from "no assertion criteria" to "practice guideline"</li>
+<li><strong>Conflicting interpretations</strong> are common, and informative</li>
+<li>Classifications <strong>change</strong>: VUS are frequently reclassified as evidence accumulates</li>
+</ul>
+</div>
+<div>
+<div class="fact">
+<p><strong>Ancestry bias has caused real misdiagnoses.</strong> Manrai et al. (NEJM 2016) found variants classified "pathogenic" for hypertrophic cardiomyopathy that were in fact <strong>common benign variants in Black Americans</strong>. They had looked rare only because early studies were mostly European.</p>
+</div>
+</div>
+</div>
+<p class="links">Open: <a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a> <a href="https://clinicalgenome.org/" target="_blank">ClinGen</a> <a href="https://www.omim.org/" target="_blank">OMIM</a> <a href="https://www.deciphergenomics.org/" target="_blank">DECIPHER</a></p>
+</section>
+<section>
+<h2>ACMG/AMP: structured judgement</h2>
+<div class="cols wide-left">
+<div class="small">
+<p><strong>28 criteria</strong> (Richards et al. 2015), each with a direction and strength:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Strength</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PVS1</strong></td>
+<td>Very strong (P)</td>
+<td>Null variant (nonsense, frameshift, ±1/2 splice) in a gene where LoF causes disease</td>
+</tr>
+<tr>
+<td><strong>PS2</strong></td>
+<td>Strong (P)</td>
+<td>Confirmed <strong>de novo</strong> in a patient with the disease</td>
+</tr>
+<tr>
+<td><strong>PM2</strong></td>
+<td>Moderate→Supporting (P)</td>
+<td>Absent / extremely rare in population databases</td>
+</tr>
+<tr>
+<td><strong>PP3 / BP4</strong></td>
+<td>Supporting (up to Strong if calibrated)</td>
+<td>Computational evidence for / against</td>
+</tr>
+<tr>
+<td><strong>BA1</strong></td>
+<td>Stand-alone (B)</td>
+<td>Allele frequency &gt; 5%</td>
+</tr>
+<tr>
+<td><strong>BS1</strong></td>
+<td>Strong (B)</td>
+<td>Frequency greater than expected for the disorder</td>
+</tr>
+</tbody>
+</table>
+<p>Combined by rules into the five classes. UK labs follow <strong>ACGS Best Practice</strong> guidelines; ClinGen expert panels refine rules per gene.</p>
+</div>
+<div>
+<div class="why">
+<p><strong>VEP</strong> (Day 2) provides much of the raw material: consequence, gnomAD AF, CADD/REVEL/SpliceAI, ClinVar. The <em>judgement</em> is yours.</p>
+</div>
+<div class="q small">
+<p>A novel frameshift in <em>BRCA1</em>, absent from gnomAD, in a woman with early-onset breast cancer. Which codes?
+<span class="fragment"><br>→ PVS1 + PM2 (supporting) + case evidence → likely pathogenic / pathogenic</span></p>
+</div>
+</div>
+</div>
+<p class="links">Open: <a href="https://doi.org/10.1038/gim.2015.30" target="_blank">Richards et al. 2015</a> <a href="https://www.acgs.uk.com/quality/best-practice-guidelines/" target="_blank">ACGS best practice guidelines</a> <a href="https://cspec.genome.network/cspec/ui/svi/" target="_blank">ClinGen criteria specifications</a></p>
+<aside class="notes"><p>Under ClinGen SVI calibration (Pejaver et al. 2022 AJHG) and the ACGS 2024 UK guidelines, well-calibrated computational tools (REVEL, AlphaMissense, SpliceAI) can reach Moderate or Strong weight at extreme score thresholds rather than being capped at Supporting. The upcoming ACMG/AMP v4 framework formalises all criteria on a Bayesian point scale (Tavtigian et al. 2020).</p></aside>
+</section>
+<section>
+<h2>Penetrance and expressivity</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Penetrance</strong>: the chance that a genotype causes disease at all</li>
+<li><strong>Expressivity</strong>: how severe, in those affected</li>
+</ul>
+<div class="small">
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Penetrance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>HTT</em> CAG ≥40 (Huntington)</td>
+<td>~100%</td>
+</tr>
+<tr>
+<td><em>BRCA1</em> pathogenic (breast cancer by 80)</td>
+<td>~70%</td>
+</tr>
+<tr>
+<td><em>HFE</em> C282Y homozygous (iron overload disease)</td>
+<td>low: most never develop serious disease</td>
+</tr>
+<tr>
+<td><em>APOE</em> ε4/ε4 (Alzheimer's)</td>
+<td>high risk, not destiny</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="fact myth">
+<p>"A nonsense variant means a broken gene, so disease." Not necessarily. <strong><em>ACTN3</em> R577X</strong> is a stop-gained variant, and <strong>~18% of people worldwide are homozygous</strong> with no disease (a paralogue, <em>ACTN2</em>, compensates). But very few <strong>elite sprinters</strong> carry two copies.</p>
+</div>
+<div class="why small">
+<p>Population databases are full of incompletely penetrant pathogenic variants. That's why gnomAD presence is <em>evidence</em>, not a verdict.</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Not just rare disease</h2>
+<div class="cols three">
+<div class="card coral">
+<h3>Cancer (somatic)</h3>
+<ul>
+<li><strong>Tumour–normal</strong> pairs separate somatic from germline</li>
+<li>Allele fraction reflects <strong>purity</strong> and subclones (Day 1), not 50/100%</li>
+<li>Tiered by <strong>actionability</strong> (AMP/ASCO/CAP 2017): e.g. <em>BRAF</em> V600E, <em>EGFR</em> exon 19 del</li>
+</ul>
+<p><span class="small">→ the <strong>HG008</strong> tumour and matched normal used in Days 3 and 4.</span></p>
+</div>
+<div class="card teal">
+<h3>Pharmacogenomics</h3>
+<ul>
+<li><strong><em>DPYD</em></strong>: NHS tests before fluoropyrimidine chemotherapy (5-FU, capecitabine) to avoid severe toxicity</li>
+<li><strong><em>HLA-B*57:01</em></strong>: abacavir hypersensitivity</li>
+<li><strong><em>CYP2D6</em></strong>: codeine to morphine conversion. Ultra-rapid metabolisers are at risk</li>
+</ul>
+</div>
+<div class="card plum">
+<h3>Ethics</h3>
+<ul>
+<li><strong>Secondary findings</strong>: ACMG list of 80+ actionable genes</li>
+<li><strong>Re-identification</strong>: a genome identifies a person, and says something about their relatives, who never consented</li>
+<li><strong>Equity</strong>: databases skewed to European ancestry give other patients more uncertain results</li>
+</ul>
+</div>
+</div>
+<p class="links">Open: <a href="https://cancer.sanger.ac.uk/cosmic" target="_blank">COSMIC</a> <a href="https://www.oncokb.org/" target="_blank">OncoKB</a> <a href="https://cpicpgx.org/" target="_blank">CPIC</a> <a href="https://www.pharmgkb.org/" target="_blank">PharmGKB</a> <a href="https://www.ncbi.nlm.nih.gov/clinvar/docs/acmg/" target="_blank">ACMG secondary findings</a></p>
+</section>
+<section>
+<h2>Checkpoint</h2>
+<div class="tasks">
+<div class="task fragment">
+<p>A variant has AF = 4% in gnomAD's African/African-American group, 0.01% overall. Benign? <span class="fragment">→ depends: sickle cell HbS looks like this. Use group-specific AF and disease-specific thresholds</span></p>
+</div>
+<div class="task fragment">
+<p>De novo missense in a constrained gene, REVEL 0.92, in a child with matching phenotype. Codes? <span class="fragment">→ PS2 (+PM2, PP3…) → likely pathogenic</span></p>
+</div>
+<div class="task fragment">
+<p>Why does a 4-star ClinVar entry carry more weight than a 0-star one? <span class="fragment">→ expert panel / practice guideline review vs a single unreviewed submission</span></p>
+</div>
+</div>
+</section>
+<section class="divider practical" data-background-color="#c4553a">
+<div class="kicker">Practical · 30 min</div>
+
+<h2>Diagnostic detectives</h2>
+<p>Each group gets a patient and a shortlist of variants from their exome. Rank them, justify, present.</p>
+</section>
+<section>
+<h2>The cases <span class="timer" data-min="20"></span></h2>
+<div class="cols three">
+<div class="card teal">
+<h3>Case A</h3>
+<p>8-year-old. Recurrent chest infections, poor weight gain, salty-tasting skin.</p>
+<ul>
+<li>rs113993960 (het)</li>
+<li>rs78655421 (het)</li>
+<li>rs1815739 (hom)</li>
+<li>rs1801133 (hom)</li>
+<li>rs1799945 (het)</li>
+</ul>
+</div>
+<div class="card coral">
+<h3>Case B</h3>
+<p>35-year-old woman. Mother and aunt had breast cancer before 45.</p>
+<ul>
+<li>rs80357914 (het)</li>
+<li>rs1042522 (hom)</li>
+<li>rs1799943 (het)</li>
+<li>rs555607708 (het)</li>
+<li>rs429358 (het)</li>
+</ul>
+</div>
+<div class="card plum">
+<h3>Case C</h3>
+<p>45-year-old man. Fatigue, joint pain, abnormal liver tests, high ferritin.</p>
+<ul>
+<li>rs1800562 (hom)</li>
+<li>rs4988235 (hom)</li>
+<li>rs6025 (het)</li>
+<li>rs334 (het)</li>
+<li>rs1815739 (het)</li>
+</ul>
+</div>
+</div>
+<p class="small">For each variant: gene · consequence (VEP) · gnomAD AF (right ancestry) · ClinVar classification and stars · fits phenotype/inheritance? Then <strong>rank</strong>, name the <strong>ACMG codes</strong>, and flag anything you'd report as a <strong>secondary finding</strong>.</p>
+
+<p><a class="btn" href="https://www.ensembl.org/Homo_sapiens/Tools/VEP" target="_blank">VEP</a><a class="btn" href="https://gnomad.broadinstitute.org/" target="_blank">gnomAD</a><a class="btn" href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank">ClinVar</a><a class="btn ghost" href="https://panelapp.genomicsengland.co.uk/" target="_blank">PanelApp</a><a class="btn ghost" href="https://www.omim.org/" target="_blank">OMIM</a></p>
+<aside class="notes"><p>Answers (try the cases first; ClinVar classifications change over time, so check the current entries):</p>
+<p>Case A (cystic fibrosis): CFTR F508del (rs113993960) + CFTR R117H (rs78655421). Two different CFTR variants = possible compound heterozygote; a good answer says that parental testing is needed to confirm they are in trans. R117H has variable penetrance (depends on the poly-T tract). Distractors: ACTN3 R577X hom (common, benign), MTHFR c.665C&gt;T (legacy "C677T", common, over-hyped, not diagnostic), HFE H63D het (common, low penetrance).</p>
+<p>Case B (hereditary breast/ovarian cancer): BRCA1 c.68_69del (rs80357914): pathogenic frameshift, Ashkenazi founder. CHEK2 c.1100delC (rs555607708): moderate penetrance, pathogenic/risk. TP53 p.Pro72Arg (rs1042522): common polymorphism, benign. BRCA2 c.-26G&gt;A (rs1799943): common 5'UTR, benign. APOE rs429358 het (ε4 carrier): discuss whether to report, which is a secondary-finding / consent discussion.</p>
+<p>Case C (hereditary haemochromatosis): HFE C282Y hom (rs1800562): fits phenotype; discuss low penetrance (the phenotype is present here). Incidental: F5 Leiden het (rs6025, thrombophilia risk: actionable? context), HBB rs334 het (sickle cell trait, relevant for family planning), LCT persistence and ACTN3 are irrelevant.</p></aside>
+</section>
+<section>
+<h2>Present: two minutes per group <span class="timer" data-min="10"></span></h2>
+<div class="cols">
+<div>
+<ol>
+<li>Your <strong>top-ranked</strong> variant and the <strong>evidence</strong> for it</li>
+<li>The variant you <strong>ruled out</strong> with most confidence, and why</li>
+<li>Anything you'd <strong>report as a secondary finding</strong>, or deliberately <em>not</em> report</li>
+<li>What <strong>extra data</strong> would change your mind? (parents? RNA? another tissue?)</li>
+</ol>
+</div>
+<div class="why">
+<p>There is rarely one right answer. What is marked, here and in a clinical report, is the <strong>evidence</strong> you give for the ranking.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Recap</h2>
+<div class="cols">
+<div>
+<ul>
+<li><strong>Allele frequency</strong> is the strongest filter, with the right ancestry group and a disease-specific threshold</li>
+<li><strong>Common does not mean harmless</strong>: carriers, selection, founders</li>
+<li>No single line of evidence decides: population, computational, family, functional and clinical data are combined</li>
+<li><strong>ACMG/AMP</strong> turns that evidence into five classes, and classifications change</li>
+<li><strong>Penetrance</strong> is why a pathogenic variant can sit in a healthy person</li>
+</ul>
+</div>
+<div>
+<div class="card plum">
+<h3>Reading</h3>
+<ul>
+<li>Richards et al. (2015) <em>Genet Med</em> 17:405 (ACMG/AMP)</li>
+<li>Manrai et al. (2016) <em>NEJM</em> 375:655 (ancestry and misclassification)</li>
+<li>Chen et al. (2024) <em>Nature</em> 625:92 (gnomAD v4)</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/zoom/zoom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
+<script src="assets/seq-anim.js?v=1796823748"></script>
+<script src="assets/deck.js?v=1796823748"></script>
+<script src="assets/mynotes.js?v=1796823748"></script>
+<script type="module" src="assets/gw-views.js?v=1796823748"></script>
+</body>
+</html>

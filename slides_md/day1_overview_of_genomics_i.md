@@ -91,14 +91,14 @@ Presentation: slides go in with the report on the Thursday; you present them one
 
 <div class="cols" markdown="1">
 <div class="card teal" markdown="1">
-### Session 1 · 09:00–10:30
+### Session 1
 **DNA, chromosomes and the genome**
 
 - 60 min: the cell → what a sample is → DNA, replication, damage and repair → chromosomes → genomes
 - 30 min practical: *Genome GPS* with the UCSC Genome Browser and BLAT
 </div>
 <div class="card coral" markdown="1">
-### Session 2 · 10:45–12:15
+### Session 2
 **From genes to proteins**
 
 - 60 min: how transcription is regulated (factors, chromatin, enhancers, 3D folding) → splicing → the genetic code → proteins
@@ -823,7 +823,7 @@ Today you did by hand what an aligner does 600 million times per genome: take a 
 
 ## Coffee break
 
-Back at **10:45** for Session 2: *From genes to proteins*.
+After the break, Session 2: *From genes to proteins*.
 
 ---
 
@@ -1446,7 +1446,7 @@ Why a bioinformatician cares: where a protein ends up (signal peptides, transmem
 </div>
 
 Note:
-Revision, to fix the words haploid, diploid, germline and maternal mtDNA. Which half of each parent's genome went into the egg or sperm was shuffled by recombination (Day 3).
+Revision, to fix the words haploid, diploid, germline and maternal mtDNA. Which half of each parent's genome went into the egg or sperm was shuffled by recombination.
 
 ---
 

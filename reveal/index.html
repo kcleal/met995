@@ -33,6 +33,7 @@
   .kicker { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
   .lede { color: var(--muted); max-width: 62ch; margin: 0; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  a { color: var(--teal-dark); text-underline-offset: 3px; } a:hover { color: var(--coral); }
   a.card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line);
            border-top: 4px solid var(--teal); border-radius: 10px; padding: 16px 18px; }
   a.card:hover { border-color: var(--teal); }
@@ -67,8 +68,9 @@
   <div class="grid">
     <a class="card" href="day1_overview_of_genomics_i.html"><b>1 · Overview of Genomics I</b><span>DNA, chromosomes, repeats; genes to proteins</span></a>
     <a class="card" href="day2_overview_of_genomics_ii.html"><b>2 · Overview of Genomics II</b><span>Reference genomes, coordinates; variation</span></a>
-    <a class="card" href="day3_overview_of_genomics_iii.html"><b>3 · Overview of Genomics III</b><span>From variant to diagnosis; sequencing technologies</span></a>
+    <a class="card" href="day3_overview_of_genomics_iii.html"><b>3 · Overview of Genomics III</b><span>Sequencing technologies; what to sequence, and what variants look like in reads</span></a>
     <a class="card" href="day4_overview_of_ngs_and_ngs_workflow.html"><b>4 · NGS and the NGS workflow</b><span>File formats in detail; the workflow from reads to variants</span></a>
+    <a class="card" href="session_from_variant_to_diagnosis.html"><b>Session · From variant to diagnosis</b><span>Allele frequency, gnomAD, ClinVar, ACMG/AMP (taught separately from days 1–4)</span></a>
   </div>
 
   <h2>Browsers for the practicals</h2>
@@ -76,6 +78,8 @@
     <a class="card tool" href="genome-explorer.html?set=genome"><b>Genome landscape (GW)</b><span>Genes and repeats: telomeres, centromeres, chrY, microsatellites</span></a>
     <a class="card tool" href="genome-explorer.html?set=short"><b>Variants in short reads (GW)</b><span>HG008 tumour vs normal: SNV, indel, deletion, duplication, inversion, translocation</span></a>
     <a class="card tool" href="genome-explorer.html?set=long"><b>Variants in long reads (GW)</b><span>The same variants in PacBio HiFi, and methylated bases</span></a>
+    <a class="card tool" href="genome-explorer.html?set=platforms"><b>Three platforms, one locus (GW)</b><span>Illumina, PacBio HiFi and Oxford Nanopore reads of the same tumour around KRAS</span></a>
+    <a class="card tool" href="genome-explorer.html?set=mystery"><b>Which platform made these reads? (GW)</b><span>Day 3 practical: three unlabelled tracks</span></a>
     <a class="card tool" href="genome-explorer.html?set=versus"><b>Short vs long reads (GW)</b><span>The same sample in Illumina and PacBio HiFi, one above the other</span></a>
     <a class="card tool" href="genome-explorer.html?set=tricky"><b>Hard regions (GW)</b><span>Subtelomere, SMN1/SMN2 paralogues, the HTT CAG repeat: short vs long reads</span></a>
     <a class="card tool" href="samtools.html"><b>samtools sandbox</b><span>samtools and bcftools in your browser on real HG008 reads</span></a>

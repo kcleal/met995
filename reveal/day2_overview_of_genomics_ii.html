@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796391397">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796391397">
+<link rel="stylesheet" href="assets/theme.css?v=1796823747">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796823747">
 </head>
 <body>
 <div class="reveal">
-<div class="deck-footer">MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II</div>
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II</div>
 <div class="slides">
 <section class="title">
 <div class="cols wide-left middle">
@@ -29,24 +29,63 @@
 </div>
 </section>
 <section>
-<h2>Warm-up: three questions from Day 1</h2>
-<div class="tasks">
-<div class="task">
-<p><em>HBB</em> is on the "−" strand. In the browser, does its first exon appear on the <strong>left</strong> or the <strong>right</strong>? <span class="fragment">→ the right: the gene reads right-to-left on the "+" coordinate axis</span></p>
+<h2>Day 1 in pictures</h2>
+<div class="cols three middle">
+<div><svg style="max-height:215px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="720" height="440" class="diagram" viewBox="0 0 720 440" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<defs><marker id="tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker></defs>
+<path d="M90,60 C220,10 520,10 640,80 C720,140 710,320 630,380 C500,440 210,440 90,380 C10,320 10,130 90,60 z" fill="#173a3b" stroke="#2a8c8c" stroke-width="5"/>
+<g stroke="#c9d3d8" stroke-width="2"><line x1="250" y1="230" x2="640" y2="100"/><line x1="250" y1="230" x2="660" y2="300"/><line x1="250" y1="230" x2="520" y2="400"/><line x1="250" y1="230" x2="80" y2="330"/></g>
+<circle cx="230" cy="225" r="92" fill="#173a3b" stroke="#8fb0bf" stroke-width="4" stroke-dasharray="26 5"/>
+<path d="M175,205 c20,-40 60,10 40,30 s40,30 60,-10 s-10,60 -50,40 s-70,-20 -50,-60" fill="none" stroke="#2a8c8c" stroke-width="5" opacity="0.6"/>
+<circle cx="255" cy="255" r="18" fill="#2a8c8c" opacity="0.5"/>
+<g fill="none" stroke="#6d5ba8" stroke-width="6" stroke-linecap="round"><path d="M335,170 q30,55 0,110"/><path d="M355,160 q35,65 0,130"/><path d="M375,172 q28,53 0,106"/></g>
+<g fill="#6d5ba8"><circle cx="349" cy="200" r="3"/><circle cx="352" cy="235" r="3"/><circle cx="370" cy="190" r="3"/><circle cx="373" cy="250" r="3"/><circle cx="391" cy="210" r="3"/><circle cx="390" cy="245" r="3"/></g>
+<g fill="none" stroke="#e9a23b" stroke-width="7" stroke-linecap="round"><path d="M455,180 q-22,45 0,90"/><path d="M475,175 q-24,50 0,100"/><path d="M495,180 q-22,45 0,90"/><path d="M515,188 q-18,37 0,74"/></g>
+<g fill="#1a232b" stroke="#e76f51" stroke-width="3"><circle cx="418" cy="225" r="9"/><circle cx="555" cy="205" r="9"/><circle cx="600" cy="190" r="9"/><circle cx="560" cy="330" r="13"/></g>
+<circle cx="470" cy="345" r="20" fill="#3a2420" stroke="#e76f51" stroke-width="4"/>
+<g stroke="#e76f51" stroke-width="3" fill="none" marker-end="url(#tr)"><path d="M398,225 h8"/><path d="M430,225 h14"/><path d="M527,215 l16,-6"/><path d="M567,201 l20,-8"/><path d="M612,185 l30,-14"/><path d="M632,330 l-52,0"/><path d="M545,335 l-48,8"/></g>
+<g fill="#3a2420" stroke="#c4553a" stroke-width="3"><rect x="120" y="90" width="78" height="32" rx="16" transform="rotate(-20 159 106)"/><rect x="470" y="70" width="78" height="32" rx="16" transform="rotate(12 509 86)"/><rect x="120" y="345" width="78" height="32" rx="16" transform="rotate(15 159 361)"/></g>
+<g fill="none" stroke="#c4553a" stroke-width="2"><path d="M135,112 l8,-12 l8,10 l8,-14 l8,10 l8,-12" /><path d="M485,80 l8,12 l8,-10 l8,12 l8,-10 l8,12"/><path d="M135,355 l8,12 l8,-10 l8,12 l8,-10 l8,12"/></g>
+<g font-size="17" font-weight="700" fill="#cfe3ea">
+<text x="198" y="168">nucleus</text><text x="192" y="186" font-weight="400" font-size="14" fill="#9aa8b2">the genome</text>
+<text x="318" y="318" fill="#b3a4e6">ER</text><text x="345" y="318" font-weight="400" font-size="14" fill="#9aa8b2">makes proteins, lipids</text>
+<text x="440" y="158" fill="#f0c478">Golgi</text><text x="490" y="158" font-weight="400" font-size="14" fill="#9aa8b2">sorts and ships</text>
+<text x="388" y="392" fill="#f0a08b">lysosome</text><text x="472" y="392" font-weight="400" font-size="14" fill="#9aa8b2">recycling</text>
+<text x="212" y="78" fill="#f0a08b">mitochondria</text><text x="212" y="96" font-weight="400" font-size="14" fill="#9aa8b2">power, and their own DNA</text>
+<text x="548" y="245" font-weight="400" font-size="14" fill="#e76f51">out: secretion</text><text x="540" y="298" font-weight="400" font-size="14" fill="#e76f51">in: endocytosis</text>
+</g>
+</svg></div>
+<figure class="struct"><img src="img/structures/chromatin_fibre_6hkt.png" alt="A chromatin fibre: DNA wound round nucleosomes" style="max-height:190px"><figcaption>DNA is packaged: nucleosomes, chromatin</figcaption></figure>
+<figure><img src="img/photo/karyotype.png" alt="A human karyotype" style="max-height:190px"></figure>
 </div>
-<div class="task">
-<p>A 2-bp deletion in a coding exon. Likely consequence? <span class="fragment">→ frameshift, premature stop, probably NMD</span></p>
-</div>
-<div class="task">
-<p>Your BLAT hit for a "human" read was PhiX. What happened? <span class="fragment">→ the Illumina control spike-in, which should be filtered out</span></p>
-</div>
-</div>
+<div><svg style="max-height:215px" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="250" class="diagram" viewBox="0 0 1200 250" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+
+<line x1="40" y1="105" x2="1160" y2="105" stroke="#9aa5ad" stroke-width="3"/>
+<g fill="#173a3b" stroke="#2a8c8c" stroke-width="2">
+<rect x="160" y="92" width="70" height="26"/>
+<rect x="1000" y="92" width="110" height="26"/>
+</g>
+<g fill="#2a8c8c"><rect x="230" y="80" width="90" height="50"/><rect x="480" y="80" width="140" height="50"/><rect x="780" y="80" width="110" height="50"/><rect x="890" y="80" width="110" height="50" fill="#2a8c8c"/></g>
+<g stroke="#8fb0bf" stroke-width="2" fill="none"><path d="M330,100 l8,5 l-8,5"/><path d="M400,100 l8,5 l-8,5"/><path d="M680,100 l8,5 l-8,5"/><path d="M740,100 l8,5 l-8,5"/><path d="M940,100 l0,0"/></g>
+<path d="M120,105 v-45 h40" stroke="#e76f51" stroke-width="3" fill="none"/><path d="M160,60 l-10,-6 v12 z" fill="#e76f51"/>
+<g font-size="17" fill="#cfe3ea">
+<text x="60" y="45" fill="#e76f51" font-weight="700">promoter → start of transcription</text>
+<text x="160" y="160">5′ UTR</text><text x="260" y="160">exon 1</text><text x="360" y="85" fill="#9aa8b2">intron</text><text x="520" y="160">exon 2</text>
+<text x="800" y="160">exon 3</text><text x="1015" y="160">3′ UTR</text>
+<text x="232" y="190" font-size="15" fill="#5cc4be">ATG: coding starts</text><text x="930" y="190" font-size="15" fill="#5cc4be">stop codon</text>
+</g>
+<g font-size="15" fill="#9aa8b2">
+<text x="40" y="235">Browsers draw: <tspan font-weight="700" fill="#5cc4be">tall boxes</tspan> = coding exons · <tspan font-weight="700" fill="#5cc4be">short boxes</tspan> = UTRs (untranslated) · <tspan font-weight="700">lines</tspan> = introns · <tspan font-weight="700">arrows</tspan> = strand (here +, left to right)</text>
+</g>
+</svg></div>
+<aside class="notes"><p>A reminder of Day 1, in place of questions: what a cell and a sample are; how DNA is packaged; the 23 pairs of chromosomes; and a gene, from promoter and exons to a spliced transcript and a protein.</p></aside>
 </section>
 <section>
 <h2>Today</h2>
 <div class="cols">
 <div class="card teal">
-<h3>Session 1 · 09:00–10:30</h3>
+<h3>Session 1</h3>
 <p><strong>Reference genomes, annotation and coordinates</strong></p>
 <ul>
 <li>60 min: builds, versions, naming · 0-based vs 1-based · annotation sources, MANE, file formats</li>
@@ -54,7 +93,7 @@
 </ul>
 </div>
 <div class="card coral">
-<h3>Session 2 · 10:45–12:15</h3>
+<h3>Session 2</h3>
 <p><strong>Genetic variation</strong></p>
 <ul>
 <li>60 min: where mutations come from · variant classes · coding &amp; non-coding consequences · HGVS &amp; inheritance</li>
@@ -293,11 +332,11 @@ chr11  5227002 rs334 T   A   .    PASS   .     GT     0/1
 </tr>
 <tr>
 <td>See how common a variant is in the population</td>
-<td><strong>gnomAD</strong> (Day 3)</td>
+<td><strong>gnomAD</strong></td>
 </tr>
 <tr>
 <td>See clinical classifications</td>
-<td><strong>ClinVar</strong> (Day 3)</td>
+<td><strong>ClinVar</strong></td>
 </tr>
 <tr>
 <td>Find gene–disease links</td>
@@ -381,7 +420,7 @@ chr11  5227002 rs334 T   A   .    PASS   .     GT     0/1
 <div class="kicker">Break · 15 min</div>
 
 <h2>Coffee break</h2>
-<p>Back at <strong>10:45</strong> for Session 2: <em>Genetic variation</em>.</p>
+<p>After the break, Session 2: <em>Genetic variation</em>.</p>
 </section>
 <section class="divider" data-background-color="#1f6468">
 <div class="kicker">Session 2 · Lecture</div>
@@ -535,7 +574,7 @@ Image: PDB 1JEY (Walker, Corpina &amp; Goldberg 2001, Nature), rendered in PyMOL
 </div>
 
 <div class="why">
-<p>In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the <strong>1–2 causal variants among ~25,000</strong>. Day 3 starts with the evidence used to do that.</p>
+<p>In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the <strong>1–2 causal variants among ~25,000</strong>. The evidence used to do that has its own session, <em>From variant to diagnosis</em>.</p>
 </div>
 <p class="tiny">1000 Genomes Project Consortium 2015; MacArthur et al. 2012 Science.</p>
 </section>
@@ -968,8 +1007,8 @@ Image: PDB 1JEY (Walker, Corpina &amp; Goldberg 2001, Nature), rendered in PyMOL
 <div class="card plum small">
 <h3>Before Day 3</h3>
 <ul>
-<li>Bookmark <strong>gnomAD</strong> and <strong>ClinVar</strong> (no accounts needed)</li>
-<li>Think: a variant is carried by 1 person in 25. Can it still cause a serious disease?</li>
+<li>Think: a sequencer reads 150 bases at a time. How would you notice that 20,000 bases are <strong>missing</strong> from a sample?</li>
+<li>Look back at the IGV practical: what did a read pair look like?</li>
 <li>Optional reading: Nurk et al. (2022) <em>Science</em> 376:44, "The complete sequence of a human genome"</li>
 </ul>
 </div>
@@ -985,7 +1024,9 @@ Image: PDB 1JEY (Walker, Corpina &amp; Goldberg 2001, Nature), rendered in PyMOL
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/deck.js?v=1796391397"></script>
-<script type="module" src="assets/gw-views.js?v=1796391397"></script>
+<script src="assets/seq-anim.js?v=1796823747"></script>
+<script src="assets/deck.js?v=1796823747"></script>
+<script src="assets/mynotes.js?v=1796823747"></script>
+<script type="module" src="assets/gw-views.js?v=1796823747"></script>
 </body>
 </html>
