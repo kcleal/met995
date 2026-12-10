@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796823747">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796823747">
+<link rel="stylesheet" href="assets/theme.css?v=1796902614">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796902614">
 </head>
 <body>
 <div class="reveal">
@@ -110,7 +110,7 @@
 </div>
 </div>
 <div class="why">
-<p>Today is the <strong>bridge</strong> into the alignment (5–8), exome (9–10), variant calling (11–12) and Nextflow (13–14) blocks. Every file you open today, you will make yourself in those lectures.</p>
+<p>Today is the <strong>bridge</strong> into the alignment (5–8), NGS processing and variant calling (9–10), variant annotation (11), advanced NGS analysis (12) and Nextflow (13–14) blocks. Every file you open today, you will make yourself in those lectures.</p>
 </div>
 </section>
 <section class="divider" data-background-color="#1f6468">
@@ -1275,7 +1275,7 @@ A caveat: these reports are made from the read pairs in our teaching bundle (abo
 <div class="kicker">Session 2 · Practical · 30 min</div>
 
 <h2>Read the evidence</h2>
-<p>A variant call is a claim. Check it against the reads.</p>
+<p>A variant call is a claim. Check it against the reads. This is <strong>practice</strong> for coursework part 1: the answers are in the notes.</p>
 <p><a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?view=challenge" target="_blank">Open the reads in GW</a></p>
 </section>
 <section>
@@ -1427,9 +1427,9 @@ chr20	38428246	sv6	C	&lt;INV&gt;	.	PASS	SVTYPE=INV;END=38429602;SVLEN=1356	GT:PE
 <div class="card teal">
 <h3>What you get</h3>
 <ul>
-<li>A <strong>VCF</strong> of candidate calls from a caller run with loose settings</li>
-<li><strong>BAM</strong> files for HG008: tumour and matched normal</li>
-<li>The reference and gene annotation for those regions</li>
+<li><strong><code>coursework.vcf</code></strong>, on <strong>Learning Central</strong>: twelve new calls, ten small variants and two SVs. <strong>Not</strong> today's files</li>
+<li><strong>BAM</strong> files for HG008, tumour and matched normal, around each call</li>
+<li>Open them in GW or IGV with the <strong>hg38</strong> reference; the bundle has a README</li>
 </ul>
 </div>
 <div class="card gold">
@@ -1451,10 +1451,10 @@ chr20	38428246	sv6	C	&lt;INV&gt;	.	PASS	SVTYPE=INV;END=38429602;SVLEN=1356	GT:PE
 </div>
 </div>
 <div class="card plum small">
-<p><strong>Marks go to the reasoning</strong>, not the verdict alone: point at what you see in the browser, back the numbers with <code>samtools</code> or <code>bcftools</code> commands, and say what extra data would settle a call you are unsure of. You did this for eight calls in Part B; these are calls you have not seen. Be ready to open any of them at your presentation on <strong>Fri 5 Feb</strong>. Report and slides are due <strong>Thu 4 Feb 2027, 1 pm</strong>.</p>
+<p><strong>Marks go to the reasoning</strong>, not the verdict alone: point at what you see in the browser, back the numbers with <code>samtools</code> or <code>bcftools</code> commands, and say what extra data would settle a call you are unsure of. Today's practical (Parts B and C) was the rehearsal, with answers in the notes; the coursework is the same task on <strong>different calls that you have not seen</strong>, in about 1,000 words. Be ready to open any of them at your presentation on <strong>Fri 5 Feb</strong>. Report and slides are due <strong>Thu 4 Feb 2027, 1 pm</strong>.</p>
 </div>
-<aside class="notes"><p>This is part 1 of the single module report, worth 20% of the module. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
-The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. For structural calls the read-pair signals from the SV slides apply: discordant orientation, unexpected insert size, split and soft-clipped reads.
+<aside class="notes"><p>This is part 1 of the single module report, worth 20% of the module, about 1,000 of its 4,000 words. The calls you checked in class today are not the coursework: they were practice, and their answers are in the notes of those slides. The coursework VCF holds different calls from the same HG008 tumour and normal. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
+The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. The coursework has twelve calls, <code>cw1</code> to <code>cw12</code>: ten small variants (nine substitutions and one indel) and two structural variant calls (<code>cw11</code> and <code>cw12</code>, both written as <code>&lt;DEL&gt;</code> with <code>END</code> and <code>SVLEN</code>, and <code>PE</code> and <code>SR</code> counts in place of <code>AD</code>). For the structural calls the read-pair signals from the SV slides apply: insert size, orientation, split and soft-clipped reads, and depth across the call. Depth across the region, soft clips and what the two samples show together matter at several of the small variants too.
 FILTER and QUAL are hints, as Part B showed. A wrong verdict with careful, checkable reasoning scores better than a right one with none. Expect to be asked about one of your calls on the Friday.
 Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are briefed in their own blocks and go into the same report.</p></aside>
 </section>
@@ -1494,9 +1494,9 @@ Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are brie
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/seq-anim.js?v=1796823747"></script>
-<script src="assets/deck.js?v=1796823747"></script>
-<script src="assets/mynotes.js?v=1796823747"></script>
-<script type="module" src="assets/gw-views.js?v=1796823747"></script>
+<script src="assets/seq-anim.js?v=1796902614"></script>
+<script src="assets/deck.js?v=1796902614"></script>
+<script src="assets/mynotes.js?v=1796902614"></script>
+<script type="module" src="assets/gw-views.js?v=1796902614"></script>
 </body>
 </html>

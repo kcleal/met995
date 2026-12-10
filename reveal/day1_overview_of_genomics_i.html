@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
-<link rel="stylesheet" href="assets/theme.css?v=1796823747">
-<link rel="stylesheet" href="assets/gw-views.css?v=1796823747">
+<link rel="stylesheet" href="assets/theme.css?v=1796902614">
+<link rel="stylesheet" href="assets/gw-views.css?v=1796902614">
 </head>
 <body>
 <div class="reveal">
@@ -59,14 +59,19 @@
 <td>BWA, SAMtools, SAM/BAM/CRAM</td>
 </tr>
 <tr>
-<td>Exome sequencing</td>
+<td>NGS processing and variant calling</td>
 <td>9–10</td>
-<td>QC, duplicates, BQSR (GATK)</td>
+<td>Produce clean BAMs and call SNVs/indels</td>
 </tr>
 <tr>
-<td>Variant calling</td>
-<td>11–12</td>
-<td>GATK, bcftools, VEP</td>
+<td>Annotating and interpreting variants</td>
+<td>11</td>
+<td>Identify deleterious rare variants</td>
+</tr>
+<tr>
+<td>Advanced NGS analysis</td>
+<td>12</td>
+<td>WGS, long-read analysis, and calling other variant classes</td>
 </tr>
 <tr>
 <td>Pipelines in Nextflow</td>
@@ -98,6 +103,7 @@
 <th>Report</th>
 <th>What you do</th>
 <th>Taught in</th>
+<th>Words</th>
 <th>Weight</th>
 </tr>
 </thead>
@@ -106,29 +112,33 @@
 <td><strong>Part&nbsp;1</strong></td>
 <td><strong>Read the evidence</strong>: decide which variant calls are real and justify each one from the reads using a genome browser</td>
 <td>Lectures&nbsp;1–4</td>
+<td>1,000</td>
 <td>20%</td>
 </tr>
 <tr>
 <td><strong>Part&nbsp;2</strong></td>
-<td>Read alignment</td>
+<td>Alignment</td>
 <td>Lectures&nbsp;5–8</td>
+<td>1,500</td>
 <td>30%</td>
 </tr>
 <tr>
 <td><strong>Part&nbsp;3</strong></td>
-<td>Exome pre-processing, variant calling and annotation</td>
+<td>Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition</td>
 <td>Lectures&nbsp;9–12</td>
+<td>1,500</td>
 <td>30%</td>
 </tr>
 <tr>
 <td><strong>Talk</strong></td>
 <td>Presentation: 10 min + 5 min of questions, one-to-one</td>
 <td>Whole module</td>
+<td>–</td>
 <td>20%</td>
 </tr>
 </tbody>
 </table>
-<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of 4,000 words</strong> on one analysis workflow.</div>
+<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are released on Learning Central.</div>
 </div>
 <div>
 <div class="stats">
@@ -2027,9 +2037,9 @@ The egg is the largest human cell and just visible to the naked eye (~0.1 mm).</
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/seq-anim.js?v=1796823747"></script>
-<script src="assets/deck.js?v=1796823747"></script>
-<script src="assets/mynotes.js?v=1796823747"></script>
-<script type="module" src="assets/gw-views.js?v=1796823747"></script>
+<script src="assets/seq-anim.js?v=1796902614"></script>
+<script src="assets/deck.js?v=1796902614"></script>
+<script src="assets/mynotes.js?v=1796902614"></script>
+<script type="module" src="assets/gw-views.js?v=1796902614"></script>
 </body>
 </html>

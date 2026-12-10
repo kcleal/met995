@@ -65,7 +65,7 @@ A reminder of Day 3, in place of questions: what a library molecule is made of; 
 </div>
 
 <div class="why" markdown="1">
-Today is the **bridge** into the alignment (5–8), exome (9–10), variant calling (11–12) and Nextflow (13–14) blocks. Every file you open today, you will make yourself in those lectures.
+Today is the **bridge** into the alignment (5–8), NGS processing and variant calling (9–10), variant annotation (11), advanced NGS analysis (12) and Nextflow (13–14) blocks. Every file you open today, you will make yourself in those lectures.
 </div>
 
 ---
@@ -809,7 +809,7 @@ process ALIGN {
 
 ## Read the evidence
 
-A variant call is a claim. Check it against the reads.
+A variant call is a claim. Check it against the reads. This is **practice** for coursework part 1: the answers are in the notes.
 
 <a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?view=challenge" target="_blank">Open the reads in GW</a>
 
@@ -936,9 +936,9 @@ Take-home: count molecules, not reads; check mapping quality and the repeat trac
 <div class="card teal" markdown="1">
 ### What you get
 
-- A **VCF** of candidate calls from a caller run with loose settings
-- **BAM** files for HG008: tumour and matched normal
-- The reference and gene annotation for those regions
+- **`coursework.vcf`**, on **Learning Central**: twelve new calls, ten small variants and two SVs. **Not** today's files
+- **BAM** files for HG008, tumour and matched normal, around each call
+- Open them in GW or IGV with the **hg38** reference; the bundle has a README
 </div>
 <div class="card gold" markdown="1">
 ### What you hand in
@@ -958,12 +958,12 @@ For **each call**:
 </div>
 
 <div class="card plum small" markdown="1">
-**Marks go to the reasoning**, not the verdict alone: point at what you see in the browser, back the numbers with `samtools` or `bcftools` commands, and say what extra data would settle a call you are unsure of. You did this for eight calls in Part B; these are calls you have not seen. Be ready to open any of them at your presentation on **Fri 5 Feb**. Report and slides are due **Thu 4 Feb 2027, 1 pm**.
+**Marks go to the reasoning**, not the verdict alone: point at what you see in the browser, back the numbers with `samtools` or `bcftools` commands, and say what extra data would settle a call you are unsure of. Today's practical (Parts B and C) was the rehearsal, with answers in the notes; the coursework is the same task on **different calls that you have not seen**, in about 1,000 words. Be ready to open any of them at your presentation on **Fri 5 Feb**. Report and slides are due **Thu 4 Feb 2027, 1 pm**.
 </div>
 
 Note:
-This is part 1 of the single module report, worth 20% of the module. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
-The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. For structural calls the read-pair signals from the SV slides apply: discordant orientation, unexpected insert size, split and soft-clipped reads.
+This is part 1 of the single module report, worth 20% of the module, about 1,000 of its 4,000 words. The calls you checked in class today are not the coursework: they were practice, and their answers are in the notes of those slides. The coursework VCF holds different calls from the same HG008 tumour and normal. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
+The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. The coursework has twelve calls, `cw1` to `cw12`: ten small variants (nine substitutions and one indel) and two structural variant calls (`cw11` and `cw12`, both written as `<DEL>` with `END` and `SVLEN`, and `PE` and `SR` counts in place of `AD`). For the structural calls the read-pair signals from the SV slides apply: insert size, orientation, split and soft-clipped reads, and depth across the call. Depth across the region, soft clips and what the two samples show together matter at several of the small variants too.
 FILTER and QUAL are hints, as Part B showed. A wrong verdict with careful, checkable reasoning scores better than a right one with none. Expect to be asked about one of your calls on the Friday.
 Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are briefed in their own blocks and go into the same report.
 

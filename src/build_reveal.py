@@ -174,6 +174,6 @@ def sync_gw() -> None:
 
 if __name__ == "__main__":
     sync_gw()
-    targets = [Path(p) for p in sys.argv[1:]] or sorted(SRC.glob("day*.md")) + sorted(SRC.glob("session_*.md"))
+    targets = [Path(p) for p in sys.argv[1:]] or sorted(SRC.glob("day*.md"))
     for md in targets:
         print("built", build(md).relative_to(ROOT))

@@ -1,6 +1,6 @@
 {
- "version": "1f06ea4170b3",
- "total": 207669694,
+ "version": "8bd4bf2bf7aa",
+ "total": 207718486,
  "files": [
   {
    "path": "gw/embed.js",
@@ -14,12 +14,12 @@
   },
   {
    "path": "gw/gw.js",
-   "size": 276823,
+   "size": 277257,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/gw.wasm",
-   "size": 14078484,
+   "size": 14126841,
    "group": "GW genome viewer"
   },
   {
@@ -569,7 +569,7 @@
   },
   {
    "path": "bundle/views.json",
-   "size": 23406,
+   "size": 23407,
    "group": "View definitions"
   }
  ]

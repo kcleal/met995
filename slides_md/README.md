@@ -7,7 +7,7 @@
 | 3 | How sequencers work (libraries, Illumina, other short-read platforms, PacBio HiFi, Nanopore, error profiles, base modifications) + *Which platform made these reads?* | What to sequence (enrichment, depth, RNA, single-cell, spatial, ctDNA/MRD) and what variants look like in reads (SNVs, indels, SV signals) + *Design a sequencing strategy* |
 | 4 | File formats in detail (FASTA, FASTQ, SAM/BAM/CRAM, BED, GFF, VCF) + samtools sandbox | The NGS workflow (QC, alignment, Day 3's signals in file terms, callers, benchmarks) + *Read the evidence* |
 
-`session_from_variant_to_diagnosis.md` is a standalone session (allele frequency, gnomAD, ClinVar, ACMG/AMP + *Diagnostic detectives*): it was Day 3 Session 1 until 2026-12-08 and is now taught elsewhere in the module. `build_reveal.py` builds `day*.md` and `session_*.md`. The Day 3 and Day 4 decks from before that change are in `../old/slides_md_2026-12-08/`.
+The Day 3 and Day 4 decks from before the 2026-12-08 restructure are in `../old/slides_md_2026-12-08/`. The old Day 3 Session 1 (allele frequency, gnomAD, ClinVar, ACMG/AMP) is not part of this teaching block and was removed on 2026-12-09; it is in the old Day 3 deck there and in the git history.
 
 The decks as they were before the November 2026 restructure (including the population-genetics session dropped from Day 3) are in `../old/slides_md_2026-11-27/`.
 
@@ -164,3 +164,4 @@ A = Nanopore, B = Illumina, C = HiFi. The SV cartoon slides and the HG008 varian
 - **Genome explorer page.** The grip under GW can be dragged past the bottom of the window; the page then scrolls.
 - **My notes (students' own text on slides).** Every deck has a "✎ Notes" button, top right (or the `N` key). With it on, clicking a slide adds a text box; boxes can be dragged, resized and deleted. "Clear slide" removes that slide's notes, "Download" saves all of a deck's notes as a Markdown file, and "Clear all" appears on the first slide only. Notes are stored in the browser (`localStorage`, key `met995-notes:<deck>`), keyed by slide title, so they survive slides being added or reordered but not a title being renamed (those still appear in the download). Code: `reveal/assets/mynotes.js`; styles at the end of `theme.css`.
 - **GW on a slide.** A viewer dragged taller than its slide makes the slide scroll (scrollbar on the right); double-click the grip to reset.
+- **Coursework part 1 data.** Not in this repository or on the site: it is released to students as a bundle on Learning Central. The build script, data and marking material are kept privately.

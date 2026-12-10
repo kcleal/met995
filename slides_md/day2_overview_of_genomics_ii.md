@@ -442,7 +442,7 @@ How short and long reads are made is Day 3. Also: **MNVs** (adjacent SNVs on the
 </div>
 
 <div class="why" markdown="1">
-In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the **1–2 causal variants among ~25,000**. The evidence used to do that has its own session, *From variant to diagnosis*.
+In a rare-disease exome (the protein-coding ~1–2% of the genome), the job is to find the **1–2 causal variants among ~25,000**.
 </div>
 
 <p class="tiny">1000 Genomes Project Consortium 2015; MacArthur et al. 2012 Science.</p>

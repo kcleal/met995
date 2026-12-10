@@ -34,8 +34,9 @@ The aim of these first four days is to build up a shared understanding of basic 
 | **Overview of Genomics** | 1–3 | The biology behind the data + how sequencing works |
 | **NGS & workflow** | 4 | File formats, the workflow |
 | NGS sequence alignment | 5–8 | BWA, SAMtools, SAM/BAM/CRAM |
-| Exome sequencing | 9–10 | QC, duplicates, BQSR (GATK) |
-| Variant calling | 11–12 | GATK, bcftools, VEP |
+| NGS processing and variant calling | 9–10 | Produce clean BAMs and call SNVs/indels |
+| Annotating and interpreting variants | 11 | Identify deleterious rare variants |
+| Advanced NGS analysis | 12 | WGS, long-read analysis, and calling other variant classes |
 | Pipelines in Nextflow | 13–14 | Reproducible workflows |
 
 </div>
@@ -60,14 +61,14 @@ Genetics studies one gene or a few loci at a time; genomics all of the DNA at on
 <div class="cols wide-left" markdown="1">
 <div markdown="1">
 
-| Report | What you do | Taught in | Weight |
-|---|---|---|---|
-| **Part&nbsp;1** | **Read the evidence**: decide which variant calls are real and justify each one from the reads using a genome browser | Lectures&nbsp;1–4 | 20% |
-| **Part&nbsp;2** | Read alignment | Lectures&nbsp;5–8 | 30% |
-| **Part&nbsp;3** | Exome pre-processing, variant calling and annotation | Lectures&nbsp;9–12 | 30% |
-| **Talk** | Presentation: 10 min + 5 min of questions, one-to-one | Whole module | 20% |
+| Report | What you do | Taught in | Words | Weight |
+|---|---|---|---|---|
+| **Part&nbsp;1** | **Read the evidence**: decide which variant calls are real and justify each one from the reads using a genome browser | Lectures&nbsp;1–4 | 1,000 | 20% |
+| **Part&nbsp;2** | Alignment | Lectures&nbsp;5–8 | 1,500 | 30% |
+| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition | Lectures&nbsp;9–12 | 1,500 | 30% |
+| **Talk** | Presentation: 10 min + 5 min of questions, one-to-one | Whole module | – | 20% |
 
-<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of 4,000 words</strong> on one analysis workflow.</div>
+<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are released on Learning Central.</div>
 </div>
 <div markdown="1">
 <div class="stats">
