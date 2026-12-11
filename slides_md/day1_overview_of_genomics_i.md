@@ -33,7 +33,7 @@ The aim of these first four days is to build up a shared understanding of basic 
 |---|---|---|
 | **Overview of Genomics** | 1–3 | The biology behind the data + how sequencing works |
 | **NGS & workflow** | 4 | File formats, the workflow |
-| NGS sequence alignment | 5–8 | BWA, SAMtools, SAM/BAM/CRAM |
+| NGS sequence alignment | 5–8 | Alignment, kmers, sequence analysis |
 | NGS processing and variant calling | 9–10 | Produce clean BAMs and call SNVs/indels |
 | Annotating and interpreting variants | 11 | Identify deleterious rare variants |
 | Advanced NGS analysis | 12 | WGS, long-read analysis, and calling other variant classes |
@@ -65,7 +65,7 @@ Genetics studies one gene or a few loci at a time; genomics all of the DNA at on
 |---|---|---|---|---|
 | **Part&nbsp;1** | **Read the evidence**: decide which variant calls are real and justify each one from the reads using a genome browser | Lectures&nbsp;1–4 | 1,000 | 20% |
 | **Part&nbsp;2** | Alignment | Lectures&nbsp;5–8 | 1,500 | 30% |
-| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition | Lectures&nbsp;9–12 | 1,500 | 30% |
+| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition<br><span class="small muted">9–10 · NGS processing and variant calling: produce clean BAMs and call SNVs/indels<br>11 · Annotating and interpreting variants: identify deleterious rare variants<br>12 · Advanced NGS analysis: WGS, long-read analysis, and calling other variant classes</span> | Lectures&nbsp;9–12 | 1,500 | 30% |
 | **Talk** | Presentation: 10 min + 5 min of questions, one-to-one | Whole module | – | 20% |
 
 <div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are released on Learning Central.</div>
@@ -161,6 +161,29 @@ Bacteria and archaea are "prokaryotes" (no nucleus), but they are as different f
 
 ---
 
+## Development: one genome, many programmes
+
+<div class="cols wide-left middle" markdown="1">
+<div markdown="1">
+
+- Cells divide, signal to each other and switch on different **gene-regulatory programmes**
+- Same DNA in a neuron and a liver cell; different genes **expressed**
+- **Environment** steers the trajectory: nutrition, infection, UV, smoking, age
+- Every division copies 6.2 billion bases imperfectly: **somatic mutations** accumulate, roughly **20–40 per cell per year** in adult tissues
+
+</div>
+<figure class="struct"><img src="img/photo/blastocyst_photo.jpg" alt="Light micrograph of a human blastocyst" style="max-height:320px;border-radius:6px"><figcaption>A human <b>blastocyst</b>, day 5, about 0.2 mm across: the inner cell mass becomes you. Ekem (RWJMS IVF Program), public domain</figcaption></figure>
+</div>
+
+<div class="why" markdown="1">
+No two of your cells have *exactly* the same genome: a sample is a **population** of genomes.
+</div>
+
+Note:
+Rates: Ju et al. 2017 (Nature) for early embryonic divisions; Mitchell et al. 2022 (Nature) ~17–20 SNVs per year in haematopoietic stem cells; Lee-Six et al. 2019 (Nature) ~40–50 per year in colonic crypts. Mutations from the first divisions are shared by large fractions of the body (mosaic variants, Day 2); late ones by tiny clones.
+
+---
+
 ## Two copies of everything: haplotypes and ploidy
 
 <div class="cols wide-left" markdown="1">
@@ -201,29 +224,6 @@ Note:
 Polyploid crops: banana (Cavendish) 3n = 33, sterile, hence no seeds; potato 4n = 48; durum wheat 4n, bread wheat 6n = 42 with three sub-genomes (A, B, D); garden strawberry 8n = 56. Many plants, some fish and frogs are polyploid; mammals essentially never. In humans a whole extra set (triploidy, 69 chromosomes) happens in ~1–3% of conceptions and almost always miscarries; only trisomies 21, 18 and 13 and sex-chromosome aneuploidies (45,X; 47,XXY; 47,XXX; 47,XYY) reach birth with any frequency. Our liver cells and megakaryocytes are naturally polyploid: "diploid" is a statement about the germline.
 In VCF files, `|` marks phased genotypes within a phase set (which alleles sit on the same haplotype); it does not universally mean maternal-first unless phased with parental genotypes (a trio).
 The haplotype idea returns as: long reads that phase variants, and maternal/paternal methylation at H19 (Day 3); phased genotypes in VCF and haplotype tags on reads (Day 4).
-
----
-
-## Development: one genome, many programmes
-
-<div class="cols wide-left middle" markdown="1">
-<div markdown="1">
-
-- Cells divide, signal to each other and switch on different **gene-regulatory programmes**
-- Same DNA in a neuron and a liver cell; different genes **expressed**
-- **Environment** steers the trajectory: nutrition, infection, UV, smoking, age
-- Every division copies 6.2 billion bases imperfectly: **somatic mutations** accumulate, roughly **20–40 per cell per year** in adult tissues
-
-</div>
-<figure class="struct"><img src="img/photo/blastocyst_photo.jpg" alt="Light micrograph of a human blastocyst" style="max-height:320px;border-radius:6px"><figcaption>A human <b>blastocyst</b>, day 5, about 0.2 mm across: the inner cell mass becomes you. Ekem (RWJMS IVF Program), public domain</figcaption></figure>
-</div>
-
-<div class="why" markdown="1">
-No two of your cells have *exactly* the same genome: a sample is a **population** of genomes.
-</div>
-
-Note:
-Rates: Ju et al. 2017 (Nature) for early embryonic divisions; Mitchell et al. 2022 (Nature) ~17–20 SNVs per year in haematopoietic stem cells; Lee-Six et al. 2019 (Nature) ~40–50 per year in colonic crypts. Mutations from the first divisions are shared by large fractions of the body (mosaic variants, Day 2); late ones by tiny clones.
 
 ---
 
@@ -397,9 +397,10 @@ G–C pairs are "stickier". **GC-rich** and **AT-rich** regions amplify and sequ
 
 <div class="cols" markdown="1">
 <div markdown="1">
-<div class="seq">5'-GAATTCAATAAACT-3'<br>3'-CTTAAGTTATTTGA-5'</div>
+<div class="seq">5'-GATTACAGGCTC-3'<br>3'-CTAATGTCCGAG-5'</div>
 
-- The bottom strand, read 5'→3', is the **reverse complement**: `AGTTTATTGAATTC`
+- **Complement**: swap each base for its partner (A↔T, G↔C). That gives the bottom strand as drawn, `CTAATGTCCGAG`, which runs 3'→5'
+- **Reverse** it so it is written 5'→3': `GAGCCTGTAATC`. This is the **reverse complement** of the top strand
 - A reference genome stores only **one strand** (the "+" or forward strand)
 - Genes sit on **either** strand: about half are on "−"
 - A gene on "−" looks *backwards and complemented* in the browser
@@ -635,26 +636,6 @@ Is non-coding DNA "junk"? This is still debated. ENCODE (2012) claimed biochemic
 
 ---
 
-## A gene in one slide
-
-<div class="svgfile" data-file="figures/gene_overview.svg"></div>
-
-<div class="cols" markdown="1">
-<div markdown="1">
-
-- A **gene** is a stretch of DNA transcribed into RNA; ~20,000 code for proteins
-- **Exons** are kept in the mature RNA; **introns** are cut out (splicing)
-- Only the **coding sequence (CDS)**, from ATG to the stop codon, is translated
-</div>
-<div markdown="1">
-
-- About half of genes sit on the **− strand**: drawn right to left, read as the reverse complement
-- One gene can make several **transcripts**; browsers often show one representative, **MANE Select**
-</div>
-</div>
-
----
-
 ## Repeats: the aligner's nemesis
 
 <div class="cols" markdown="1">
@@ -680,6 +661,26 @@ A 150 bp read that falls entirely inside an *Alu* could have come from thousands
 
 <div class="why" markdown="1">
 You'll see this in real data from Day 2: browsers draw reads the aligner couldn't place confidently as pale or white.
+</div>
+
+---
+
+## A gene in one slide
+
+<div class="svgfile" data-file="figures/gene_overview.svg"></div>
+
+<div class="cols" markdown="1">
+<div markdown="1">
+
+- A **gene** is a stretch of DNA transcribed into RNA; ~20,000 code for proteins
+- **Exons** are kept in the mature RNA; **introns** are cut out (splicing)
+- Only the **coding sequence (CDS)**, from ATG to the stop codon, is translated
+</div>
+<div markdown="1">
+
+- About half of genes sit on the **− strand**: drawn right to left, read as the reverse complement
+- One gene can make several **transcripts**; browsers often show one representative, **MANE Select**
+</div>
 </div>
 
 ---
@@ -808,7 +809,6 @@ Answers:
 - Who found **nothing** in human? Why might non-human DNA be in a human sequencing run?
 - Group 3: why did your hit appear on the **opposite strand**?
 - Group 2: did you see any weaker hits on *nuclear* chromosomes? What could they be?
-- What did the **conservation** track tell you about exons vs introns?
 </div>
 <div markdown="1">
 <div class="why" markdown="1">
