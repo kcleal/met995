@@ -12,7 +12,7 @@ footer: MET995 Next Generation Sequencing I · Day 1 · Overview of Genomics I
 
 <p class="sub">DNA, chromosomes, genes.</p>
 
-<div class="chips"><span class="chip">UCSC Genome Browser</span><span class="chip">BLAT</span><span class="chip">NCBI BLAST</span><span class="chip">Ensembl</span></div>
+<div class="chips"><span class="chip">UCSC Genome Browser</span><span class="chip">BLAT</span><span class="chip">Ensembl</span></div>
 </div>
 <figure class="struct"><img src="img/structures/dna_bform_sticks.png" alt="Atomic model of the DNA double helix" style="max-height:440px"></figure>
 </div>
@@ -103,11 +103,11 @@ Presentation: slides go in with the report on the Thursday; you present them one
 **From genes to proteins**
 
 - 60 min: how transcription is regulated (factors, chromatin, enhancers, 3D folding) → splicing → the genetic code → proteins
-- 30 min practical: *Sequence detectives* with BLAST and Ensembl
+- 30 min practical: *Sequence detectives* with BLAT and Ensembl
 </div>
 </div>
 
-<p class="small muted">By the end of today you should be able to: use a genome browser such as UCSC browser · explain strand, exon, intron, UTR, CDS · reverse-complement and translate a sequence · use BLAST/BLAT to identify an unknown sequence.</p>
+<p class="small muted">By the end of today you should be able to: use a genome browser such as UCSC browser · explain strand, exon, intron, UTR, CDS · reverse-complement and translate a sequence · use BLAT to find where a sequence sits in the genome.</p>
 
 
 ---
@@ -737,7 +737,7 @@ Navigating the human genome with the **UCSC Genome Browser** and **BLAT**
 - Click a feature for details
 - Drag on the ruler to zoom
 - `Ctrl/⌘ + click` a track name for options
-- *View → In other genomes* and *Tools → BLAT*
+- *Tools → BLAT* finds where a sequence matches the genome (Part B)
 </div>
 <a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">UCSC: HBB</a>
 <a class="btn ghost" href="https://genome.ucsc.edu/training/" target="_blank">UCSC tutorials</a>
@@ -751,12 +751,12 @@ Answers (try the task first): hg38 `chr11:5,225,464–5,227,071` (~1.6 kb, MANE 
 
 ## Part B · Mystery sequences (groups) <span class="timer" data-min="15"></span>
 
-Each group takes one sequence → **UCSC Tools → BLAT** (genome: Human hg38). Where does it land? Which gene, exon, strand? If BLAT finds nothing in human, try **NCBI BLASTn** against *nt*.
+Each group pastes one sequence into **BLAT** (genome: Human, assembly hg38). Where does it land: which chromosome, gene and strand? How many hits? &nbsp; <a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
 
 <div class="small" markdown="1">
 
 **Group 1**
-<div class="seq">TTTTCCGTTCTGGTGATTCGTCTAAGAAGTTTAAGATTGCTGAGGGTCAGTGGTATCGTTATGCGCCTTCGTATGTTTCTCCTGCTTATCACCTTCTTGAAGGCTTCCCATTCATTCAGGAACCGCCTTCTGGTGATTTGCAAGAACGCG</div>
+<div class="seq">TGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTAT</div>
 
 **Group 2**
 <div class="seq">AACTACGCAAAGGCCCCAACGTTGTAGGCCCCTACGGGCTACTACAACCCTTCGCTGACGCCATAAAACTCTTCACCAAAGAGCCCCTAAAACCCGCCACATCTACCATCACCCTCTACATCACCGCCCCGACCTTAGCTCTCACCATCG</div>
@@ -765,17 +765,18 @@ Each group takes one sequence → **UCSC Tools → BLAT** (genome: Human hg38). 
 <div class="seq">TTGTCCAGCTGCTGCAGCACCGCAGCCCGGGCCACCAGTGCACCGGCCTCCAGCAGGAGGATGACGGCCGTCTCCAGCACGTTGCTCCCGCTCACCAGCAGGTCCGACAAGGCCAGGCAGCAGATGAAGCAGTACATGGGTGAGTGCAGG</div>
 
 **Group 4**
-<div class="seq">GTAATGGTGTTGAAGGTTTTAATTGTTACTTTCCTTTACAATCATATGGTTTCCAACCCACTAATGGTGTTGGTTACCAACCATACAGAGTAGTAGTACTTTCTTTTGAACTTCTACATGCACCAGCAACTGTTTGTGGACCTAAAAAGT</div>
+<div class="seq">TTGTCACCCAGGCTGGAGTGTGCAGTGGCGCGATCTCTGCTCACCGCAAGCTCTGCCTCCCAGGTTCACGCCATTCTCCTGCCTCAGCCTCCCGAGTAGCTGGGACTACAGGCACCCGCCACTGTCTCTGGCTAATTTTTTGTATTTTTA</div>
 
 </div>
 
 Note:
-Answer key (all fetched from NCBI RefSeq):
+BLAT takes a sequence and finds where it matches a genome, in a few seconds. On the results page, each row is one place the sequence matched; click **browser** to see it in the genome browser.
+Answer key (try it first):
 
-1. PhiX174 (NC_001422.1:2001–2150): BLAT finds nothing in human; BLASTn → Escherichia phage phiX174. Discussion: Illumina's PhiX spike-in control; why you might find it in unmapped reads.
-2. Human mitochondrial genome (NC_012920.1:3401–3550), MT-ND1 region. BLAT lands on chrM. Note: BLAT may also show weak hits to NUMTs (nuclear copies of mitochondrial DNA), another mapping trap.
-3. MC1R (NM_002386.4:601–750), given as the **reverse complement**. BLAT hits chr16 on the "−" strand relative to the query. MC1R variants → red hair, fair skin, freckles. Single-exon gene!
-4. SARS-CoV-2 Wuhan-Hu-1 (NC_045512.2:23001–23150), spike (S) gene. No human hit; BLASTn → SARS-CoV-2. Discussion: sequencing pathogens from human samples, host-read removal.
+1. Human β-globin mRNA (NM_000518.5): the last 75 bases of exon 1 joined to the first 75 of exon 2. BLAT lands on chr11, "−" strand, in **two blocks** with a 130 bp gap between them. The gap is intron 1: the mRNA has had it spliced out, the genome has not.
+2. Human mitochondrial genome (NC_012920.1:3401–3550), MT-ND1 region. BLAT lands on chrM. It may also show weaker hits on nuclear chromosomes: old copies of mitochondrial DNA that were inserted into the nucleus (NUMTs).
+3. MC1R (NM_002386.4:601–750), given as the **reverse complement**. BLAT hits chr16 on the "−" strand relative to the query. MC1R variants → red hair, fair skin, freckles. A single-exon gene.
+4. An *AluY* repeat taken from the β-globin cluster (hg38 chr11:5,244,201–5,244,350). BLAT returns a long list of hits on many chromosomes with similar scores: the sequence has no single home.
 
 ---
 
@@ -801,20 +802,18 @@ Answers:
 
 ---
 
-## Practical debrief
+## Genome GPS: what the four sequences showed
 
-<div class="cols" markdown="1">
-<div markdown="1">
+| Group | The sequence was | BLAT shows | Why it matters |
+|---|---|---|---|
+| **1** | β-globin **mRNA** | chr11, two blocks with a 130 bp gap | The gap is an **intron**: RNA matches the genome in pieces |
+| **2** | **Mitochondrial** DNA | chrM, sometimes weaker hits elsewhere | The nucleus holds old copies of mitochondrial DNA that can mislead |
+| **3** | ***MC1R***, written backwards | chr16, strand "−" | A sequence can come from **either strand** |
+| **4** | An ***Alu*** repeat | A long list of near-equal hits | **No single home**: an aligner gives this MAPQ ≈ 0 |
 
-- Who found **nothing** in human? Why might non-human DNA be in a human sequencing run?
-- Group 3: why did your hit appear on the **opposite strand**?
-- Group 2: did you see any weaker hits on *nuclear* chromosomes? What could they be?
-</div>
-<div markdown="1">
+
 <div class="why" markdown="1">
-Today you did by hand what an aligner does 600 million times per genome: take a short sequence, find where it belongs, and decide which strand it came from.
-</div>
-</div>
+You did by hand what an aligner does 600 million times per genome: take a short sequence, find where it belongs, and decide which strand it came from.
 </div>
 
 ---
@@ -1303,9 +1302,9 @@ Day 2 asks: when the sequence **changes**, how do we describe it, and what happe
 ## Checkpoint
 
 <div class="tasks" markdown="1">
-<div class="task fragment" markdown="1">Why do ~90% of GWAS hits sit outside protein-coding exons? <span class="fragment">→ most affect **regulatory elements** (enhancers, TF motifs) that control when and where a gene is expressed</span></div>
+<div class="task fragment" markdown="1">A neuron and a liver cell carry the same DNA. Why do they make different proteins? <span class="fragment">→ different **transcription factors** and chromatin switch on different genes</span></div>
 <div class="task fragment" markdown="1">Why is a 1 bp deletion in a coding exon usually far worse than a 3 bp deletion? <span class="fragment">→ 1 bp causes a **frameshift** (and usually a premature stop / NMD); 3 bp removes one amino acid **in-frame**</span></div>
-<div class="task fragment" markdown="1">Why must clinical variant reports state the exact transcript (e.g. MANE Select `NM_000518.5`)? <span class="fragment">→ alternative splicing means the same genomic variant can have different consequences across transcripts, and version numbers affect `c.` coordinates</span></div>
+<div class="task fragment" markdown="1">One gene can make several different proteins. How? <span class="fragment">→ **alternative splicing**: different exons are joined in different transcripts</span></div>
 </div>
 
 ---
@@ -1315,60 +1314,67 @@ Day 2 asks: when the sequence **changes**, how do we describe it, and what happe
 
 ## Sequence detectives
 
-**NCBI BLAST** and **Ensembl**: from a sequence to a gene, its relatives and its likely function.
+**BLAT** and **Ensembl**: from a sequence to a gene and its relatives.
 
 ---
 
-## Part A · How far back does β-globin go? <span class="timer" data-min="15"></span>
+## Part A · One protein, a family of genes <span class="timer" data-min="15"></span>
 
 <div class="cols wide-left" markdown="1">
 <div class="tasks" markdown="1">
-<div class="task" markdown="1">Go to **NCBI Protein**, fetch **NP_000509.1** (human HBB). Copy the FASTA.</div>
-<div class="task" markdown="1">Run **BLASTp** against *nr*. Each group restricts *Organism* to one: **chimpanzee · mouse · zebrafish · *Drosophila* · *Arabidopsis***.</div>
-<div class="task" markdown="1">Record for the top hit: **% identity, query coverage, E-value**, and the protein's name.</div>
-<div class="task" markdown="1">Pool results on the board. Where does identity drop? At what point is the hit no longer "β-globin" but just "*a* globin"?</div>
+<div class="task" markdown="1">Copy the human **β-globin protein** below and paste it into **BLAT** (Human, hg38). BLAT works out that it is protein.</div>
+<div class="task" markdown="1">Look at the **top hit**: which chromosome and strand? What is its **% identity**? Click **browser**: which gene is it?</div>
+<div class="task" markdown="1">Now the **other hits** on chr11. Click **browser** for each: which genes are they, and how identical?</div>
+<div class="task" markdown="1">Why would one genome hold several similar genes side by side? <span class="fragment">→ an ancestral globin gene was **duplicated**; the copies then drifted apart (paralogues)</span></div>
 </div>
 <div markdown="1">
-<a class="btn" href="https://www.ncbi.nlm.nih.gov/protein/NP_000509.1?report=fasta" target="_blank">NP_000509.1 FASTA</a>
-<a class="btn" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins" target="_blank">BLASTp</a>
+<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
 
 <div class="card gold" markdown="1">
-### Reading BLAST
+### Reading BLAT results
 
-- **E-value**: hits this good expected by chance. Smaller = better.
-- **Identity**: % identical residues in the aligned part
-- **Coverage**: how much of *your* query aligned
-- Rule of thumb: >~30% identity over a full protein usually means a similar fold
+- One row = one place the sequence matched
+- **IDENTITY**: % of aligned positions that match
+- **SCORE**: higher = longer, better match
+- **STRAND**, **START**, **END**: where it is
+- **browser** opens the hit in the genome browser
+</div>
+</div>
+</div>
+
+<div class="seq">MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH</div>
+
+Note:
+What you should find: the top hit is HBB itself on chr11, "−" strand, 100% identity, in three blocks (the three exons: a protein, like an mRNA, has no introns). Next comes HBD (δ-globin, about 93% identical), right beside HBB. BLAT may also list weaker, partial hits to the γ-globin genes (HBG1, HBG2) and ε-globin (HBE1), all about 75% identical and all in the same cluster. BLAT only finds close matches, so the more distant relatives (α-globin, myoglobin) do not appear: Part B finds them another way.
+
+---
+
+## Part B · The wider family in Ensembl <span class="timer" data-min="12"></span>
+
+<div class="cols wide-left" markdown="1">
+<div class="tasks" markdown="1">
+<div class="task" markdown="1">Open **HBB** in Ensembl. How many **transcripts** are listed? Find the one tagged **MANE Select**.</div>
+<div class="task" markdown="1">Open **Paralogues**. Find **HBD**, **HBG1**, **HBA1** and **MB** (myoglobin). For each, write down the **% identity** to HBB and its **chromosome**.</div>
+<div class="task" markdown="1">Which of these did BLAT find in Part A, and which did it miss? <span class="fragment">→ BLAT found the close copies on chr11; the distant ones are too different for it</span></div>
+<div class="task" markdown="1">If there's time: repeat for ***MC1R***, ***LCT*** or ***FOXP2***. How many transcripts? Any paralogues?</div>
+</div>
+<div markdown="1">
+<a class="btn" href="https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000244734" target="_blank">Ensembl: HBB</a>
+<a class="btn ghost" href="https://www.ensembl.org/Homo_sapiens/Gene/Compara_Paralog?g=ENSG00000244734" target="_blank">HBB paralogues</a>
+
+<div class="card teal" markdown="1">
+### Words to use
+
+- **Paralogues**: related genes in the **same** genome, made by duplication
+- **Orthologues**: the same gene in **different** species
+- **MANE Select**: the one transcript per gene agreed as the default
 </div>
 </div>
 </div>
 
 Note:
-What you should find: chimp 100% identical; mouse ~80%; zebrafish ~50–60% (several β-like globins); Drosophila and Arabidopsis: weak hits to globin-family proteins (Drosophila glob1; Arabidopsis non-symbiotic haemoglobins / phytoglobins) with ~20–30% identity. Point: the fold is ancient, the specific function is not.
-
----
-
-## Part B · The gene's passport in Ensembl <span class="timer" data-min="12"></span>
-
-<div class="cols wide-left" markdown="1">
-<div class="tasks" markdown="1">
-<div class="task" markdown="1">Open **HBB** in Ensembl (GRCh38). How many **transcripts**? Which one is tagged **MANE Select**?</div>
-<div class="task" markdown="1">Open the **Orthologues** page. Is there a 1-to-1 orthologue in mouse? In chicken?</div>
-<div class="task" markdown="1">Open the **Paralogues** page. Which paralogues are listed? Where are they in the genome?</div>
-<div class="task" markdown="1">Stretch: repeat with a gene of your choice: ***MC1R***, ***ACTN3***, ***LCT*** or ***FOXP2***. Write one sentence on likely function and one on **uncertainty**.</div>
-</div>
-<div markdown="1">
-<a class="btn" href="https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000244734" target="_blank">Ensembl: HBB</a>
-
-<div class="card teal" markdown="1">
-### Debrief questions
-
-- When would you trust a function predicted from an orthologue?
-- Why might two databases list a different number of transcripts?
-- Which identifier would you put in a methods section, and why include the version?
-</div>
-</div>
-</div>
+What you should find (protein identity to HBB): HBD 93%, chr11; HBE1 76% and HBG1/HBG2 73%, chr11; HBA1/HBA2 (α-globin) 44%, chr16; MB (myoglobin) 24%, chr22. The closer the copy, the more recent the duplication. The β-like genes sit together on chr11; the α-globin genes moved to chr16 long ago, and myoglobin split off earlier still.
+The number of transcripts listed changes between Ensembl releases; only one carries the MANE Select tag (ENST00000335295, matching RefSeq NM_000518).
 
 ---
 

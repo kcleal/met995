@@ -1,0 +1,42 @@
+<svg class="diagram" viewBox="0 0 1220 315" xmlns="http://www.w3.org/2000/svg" font-size="16">
+<!-- linear reference -->
+<text x="8" y="37" font-weight="700" fill="#cfe3ea">Linear reference</text>
+<rect x="230" y="20" width="950" height="24" rx="4" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="8" y="74" font-weight="400" fill="#9aa8b2">A read</text>
+<rect x="520" y="62" width="90" height="14" fill="#cfe3ea"/>
+<rect x="610" y="62" width="80" height="14" fill="#e76f51"/>
+<rect x="690" y="62" width="90" height="14" fill="#cfe3ea"/>
+<text x="800" y="74" font-size="14" fill="#9aa8b2">extra bases that are not in the reference: clipped or misaligned</text>
+
+<!-- graph -->
+<g transform="translate(0,30)">
+<text x="8" y="175" font-weight="700" fill="#cfe3ea">Pangenome graph</text>
+<g stroke="#9aa8b2" stroke-width="2" fill="none">
+<line x1="430" y1="170" x2="470" y2="140"/>
+<line x1="430" y1="170" x2="470" y2="200"/>
+<line x1="510" y1="140" x2="550" y2="170"/>
+<line x1="510" y1="200" x2="550" y2="170"/>
+<line x1="700" y1="170" x2="740" y2="130"/>
+<line x1="880" y1="130" x2="920" y2="170"/>
+<line x1="700" y1="170" x2="920" y2="170"/>
+</g>
+<rect x="230" y="158" width="200" height="24" rx="4" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="470" y="128" width="40" height="24" rx="4" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="490" y="145.500" text-anchor="middle" font-weight="700" fill="#1d2b36">A</text>
+<rect x="470" y="188" width="40" height="24" rx="4" fill="#d5cdee" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="490" y="205.500" text-anchor="middle" font-weight="700" fill="#1d2b36">G</text>
+<rect x="550" y="158" width="150" height="24" rx="4" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+<rect x="740" y="118" width="140" height="24" rx="4" fill="#e76f51" stroke="#1d2b36" stroke-width="1.5"/>
+<text x="810" y="135.500" text-anchor="middle" font-weight="700" fill="#1d2b36">insertion</text>
+<rect x="920" y="158" width="260" height="24" rx="4" fill="#bfe6e3" stroke="#1d2b36" stroke-width="1.5"/>
+
+<!-- the same read, following a path -->
+<polyline points="610,150 700,150 738,108 882,108 920,150 1010,150" fill="none" stroke="#b3a4e6" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="1010,143 1024,150 1010,157" fill="#b3a4e6"/>
+<text x="810" y="96" text-anchor="middle" font-size="14" fill="#b3a4e6">the same read follows a path: every base has a home</text>
+
+<text x="490" y="234" text-anchor="middle" font-size="14" fill="#9aa8b2">SNP: two paths</text>
+<text x="810" y="194" text-anchor="middle" font-size="14" fill="#9aa8b2">some genomes skip it</text>
+<text x="705" y="270" text-anchor="middle" font-size="14" fill="#9aa8b2">Shared sequence is stored once. Each person's genome is one path through the graph; the linear reference is just one of those paths.</text>
+</g>
+</svg>
