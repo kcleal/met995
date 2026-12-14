@@ -716,7 +716,7 @@ You repeat the tour yourself in Practical Part C.
 
 Navigating the human genome with the **UCSC Genome Browser** and **BLAT**
 
-<a class="btn ghost" style="color:white !important;border-color:white" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">Open UCSC at HBB (hg38)</a>
+<a class="btn ghost" style="color:white !important;border-color:white" href="https://genome-euro.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">Open UCSC at HBB (hg38)</a>
 
 ---
 
@@ -740,8 +740,8 @@ Navigating the human genome with the **UCSC Genome Browser** and **BLAT**
 - `Ctrl/⌘ + click` a track name for options
 - *Tools → BLAT* finds where a sequence matches the genome (Part B)
 </div>
-<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">UCSC: HBB</a>
-<a class="btn ghost" href="https://genome.ucsc.edu/training/" target="_blank">UCSC tutorials</a>
+<a class="btn" href="https://genome-euro.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=HBB" target="_blank">UCSC: HBB</a>
+<a class="btn ghost" href="https://genome-euro.ucsc.edu/training/" target="_blank">UCSC tutorials</a>
 </div>
 </div>
 

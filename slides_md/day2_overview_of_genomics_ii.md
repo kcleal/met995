@@ -279,11 +279,11 @@ Four locks. Each answer is a number; together they open the next session.
 <div class="task" markdown="1">**Bonus · The missing 8%.** Open the same region of **chr21 p-arm** in **hg38** and in **T2T-CHM13 (hs1)**. What's there in one but not the other?</div>
 </div>
 <div markdown="1">
-<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=rs334" target="_blank">UCSC hg38</a>
-<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=rs334" target="_blank">UCSC hg19</a>
-<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">liftOver</a>
-<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgTables" target="_blank">Table Browser</a>
-<a class="btn ghost" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hs1&position=chr21:1-12000000" target="_blank">T2T chr21</a>
+<a class="btn" href="https://genome-euro.ucsc.edu/cgi-bin/hgTracks?db=hg38&position=rs334" target="_blank">UCSC hg38</a>
+<a class="btn" href="https://genome-euro.ucsc.edu/cgi-bin/hgTracks?db=hg19&position=rs334" target="_blank">UCSC hg19</a>
+<a class="btn ghost" href="https://genome-euro.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">liftOver</a>
+<a class="btn ghost" href="https://genome-euro.ucsc.edu/cgi-bin/hgTables" target="_blank">Table Browser</a>
+<a class="btn ghost" href="https://genome-euro.ucsc.edu/cgi-bin/hgTracks?db=hs1&position=chr21:1-12000000" target="_blank">T2T chr21</a>
 
 <div class="card gold" markdown="1">
 ### Answers
