@@ -752,7 +752,7 @@ Answers (try the task first): hg38 `chr11:5,225,464–5,227,071` (~1.6 kb, MANE 
 
 ## Part B · Mystery sequences (groups) <span class="timer" data-min="15"></span>
 
-Each group pastes one sequence into **BLAT** (genome: Human, assembly hg38). Where does it land: which chromosome, gene and strand? How many hits? &nbsp; <a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
+Each group pastes one sequence into **BLAT** (genome: Human, assembly hg38). Where does it land: which chromosome, gene and strand? How many hits? &nbsp; <a class="btn" href="https://genome-euro.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
 
 <div class="small" markdown="1">
 
@@ -1329,7 +1329,7 @@ Day 2 asks: when the sequence **changes**, how do we describe it, and what happe
 <div class="task" markdown="1">Why would one genome hold several similar genes side by side?</div>
 </div>
 <div markdown="1">
-<a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
+<a class="btn" href="https://genome-euro.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
 
 <div class="card gold" markdown="1">
 ### Reading BLAT results
