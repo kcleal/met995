@@ -23,16 +23,18 @@ footer: MET995 Next Generation Sequencing I · Day 2 · Overview of Genomics II
 
 ## Day 1 in pictures
 
+<div class="pictures-only" markdown="1">
 <div class="cols three middle" markdown="1">
 <div class="svgfile" data-file="figures/cell_eukaryote.svg" data-style="max-height:215px"></div>
-<figure class="struct"><img src="img/structures/chromatin_fibre_6hkt.png" alt="A chromatin fibre: DNA wound round nucleosomes" style="max-height:190px"><figcaption>DNA is packaged: nucleosomes, chromatin</figcaption></figure>
-<figure><img src="img/photo/karyotype.png" alt="A human karyotype" style="max-height:190px"></figure>
+<figure class="struct"><img src="img/structures/chromatin_fibre_6hkt.png" alt="" style="max-height:190px"></figure>
+<figure><img src="img/photo/karyotype.png" alt="" style="max-height:190px"></figure>
 </div>
 
 <div class="svgfile" data-file="figures/gene_overview.svg" data-style="max-height:215px"></div>
+</div>
 
 Note:
-A reminder of Day 1, in place of questions: what a cell and a sample are; how DNA is packaged; the 23 pairs of chromosomes; and a gene, from promoter and exons to a spliced transcript and a protein.
+A reminder of Day 1. The labels are hidden on purpose: what does each picture show? Answers: what a cell and a sample are; how DNA is packaged; the 23 pairs of chromosomes; and a gene, from promoter and exons to a spliced transcript and a protein.
 
 ---
 

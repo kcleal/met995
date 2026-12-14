@@ -21,16 +21,19 @@ footer: MET995 Next Generation Sequencing I · Day 3 · Overview of Genomics III
 
 ## Day 2 in pictures
 
-<div class="cols wide-left middle" markdown="1">
-<div markdown="1">
-<div class="svgfile" data-file="figures/coordinates_off_by_one.svg"></div>
-<div class="svgfile" data-file="figures/variant_classes.svg"></div>
+<div class="pictures-only" markdown="1">
+<div class="cols middle" markdown="1">
+<div class="svgfile" data-file="figures/pangenome_graph.svg" data-style="max-height:230px"></div>
+<div class="svgfile" data-file="figures/mapq_repeats.svg" data-style="max-height:230px"></div>
 </div>
-<figure><img src="img/seq/browser_het_snp.png" alt="Reads in a genome browser with a heterozygous variant" style="max-height:440px"></figure>
+<div class="cols middle" markdown="1">
+<div class="svgfile" data-file="figures/signatures_exposure.svg" data-style="max-height:230px"></div>
+<figure><img src="img/seq/browser_het_snp.png" alt="" style="max-height:230px"></figure>
+</div>
 </div>
 
 Note:
-A reminder of Day 2, in place of questions: reference coordinates and the two ways of counting them; the classes of variant, from a single base to whole chromosomes; and what a heterozygous variant looks like in aligned reads.
+A reminder of Day 2. The labels are hidden on purpose: what does each picture show? Top left, a pangenome graph, where a variant is an alternative path. Top right, the three cases from the mapping quality slide: unique sequence, two copies in the reference, and a copy missing from the reference. Bottom left, four mutational signatures (ageing, UV light, tobacco smoke, loss of homologous recombination). Bottom right, a heterozygous variant in aligned reads.
 
 ---
 

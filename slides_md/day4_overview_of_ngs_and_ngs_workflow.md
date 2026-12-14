@@ -23,19 +23,21 @@ footer: MET995 Next Generation Sequencing I · Day 4 · Overview of NGS and NGS 
 
 ## Day 3 in pictures
 
+<div class="pictures-only" markdown="1">
 <div class="cols wide-left middle" markdown="1">
 <div markdown="1">
 <div class="svgfile" data-file="figures/library_molecule.svg"></div>
 <div class="svgfile" data-file="figures/sv_clues.svg" data-style="max-height:270px"></div>
 </div>
 <div markdown="1">
-<figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="An Illumina flow cell" style="max-height:190px;border-radius:8px"></figure>
-<figure class="struct" style="margin-top:10px"><img src="img/photo/visium_mouse_brain.png" alt="Spatial transcriptomics of a mouse brain section" style="border-radius:8px"></figure>
+<figure class="struct"><img src="img/photo/novaseq_flowcell.jpg" alt="" style="max-height:190px;border-radius:8px"></figure>
+<figure class="struct" style="margin-top:10px"><img src="img/photo/visium_mouse_brain.png" alt="" style="border-radius:8px"></figure>
+</div>
 </div>
 </div>
 
 Note:
-A reminder of Day 3, in place of questions: what a library molecule is made of; the flow cell it is read on; how read pairs, split reads and depth give a structural variant away; and that the library decides what a read means (here, where in a tissue section an RNA came from).
+A reminder of Day 3. The labels are hidden on purpose: what does each picture show? Answers: what a library molecule is made of; the flow cell it is read on; how read pairs, split reads and depth give a structural variant away; and that the library decides what a read means (here, where in a tissue section an RNA came from).
 
 ---
 
