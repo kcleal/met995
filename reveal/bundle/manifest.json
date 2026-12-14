@@ -1,6 +1,6 @@
 {
- "version": "8bd4bf2bf7aa",
- "total": 207718486,
+ "version": "ce90a3d2f2bc",
+ "total": 209833524,
  "files": [
   {
    "path": "gw/embed.js",
@@ -36,6 +36,16 @@
    "path": "gw/online-files.js",
    "size": 18008,
    "group": "GW genome viewer"
+  },
+  {
+   "path": "bundle/annotations/hg38_gaps.bed.gz",
+   "size": 4547,
+   "group": "Annotation tracks"
+  },
+  {
+   "path": "bundle/annotations/hg38_gaps.bed.gz.tbi",
+   "size": 8996,
+   "group": "Annotation tracks"
   },
   {
    "path": "bundle/annotations/hg38_mane.bed.gz",
@@ -568,8 +578,48 @@
    "group": "samtools sandbox practice files"
   },
   {
+   "path": "bundle/trio/hbb.NA12878.bam",
+   "size": 407588,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hbb.NA12878.bam.bai",
+   "size": 29608,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hbb.NA12891.bam",
+   "size": 410828,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hbb.NA12891.bam.bai",
+   "size": 29608,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hbb.NA12892.bam",
+   "size": 398402,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hbb.NA12892.bam.bai",
+   "size": 29608,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hla.NA12878.bam",
+   "size": 749106,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
+   "path": "bundle/trio/hla.NA12878.bam.bai",
+   "size": 42992,
+   "group": "A 1000 Genomes family (Day 2)"
+  },
+  {
    "path": "bundle/views.json",
-   "size": 23407,
+   "size": 27162,
    "group": "View definitions"
   }
  ]

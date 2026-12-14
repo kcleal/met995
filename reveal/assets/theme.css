@@ -192,6 +192,21 @@ body, .reveal-viewport { background: var(--bg); }
 }
 .reveal .tasks { counter-reset: task; }
 
+/* escape-room locks */
+.reveal .lock { display: inline-flex; align-items: center; gap: 0.35em; vertical-align: middle; margin-left: 0.3em; }
+.reveal .lock input {
+  font: 600 0.85em var(--mono); width: 8.5em; padding: 0.25em 0.5em; border-radius: 8px;
+  border: 2px solid var(--line); background: var(--inset); color: var(--ink); outline: none;
+}
+.reveal .lock input:focus { border-color: var(--teal-text); }
+.reveal .lock .lock-icon { display: inline-flex; color: var(--muted); }
+.reveal .lock.wrong input { border-color: var(--coral); }
+.reveal .lock.open input { border-color: var(--teal-text); color: var(--teal-text); }
+.reveal .lock.open .lock-icon { color: var(--teal-text); }
+.reveal .lock.open .lock-icon .shackle { transform: translate(5px, -1px) rotate(28deg); transform-origin: 16px 11px; }
+.reveal .lock-tally { display: inline-block; font: 600 0.75em var(--display); color: var(--muted); border: 2px solid var(--line); border-radius: 999px; padding: 0.25em 0.9em; }
+.reveal .lock-tally.all-open { color: var(--teal-text); border-color: var(--teal-text); }
+
 /* timer */
 .reveal .timer {
   position: absolute; top: 0; right: 0; font-family: var(--mono); font-size: 0.75em; font-weight: 600;

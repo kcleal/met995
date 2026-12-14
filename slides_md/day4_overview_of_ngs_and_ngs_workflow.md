@@ -148,35 +148,9 @@ Reads aligned to one build but called or annotated against another: some tools s
 </div>
 
 Note:
-Day 2 covered why there are several builds and how liftover converts coordinates between them. This slide is the practical side: before you use any file, find out which reference it was made with.
+Day 2 covered why there are several builds and how liftover converts coordinates between them. It also introduced pangenome graphs, which have their own formats (GFA for the graph, GAF for reads aligned to it); their results are usually projected back to GRCh38, so BAM and VCF still apply. This slide is the practical side: before you use any file, find out which reference it was made with.
 Common GRCh38 flavours: the "no-alt analysis set" (primary chromosomes, unplaced contigs, decoys, EBV; recommended for most short-read pipelines), and the full set with alt contigs and HLA alleles, which needs an alt-aware aligner. GRCh37 flavours: hg19 (`chr1`, `chrM`), b37 and hs37d5 (`1`, `MT`, with decoys). The mitochondrial sequence also differs between hg19 (an older sequence) and b37/GRCh38 (rCRS, 16,569 bp).
 CRAM stores each read as its differences from the reference, so you need the exact FASTA to read it back; the header's `M5` tag (a checksum of each sequence) lets tools check.
-
----
-
-## Beyond one reference: pangenomes
-
-<div class="svgfile" data-file="figures/pangenome_graph.svg" data-style="max-height:290px"></div>
-
-<div class="cols" markdown="1">
-<div class="small" markdown="1">
-
-- A linear reference holds **one version** of every region. Sequence you carry that it lacks has nowhere to align: **reference bias**
-- A **pangenome** stores many genomes as a **graph**: shared sequence once, differences as alternative paths
-</div>
-<div class="small" markdown="1">
-
-- The Human Pangenome Reference Consortium released 47 genomes in 2023 and 232 in 2025
-- New formats: **GFA** for the graph, **GAF** for reads aligned to it. Results are usually projected back to GRCh38 so BAM and VCF still work
-</div>
-</div>
-
-<div class="why small" markdown="1">
-You will use a linear GRCh38 throughout this module. Expect to meet graphs where a single reference does worst: structural variants and under-represented populations.
-</div>
-
-Note:
-Liao et al. 2023 (Nature) is the first draft human pangenome. Tools you may meet: minigraph and Minigraph-Cactus (build the graph), vg giraffe (align short reads to it), DeepVariant and PanGenie (call or genotype variants using it). GFA = Graphical Fragment Assembly format: `S` lines are segments (nodes of sequence), `L` lines are links between them, `P` or `W` lines are the path each genome takes. GAF = Graph Alignment Format: it records which nodes each read passes through.
 
 ---
 

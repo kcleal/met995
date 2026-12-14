@@ -18,6 +18,7 @@ GROUPS = [
     ("Long reads (PacBio HiFi, GIAB HG008)", "bundle/reads", lambda p: ".hifi." in p.name),
     ("Three platforms around KRAS (Day 3 practical)", "bundle/reads", lambda p: p.name.startswith("mystery.")),
     ("samtools sandbox practice files", "bundle/practice", lambda p: True),
+    ("A 1000 Genomes family (Day 2)", "bundle/trio", lambda p: True),
     ("View definitions", "bundle", lambda p: p.name == "views.json"),
 ]
 

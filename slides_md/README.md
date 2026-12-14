@@ -87,6 +87,7 @@ answers, addressed to the reader. No timings or presenter directions.
 | `<div class="igv-embed" data-locus="chr11:…" data-samples="NA12878,NA12891,NA12892"></div>` | live IGV with the 1000G CEU trio; optional `data-track-height`, `data-blind="true"` |
 | `<div class="widget widget-seq" data-seq="ATG…"></div>` | reverse complement + 3-frame translation |
 | `<div class="widget-codons"></div>` | codon table |
+| `<span class="lock" data-key="…"></span>` | answer box with a padlock that opens on the right answer (kept in the browser); `data-key` is `MET995.lockKey("answer")` run in the deck's console; optional `data-hint`. `<span class="lock-tally" data-done="…"></span>` counts open locks |
 | `<div class="widget widget-hwe" data-q="0.2"></div>` | Hardy–Weinberg slider + carrier calculator |
 | `<div class="widget widget-depth" data-depth="10"></div>` | binomial depth-vs-het-detection simulator |
 | `<div class="widget widget-flag" data-flag="163"></div>` | SAM FLAG decoder: type a number or tick bits |
@@ -105,6 +106,7 @@ answers, addressed to the reader. No timings or presenter directions.
 | `reveal/bundle/reads/` | GIAB HG008 tumour/normal Illumina + PacBio HiFi, ±100 kb around each locus in `src/bundle/loci.tsv`, plus normal-only hard regions (chr1 subtelomere, SMN1/SMN2, HTT) (`bash src/bundle/build_reads.sh`; retries when the GIAB server is busy) |
 | `reveal/bundle/practice/` | ~1 kb of HG008 reads around *KRAS* G12V (sorted, unsorted, HiFi, FASTQ), the NIST benchmark VCF records, *KRAS* exons as BED/GFF3: the files mounted by the samtools sandbox. `bash src/bundle/build_practice.sh` makes them and the excerpts in `slides_md/examples/` |
 | `reveal/samtools.html` | samtools + bcftools in the browser (WebAssembly via biowasm's Aioli, loaded from biowasm.com) and a small teaching shell (pipes, `>`, head/grep/cut/sort/uniq/wc) over the practice files |
+| `reveal/bundle/annotations/hg38_gaps.bed.gz`, `reveal/bundle/trio/`, `reveal/downloads/met995_day2_practical.zip` | Day 2: UCSC assembly gaps as BED; 1000 Genomes CEU trio reads round *HBB* and *HLA-DRB1* for the GW lecture views (sets `gaps`, `divergent`, `family`); the zip students open in IGV Desktop (`REF=hg38.fa bash src/bundle/build_day2.sh`) |
 | `reveal/bundle/manifest.json` | file list for Fetch bundle (`python3 src/bundle/make_manifest.py`; rerun after any change) |
 | `reveal/sw.js` | service worker: serves fetched bundle files (with byte ranges) from the browser cache |
 

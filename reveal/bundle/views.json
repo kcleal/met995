@@ -1,5 +1,5 @@
 {
- "about": "GW views for MET995. Paths are relative to the course site root (reveal/). Regions are GRCh38, 1-based. Reads: GIAB HG008 (pancreatic ductal adenocarcinoma tumour cell line HG008-T, matched normal duodenal tissue HG008-N-D), BCM Illumina 2x150 and PacBio Revio HiFi, downsampled to ~40x / ~30x; UCSC Oxford Nanopore R10.4.1 (~30x) in the mystery.* files. Variants from the NIST HG008-T somatic draft benchmarks (smvar v0.4, stvar v0.6).",
+ "about": "GW views for MET995. Paths are relative to the course site root (reveal/). Regions are GRCh38, 1-based. Reads: GIAB HG008 (pancreatic ductal adenocarcinoma tumour cell line HG008-T, matched normal duodenal tissue HG008-N-D), BCM Illumina 2x150 and PacBio Revio HiFi, downsampled to ~40x / ~30x; UCSC Oxford Nanopore R10.4.1 (~30x) in the mystery.* files. Variants from the NIST HG008-T somatic draft benchmarks (smvar v0.4, stvar v0.6). Day 2 views (fam-*) use the 1000 Genomes CEU trio NA12878 / NA12891 / NA12892, NYGC 30x Illumina, in bundle/trio.",
  "genome": "hg38",
  "reset": [
   "mods off",
@@ -13,6 +13,10 @@
   "repeats": {
    "file": "bundle/annotations/hg38_rmsk.bed.gz",
    "name": "RepeatMasker"
+  },
+  "gaps": {
+   "file": "bundle/annotations/hg38_gaps.bed.gz",
+   "name": "Assembly gaps (N)"
   }
  },
  "views": {
@@ -870,6 +874,130 @@
     "mods on"
    ],
    "note": "The start of KRAS (the gene runs right to left; its promoter CpG island is around chr12:25,250,500–25,251,200). Modified-base display is switched on: marks are drawn at CpGs the sequencer called as methylated."
+  },
+  "gaps-chr21": {
+   "label": "chr21 short arm",
+   "tracks": [
+    "genes",
+    "gaps"
+   ],
+   "regions": [
+    "chr21:1-14000000"
+   ],
+   "note": "The first 14 Mb of chr21 in hg38. Each block in the gaps track is a run of N: 10 kb for the telomere, then 5 Mb for the short arm, then dozens of smaller gaps between the pieces that could be assembled. Genes only start where the sequence does."
+  },
+  "gaps-edge": {
+   "label": "Where a gap ends",
+   "tracks": [
+    "genes",
+    "gaps"
+   ],
+   "regions": [
+    "chr21:5009940-5010060"
+   ],
+   "note": "chr21:5,010,000 at base level. To the left the reference is N; to the right, real sequence begins. A read cannot align to N, so nothing is ever called on the left."
+  },
+  "gaps-chr1": {
+   "label": "chr1, middle",
+   "tracks": [
+    "genes",
+    "gaps"
+   ],
+   "regions": [
+    "chr1:120000000-146000000"
+   ],
+   "note": "The middle of chr1. The 18 Mb block is 'heterochromatin': a huge satellite array that hg38 does not attempt. Smaller gaps sit either side, in the duplicated sequence round the centromere."
+  },
+  "gaps-chry": {
+   "label": "chrY",
+   "tracks": [
+    "genes",
+    "gaps"
+   ],
+   "regions": [
+    "chrY:1-57227415"
+   ],
+   "note": "All of chrY in hg38. More than half of it is gap, almost all in one 30 Mb block of heterochromatin on the long arm. A complete Y was only published in 2023."
+  },
+  "fam-hla": {
+   "label": "HLA-DRB1",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr6:32578000-32590000"
+   ],
+   "bams": [
+    [
+     "bundle/trio/hla.NA12878.bam",
+     "NA12878 · Illumina 30×"
+    ]
+   ],
+   "note": "12 kb over HLA-DRB1 in one person. Coloured marks are mismatches with the reference; coverage swings between double the average and almost nothing. Her two versions of the gene are unlike the one in GRCh38."
+  },
+  "fam-calm": {
+   "label": "An ordinary 12 kb",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr11:5214000-5226000"
+   ],
+   "bams": [
+    [
+     "bundle/trio/hbb.NA12878.bam",
+     "NA12878 · Illumina 30×"
+    ]
+   ],
+   "note": "The same person, the same sequencing run, 12 kb next to the β-globin gene. Even coverage and a handful of real differences from the reference: what most of the genome looks like."
+  },
+  "fam-snv": {
+   "label": "A single-base variant",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr11:5226990-5227035"
+   ],
+   "bams": [
+    [
+     "bundle/trio/hbb.NA12878.bam",
+     "Daughter · NA12878"
+    ],
+    [
+     "bundle/trio/hbb.NA12891.bam",
+     "Father · NA12891"
+    ],
+    [
+     "bundle/trio/hbb.NA12892.bam",
+     "Mother · NA12892"
+    ]
+   ],
+   "note": "chr11:5,227,013, reference A. The daughter and her mother have G in about half their reads (heterozygous); her father has none. This is rs713040, a synonymous change in codon 3 of HBB."
+  },
+  "fam-del": {
+   "label": "A small deletion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr11:5212190-5212250"
+   ],
+   "bams": [
+    [
+     "bundle/trio/hbb.NA12878.bam",
+     "Daughter · NA12878"
+    ],
+    [
+     "bundle/trio/hbb.NA12891.bam",
+     "Father · NA12891"
+    ],
+    [
+     "bundle/trio/hbb.NA12892.bam",
+     "Mother · NA12892"
+    ]
+   ],
+   "note": "chr11:5,212,218-5,212,221: four bases (TTGT) missing from about half the reads of the daughter and her mother, and from none of her father's."
   }
  },
  "sets": {
@@ -933,6 +1061,20 @@
    "mystery-homo",
    "mystery-snv",
    "mystery-mods"
+  ],
+  "gaps": [
+   "gaps-chr21",
+   "gaps-edge",
+   "gaps-chr1",
+   "gaps-chry"
+  ],
+  "divergent": [
+   "fam-hla",
+   "fam-calm"
+  ],
+  "family": [
+   "fam-snv",
+   "fam-del"
   ]
  },
  "theme": "dark"

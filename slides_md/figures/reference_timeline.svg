@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A brief history of the human reference genome (day2). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1220" height="290" class="diagram" viewBox="0 0 1220 290" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker></defs>
+<line x1="70" y1="150" x2="1150" y2="150" stroke="#a9bcc7" stroke-width="4" stroke-linecap="round"/>
+<line x1="126.84210526315789" y1="144" x2="126.84210526315789" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="126.84210526315789" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">1990</text>
+<line x1="268.9473684210526" y1="144" x2="268.9473684210526" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="268.9473684210526" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">1995</text>
+<line x1="411.05263157894734" y1="144" x2="411.05263157894734" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="411.05263157894734" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2000</text>
+<line x1="553.1578947368421" y1="144" x2="553.1578947368421" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="553.1578947368421" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2005</text>
+<line x1="695.2631578947369" y1="144" x2="695.2631578947369" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="695.2631578947369" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2010</text>
+<line x1="837.3684210526316" y1="144" x2="837.3684210526316" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="837.3684210526316" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2015</text>
+<line x1="979.4736842105262" y1="144" x2="979.4736842105262" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="979.4736842105262" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2020</text>
+<line x1="1121.578947368421" y1="144" x2="1121.578947368421" y2="156" stroke="#9aa8b2" stroke-width="1.5" /><text x="1121.578947368421" y="176" font-size="13" fill="#9aa8b2" text-anchor="middle">2025</text>
+<line x1="126.84210526315789" y1="150" x2="126.84210526315789" y2="96" stroke="#5cc4be" stroke-width="2" />
+<circle cx="126.8" cy="150" r="8" fill="#5cc4be"/>
+<text x="126.84210526315789" y="66" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">Human Genome</text><text x="126.84210526315789" y="84" font-size="14" fill="#9aa8b2" text-anchor="middle">Project begins</text>
+<line x1="354.2105263157895" y1="150" x2="354.2105263157895" y2="204" stroke="#9aa8b2" stroke-width="2" />
+<circle cx="354.2" cy="150" r="8" fill="#9aa8b2"/>
+<text x="354.2105263157895" y="226" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">Celera starts a</text><text x="354.2105263157895" y="244" font-size="14" fill="#9aa8b2" text-anchor="middle">rival shotgun effort</text>
+<line x1="439.4736842105263" y1="150" x2="439.4736842105263" y2="96" stroke="#e9a23b" stroke-width="2" />
+<circle cx="439.5" cy="150" r="8" fill="#e9a23b"/>
+<text x="439.4736842105263" y="66" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">Two draft</text><text x="439.4736842105263" y="84" font-size="14" fill="#9aa8b2" text-anchor="middle">genomes</text>
+<line x1="504.8421052631566" y1="150" x2="504.8421052631566" y2="204" stroke="#5cc4be" stroke-width="2" />
+<circle cx="504.8" cy="150" r="8" fill="#5cc4be"/>
+<text x="514.8421052631566" y="226" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">"Finished":</text><text x="514.8421052631566" y="244" font-size="14" fill="#9aa8b2" text-anchor="middle">99% of gene-rich DNA</text>
+<line x1="666.8421052631579" y1="150" x2="666.8421052631579" y2="96" stroke="#8f7fd0" stroke-width="2" />
+<circle cx="666.8" cy="150" r="8" fill="#8f7fd0"/>
+<text x="666.8421052631579" y="66" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">GRCh37</text><text x="666.8421052631579" y="84" font-size="14" fill="#9aa8b2" text-anchor="middle">(hg19)</text>
+<line x1="806.1052631578973" y1="150" x2="806.1052631578973" y2="204" stroke="#8f7fd0" stroke-width="2" />
+<circle cx="806.1" cy="150" r="8" fill="#8f7fd0"/>
+<text x="806.1052631578973" y="226" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">GRCh38</text><text x="806.1052631578973" y="244" font-size="14" fill="#9aa8b2" text-anchor="middle">(hg38)</text>
+<line x1="1042.0000000000014" y1="150" x2="1042.0000000000014" y2="96" stroke="#e76f51" stroke-width="2" />
+<circle cx="1042.0" cy="150" r="8" fill="#e76f51"/>
+<text x="1012.0000000000014" y="66" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">T2T-CHM13:</text><text x="1012.0000000000014" y="84" font-size="14" fill="#9aa8b2" text-anchor="middle">no gaps</text>
+<line x1="1076.1052631578973" y1="150" x2="1076.1052631578973" y2="204" stroke="#e9a23b" stroke-width="2" />
+<circle cx="1076.1" cy="150" r="8" fill="#e9a23b"/>
+<text x="1086.1052631578973" y="226" font-size="15" fill="#e6ecef" text-anchor="middle" font-weight="700">First draft</text><text x="1086.1052631578973" y="244" font-size="14" fill="#9aa8b2" text-anchor="middle">pangenome</text>
+<text x="172.3157894736816" y="202" font-size="13" fill="#9aa8b2" text-anchor="middle">13 years, ~$3 billion</text>
+</svg>

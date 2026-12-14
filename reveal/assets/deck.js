@@ -497,6 +497,40 @@
     play();
   }
 
+  // ---------- escape-room locks: type the answer, the lock opens; kept in this browser ----------
+  // <span class="lock" data-key="1f3a…"></span> where data-key is lockKey(answer); see slides_md/README.md
+  function lockNorm(v) { return String(v).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function lockKey(v) { let h = 0x811c9dc5; for (const c of lockNorm(v)) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); }
+  window.MET995.lockKey = lockKey;
+  const LOCK_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function lockTally() {
+    const all = [...document.querySelectorAll(".lock[data-key]")], open = all.filter((l) => l.classList.contains("open")).length;
+    document.querySelectorAll(".lock-tally").forEach((t) => {
+      t.textContent = open === all.length ? (t.dataset.done || "All locks open.") : open + " of " + all.length + " locks open";
+      t.classList.toggle("all-open", open === all.length);
+    });
+  }
+  function initLocks() {
+    document.querySelectorAll(".lock[data-key]:not([data-ready])").forEach((el) => {
+      el.dataset.ready = "1";
+      const store = "met995-lock-" + el.dataset.key;
+      el.innerHTML = '<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + (el.dataset.hint || "answer") + '" aria-label="Answer"><span class="lock-icon">' + LOCK_SVG + "</span>";
+      const input = el.querySelector("input");
+      const check = () => {
+        const ok = lockKey(input.value) === el.dataset.key;
+        el.classList.toggle("open", ok);
+        el.classList.toggle("wrong", !ok && lockNorm(input.value).length > 0);
+        try { if (ok) localStorage.setItem(store, input.value); } catch (e) {}
+        lockTally();
+      };
+      try { const v = localStorage.getItem(store); if (v) input.value = v; } catch (e) {}
+      input.addEventListener("input", check);
+      input.addEventListener("keydown", (e) => e.stopPropagation());
+      check();
+    });
+    lockTally();
+  }
+
   function initWidgets(slide) {
     slide.querySelectorAll(".widget-seq:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initSeqWidget(el); });
     slide.querySelectorAll(".widget-codons:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initCodonTable(el); });
@@ -688,7 +722,7 @@
     if (location.protocol === "file:") {
       slide.querySelectorAll(".gw-embed:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; el.innerHTML = window.MET995_FILE_NOTICE("(IGV slides work either way.)"); });
     }
-    initTimers(slide); initWidgets(slide); window.MET995_ANIM?.enter(slide); initCharts(slide); initIgv(slide); initStructures(slide);
+    initTimers(slide); initLocks(); initWidgets(slide); window.MET995_ANIM?.enter(slide); initCharts(slide); initIgv(slide); initStructures(slide);
   }
 
   if (window.Reveal) {

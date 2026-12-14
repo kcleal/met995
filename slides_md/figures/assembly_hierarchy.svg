@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- How a reference is assembled: reads, contigs, scaffolds, chromosome (day2). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="304" class="diagram" viewBox="0 0 1200 304" fill="#e6ecef" font-family="Inter, system-ui, sans-serif">
+<sodipodi:namedview pagecolor="#12191f" bordercolor="#2a353e" inkscape:pageopacity="1" inkscape:deskcolor="#0c1115"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker></defs>
+<text x="30" y="51" font-size="16" fill="#e6ecef" text-anchor="start" font-weight="700">Reads</text>
+<text x="30" y="127" font-size="16" fill="#e6ecef" text-anchor="start" font-weight="700">Contigs</text>
+<text x="30" y="195" font-size="16" fill="#e6ecef" text-anchor="start" font-weight="700">Scaffolds</text>
+<text x="30" y="263" font-size="16" fill="#e6ecef" text-anchor="start" font-weight="700">Chromosome</text>
+<line x1="362" y1="28" x2="398" y2="28" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="254" y1="37" x2="294" y2="37" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="562" y1="46" x2="590" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="243" y1="55" x2="267" y2="55" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="186" y1="64" x2="226" y2="64" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="406" y1="28" x2="429" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="351" y1="37" x2="398" y2="37" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="609" y1="46" x2="648" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="396" y1="55" x2="425" y2="55" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="256" y1="64" x2="289" y2="64" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="345" y1="28" x2="366" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="382" y1="37" x2="416" y2="37" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="328" y1="46" x2="356" y2="46" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="584" y1="37" x2="616" y2="37" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="315" y1="46" x2="347" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="557" y1="55" x2="591" y2="55" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="242" y1="64" x2="278" y2="64" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="175" y1="28" x2="210" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="329" y1="46" x2="370" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="516" y1="55" x2="551" y2="55" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="522" y1="64" x2="565" y2="64" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="302" y1="28" x2="334" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="205" y1="46" x2="229" y2="46" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="207" y1="55" x2="251" y2="55" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="607" y1="28" x2="651" y2="28" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="330" y1="46" x2="354" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="507" y1="55" x2="537" y2="55" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="530" y1="64" x2="564" y2="64" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="320" y1="28" x2="358" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="526" y1="37" x2="562" y2="37" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="332" y1="46" x2="368" y2="46" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="252" y1="55" x2="275" y2="55" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="357" y1="64" x2="391" y2="64" stroke="#a9bcc7" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="364" y1="28" x2="390" y2="28" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="190" y1="55" x2="212" y2="55" stroke="#5cc4be" stroke-width="3.5" stroke-linecap="round"/>
+<text x="700" y="50" font-size="14" fill="#9aa8b2" text-anchor="start">millions of short or long pieces, position unknown</text>
+<rect x="170.0" y="111" width="120.0" height="16" rx="4" fill="#5cc4be"/>
+<rect x="306.0" y="111" width="128.0" height="16" rx="4" fill="#5cc4be"/>
+<rect x="486.0" y="111" width="100.0" height="16" rx="4" fill="#5cc4be"/>
+<rect x="602.0" y="111" width="64.0" height="16" rx="4" fill="#5cc4be"/>
+<text x="700" y="125" font-size="14" fill="#9aa8b2" text-anchor="start">reads that overlap, merged into unbroken sequence</text>
+<rect x="170" y="179" width="264.0" height="16" rx="4" fill="#5cc4be"/><rect x="486.0" y="179" width="180.0" height="16" rx="4" fill="#5cc4be"/>
+<line x1="435.6" y1="187" x2="484.40000000000003" y2="187" stroke="#e76f51" stroke-width="3" stroke-dasharray="5 4"/><text x="459.6" y="174" font-size="13" fill="#f0a08b" text-anchor="middle" font-weight="700" font-family="JetBrains Mono, monospace">NNNN</text>
+<text x="700" y="193" font-size="14" fill="#9aa8b2" text-anchor="start">contigs put in order; the unknown stretch is written as N</text>
+<rect x="170" y="244" width="496.0" height="22" rx="11" fill="#8f7fd0"/>
+<rect x="320" y="240" width="46" height="30" rx="6" fill="#12191f" stroke="#e76f51" stroke-width="2.5" stroke-dasharray="5 4"/><text x="343" y="292" font-size="13" fill="#f0a08b" text-anchor="middle">centromere: a gap in GRCh38</text>
+<text x="700" y="251" font-size="14" fill="#9aa8b2" text-anchor="start">scaffolds placed on the chromosome; large gaps</text>
+<text x="700" y="270" font-size="14" fill="#9aa8b2" text-anchor="start">stay where repeats defeat the reads</text>
+<line x1="418" y1="80" x2="418" y2="96" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="418" y1="150" x2="418" y2="166" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="418" y1="218" x2="418" y2="234" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+</svg>
