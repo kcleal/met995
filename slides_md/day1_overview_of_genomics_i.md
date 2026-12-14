@@ -61,20 +61,20 @@ Genetics studies one gene or a few loci at a time; genomics all of the DNA at on
 <div class="cols wide-left" markdown="1">
 <div markdown="1">
 
-| Report | What you do | Taught in | Words | Weight |
-|---|---|---|---|---|
-| **Part&nbsp;1** | **Read the evidence**: decide which variant calls are real and justify each one from the reads using a genome browser | Lectures&nbsp;1–4 | 1,000 | 20% |
-| **Part&nbsp;2** | Alignment | Lectures&nbsp;5–8 | 1,500 | 30% |
-| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition<br><span class="small muted">9–10 · NGS processing and variant calling: produce clean BAMs and call SNVs/indels<br>11 · Annotating and interpreting variants: identify deleterious rare variants<br>12 · Advanced NGS analysis: WGS, long-read analysis, and calling other variant classes</span> | <span style="white-space:nowrap">Lectures 9–12</span> | 1,500 | 30% |
-| **Part&nbsp;4** | Writing pipelines in Nextflow | <span style="white-space:nowrap">Lectures 13–14</span> | – | – |
-| **Talk** | Presentation: 10 min + 5 min of questions, one-to-one | Whole module | – | 20% |
+| Report | Taught in | Words | Weight |
+|---|---|---|---|
+| **Part&nbsp;1** | Lectures&nbsp;1–4 | 1,000 | 20% |
+| **Part&nbsp;2** | Lectures&nbsp;5–8 | 1,500 | 30% |
+| **Part&nbsp;3** | <span style="white-space:nowrap">Lectures 9–12</span> | 1,500 | 30% |
+| **Part&nbsp;4** | <span style="white-space:nowrap">Lectures 13–14</span> | – | – |
+| **Talk** | Whole module | – | 20% |
 
 <div class="small muted">Parts 1–3 are handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are on Learning Central.</div>
 </div>
 <div markdown="1">
 <div class="stats">
 <div class="stat"><b>Thu 4 Feb</b><span>2027, 1 pm. Report and presentation slides, both on Learning Central</span></div>
-<div class="stat coral"><b>Fri 5 Feb</b><span>2027. Presentations, in person</span></div>
+<div class="stat coral"><b>Fri 5 Feb</b><span>2027. Presentations, in person and one-to-one: 10 min + 5 min of questions</span></div>
 </div>
 <div class="card plum small" markdown="1">
 **Nextflow** is taught last, so it is not expected in the report. However, you may still be questioned on it during the presentation.
