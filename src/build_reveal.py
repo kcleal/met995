@@ -42,12 +42,13 @@ TEMPLATE = """<!doctype html>
 <link rel="stylesheet" href="{reveal}/reset.min.css">
 <link rel="stylesheet" href="{reveal}/reveal.min.css">
 <link rel="stylesheet" href="{reveal}/plugin/highlight/monokai.min.css">
+<script>try{{if(localStorage.getItem("met995-theme")==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/theme.css?v={version}">
 <link rel="stylesheet" href="assets/gw-views.css?v={version}">
 </head>
 <body>
 <div class="reveal">
-<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a>{footer}</div>
+<div class="deck-footer"><a class="deck-home" href="index.html" title="Back to the course home page" aria-label="Course home page"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5 1 8h2v6.5h3.6V10h2.8v4.5H13V8h2z" fill="currentColor"/></svg></a><button class="deck-theme" type="button" title="Switch between dark and light slides" aria-label="Switch between dark and light slides"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>{footer}</div>
 <div class="slides">
 {slides}
 </div>

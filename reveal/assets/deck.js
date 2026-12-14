@@ -2,6 +2,15 @@
 (function () {
   "use strict";
 
+  // ---------- light / dark slides: the button beside the home link; the choice is kept in this browser ----------
+  document.querySelector(".deck-theme")?.addEventListener("click", (ev) => {
+    const light = document.documentElement.dataset.theme !== "light";
+    if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("met995-theme", light ? "light" : "dark"); } catch (e) {}
+    window.dispatchEvent(new CustomEvent("met995-theme", { detail: light ? "light" : "dark" }));
+    ev.currentTarget.blur();
+  });
+
   // ---------- 1000 Genomes high-coverage CEU trio (GRCh38, public, CORS-enabled S3) ----------
   const S3 = "https://1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/";
   const SAMPLES = {

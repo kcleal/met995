@@ -97,7 +97,11 @@ export async function mountGw(el, { views, initial, onNote } = {}) {
   open.className = "gw-open"; open.target = "_blank"; open.textContent = "Open full screen ↗";
   bar.append(open);
 
-  const viewer = createViewer(frame, { params: { genome: config.genome, theme: config.theme || "dark" } });
+  // Light slides (the footer button in a deck) show GW in its IGV theme; dark slides keep the view set's own theme
+  const gwTheme = () => (document.documentElement.dataset.theme === "light" ? "igv" : config.theme || "dark");
+  const viewer = createViewer(frame, { params: { genome: config.genome, theme: gwTheme() } });
+  const onTheme = () => { viewer.command("theme " + gwTheme()).catch(() => {}); };
+  window.addEventListener("met995-theme", onTheme);
   makeResizable(el, el.querySelector(".gw-grip"), frame);
   let current, busy = Promise.resolve(), destroyed = false;
   async function show(id) {
@@ -121,7 +125,7 @@ export async function mountGw(el, { views, initial, onNote } = {}) {
   show(initial && ids.includes(initial) ? initial : ids[0]);
   return {
     show,
-    async destroy() { destroyed = true; await viewer.destroy(); el.innerHTML = ""; el.classList.remove("gw-mounted"); },
+    async destroy() { destroyed = true; window.removeEventListener("met995-theme", onTheme); await viewer.destroy(); el.innerHTML = ""; el.classList.remove("gw-mounted"); },
   };
 }
 

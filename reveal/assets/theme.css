@@ -396,3 +396,37 @@ html.mynotes-on .reveal .mynote-text:focus { box-shadow: 0 0 0 2px #e9a23b; }
 /* home button in the footer: back to the course front page */
 .reveal .deck-footer a.deck-home { display: inline-flex; vertical-align: -3px; margin-right: 9px; padding: 3px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
 .reveal .deck-footer a.deck-home:hover { color: var(--teal-text); border-color: var(--teal-text); }
+
+/* ---------- light theme: the sun/moon button in the footer sets data-theme="light" on <html> ---------- */
+.reveal .deck-footer button.deck-theme { display: inline-flex; vertical-align: -3px; margin-right: 9px; padding: 3px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.reveal .deck-footer button.deck-theme:hover { color: var(--teal-text); border-color: var(--teal-text); }
+:root[data-theme="light"] {
+  --bg: #ffffff; --ink: #1d2b36; --muted: #5b6b77; --line: #d8e0e5; --card: #f4f7f9; --inset: #e9eef2;
+  --teal-text: #1f7a7a; --teal-dark: #14605f; --teal-soft: #dff1f0;
+  --coral-text: #b8452a; --coral-soft: #fbe6df;
+  --gold-text: #8a5a08; --gold-soft: #fbefd6;
+  --plum: #6f5bc4; --plum-soft: #ebe7fa;
+  --navy: #1d3b4a;
+  color-scheme: light;
+}
+/* Drawings, animations, charts and structure renders were made for the dark slide: in the light theme
+   each keeps a dark panel (and the dark palette inside it) instead of being redrawn. */
+:root[data-theme="light"] .reveal svg.diagram,
+:root[data-theme="light"] .reveal .widget-anim,
+:root[data-theme="light"] .reveal .widget-repl,
+:root[data-theme="light"] .reveal .chart,
+:root[data-theme="light"] .reveal figure.struct .struct-stage,
+:root[data-theme="light"] .reveal figure.struct > img {
+  --bg: #12191f; --ink: #e6ecef; --muted: #9aa8b2; --line: #2a353e; --card: #1a232b; --inset: #222d36;
+  --teal-text: #5cc4be; --teal-dark: #8fd3cf; --teal-soft: #173a3b;
+  --coral-text: #f0a08b; --coral-soft: #3a2420; --gold-text: #f0c478; --gold-soft: #3a3020;
+  --plum: #b3a4e6; --plum-soft: #2a2540; --navy: #cfe3ea;
+  background: #12191f; color: #e6ecef; border-radius: 12px; box-sizing: border-box;
+}
+:root[data-theme="light"] .reveal svg.diagram,
+:root[data-theme="light"] .reveal .widget-anim,
+:root[data-theme="light"] .reveal .widget-repl,
+:root[data-theme="light"] .reveal .chart { padding: 10px 12px; }
+:root[data-theme="light"] .mynotes-bar button { background: rgba(255, 255, 255, 0.9); border-color: #d8e0e5; }
+:root[data-theme="light"] .mynotes-bar button:hover:not(:disabled) { color: #1d2b36; border-color: #2a8c8c; }
+:root[data-theme="light"] .reveal .struct-3d-btn, :root[data-theme="light"] .reveal a.struct-3d-link { background: rgba(255, 255, 255, 0.9); }
