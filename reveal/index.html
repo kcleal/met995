@@ -100,7 +100,7 @@
 
   <h2>Keep the data in this browser</h2>
   <section class="panel" aria-labelledby="bundle-title">
-    <p id="bundle-title">This is different from the downloads above: nothing appears in your Downloads folder. The genome browsers on this site read their data from this site. <b>Fetch the bundle once</b> (before the lecture, on good Wi-Fi) and your browser keeps a copy: later slides and practicals load reads and tracks from your own disk instead of the network. (The reference sequence still streams, so stay online.)</p>
+    <p id="bundle-title">This is different from the downloads above: nothing appears in your Downloads folder. The genome browsers on this site read their data from this site. <b>Fetch the bundle once</b> (before the lecture, on good Wi-Fi) and your browser keeps a copy: later slides and practicals load reads and tracks from your own disk instead of the network. The reference sequence under each prepared view is stored too. Elsewhere in the genome it still streams, so stay online to explore.</p>
     <div class="warn" id="warn">Download size: <b id="total">…</b>. It is stored by this browser only, on this device, and counts towards its storage for this site. Untick parts you don't need.</div>
     <div class="groups" id="groups"></div>
     <div class="actions">
@@ -127,6 +127,36 @@ const $ = (id) => document.getElementById(id);
 const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB";
 const status = (text) => { $("status").textContent = text; };
 let manifest, groups = new Map();
+// The reference is not on this site: GW streams it from igv.org in 256 KiB pages.
+// Keep in step with sw.js, which answers those requests from the pages stored here.
+const REFERENCE = "https://igv.org/genomes/data/hg38/hg38.fa", REF_PAGE = 256 * 1024, REF_PAD = 260000;
+const pageKey = (url, start) => url + "?met995=" + start;
+
+// Which pages of the reference lie under the prepared views. GW loads a window of sequence around
+// a region so it can pan: 500 kb in all (its snp_threshold setting), so 250 kb each side. REF_PAD is
+// that plus a little slack.
+async function referencePlan() {
+  const views = await (await fetch("bundle/views.json", { cache: "no-store" })).json();
+  if (views.genome !== "hg38") return null;
+  const response = await fetch(REFERENCE + ".fai?prefetch");
+  if (!response.ok) throw new Error("reference index: HTTP " + response.status);
+  const index = await response.blob(), chroms = new Map();
+  for (const line of (await index.text()).split("\n")) {
+    const [name, length, offset, bases, width] = line.split("\t");
+    if (width) chroms.set(name, { length: +length, offset: +offset, bases: +bases, width: +width });
+  }
+  const pages = new Set([0]);
+  for (const view of Object.values(views.views)) for (const region of view.regions || []) {
+    const m = /^([^:]+):([\d,]+)-([\d,]+)$/.exec(region), c = m && chroms.get(m[1]);
+    if (!c) continue;
+    const at = (pos) => c.offset + Math.floor(pos / c.bases) * c.width + pos % c.bases;
+    const from = Math.max(0, +m[2].replace(/,/g, "") - REF_PAD);
+    // At the start of a chromosome the whole window lies to the right
+    const to = Math.min(c.length - 1, Math.max(+m[3].replace(/,/g, "") + REF_PAD, from + 2 * REF_PAD));
+    for (let page = Math.floor(at(from) / REF_PAGE); page <= Math.floor(at(to) / REF_PAGE); ++page) pages.add(page * REF_PAGE);
+  }
+  return { index, pages: [...pages].sort((a, b) => a - b) };
+}
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -159,7 +189,12 @@ async function render() {
 async function fetchBundle() {
   const chosen = new Set([...document.querySelectorAll("#groups input:checked")].map((i) => i.dataset.group));
   const files = manifest.files.filter((f) => chosen.has(f.group));
-  const need = files.reduce((s, f) => s + f.size, 0);
+  let need = files.reduce((s, f) => s + f.size, 0), plan = null, referenceNote = "";
+  if (files.length) {
+    status("Checking the reference sequence…");
+    try { plan = await referencePlan(); } catch (error) { referenceNote = " The reference could not be reached, so it will stream as before."; }
+    if (plan) need += plan.pages.length * REF_PAGE;
+  }
   if (navigator.storage?.estimate) {
     const { quota = Infinity, usage = 0 } = await navigator.storage.estimate();
     if (quota - usage < need) { status(`Not enough browser storage: need ${mb(need)}, ${mb(quota - usage)} free.`); return; }
@@ -188,8 +223,22 @@ async function fetchBundle() {
       const blob = new Blob(parts);
       await cache.put(key, new Response(blob, { headers: { "Content-Type": response.headers.get("Content-Type") || "application/octet-stream", "Content-Length": String(blob.size) } }));
     }
+    if (plan) try {
+      await cache.put(pageKey(REFERENCE + ".fai", 0), new Response(plan.index, { headers: { "X-Total": String(plan.index.size) } }));
+      for (const start of plan.pages) {
+        const key = pageKey(REFERENCE, start);
+        if (!(await cache.match(key))) {
+          status("Fetching the reference sequence under each view…");
+          const response = await fetch(REFERENCE + "?prefetch", { headers: { Range: `bytes=${start}-${start + REF_PAGE - 1}` } });
+          const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get("Content-Range") || "");
+          if (response.status !== 206 || !range || +range[1] !== start) throw new Error("unexpected reply");
+          await cache.put(key, new Response(await response.blob(), { headers: { "X-Total": range[3] } }));
+        }
+        done += REF_PAGE; $("progress").value = Math.min(1, done / need);
+      }
+    } catch (error) { referenceNote = " The reference could not be stored (" + error.message + "), so it will stream as before."; }
     localStorage.setItem("met995-bundle-version", manifest.version);
-    status(`Stored ${mb(need)}. The browsers on this site will now use it automatically.`);
+    status(`Stored ${mb(need)}. The browsers on this site will now use it automatically.` + referenceNote);
   } catch (error) {
     status(`Stopped: ${error.message}. Files already stored are kept; press Fetch to continue.`);
   } finally {

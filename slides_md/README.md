@@ -25,7 +25,7 @@ The build warns if a slide has unbalanced `<div>` tags. That mistake pushes late
 
 ## Present
 
-The decks load reveal.js, Chart.js and igv.js from CDNs, IGV streams reads from the 1000 Genomes S3 bucket, and GW streams the hg38 reference from igv.org, so **you need internet access** in the room. Serve the folder over HTTP with Range support (GW and IGV read files in byte ranges; `python3 -m http.server` can't):
+The decks load reveal.js, Chart.js and igv.js from CDNs, IGV streams reads from the 1000 Genomes S3 bucket, and GW streams the hg38 reference from igv.org, so **you need internet access** in the room. ("Fetch bundle" on the index page also stores the reference under each prepared view, about 24 MB, so those open without igv.org; other regions still stream.) Serve the folder over HTTP with Range support (GW and IGV read files in byte ranges; `python3 -m http.server` can't):
 
 ```bash
 python3 lectures_kez/src/serve.py          # http://localhost:8765/
