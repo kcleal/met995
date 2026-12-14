@@ -46,7 +46,7 @@ To ask the right questions, you need to think like a biologist **and** a data sc
 </div>
 <div class="card gold" markdown="1">
 ### Assessment link
-One report, built up in three parts as the module goes on. Part 1 comes from these four days.
+One report, built up in parts as the module goes on. Part 1 comes from these four days.
 </div>
 </div>
 </div>
@@ -65,10 +65,11 @@ Genetics studies one gene or a few loci at a time; genomics all of the DNA at on
 |---|---|---|---|---|
 | **Part&nbsp;1** | **Read the evidence**: decide which variant calls are real and justify each one from the reads using a genome browser | Lectures&nbsp;1–4 | 1,000 | 20% |
 | **Part&nbsp;2** | Alignment | Lectures&nbsp;5–8 | 1,500 | 30% |
-| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition<br><span class="small muted">9–10 · NGS processing and variant calling: produce clean BAMs and call SNVs/indels<br>11 · Annotating and interpreting variants: identify deleterious rare variants<br>12 · Advanced NGS analysis: WGS, long-read analysis, and calling other variant classes</span> | Lectures&nbsp;9–12 | 1,500 | 30% |
+| **Part&nbsp;3** | Annotate and filter a VCF to find variants likely to cause a neurodevelopmental condition<br><span class="small muted">9–10 · NGS processing and variant calling: produce clean BAMs and call SNVs/indels<br>11 · Annotating and interpreting variants: identify deleterious rare variants<br>12 · Advanced NGS analysis: WGS, long-read analysis, and calling other variant classes</span> | <span style="white-space:nowrap">Lectures 9–12</span> | 1,500 | 30% |
+| **Part&nbsp;4** | Writing pipelines in Nextflow | <span style="white-space:nowrap">Lectures 13–14</span> | – | – |
 | **Talk** | Presentation: 10 min + 5 min of questions, one-to-one | Whole module | – | 20% |
 
-<div class="small muted">The three parts are set as the module progresses and handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are released on Learning Central.</div>
+<div class="small muted">Parts 1–3 are handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are on Learning Central.</div>
 </div>
 <div markdown="1">
 <div class="stats">
@@ -1325,7 +1326,7 @@ Day 2 asks: when the sequence **changes**, how do we describe it, and what happe
 <div class="task" markdown="1">Copy the human **β-globin protein** below and paste it into **BLAT** (Human, hg38). BLAT works out that it is protein.</div>
 <div class="task" markdown="1">Look at the **top hit**: which chromosome and strand? What is its **% identity**? Click **browser**: which gene is it?</div>
 <div class="task" markdown="1">Now the **other hits** on chr11. Click **browser** for each: which genes are they, and how identical?</div>
-<div class="task" markdown="1">Why would one genome hold several similar genes side by side? <span class="fragment">→ an ancestral globin gene was **duplicated**; the copies then drifted apart (paralogues)</span></div>
+<div class="task" markdown="1">Why would one genome hold several similar genes side by side?</div>
 </div>
 <div markdown="1">
 <a class="btn" href="https://genome.ucsc.edu/cgi-bin/hgBlat?db=hg38" target="_blank">Open BLAT (hg38)</a>
@@ -1345,36 +1346,37 @@ Day 2 asks: when the sequence **changes**, how do we describe it, and what happe
 <div class="seq">MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH</div>
 
 Note:
-What you should find: the top hit is HBB itself on chr11, "−" strand, 100% identity, in three blocks (the three exons: a protein, like an mRNA, has no introns). Next comes HBD (δ-globin, about 93% identical), right beside HBB. BLAT may also list weaker, partial hits to the γ-globin genes (HBG1, HBG2) and ε-globin (HBE1), all about 75% identical and all in the same cluster. BLAT only finds close matches, so the more distant relatives (α-globin, myoglobin) do not appear: Part B finds them another way.
+What you should find: the top hit is HBB itself on chr11, "−" strand, 100% identity, in three blocks (the three exons: a protein, like an mRNA, has no introns). Next comes HBD (δ-globin, about 93% identical), right beside HBB. BLAT may also list weaker, partial hits to the γ-globin genes (HBG1, HBG2) and ε-globin (HBE1), all about 75% identical and all in the same cluster. Why several similar genes side by side: an ancestral globin gene was duplicated, and the copies then drifted apart (paralogues). BLAT only finds close matches, so the more distant relatives (α-globin on chr16, myoglobin on chr22) do not appear.
 
 ---
 
-## Part B · The wider family in Ensembl <span class="timer" data-min="12"></span>
+## Part B · β-globin in other species <span class="timer" data-min="12"></span>
 
 <div class="cols wide-left" markdown="1">
 <div class="tasks" markdown="1">
-<div class="task" markdown="1">Open **HBB** in Ensembl. How many **transcripts** are listed? Find the one tagged **MANE Select**.</div>
-<div class="task" markdown="1">Open **Paralogues**. Find **HBD**, **HBG1**, **HBA1** and **MB** (myoglobin). For each, write down the **% identity** to HBB and its **chromosome**.</div>
-<div class="task" markdown="1">Which of these did BLAT find in Part A, and which did it miss? <span class="fragment">→ BLAT found the close copies on chr11; the distant ones are too different for it</span></div>
-<div class="task" markdown="1">If there's time: repeat for ***MC1R***, ***LCT*** or ***FOXP2***. How many transcripts? Any paralogues?</div>
+<div class="task" markdown="1">Open **HBB** in Ensembl with the button on the right. How many **transcripts** does it have? Find the one tagged **MANE Select**: how many amino acids (aa) is its protein?</div>
+<div class="task" markdown="1">Click the **Gene relationships** tab. The table lists the matching gene in other species. Write down the **% Protein similarity** for **chimpanzee, mouse, chicken, tropical clawed frog** and **zebrafish**.</div>
+<div class="task" markdown="1">Put the five species in order of similarity. What does the order tell you?</div>
+<div class="task" markdown="1">Mouse is in the table **twice**. Look at the two gene symbols: what might have happened?</div>
+<div class="task" markdown="1">If there's time: search (magnifier icon) for ***MC1R***, ***LCT*** or ***FOXP2*** and repeat.</div>
 </div>
 <div markdown="1">
-<a class="btn" href="https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000244734" target="_blank">Ensembl: HBB</a>
-<a class="btn ghost" href="https://www.ensembl.org/Homo_sapiens/Gene/Compara_Paralog?g=ENSG00000244734" target="_blank">HBB paralogues</a>
+<a class="btn" href="https://www.ensembl.org/feature-explorer/GCA_000001405.29/gene:ENSG00000244734" target="_blank">Ensembl: HBB</a>
 
 <div class="card teal" markdown="1">
 ### Words to use
 
-- **Paralogues**: related genes in the **same** genome, made by duplication
 - **Orthologues**: the same gene in **different** species
+- **Paralogues**: related genes in the **same** genome, made by duplication
 - **MANE Select**: the one transcript per gene agreed as the default
 </div>
 </div>
 </div>
 
 Note:
-What you should find (protein identity to HBB): HBD 93%, chr11; HBE1 76% and HBG1/HBG2 73%, chr11; HBA1/HBA2 (α-globin) 44%, chr16; MB (myoglobin) 24%, chr22. The closer the copy, the more recent the duplication. The β-like genes sit together on chr11; the α-globin genes moved to chr16 long ago, and myoglobin split off earlier still.
-The number of transcripts listed changes between Ensembl releases; only one carries the MANE Select tag (ENST00000335295, matching RefSeq NM_000518).
+What you should find (Ensembl release 2026-07; numbers can shift between releases): 19 transcripts; the MANE Select transcript is ENST00000335295 (matching RefSeq NM_000518) and its protein is 147 aa, the same sequence you pasted into BLAT in Part A.
+Protein similarity to human HBB: chimpanzee 100%, mouse 80%, chicken 69%, tropical clawed frog 53%, zebrafish 51%. The order follows how long ago each species last shared an ancestor with us: the longer two lineages have been apart, the more the protein has changed. Even at 51% it is still recognisably a β-globin.
+Mouse appears twice because it has two adult β-globin genes, *Hbb-bs* and *Hbb-bt*: the gene was duplicated in the mouse lineage, so both are orthologues of our single HBB (and paralogues of each other).
 
 ---
 
