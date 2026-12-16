@@ -1,6 +1,6 @@
 {
- "version": "a1bf7e88eca7",
- "total": 212702292,
+ "version": "260ec6d16bef",
+ "total": 212785242,
  "files": [
   {
    "path": "gw/embed.js",
@@ -14,12 +14,12 @@
   },
   {
    "path": "gw/gw.js",
-   "size": 279853,
+   "size": 280875,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/gw.wasm",
-   "size": 14537165,
+   "size": 14619093,
    "group": "GW genome viewer"
   },
   {
