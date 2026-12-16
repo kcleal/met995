@@ -63,9 +63,9 @@ const view = params.get("view");
 let set = params.get("set") || Object.keys(config.sets).find((s) => config.sets[s].includes(view)) || "genome";
 if (!config.sets[set]) set = "genome";
 document.querySelectorAll("header nav a").forEach((a) => { if (a.getAttribute("href") === "?set=" + set) a.setAttribute("aria-current", "page"); });
-document.getElementById("title").textContent = { genome: "Genome landscape", short: "Variants in short reads", long: "Variants in long reads", tricky: "Hard regions for short reads", versus: "Short and long reads, side by side", challenge: "True or false? Check the calls against the reads" }[set];
+document.getElementById("title").textContent = { genome: "Genome landscape", short: "Variants in short reads", long: "Variants in long reads", tricky: "Hard regions for short reads", versus: "Short and long reads, side by side", challenge: "True or false? Check the calls against the reads", mystery: "Which platform made these reads?" }[set];
 const el = document.getElementById("gw");
-mountGw(el, { views: config.sets[set], initial: view });
+mountGw(el, { views: config.sets[set], initial: view, addTracks: ["genes", "repeats"] });
 // The full-screen link is for slides; here it would open this page again
 new MutationObserver(() => el.querySelector(".gw-open")?.remove()).observe(el, { childList: true, subtree: true });
 </script>

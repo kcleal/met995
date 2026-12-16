@@ -358,10 +358,6 @@
     [
      "bundle/reads/h19.hifi.N.bam",
      "Normal · PacBio HiFi"
-    ],
-    [
-     "bundle/reads/h19.hifi.T.bam",
-     "Tumour · PacBio HiFi"
     ]
    ],
    "commands": [
@@ -998,6 +994,30 @@
     ]
    ],
    "note": "chr11:5,212,218-5,212,221: four bases (TTGT) missing from about half the reads of the daughter and her mother, and from none of her father's."
+  },
+  "mystery-ins": {
+   "label": "5 · An insertion",
+   "tracks": [
+    "genes"
+   ],
+   "regions": [
+    "chr12:25249540-25249660"
+   ],
+   "bams": [
+    [
+     "bundle/reads/mystery.A.bam",
+     "A"
+    ],
+    [
+     "bundle/reads/mystery.B.bam",
+     "B"
+    ],
+    [
+     "bundle/reads/mystery.C.bam",
+     "C"
+    ]
+   ],
+   "note": "chr12:25,249,592, in an intron of KRAS. The reference has a run of seventeen A's here. Purple marks are bases inserted in a read; click one to see how many."
   }
  },
  "sets": {
@@ -1060,7 +1080,8 @@
    "mystery-reads",
    "mystery-homo",
    "mystery-snv",
-   "mystery-mods"
+   "mystery-mods",
+   "mystery-ins"
   ],
   "gaps": [
    "gaps-chr21",

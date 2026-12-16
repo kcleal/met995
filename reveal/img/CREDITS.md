@@ -121,3 +121,11 @@ The CC BY-SA pictures carry their author and licence in the slide caption, excep
 Renders (`structures/`, PyMOL `fnab` ideal B-DNA, `src/figures/structures.py`): `dna_bform.png` (Day 1 "Zoom out"), `dna_bform_sticks.png` (Day 1 title), `dna_variant.png` (Day 2 title, one base pair highlighted).
 
 Added 2026-12-09: `photo/visium_mouse_brain.png` (Day 3 "Spatial transcriptomics: what the data look like", Day 4 "Day 3 in pictures") is drawn by `src/figures/spatial_visium.py` from the 10x Genomics Visium demonstration dataset "Mouse Brain Section (Coronal)" (Space Ranger 1.1.0, V1_Adult_Mouse_Brain), which 10x Genomics releases under CC BY 4.0. The tissue image in its first panel is from the same dataset.
+
+Added 2026-12-16 (Day 3, sequencer photographs, all from Wikimedia Commons, resized):
+
+| File | Source (Commons file) | Author / credit | Licence |
+|---|---|---|---|
+| sequencer_novaseq.jpg | NovaSeq 6000.jpg | Magnus Manske | CC BY-SA 4.0 |
+| sequencer_pacbio_sequel.jpg | SequelSequencer.jpg | Owlmonkey | CC BY-SA 4.0 |
+| sequencer_minion.jpg | MinION portable sequencer.png | Mongan A.E. | CC BY 4.0 |

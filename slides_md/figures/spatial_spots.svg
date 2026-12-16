@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spatial transcriptomics: barcoded spots under a tissue section (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1210 306" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<text x="20" y="26" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >A slide covered in spots</text>
+<rect x="20" y="44" width="470" height="236" rx="10" fill="#1b252d" stroke="#3a4650" stroke-width="2"/>
+<circle cx="50" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="79" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="108" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="137" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="166" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="195" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="224" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="253" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="282" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="311" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="340" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="369" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="398" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="427" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="456" cy="70" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="64" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="93" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="122" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="151" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="180" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="209" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="238" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="267" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="296" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="325" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="354" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="383" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="412" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="441" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="470" cy="96" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="50" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="79" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="108" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="137" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="166" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="195" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="224" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="253" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="282" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="311" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="340" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="369" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="398" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="427" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="456" cy="122" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="64" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="93" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="122" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="151" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="180" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="209" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="238" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="267" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="296" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="325" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="354" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="383" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="412" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="441" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="470" cy="148" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="50" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="79" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="108" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="137" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="166" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="195" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="224" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="253" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="282" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="311" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="340" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="369" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="398" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="427" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="456" cy="174" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="64" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="93" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="122" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="151" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="180" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="209" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="238" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="267" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="296" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="325" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="354" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="383" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="412" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="441" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="470" cy="200" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="50" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="79" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="108" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="137" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="166" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="195" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="224" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="253" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="282" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="311" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="340" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="369" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="398" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="427" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="456" cy="226" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="64" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="93" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="122" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="151" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="180" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="209" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="238" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="267" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="296" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="325" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="354" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="383" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="412" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="441" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<circle cx="470" cy="252" r="9" fill="none" stroke="#6f7f8a" stroke-width="1.5"/>
+<path d="M120,90 C190,50 330,60 400,110 C450,150 430,230 360,250 C280,275 170,265 120,220 C80,180 80,120 120,90 z" fill="#e76f51" fill-opacity="0.22" stroke="#e76f51" stroke-width="2"/>
+<text x="255" y="300" font-size="14" font-weight="600" fill="#e76f51" text-anchor="middle" >a thin slice of tissue laid on top</text>
+<circle cx="282" cy="174" r="11" fill="none" stroke="#cfe3ea" stroke-width="3"/>
+<path d="M293,170 L560,70 M293,178 L560,280" stroke="#cfe3ea" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+<text x="560" y="26" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >One spot, from the side</text>
+<rect x="560" y="250" width="330" height="14" fill="#55646f"/>
+<text x="725" y="284" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle" >glass slide</text>
+<ellipse cx="640" cy="96" rx="52" ry="34" fill="#e76f51" fill-opacity="0.22" stroke="#e76f51" stroke-width="2"/><ellipse cx="640" cy="96" rx="17" ry="12" fill="#e76f51" fill-opacity="0.5"/>
+<ellipse cx="740" cy="96" rx="52" ry="34" fill="#e76f51" fill-opacity="0.22" stroke="#e76f51" stroke-width="2"/><ellipse cx="740" cy="96" rx="17" ry="12" fill="#e76f51" fill-opacity="0.5"/>
+<ellipse cx="830" cy="96" rx="52" ry="34" fill="#e76f51" fill-opacity="0.22" stroke="#e76f51" stroke-width="2"/><ellipse cx="830" cy="96" rx="17" ry="12" fill="#e76f51" fill-opacity="0.5"/>
+<text x="725" y="54" font-size="14" font-weight="600" fill="#e76f51" text-anchor="middle" >cells in the tissue release their mRNA</text>
+<line x1="590" y1="250" x2="590" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="590" y1="236" x2="590" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="590" y1="212" x2="590" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="590" y1="200" x2="590" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<line x1="624" y1="250" x2="624" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="624" y1="236" x2="624" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="624" y1="212" x2="624" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="624" y1="200" x2="624" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<path d="M624,182 q-6,-7 0,-14 q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+<line x1="658" y1="250" x2="658" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="658" y1="236" x2="658" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="658" y1="212" x2="658" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="658" y1="200" x2="658" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<line x1="692" y1="250" x2="692" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="692" y1="236" x2="692" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="692" y1="212" x2="692" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="692" y1="200" x2="692" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<path d="M692,182 q-6,-7 0,-14 q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+<line x1="726" y1="250" x2="726" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="726" y1="236" x2="726" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="726" y1="212" x2="726" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="726" y1="200" x2="726" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<path d="M726,182 q-6,-7 0,-14 q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+<line x1="760" y1="250" x2="760" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="760" y1="236" x2="760" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="760" y1="212" x2="760" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="760" y1="200" x2="760" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<line x1="794" y1="250" x2="794" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="794" y1="236" x2="794" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="794" y1="212" x2="794" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="794" y1="200" x2="794" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<path d="M794,182 q-6,-7 0,-14 q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+<line x1="828" y1="250" x2="828" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="828" y1="236" x2="828" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="828" y1="212" x2="828" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="828" y1="200" x2="828" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<line x1="862" y1="250" x2="862" y2="236" stroke="#6f7f8a" stroke-width="4"/><line x1="862" y1="236" x2="862" y2="212" stroke="#b3a4e6" stroke-width="4"/><line x1="862" y1="212" x2="862" y2="200" stroke="#e9a23b" stroke-width="4"/><line x1="862" y1="200" x2="862" y2="184" stroke="#5cc4be" stroke-width="4"/>
+<path d="M862,182 q-6,-7 0,-14 q6,-7 0,-14 q-6,-7 0,-14" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+<text x="910" y="190" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >poly-T: catches mRNA</text>
+<text x="910" y="208" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >UMI</text>
+<text x="910" y="226" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" ><tspan font-weight='700'>spatial barcode</tspan>:</text>
+<text x="910" y="244" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >the same for every probe</text>
+<text x="910" y="262" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >in this spot, and</text>
+<text x="910" y="280" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >different in every spot</text>
+<rect x="896" y="180" width="8" height="12" fill="#5cc4be"/><rect x="896" y="198" width="8" height="12" fill="#e9a23b"/><rect x="896" y="216" width="8" height="12" fill="#b3a4e6"/>
+<text x="910" y="70" font-size="14" font-weight="600" fill="#cfe3ea" text-anchor="start" >A read's barcode says</text>
+<text x="910" y="88" font-size="14" font-weight="600" fill="#cfe3ea" text-anchor="start" >which spot it came</text>
+<text x="910" y="106" font-size="14" font-weight="600" fill="#cfe3ea" text-anchor="start" >from: where in the</text>
+<text x="910" y="124" font-size="14" font-weight="600" fill="#cfe3ea" text-anchor="start" >tissue that gene was on.</text>
+</svg>

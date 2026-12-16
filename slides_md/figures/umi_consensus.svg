@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- UMIs: tag each molecule, then build a consensus from its copies (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1220 322" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<circle cx="25" cy="24" r="13" fill="#cfe3ea"/>
+<text x="25" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >1</text>
+<text x="46" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Tag each original molecule</text>
+<circle cx="343" cy="24" r="13" fill="#cfe3ea"/>
+<text x="343" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >2</text>
+<text x="364" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >PCR and sequence: errors appear</text>
+<circle cx="783" cy="24" r="13" fill="#cfe3ea"/>
+<text x="783" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >3</text>
+<text x="804" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Group reads by tag and vote</text>
+<rect x="40" y="78" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="60" y="78" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<rect x="40" y="156" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="60" y="156" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="136" y="153" width="7" height="16" rx="2" fill="#e9a23b"/>
+<rect x="40" y="234" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="60" y="234" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<text x="40" y="64" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >tag (UMI)</text>
+<text x="136" y="148" font-size="13" font-weight="600" fill="#e9a23b" text-anchor="middle" >a real mutation</text>
+<text x="20" y="290" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Three DNA molecules from the sample.</text>
+<text x="20" y="309" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Each gets a different random tag.</text>
+<rect x="360" y="62" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="380" y="62" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="404" y="60" width="5" height="14" fill="#e76f51"/>
+<rect x="560" y="62" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="580" y="62" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="682" y="60" width="5" height="14" fill="#e76f51"/>
+<rect x="360" y="84" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="380" y="84" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<rect x="560" y="84" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="580" y="84" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="630" y="82" width="5" height="14" fill="#e76f51"/>
+<rect x="360" y="140" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="380" y="140" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="456" y="137" width="7" height="16" rx="2" fill="#e9a23b"/><rect x="490" y="138" width="5" height="14" fill="#e76f51"/>
+<rect x="560" y="140" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="580" y="140" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="656" y="137" width="7" height="16" rx="2" fill="#e9a23b"/>
+<rect x="360" y="162" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="380" y="162" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="456" y="159" width="7" height="16" rx="2" fill="#e9a23b"/><rect x="396" y="160" width="5" height="14" fill="#e76f51"/>
+<rect x="560" y="162" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="580" y="162" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="656" y="159" width="7" height="16" rx="2" fill="#e9a23b"/><rect x="622" y="160" width="5" height="14" fill="#e76f51"/>
+<rect x="360" y="218" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="380" y="218" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<rect x="560" y="218" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="580" y="218" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="618" y="216" width="5" height="14" fill="#e76f51"/>
+<rect x="360" y="240" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="380" y="240" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="472" y="238" width="5" height="14" fill="#e76f51"/>
+<rect x="560" y="240" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="580" y="240" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="594" y="238" width="5" height="14" fill="#e76f51"/>
+<text x="340" y="290" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Every copy keeps its molecule's tag. Each read has</text>
+<text x="340" y="309" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >the odd error (coral), in a different place each time.</text>
+<line x1="768" y1="83" x2="812" y2="83" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="830" y="78" width="20" height="10" fill="#5aa2e6" opacity="1"/><rect x="850" y="78" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<text x="1000" y="88" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >errors outvoted</text>
+<line x1="768" y1="161" x2="812" y2="161" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="830" y="156" width="20" height="10" fill="#b3a4e6" opacity="1"/><rect x="850" y="156" width="130" height="10" fill="#6f7f8a" opacity="1"/><rect x="926" y="153" width="7" height="16" rx="2" fill="#e9a23b"/>
+<text x="1000" y="166" font-size="14" font-weight="600" fill="#e9a23b" text-anchor="start" >mutation: in every copy</text>
+<line x1="768" y1="239" x2="812" y2="239" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="830" y="234" width="20" height="10" fill="#5cc46a" opacity="1"/><rect x="850" y="234" width="130" height="10" fill="#6f7f8a" opacity="1"/>
+<text x="1000" y="244" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >errors outvoted</text>
+<text x="770" y="290" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >One consensus read per original molecule.</text>
+<text x="770" y="309" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >An error is in one copy; a real change is in all.</text>
+<line x1="318" y1="46" x2="318" y2="316" stroke="#3a4650" stroke-width="1.5"/>
+<line x1="744" y1="46" x2="744" y2="316" stroke="#3a4650" stroke-width="1.5"/>
+</svg>

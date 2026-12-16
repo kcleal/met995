@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cytosine and 5-methylcytosine (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 660 304" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<line x1="150.0" y1="98.0" x2="195.0" y2="124.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="195.0" y1="124.0" x2="195.0" y2="176.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="195.0" y1="176.0" x2="150.0" y2="202.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="150.0" y1="202.0" x2="105.0" y2="176.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="105.0" y1="176.0" x2="105.0" y2="124.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="105.0" y1="124.0" x2="150.0" y2="98.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="187.8" y1="128.2" x2="187.8" y2="171.8" stroke="#e6ecef" stroke-width="3"/>
+<line x1="112.2" y1="128.2" x2="150.0" y2="106.3" stroke="#e6ecef" stroke-width="3"/>
+<line x1="150.0" y1="98.0" x2="150.0" y2="68.0" stroke="#e6ecef" stroke-width="3"/>
+<text x="150.0" y="60.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >NH₂</text>
+<line x1="105.0" y1="172.5" x2="75.0" y2="189.5" stroke="#e6ecef" stroke-width="3"/>
+<line x1="105.0" y1="179.5" x2="75.0" y2="196.5" stroke="#e6ecef" stroke-width="3"/>
+<text x="60.96667900320918" y="206.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >O</text>
+<line x1="150.0" y1="214.0" x2="150.0" y2="242.0" stroke="#9aa8b2" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="150.0" y="260.0" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle" >to the DNA backbone</text>
+<circle cx="150.0" cy="202.0" r="13" fill="#12191f"/>
+<text x="150.0" y="209.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >N</text>
+<circle cx="105.0" cy="124.0" r="13" fill="#12191f"/>
+<text x="105.0" y="131.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >N</text>
+<line x1="195.0" y1="124.0" x2="219.0" y2="110.0" stroke="#e6ecef" stroke-width="3"/>
+<text x="229.0" y="112.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >H</text>
+<text x="150" y="26" font-size="18" font-weight="600" fill="#cfe3ea" text-anchor="middle" >Cytosine (C)</text>
+<line x1="268" y1="150" x2="338" y2="150" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="303" y="138" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle" >DNMT</text>
+<line x1="460.0" y1="98.0" x2="505.0" y2="124.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="505.0" y1="124.0" x2="505.0" y2="176.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="505.0" y1="176.0" x2="460.0" y2="202.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="460.0" y1="202.0" x2="415.0" y2="176.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="415.0" y1="176.0" x2="415.0" y2="124.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="415.0" y1="124.0" x2="460.0" y2="98.0" stroke="#e6ecef" stroke-width="3"/>
+<line x1="497.8" y1="128.2" x2="497.8" y2="171.8" stroke="#e6ecef" stroke-width="3"/>
+<line x1="422.2" y1="128.2" x2="460.0" y2="106.3" stroke="#e6ecef" stroke-width="3"/>
+<line x1="460.0" y1="98.0" x2="460.0" y2="68.0" stroke="#e6ecef" stroke-width="3"/>
+<text x="460.0" y="60.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >NH₂</text>
+<line x1="415.0" y1="172.5" x2="385.0" y2="189.5" stroke="#e6ecef" stroke-width="3"/>
+<line x1="415.0" y1="179.5" x2="385.0" y2="196.5" stroke="#e6ecef" stroke-width="3"/>
+<text x="370.9666790032092" y="206.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >O</text>
+<line x1="460.0" y1="214.0" x2="460.0" y2="242.0" stroke="#9aa8b2" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="460.0" y="260.0" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle" >to the DNA backbone</text>
+<circle cx="460.0" cy="202.0" r="13" fill="#12191f"/>
+<text x="460.0" y="209.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >N</text>
+<circle cx="415.0" cy="124.0" r="13" fill="#12191f"/>
+<text x="415.0" y="131.0" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="middle" >N</text>
+<line x1="505.0" y1="124.0" x2="535.0" y2="107.0" stroke="#e76f51" stroke-width="4"/>
+<rect x="537.0" y="84.0" width="56" height="30" rx="8" fill="#e76f51"/>
+<text x="565.0" y="105.0" font-size="19" font-weight="700" fill="#12191f" text-anchor="middle" >CH₃</text>
+<text x="565.0" y="132.0" font-size="14" font-weight="600" fill="#e76f51" text-anchor="middle" >methyl group</text>
+<text x="565.0" y="150.0" font-size="14" font-weight="400" fill="#e76f51" text-anchor="middle" >on carbon 5</text>
+<text x="460" y="26" font-size="18" font-weight="600" fill="#cfe3ea" text-anchor="middle" >5-methylcytosine (5mC)</text>
+<text x="330" y="292" font-size="15" font-weight="600" fill="#cfe3ea" text-anchor="middle" >Both pair with G: the sequence does not change</text>
+</svg>

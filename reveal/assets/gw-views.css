@@ -10,6 +10,8 @@
 }
 .gw-embed .gw-bar button:hover { border-color: var(--teal, #2a8c8c); }
 .gw-embed .gw-bar button.active { background: var(--teal, #2a8c8c); color: #fff; }
+.gw-embed .gw-bar button.gw-track { background: transparent; border: 1px dashed var(--plum, #8f7fd0); color: var(--plum, #8f7fd0); margin-left: 10px; }
+.gw-embed .gw-bar button.gw-track.active { background: var(--plum, #8f7fd0); border-style: solid; color: #fff; }
 .gw-embed .gw-bar button:focus-visible { outline: 2px solid var(--coral, #e76f51); outline-offset: 2px; }
 .gw-embed .gw-open { margin-left: auto; font: 500 14px var(--sans, system-ui, sans-serif); color: var(--teal-dark, #1f6468); }
 .gw-embed .gw-frame {

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Short-read RNA-seq: from mRNA to cDNA to counts (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1220 306" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<circle cx="25" cy="24" r="13" fill="#cfe3ea"/>
+<text x="25" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >1</text>
+<text x="46" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Pick out the mRNA</text>
+<circle cx="331" cy="24" r="13" fill="#cfe3ea"/>
+<text x="331" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >2</text>
+<text x="352" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Copy RNA into DNA</text>
+<circle cx="637" cy="24" r="13" fill="#cfe3ea"/>
+<text x="637" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >3</text>
+<text x="658" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Make a library, sequence</text>
+<circle cx="943" cy="24" r="13" fill="#cfe3ea"/>
+<text x="943" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >4</text>
+<text x="964" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Align and count</text>
+<path d="M20,76 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/>
+<text x="196" y="81" font-size="15" font-weight="700" fill="#e76f51" text-anchor="start" font-family="ui-monospace, Menlo, monospace">AAAAAA</text>
+<text x="20" y="104" font-size="14" font-weight="600" fill="#e76f51" text-anchor="start" >mRNA, with its poly-A tail</text>
+<path d="M30,140 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0" fill="none" stroke="#6f7f8a" stroke-width="4" stroke-linecap="round"/>
+<path d="M50,158 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0" fill="none" stroke="#6f7f8a" stroke-width="4" stroke-linecap="round"/>
+<path d="M70,176 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0" fill="none" stroke="#6f7f8a" stroke-width="4" stroke-linecap="round"/>
+<text x="20" y="204" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >ribosomal RNA: over 80% of the</text>
+<text x="20" y="222" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >RNA in a cell, and not wanted</text>
+<text x="20" y="256" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Keep RNA with a poly-A tail,</text>
+<text x="20" y="275" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >or remove the ribosomal RNA.</text>
+<path d="M326,76 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0 q7,-6 14,0 q7,6 14,0" fill="none" stroke="#e76f51" stroke-width="5" stroke-linecap="round"/>
+<text x="502" y="81" font-size="15" font-weight="700" fill="#e76f51" text-anchor="start" font-family="ui-monospace, Menlo, monospace">AAAAAA</text>
+<text x="502" y="104" font-size="15" font-weight="700" fill="#5cc4be" text-anchor="start" font-family="ui-monospace, Menlo, monospace">TTTTTT</text>
+<text x="502" y="122" font-size="13" font-weight="400" fill="#5cc4be" text-anchor="start" >primer</text>
+<line x1="498" y1="98" x2="418" y2="98" stroke="#5cc4be" stroke-width="5"/>
+<ellipse cx="404" cy="98" rx="20" ry="13" fill="#e9a23b"/>
+<line x1="380" y1="98" x2="348" y2="98" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="404" y="132" font-size="14" font-weight="600" fill="#e9a23b" text-anchor="middle" >reverse transcriptase</text>
+<text x="326" y="166" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >An enzyme that reads RNA and</text>
+<text x="326" y="185" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >writes DNA. It starts from a</text>
+<text x="326" y="204" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >primer on the tail and makes</text>
+<text x="326" y="223" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" ><tspan font-weight='700'>complementary DNA: cDNA</tspan>.</text>
+<line x1="326" y1="262" x2="526" y2="262" stroke="#5cc4be" stroke-width="5"/>
+<line x1="326" y1="272" x2="526" y2="272" stroke="#5cc4be" stroke-width="5" opacity="0.6"/>
+<text x="534" y="272" font-size="14" font-weight="600" fill="#5cc4be" text-anchor="start" >cDNA</text>
+<text x="326" y="296" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >A sequencer reads DNA, not RNA</text>
+<rect x="632" y="70" width="70" height="10" rx="3" fill="#5cc4be"/>
+<rect x="712" y="70" width="60" height="10" rx="3" fill="#5cc4be"/>
+<rect x="782" y="70" width="70" height="10" rx="3" fill="#5cc4be"/>
+<text x="632" y="104" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >fragment the cDNA</text>
+<rect x="632" y="130" width="26" height="10" rx="3" fill="#b3a4e6"/><rect x="658" y="130" width="80" height="10" fill="#5cc4be"/><rect x="738" y="130" width="26" height="10" rx="3" fill="#b3a4e6"/>
+<rect x="658" y="150" width="26" height="10" rx="3" fill="#b3a4e6"/><rect x="684" y="150" width="80" height="10" fill="#5cc4be"/><rect x="764" y="150" width="26" height="10" rx="3" fill="#b3a4e6"/>
+<rect x="684" y="170" width="26" height="10" rx="3" fill="#b3a4e6"/><rect x="710" y="170" width="80" height="10" fill="#5cc4be"/><rect x="790" y="170" width="26" height="10" rx="3" fill="#b3a4e6"/>
+<text x="632" y="210" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >add adapters: an ordinary library</text>
+<text x="632" y="250" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Sequenced on Illumina like any</text>
+<text x="632" y="269" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >other library: 20–50 million</text>
+<text x="632" y="288" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >read pairs per sample.</text>
+<line x1="938" y1="170" x2="1208" y2="170" stroke="#6f7f8a" stroke-width="3"/>
+<rect x="938" y="161" width="60" height="18" fill="#e9a23b"/>
+<rect x="1048" y="161" width="50" height="18" fill="#e9a23b"/>
+<rect x="1138" y="161" width="70" height="18" fill="#e9a23b"/>
+<text x="1073" y="198" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="middle" >a gene: three exons, two introns</text>
+<rect x="939" y="76" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1050" y="76" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1143" y="76" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="949" y="90" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1053" y="90" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1157" y="90" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="946" y="104" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1054" y="104" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1140" y="104" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="956" y="118" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1053" y="118" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="1165" y="118" width="32" height="8" rx="2" fill="#cfe3ea"/>
+<rect x="980" y="132" width="18" height="8" fill="#cfe3ea"/><rect x="1048" y="132" width="16" height="8" fill="#cfe3ea"/><line x1="998" y1="136" x2="1048" y2="136" stroke="#cfe3ea" stroke-width="1.5"/>
+<rect x="1080" y="146" width="18" height="8" fill="#cfe3ea"/><rect x="1138" y="146" width="16" height="8" fill="#cfe3ea"/><line x1="1098" y1="150" x2="1138" y2="150" stroke="#cfe3ea" stroke-width="1.5"/>
+<text x="938" y="66" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >reads</text>
+<text x="938" y="232" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Reads land on exons; some span</text>
+<text x="938" y="251" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >a splice junction (thin line).</text>
+<text x="938" y="270" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" ><tspan font-weight='700'>Count the reads per gene.</tspan></text>
+<line x1="310" y1="46" x2="310" y2="300" stroke="#3a4650" stroke-width="1.5"/>
+<line x1="616" y1="46" x2="616" y2="300" stroke="#3a4650" stroke-width="1.5"/>
+<line x1="922" y1="46" x2="922" y2="300" stroke="#3a4650" stroke-width="1.5"/>
+</svg>

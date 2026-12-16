@@ -280,7 +280,11 @@
     const light = h.mk("ellipse", { cx: WX, cy: WY1 + 4, rx: 46, ry: 26, fill: "#bfe6e3", opacity: 0.25 });
     h.mk("rect", { x: 30, y: WY0, width: 76, height: WY1 - WY0, rx: 4, fill: C.line }); h.mk("rect", { x: 194, y: WY0, width: 76, height: WY1 - WY0, rx: 4, fill: C.line });
     h.mk("rect", { x: 30, y: WY1, width: 240, height: 9, fill: "#55646f" });
-    h.txt(150, WY1 + 30, "light from below reaches only the floor", { anchor: "middle", size: 13, fill: C.mute });
+    // excitation light: a wave running along under the glass; it cannot climb the narrow well
+    const beam = h.mk("path", { fill: "none", stroke: "#7fd0ff", "stroke-width": 2.5, "stroke-linecap": "round", opacity: 0.9 });
+    h.mk("path", { d: `M22,${WY1 + 21} l8,-5 v10 z`, fill: "#7fd0ff" });
+    h.txt(150, WY1 + 48, "laser light runs under the glass: too wide a wave", { anchor: "middle", size: 12.5, fill: "#7fd0ff" });
+    h.txt(150, WY1 + 64, "to enter the well, so only the floor is lit", { anchor: "middle", size: 12.5, fill: "#7fd0ff" });
     // SMRTbell loop: four dashed paths sharing one ellipse, pathLength normalised to 100
     const loopD = `M${WX},${WY1 - 14} a26,50 0 1,1 0,-100 a26,50 0 1,1 0,100 z`;
     const seg = [[C.teal, 42, 0], [C.coral, 8, 42], [C.lteal, 42, 50], [C.coral, 8, 92]].map(([col, len, start]) =>
@@ -288,7 +292,7 @@
     const flash = h.mk("circle", { cx: WX, cy: WY1 - 12, r: 18, fill: "#fff", opacity: 0 });
     h.mk("ellipse", { cx: WX, cy: WY1 - 12, rx: 17, ry: 12, fill: C.gold });
     h.txt(WX, WY0 - 10, "polymerase (gold) at the floor", { size: 12.5, fill: C.gold, anchor: "middle" });
-    const nts = [...Array(9)].map((_, i) => h.mk("circle", { r: 4.5, fill: BASE["ACGT"[i % 4]] }));
+    const nts = [...Array(10)].map((_, i) => h.mk("circle", { r: 4.5, fill: BASE["ACGT"[i % 4]], opacity: 0.85 }));
     // pulse trace
     const TX = 330, TW = 840, TY = 108, NE = 64, PASS = 16;
     h.txt(TX, 28, "Light pulses from that one well: each colour is a base being added", { fill: C.head, weight: 600, size: 16 });
@@ -317,7 +321,11 @@
       const cur = pulses[Math.min(NE - 1, Math.floor(ev))];
       flash.setAttribute("fill", cur.n.getAttribute("fill")); h.op(flash, on * 0.75); flash.setAttribute("r", (14 + on * 10).toFixed(1));
       light.setAttribute("opacity", (0.2 + on * 0.12).toFixed(2));
-      nts.forEach((n, i) => { const a = t * 40 + i * 2.1; h.set(n, { cx: WX + Math.sin(a * 0.7 + i) * 34, cy: 110 + ((i * 31 + t * 900 * (0.5 + rnd(i, 1))) % 95) }); });
+      // free nucleotides wander (a sum of slow sines per dot), they do not fall
+      nts.forEach((n, i) => { const a = t * 55, f1 = 0.6 + rnd(i, 1), f2 = 0.5 + rnd(i, 2), f3 = 1.3 + rnd(i, 3), f4 = 1.1 + rnd(i, 4);
+        const wx = 0.62 * Math.sin(a * f1 + i * 1.7) + 0.38 * Math.sin(a * f3 + i * 4.1), wy = 0.62 * Math.sin(a * f2 + i * 2.9) + 0.38 * Math.cos(a * f4 + i * 0.7);
+        h.set(n, { cx: WX + wx * 36, cy: (WY0 + WY1) / 2 - 8 + wy * 58 }); });
+      { let d = ""; const ph2 = t * 260; for (let x = 30; x <= 270; x += 4) d += (x === 30 ? "M" : "L") + x + "," + (WY1 + 21 + Math.sin(x * 0.2 - ph2) * 6).toFixed(1); beam.setAttribute("d", d); }
       pulses.forEach((q, i) => h.op(q.n, i < ev ? 1 : 0));
       marks.forEach((m, p) => h.op(m, ev >= (p + 1) * PASS ? 0.9 : 0)); plab.forEach((l, p) => h.op(l, ev > p * PASS + 2 ? 1 : 0));
       h.op(slab, ev > 3 ? 1 : 0);
@@ -326,10 +334,10 @@
       h.op(cons, prog(t, 0.8, 0.9));
     };
   }
-  hifi.view = "0 0 1200 262";
+  hifi.view = "0 0 1200 292";
   hifi.steps = [[0.05, "1 · One molecule"], [0.3, "2 · Round the loop"], [0.7, "3 · Four passes"], [0.95, "4 · Consensus"]];
-  hifi.stages = [[0, "<b>One polymerase, one DNA molecule</b>, at the bottom of a well so narrow that light only reaches its floor."],
-    [0.06, "Each base is tagged with a dye. While the polymerase holds a base to add it, the dye sits in the light: a <b>pulse</b>."],
+  hifi.stages = [[0, "<b>One polymerase, one DNA molecule</b>, at the bottom of a well. Laser light passes under the glass; the well is too narrow for it to enter, so only the floor is lit."],
+    [0.06, "Dye-tagged bases drift in and out. Only a base the polymerase <b>holds</b> to add stays in the lit floor long enough to glow: a <b>pulse</b>."],
     [0.18, "The template is a <b>closed loop</b>: forward strand, hairpin, reverse strand, hairpin. The polymerase just keeps going."],
     [0.36, "Each lap gives another <b>pass</b> over the same insert. A single pass has ~10–15% errors (coral), at random places."],
     [0.72, "Line the passes up: the errors fall in different places each time."],

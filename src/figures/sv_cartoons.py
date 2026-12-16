@@ -9,6 +9,7 @@ a read is an interval on the sample, and each piece of the sample knows which re
 interval and strand it came from, so the pictures cannot disagree with the biology.
 build_reveal.py inlines them where a slide says <div class="svgfile" data-file="figures/x.svg"></div>.
 """
+import math
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "slides_md" / "figures"
@@ -19,7 +20,24 @@ FILL = {"A": "#bfe6e3", "B": "#f6d9a6", "C": "#d5cdee", "D": "#f7c9bc", "X": "#f
 H = 14  # read height
 
 
-def arrow(a, b, y, d, fill, extra=""):
+BASES = ["#5cc46a", "#5aa2e6", "#e9a23b", "#e76f51"]  # A, C, G, T as a genome browser colours mismatches
+
+
+def softclip(x0, x1, y, h=H):
+    """Soft-clipped bases as GW or IGV draw them: the read carries on, every base a coloured mismatch."""
+    out = [f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="{h}" fill="{NAVY}" fill-opacity="0.16"/>']
+    for i in range(max(1, int((x1 - x0) / 4))):
+        col = BASES[int(abs(math.sin(i * 12.9898 + x0 * 0.37)) * 43758.5453) % 4]
+        out.append(f'<line x1="{x0 + 2 + i * 4}" y1="{y}" x2="{x0 + 2 + i * 4}" y2="{y + h}" stroke="{col}" stroke-width="2.6"/>')
+    return "".join(out)
+
+
+def rlabel(a, b, y, text, h=H, fill=DARK):
+    """R1 / R2 written on a read."""
+    return f'<text x="{(a + b) / 2}" y="{y + h / 2 + 4}" text-anchor="middle" font-size="{11.5 if h <= 14 else 14}" font-weight="700" fill="{fill}">{text}</text>'
+
+
+def arrow(a, b, y, d, fill, extra="", H=H):
     a, b = min(a, b), max(a, b)
     t = min(7, (b - a) / 2)
     pts = [(a, y), (b - t, y), (b, y + H / 2), (b - t, y + H), (a, y + H)] if d > 0 else [(b, y), (a + t, y), (a, y + H / 2), (a + t, y + H), (b, y + H)]
@@ -74,6 +92,7 @@ class Fig:
         ys = {"pair": 46, "split": 68, "long": 90}
         o.append(f'<line x1="{b1}" y1="{ys["pair"] + 7}" x2="{a2}" y2="{ys["pair"] + 7}" stroke="{NAVY}" stroke-width="1.5"/>')
         o += [arrow(a1, b1, ys["pair"], 1, NAVY), arrow(a2, b2, ys["pair"], -1, NAVY), arrow(*split, ys["split"], 1, NAVY), arrow(*long, ys["long"], 1, PLUM)]
+        o += [rlabel(a1, b1, ys["pair"], "R1"), rlabel(a2, b2, ys["pair"], "R2")]
         self.label("Read pair", 58, False); self.label("One short read", 80, False); self.label("Long read", 102, False)
         o.append(f'<text x="660" y="130" text-anchor="middle" font-size="14" fill="{MUTED}">↓  the aligner places each read where it matches the reference  ↓</text>')
         # ---- the same reads on the reference
@@ -86,11 +105,13 @@ class Fig:
         if p2[0] is None:
             o.append(arrow(p1[0], p1[1], y, p1[2], CORAL))
             o.append(f'<rect x="{max(p1[0], p1[1]) + 26}" y="{y}" width="70" height="{H}" fill="none" stroke="{CORAL}" stroke-dasharray="4 3" stroke-width="1.5"/>')
+            o.append(rlabel(p1[0], p1[1], y, "R1")); o.append(rlabel(max(p1[0], p1[1]) + 26, max(p1[0], p1[1]) + 96, y, "R2", fill=CORAL))
             o.append(f'<text x="{max(p1[0], p1[1]) + 104}" y="{y + 12}" font-size="14" fill="{CORAL}">mate does not align</text>')
         else:
             xs = sorted([p1[0], p1[1], p2[0], p2[1]])
             o.append(f'<line x1="{xs[1]}" y1="{y + 7}" x2="{xs[2]}" y2="{y + 7}" stroke="{CORAL}" stroke-width="1.5"/>')
             o += [arrow(p1[0], p1[1], y, p1[2], CORAL), arrow(p2[0], p2[1], y, p2[2], CORAL)]
+            o += [rlabel(p1[0], p1[1], y, "R1"), rlabel(p2[0], p2[1], y, "R2")]
         self.label("Read pair", y + 12, False)
         # split read: the larger part is the alignment, the rest is soft-clipped
         sp = self.parts(*split, 1)
@@ -101,7 +122,7 @@ class Fig:
         edge = prim[1] if first_is_primary else prim[0]
         away = (1 if prim[1] > prim[0] else -1) * (1 if first_is_primary else -1)
         cx0, cx1 = sorted([edge, edge + away * other[3]])
-        o.append(f'<rect x="{cx0}" y="{y}" width="{cx1 - cx0}" height="{H}" fill="{CORAL}" fill-opacity="0.55" stroke="{CORAL}" stroke-width="1.5"/>')
+        o.append(softclip(cx0, cx1, y))
         o.append(f'<text x="{cx1 + 6 if away > 0 else cx0 - 6}" y="{y + 12}" text-anchor="{"start" if away > 0 else "end"}" font-size="14" fill="{CORAL}">soft clip</text>')
         if other[0] is not None:
             a, b = sorted(other[:2])
@@ -207,38 +228,37 @@ def overview():
 
 def clues():
     """The vocabulary: a proper pair, discordant pairs, and a soft-clipped (split) read."""
-    o = []
-    def ref(y, x0=20, x1=600):
+    o, RH = [], 22
+    def ref(y, x0=30, x1=640):
         o.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="8" fill="{DEPTH}"/>')
-    def txt(x, y, t, fill=MUTED, size=15, weight=400, anchor="start"):
+    def txt(x, y, t, fill=MUTED, size=17, weight=400, anchor="start"):
         o.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{t}</text>')
+    def pair(a1, b1, a2, b2, y, col, d2=-1, link=True):
+        if link:
+            o.append(f'<line x1="{b1}" y1="{y + RH / 2}" x2="{a2}" y2="{y + RH / 2}" stroke="{col}" stroke-width="1.5"/>')
+        o.append(arrow(a1, b1, y, 1, col, H=RH)); o.append(rlabel(a1, b1, y, "R1", RH))
+        if a2 is not None:
+            o.append(arrow(a2, b2, y, d2, col, H=RH)); o.append(rlabel(a2, b2, y, "R2", RH))
+    X = 670
     # 1 proper pair
-    txt(20, 20, "A proper pair", NAVY, 17, 700)
-    o.append(f'<line x1="250" y1="43" x2="370" y2="43" stroke="{NAVY}" stroke-width="1.5"/>')
-    o += [arrow(180, 250, 36, 1, NAVY), arrow(370, 440, 36, -1, NAVY)]
-    ref(58); txt(310, 32, "~400 bp", MUTED, 14, 400, "middle"); txt(460, 48, "facing each other, the expected distance apart")
+    txt(30, 22, "A proper pair", NAVY, 19, 700)
+    pair(210, 300, 400, 490, 36, NAVY); ref(64); txt(350, 32, "~400 bp", MUTED, 15, 400, "middle"); txt(X, 54, "R1 and R2 face each other,"); txt(X, 76, "the expected distance apart")
     # 2 discordant pairs
-    txt(20, 98, "Discordant pairs", CORAL, 17, 700)
-    o.append(f'<line x1="130" y1="121" x2="470" y2="121" stroke="{CORAL}" stroke-width="1.5"/>')
-    o += [arrow(60, 130, 114, 1, CORAL), arrow(470, 540, 114, -1, CORAL)]
-    ref(136); txt(620, 126, "too far apart")
-    o.append(f'<line x1="250" y1="163" x2="370" y2="163" stroke="{CORAL}" stroke-width="1.5"/>')
-    o += [arrow(180, 250, 156, 1, CORAL), arrow(370, 440, 156, 1, CORAL)]
-    ref(178); txt(620, 168, "same direction, or facing outwards")
-    o += [arrow(180, 250, 198, 1, CORAL)]
-    o.append(f'<line x1="250" y1="205" x2="300" y2="205" stroke="{CORAL}" stroke-width="1.5" stroke-dasharray="4 3"/>')
-    txt(308, 210, "chr15", CORAL, 14, 700)
-    ref(220); txt(620, 210, "mate on another chromosome")
+    txt(30, 116, "Discordant pairs", CORAL, 19, 700)
+    pair(70, 160, 510, 600, 130, CORAL); ref(158); txt(X, 148, "too far apart")
+    pair(210, 300, 400, 490, 184, CORAL, d2=1); ref(212); txt(X, 202, "same direction (or facing outwards)")
+    pair(210, 300, None, None, 238, CORAL, link=False)
+    o.append(f'<line x1="300" y1="249" x2="350" y2="249" stroke="{CORAL}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+    txt(358, 255, "R2 on chr15", CORAL, 16, 700); ref(266); txt(X, 256, "mate on another chromosome")
     # 3 soft clip
-    txt(20, 262, "A soft-clipped (split) read", PLUM, 17, 700)
-    o.append(arrow(180, 300, 278, 1, NAVY))
-    o.append(f'<rect x="300" y="278" width="80" height="{H}" fill="{CORAL}" fill-opacity="0.55" stroke="{CORAL}" stroke-width="1.5"/>')
-    o.append(f'<line x1="300" y1="270" x2="300" y2="312" stroke="{CORAL}" stroke-width="1.5" stroke-dasharray="5 4"/>')
-    ref(300)
-    txt(240, 332, "90 bases aligned", NAVY, 14, 400, "middle"); txt(340, 332, "61 clipped", CORAL, 14, 400, "middle")
-    txt(620, 284, "CIGAR 90M61S: the read fits the reference"); txt(620, 304, "up to a point, then stops matching.")
-    txt(620, 330, "The clipped bases are still in the BAM."); 
-    return '<svg class="diagram" viewBox="0 0 1220 345" xmlns="http://www.w3.org/2000/svg" font-size="15">\n' + "\n".join(o) + "\n</svg>\n"
+    txt(30, 312, "A soft-clipped (split) read", PLUM, 19, 700)
+    o.append(arrow(210, 350, 328, 1, NAVY, H=RH)); o.append(softclip(350, 446, 328, RH))
+    o.append(f'<line x1="350" y1="318" x2="350" y2="372" stroke="{CORAL}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    ref(356)
+    txt(280, 386, "90 bases aligned", NAVY, 15, 400, "middle"); txt(400, 386, "61 clipped", CORAL, 15, 400, "middle")
+    txt(X, 336, "The read matches up to a point,"); txt(X, 358, "then every base disagrees: a browser")
+    txt(X, 380, "draws the clipped bases in colour")
+    return '<svg class="diagram" viewBox="0 0 1000 394" xmlns="http://www.w3.org/2000/svg" font-size="17">\n' + "\n".join(o) + "\n</svg>\n"
 
 
 if __name__ == "__main__":

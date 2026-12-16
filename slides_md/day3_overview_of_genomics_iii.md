@@ -59,7 +59,7 @@ A reminder of Day 2. The labels are hidden on purpose: what does each picture sh
 - RNA, single cells, tissue sections, cell-free DNA
 - SNVs and indels in real reads
 - Structural variants: how reads give them away
-- Practical: *Design a sequencing strategy*
+- Practical: *Find the structural variants*
 </div>
 </div>
 
@@ -91,26 +91,47 @@ The cliff around 2008 is the arrival of second-generation (massively parallel) s
 
 ## Sanger sequencing: the original
 
-<div class="cols" markdown="1">
+<div class="svgfile" data-file="figures/sanger_method.svg" data-style="max-height:335px"></div>
+
+<div class="cols small" markdown="1">
 <div markdown="1">
 
-- **Chain termination** (Sanger, 1977): DNA polymerase copies a template; fluorescent **dideoxynucleotides** stop each copy at a known base
-- Fragments are separated by size in a capillary, and the colours are read in order
-- **~800–1,000 bp** reads, ~99.99% accurate, **one fragment at a time**
+- **~800–1,000 bases** per read, ~99.99% accurate, but **one fragment at a time**
+- The Human Genome Project (1990–2003) was mostly Sanger: 13 years, about US$2.7 billion
 - Still the usual way to **confirm** a single variant found by NGS
 </div>
-<div markdown="1">
-<div class="stats">
-<div class="stat"><b>13 years</b><span>Human Genome Project (1990–2003), mostly Sanger</span></div>
-<div class="stat coral"><b>~US$2.7 bn</b><span>for one genome. The limit was doing one fragment per capillary</span></div>
-</div>
-</div>
-</div>
-
-
 <div class="why" markdown="1">
-Sanger reads one fragment per capillary. Everything since reads **millions of fragments side by side**, and needs three things: a **library** (fragments with known ends), a **signal** from each fragment, and a surface to read them all at once.
+The limit is the gel: each lane (later, each capillary) reads **one fragment**. Everything since reads millions of fragments side by side.
 </div>
+</div>
+
+Note:
+Chain termination (Sanger, 1977). A terminator is a dideoxynucleotide: a base with no 3′-OH group, so nothing can be joined after it. Only a small share of the bases in the tube are terminators, so by chance copies stop at every possible position. The original method ran four separate reactions, one per terminator, in four lanes of a gel, as drawn. Automated machines put all four terminators in one tube, each with its own dye, and run the fragments through a thin capillary past a laser: the colours come out in order of length, which is the trace (chromatogram) you may have seen.
+
+---
+
+## From one fragment to billions
+
+<div class="cols wide-right" markdown="1">
+<figure class="struct"><img src="img/photo/sequencer_novaseq.jpg" alt="An Illumina NovaSeq 6000 sequencer in a laboratory" style="max-height:440px;border-radius:8px"><figcaption>An Illumina NovaSeq 6000. Magnus Manske, CC BY-SA 4.0</figcaption></figure>
+<div markdown="1">
+
+A modern sequencer does not read fragments one by one. It reads **all of them at the same time**, on a glass slide called a flow cell.
+
+<div class="stats">
+<div class="stat"><b>~26 billion</b><span>fragments read on the largest Illumina flow cell</span></div>
+<div class="stat coral"><b>~2 days</b><span>for one run</span></div>
+<div class="stat plum"><b>~60</b><span>human genomes at 30× from that one flow cell</span></div>
+</div>
+
+<div class="why small" markdown="1">
+Reading billions of fragments side by side needs three things: a **library** (fragments with known ends), a **signal** from each fragment, and a **surface** to hold them all. The next slides take Illumina through each step.
+</div>
+</div>
+</div>
+
+Note:
+Figures are for the NovaSeq X Plus with a 25B flow cell: about 26 billion clusters and up to 8,000 Gb of sequence per flow cell (the machine runs two at once). A human genome at 30× is roughly 100 Gb. The Human Genome Project produced one genome in 13 years; this is about 60 in two days, from one flow cell.
 
 ---
 
@@ -317,8 +338,9 @@ The wells are zero-mode waveguides (ZMWs): holes about 100 nm across, narrower t
 
 ## PacBio HiFi: what you get
 
-<div class="cols" markdown="1">
-<div markdown="1">
+<div class="cols" style="grid-template-columns:0.62fr 1.15fr 1fr" markdown="1">
+<figure class="struct"><img src="img/photo/sequencer_pacbio_sequel.jpg" alt="A PacBio Sequel sequencer" style="max-height:330px;border-radius:8px"><figcaption>A PacBio Sequel, the machine before today's Revio. Owlmonkey, CC BY-SA 4.0</figcaption></figure>
+<div class="small" markdown="1">
 
 - **15–25 kb reads at >99.9% accuracy**: long and accurate in the same read
 - Remaining errors are mostly small **indels in homopolymers**
@@ -326,7 +348,7 @@ The wells are zero-mode waveguides (ZMWs): holes about 100 nm across, narrower t
 - About one 30× human genome per SMRT cell; cost per genome several times that of short reads
 </div>
 <div markdown="1">
-<div class="card plum" markdown="1">
+<div class="card plum small" markdown="1">
 ### Best for
 
 - Structural variants and complex rearrangements
@@ -382,31 +404,36 @@ A flow cell holds thousands of pores (MinION about 2,000; PromethION about 10,00
 
 ## Nanopore: what the design allows
 
-<div class="cols four" markdown="1">
+<div class="cols" style="grid-template-columns:0.8fr 1fr 1fr" markdown="1">
+<figure class="struct"><img src="img/photo/sequencer_minion.jpg" alt="A MinION nanopore sequencer held in two hands, plugged into a USB cable" style="border-radius:8px"><figcaption>A MinION: a whole sequencer, powered from a laptop. Mongan A.E., CC BY 4.0</figcaption></figure>
+<div markdown="1">
 <div class="card teal small" markdown="1">
 ### Ultra-long reads
 With careful extraction, half the data can be in reads over **100 kb**. These crossed the centromeres and finished the T2T genome (Day 2).
 </div>
-<div class="card gold small" markdown="1">
-### Real time
-Reads arrive while the run continues. **Adaptive sampling**: software reads the first few hundred bases, and if the molecule is not wanted, reverses the voltage and **ejects** it. Targeting with no lab step.
-</div>
 <div class="card coral small" markdown="1">
 ### Native molecules
-**Modified bases** change the current, so 5mC and others are read directly. **Direct RNA**: the RNA itself, with its modifications and poly-A tail, no conversion to cDNA.
+**Modified bases** change the current, so 5mC is read directly. RNA can go through the pore too, with no copying.
+</div>
+</div>
+<div markdown="1">
+<div class="card gold small" markdown="1">
+### Real time
+Reads arrive while the run continues. Software can read the start of a molecule and **eject** it if it is not wanted: targeting with no lab step.
 </div>
 <div class="card plum small" markdown="1">
 ### Any scale
-From a USB-powered MinION to a PromethION running 48 flow cells. Outbreak sequencing in the field; a diagnostic genome in **hours**.
+From the hand-held MinION to a PromethION running 48 flow cells. Outbreaks in the field; a diagnostic genome in **hours**.
+</div>
 </div>
 </div>
 
-<div class="why" markdown="1">
-Per-read accuracy is now above 99%, lower than Illumina or HiFi, and it has changed with every pore and basecaller release. For any Nanopore dataset, check the **chemistry and basecaller version** before you judge its errors.
+<div class="why small" markdown="1">
+Per-read accuracy is now above 99%, lower than Illumina or HiFi, and it changes with every pore and software release. For any Nanopore dataset, check the **chemistry and basecaller version** before you judge its errors.
 </div>
 
 Note:
-Records: a rapid nanopore genome diagnosed a critically ill patient in under 8 hours (Gorzynski et al. 2022, NEJM). "Duplex" reads sequence both strands of one molecule and combine them, reaching about Q30. Adaptive sampling enriches a target roughly 5–10 fold, because rejected molecules still occupy the pore briefly.
+Ejecting unwanted molecules is called adaptive sampling: the software reads the first few hundred bases, and if the molecule is not from a wanted region it reverses the voltage on that pore. It enriches a target roughly 5–10 fold, because rejected molecules still occupy the pore briefly. Records: a rapid nanopore genome diagnosed a critically ill patient in under 8 hours (Gorzynski et al. 2022, NEJM). "Duplex" reads sequence both strands of one molecule and combine them, reaching about Q30.
 
 ---
 
@@ -488,23 +515,23 @@ This module focuses on **Illumina short-read exomes**, still the workhorse of cl
 - Most CpGs are methylated. **CpG islands at promoters** usually are not; methylating one **switches the gene off**
 </div>
 <div markdown="1">
+<div class="svgfile" data-file="figures/cytosine_methyl.svg" data-style="max-height:225px"></div>
 <div class="card teal small" markdown="1">
 ### Where it matters
 
 - **Cell identity**: one genome, many cell types (Day 1), each with its own methylation pattern
 - **X-inactivation** and **imprinting**: one parental copy silenced
 - **Cancer**: tumour suppressors switched off by promoter methylation (*MLH1* in bowel cancer)
-- **Tissue of origin**: the pattern on a DNA fragment says which cell type it came from
 </div>
 </div>
 </div>
 
-<div class="why" markdown="1">
+<div class="why small" markdown="1">
 A standard variant pipeline reports none of this. Whether you can see modifications is decided when you choose the assay.
 </div>
 
 Note:
-Other modifications: 5hmC (brain, stem cells), 6mA (mainly bacteria), and many RNA modifications such as m6A. MGMT promoter methylation predicts response to temozolomide in glioblastoma. 5mC = a methyl group on carbon 5 of cytosine, added by DNMT enzymes; DNMT1 copies the pattern onto the new strand after replication. Imprinting disorders: Beckwith–Wiedemann, Silver–Russell, Prader–Willi, Angelman. Tissue-of-origin from methylation is the basis of several cell-free DNA tests (Session 2).
+Other modifications: 5hmC (brain, stem cells), 6mA (mainly bacteria), and many RNA modifications such as m6A. MGMT promoter methylation predicts response to temozolomide in glioblastoma. 5mC = a methyl group (one carbon, three hydrogens) on carbon 5 of the cytosine ring, added by DNMT enzymes. It sits in the major groove and does not touch the face that pairs with G, which is why the sequence reads the same; DNMT1 copies the pattern onto the new strand after replication. Imprinting disorders: Beckwith–Wiedemann, Silver–Russell, Prader–Willi, Angelman. Tissue-of-origin from methylation is the basis of several cell-free DNA tests (Session 2).
 
 ---
 
@@ -541,7 +568,7 @@ Bisulfite: WGBS (whole genome) and RRBS (reduced representation). Aligners: Bism
 <div class="cols wide-right" markdown="1">
 <div class="small" markdown="1">
 
-Each row is one PacBio read; marks show **methylated CpGs** on that molecule.
+One sample: normal tissue. Each row is one PacBio read; marks show **methylated CpGs** on that molecule.
 
 Reads are grouped by **haplotype** (Day 1): which parental copy each came from.
 
@@ -553,7 +580,7 @@ Short reads plus bisulfite could measure "about 50% methylated" here. Only singl
 </div>
 
 Note:
-Measured from these reads (normal tissue, chr11:1,997,500–2,003,500): haplotype 1 ~70% of CpG calls methylated, haplotype 2 ~25–30%; outside the control region both ~60%. Tumour shows the same pattern here.
+Measured from these reads (normal tissue, chr11:1,997,500–2,003,500): haplotype 1 ~70% of CpG calls methylated, haplotype 2 ~25–30%; outside the control region both ~60%.
 Normally the paternal H19 control region is methylated (we can't tell which haplotype is paternal without the parents). Loss or gain of methylation here causes Beckwith–Wiedemann and Silver–Russell syndromes.
 
 ---
@@ -561,10 +588,10 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 ## Checkpoint
 
 <div class="tasks" markdown="1">
-<div class="task fragment" markdown="1">Why does base quality fall towards the end of an Illumina read? <span class="fragment">→ the ~1,000 copies in a cluster drift out of step, blurring the signal</span></div>
-<div class="task fragment" markdown="1">One pass of a PacBio polymerase is ~88% accurate; a HiFi read is >99.9%. How? <span class="fragment">→ the same molecule is read many times round a circle; random errors are outvoted</span></div>
-<div class="task fragment" markdown="1">A caller reports a 1-base deletion in a run of twelve T's, in Nanopore data, in 40% of reads. Your first thought? <span class="fragment">→ a systematic homopolymer error until shown otherwise: check another platform</span></div>
-<div class="task fragment" markdown="1">Two samples in one pool. Sample A carries a variant; a trace of it appears in sample B. Name a cause that happened inside the sequencer. <span class="fragment">→ index hopping (unique dual indexes remove it)</span></div>
+<div class="task fragment" markdown="1">Illumina reads come in pairs. What is a pair? <span class="fragment">→ two reads from the two ends of one DNA fragment</span></div>
+<div class="task fragment" markdown="1">Which platform gives the longest reads? <span class="fragment">→ Oxford Nanopore: the read is as long as the molecule</span></div>
+<div class="task fragment" markdown="1">Name one thing long reads do better than short reads. <span class="fragment">→ cross repeats and structural variants; tell the two chromosome copies apart; read methylation</span></div>
+<div class="task fragment" markdown="1">The reference has twelve A's in a row. Some Nanopore reads show eleven. A variant? <span class="fragment">→ probably an error: runs of one base are where it miscounts. See whether another platform agrees</span></div>
 </div>
 
 ---
@@ -585,10 +612,11 @@ One tumour, one region, three sequencers. The track names have been removed.
 <div class="cols wide-left" markdown="1">
 <div class="tasks small" markdown="1">
 <div class="task" markdown="1">**The reads.** Tracks **A**, **B** and **C** are Illumina, PacBio HiFi and Nanopore, in some order. Which is which? Give **two** pieces of evidence for each.</div>
-<div class="task" markdown="1">**Measure.** Click a read to see its details. Roughly how long are the reads in each track? What is the longest read you can find?</div>
+<div class="task" markdown="1">**Measure.** Click a read to see its details. Roughly how long are the reads in each track?</div>
 <div class="task" markdown="1">**Homopolymers.** The second view shows two runs of T. Which track disagrees with the reference most, and how? **One** of the two runs holds a real variant: which, and how do you know?</div>
 <div class="task" markdown="1">**A real variant.** The third view is *KRAS* G12V. What fraction of reads carry it in each track? Do the platforms agree?</div>
 <div class="task" markdown="1">**Modified bases.** In the fourth view, which tracks show methylation marks? Why does the other one show none?</div>
+<div class="task" markdown="1">**An insertion.** The fifth view is a run of A's inside *KRAS*. Does every track show extra bases? How many? Which track is the least clear?</div>
 </div>
 <div markdown="1">
 <a class="btn" href="genome-explorer.html?view=mystery-reads" target="_blank">Open GW</a>
@@ -612,6 +640,7 @@ Answers (try it first).
 3. Nanopore (track A). In the left-hand run (thirteen T's) about two thirds of its reads are a base or two short or long, and they disagree with each other; HiFi is off in about one read in five; Illumina matches the reference in every read. That is error. In the right-hand run (ten T's) nearly every read in all three tracks has the same one-base deletion: a real variant, on both chromosome copies. The test is agreement: a real variant shows the same change on every platform, in a fraction that makes sense (about half the reads, or all of them, for an inherited variant).
 4. Roughly half to three quarters of reads in each (A about 27 of 35, B 44 of 66, C 22 of 43). The differences are sampling, with only 35–65 reads each; all three show the same base change. For a single-base change in unique sequence the platform does not matter.
 5. HiFi and Nanopore both carry methylation calls (stored with the reads). Illumina cannot: its library was copied by PCR and by cluster amplification, and copies do not carry the methyl groups. Seeing methylation with short reads needs a conversion step (bisulfite or EM-seq) before the library is made.
+6. A real insertion, in every track. The reference has seventeen A's (chr12:25,249,592, the tail of an Alu in intron 1 of KRAS); this sample has about thirty, on both chromosome copies. HiFi is the clearest: nearly every read carries an insertion of 12 to 15 A's, most often 13. Nanopore reads all show an insertion but disagree about its size (3 to 14 bases). Illumina is the least clear: only about one read in ten spans the whole run and shows the 13-base insertion; most reads stop inside the run and are soft-clipped there, so they look like errors. The variant is real, but its exact length is at the limit of all three: a 30-base run of one letter is hard to copy and hard to count.
 
 ---
 
@@ -623,10 +652,10 @@ Answers (try it first).
 - What was the **quickest** way to tell the three apart?
 - In the homopolymer, how did you decide it was **error and not a variant**?
 - The SNV looked the same in all three. So why would anyone pay for long reads?
-- What would the Illumina track look like if the library had been **PCR-free**? <span class="fragment">→ the same: the clusters are still copies. Methylation is lost either way</span>
+- In the run of A's, why did the three platforms give three different-looking answers to the same insertion?
 </div>
 <div class="why" markdown="1">
-You have just done by eye what a variant caller has to be told: **which machine made the reads**, and so which disagreements with the reference to trust.
+A variant caller has to make the same judgement you just made by eye. To do it well it must know **which sequencer produced the reads**, because each one makes its own kind of mistake.
 </div>
 </div>
 
@@ -677,27 +706,47 @@ All four usually start from **bulk** tissue: millions of cells averaged (Day 1: 
 
 ---
 
-## Target enrichment: capture or amplicon
+## Target enrichment I: hybrid capture
 
-<div class="svgfile" data-file="figures/target_enrichment.svg"></div>
+<div class="svgfile" data-file="figures/target_capture.svg"></div>
 
 <div class="cols small" markdown="1">
 <div markdown="1">
 
-- Typically **60–80% of reads on target**; the rest are wasted
-- A bait still binds a fragment that carries a variant, so new variants are found
-- Baits cannot tell **near-identical genes** apart (Day 1)
+- How **exomes** and large gene panels are made: one bait for every exon, all in the same tube
+- A bait still sticks to a fragment that differs by a base or two, so **new variants are found**
 </div>
 <div markdown="1">
 
-- Works from **tiny or damaged** samples: fixed tissue, cell-free DNA
-- A variant **under a primer** can stop one allele amplifying: *allele dropout*
-- Copies of one molecule look identical, so duplicates cannot be marked. **UMIs** (later this session) solve that
+- Typically **60–80% of reads are on target**; the rest are fragments that came along anyway
+- Baits cannot tell **near-identical genes** apart (Day 1)
 </div>
 </div>
 
 Note:
-Exome kits use hundreds of thousands of baits, each about 120 bases, and different kits target slightly different regions: always record which kit was used, because its BED file (Day 4) defines where a variant could have been seen at all. A third route needs no lab step: nanopore adaptive sampling (Session 1). CRISPR–Cas9 cutting followed by long-read sequencing is used for repeat expansions.
+The tag on a bait is biotin, a small vitamin. The magnetic beads are coated in streptavidin, a protein that grips biotin very tightly, so whatever a bait has paired with comes out with the bead. Exome kits use hundreds of thousands of baits, each about 120 bases, and different kits target slightly different regions: always record which kit was used, because its BED file (Day 4) defines where a variant could have been seen at all.
+
+---
+
+## Target enrichment II: amplicons
+
+<div class="svgfile" data-file="figures/target_amplicon.svg"></div>
+
+<div class="cols small" markdown="1">
+<div markdown="1">
+
+- For **small panels**: a few genes or hotspots, each with its own primer pair
+- Quick and cheap, and works from **tiny or damaged** samples: fixed tissue, cell-free DNA
+</div>
+<div markdown="1">
+
+- A variant **under a primer** can stop one allele being copied, so it goes unseen: *allele dropout*
+- Copies of one molecule look identical, so duplicates cannot be spotted. **UMIs** (later this session) solve that
+</div>
+</div>
+
+Note:
+PCR (the polymerase chain reaction) copies the stretch between two primers over and over, doubling it each cycle. A third route to a target needs no lab step at all: nanopore adaptive sampling (Session 1).
 
 ---
 
@@ -748,101 +797,61 @@ At 10× with a 3-read minimum, ~5.5% of true hets would be missed; at 30× it's 
 
 ## Sequencing RNA
 
-<div class="cols three" markdown="1">
-<div class="card teal small" markdown="1">
-### Short-read RNA-seq
-RNA is copied into **cDNA**, fragmented and sequenced on Illumina.
+<div class="svgfile" data-file="figures/rnaseq_cdna.svg"></div>
 
-- First choose which RNA: **poly-A selection** (mRNA) or **rRNA depletion** (everything else, including degraded samples)
-- 20–50 million reads per sample
-- Result: **counts per gene**
-</div>
-<div class="card plum small" markdown="1">
-### Long-read cDNA
-A whole transcript, from cap to tail, in **one read** (PacBio or Nanopore).
+<div class="cols small" markdown="1">
+<div markdown="1">
 
-- No guessing which exons go together: the **isoform** is read directly (Day 1: alternative splicing)
-- Fewer reads, so less precise counts
+- The result is a table of **counts per gene**: how strongly each gene is expressed in that sample
+- Long-read platforms can also sequence cDNA: one read then covers a **whole transcript**
 </div>
-<div class="card coral small" markdown="1">
-### Direct RNA
-Nanopore only: the **RNA molecule itself** goes through the pore.
-
-- Modified bases (e.g. m6A) and poly-A tail length
-- Lower yield and accuracy than cDNA
-</div>
-</div>
-
 <div class="why" markdown="1">
 For a genome scientist RNA is also **evidence about DNA variants**: does a splice variant change splicing, is one allele silent, has a rearrangement fused two genes? Expression analysis itself is in MET998.
 </div>
+</div>
 
 Note:
-Ribosomal RNA is over 80% of the RNA in a cell, so it has to be removed or avoided. "Stranded" library kits keep track of which DNA strand the RNA came from. Short RNA reads that cross an exon–exon junction do not match the genome in one piece, which is why RNA needs its own aligners (Day 4).
+Reverse transcriptase comes from retroviruses, which use it to copy their RNA genome into DNA. Ribosomal RNA is over 80% of the RNA in a cell, so it has to be removed or avoided: poly-A selection keeps mRNA; rRNA depletion keeps everything else and also works on degraded samples. "Stranded" library kits keep track of which DNA strand the RNA came from. Short RNA reads that cross an exon–exon junction do not match the genome in one piece, which is why RNA needs its own aligners (Day 4).
 
 ---
 
-## Single cells: scRNA-seq and snRNA-seq
+## Single cells: one expression profile per cell
 
-<div class="cols" markdown="1">
+<div class="svgfile" data-file="figures/droplet_capture.svg"></div>
+
+<div class="cols small" markdown="1">
 <div markdown="1">
 
-- Bulk RNA-seq gives one averaged profile per tissue. Single-cell methods give **one expression profile per cell**
-- **Droplet** methods put each cell in an oil droplet with a barcoded bead. Every captured RNA gets a **cell barcode** (which cell) and a **UMI**, a random tag that lets PCR copies of one molecule be counted once
-- All droplets are pooled and sequenced on Illumina: read 1 holds the barcode and UMI, read 2 the transcript
-- Result: a **cells × genes table of counts**, thousands of cells at a time
+- Ordinary (bulk) RNA-seq gives one averaged profile for a whole piece of tissue
+- Here all the droplets are pooled and sequenced together; the **cell barcode** in each read says which cell it came from
 </div>
-<div class="small" markdown="1">
-
-| | Whole cells (scRNA-seq) | Nuclei (snRNA-seq) |
-|---|---|---|
-| Starts from | fresh tissue, gently dissociated | **frozen** or tough tissue |
-| Suits | blood, immune cells | brain, muscle, fat; biobanks |
-| Captures | cytoplasmic mRNA | nuclear RNA: many **intronic** reads |
-| Watch for | stress from dissociation; fragile or large cells lost | fewer molecules per nucleus |
-
 <div class="why" markdown="1">
-Each cell yields only a few thousand molecules, so most genes read **zero** in most cells. The analysis (clustering, cell types) is in MET998.
-</div>
+The result is a **cells × genes table of counts**, for thousands of cells at a time. Each cell yields only a few thousand molecules, so most genes read **zero** in most cells. The analysis is in MET998.
 </div>
 </div>
 
 Note:
-10x Genomics Chromium is the common droplet platform; plate-based methods (Smart-seq) give full-length transcripts for fewer cells; combinatorial indexing scales to millions. Neurons are too large and too entangled to dissociate intact, which is why brain atlases use nuclei. Doublets (two cells in one droplet) and ambient RNA are the standard artefacts. The same barcoding idea underlies single-cell ATAC and multiome kits.
+10x Genomics Chromium is the common droplet platform. Read 1 holds the cell barcode and UMI, read 2 the transcript. Two standard artefacts: doublets (two cells in one droplet, so two cells share a barcode) and ambient RNA (loose RNA in the liquid that ends up in every droplet).
 
 ---
 
 ## Spatial transcriptomics: keeping the map
 
-<div class="cols" markdown="1">
-<div class="card teal" markdown="1">
-### Capture and sequence
+<div class="svgfile" data-file="figures/spatial_spots.svg"></div>
 
-- A tissue section sits on a slide coated with capture probes; each position carries a known **spatial barcode**
-- RNA is captured, sequenced on Illumina, and each read is placed back by its barcode
-- **Whole transcriptome**
-- Resolution: 55 µm spots (several cells each), now down to ~2 µm bins
+<div class="cols small" markdown="1">
+<div markdown="1">
 
-<span class="small">Visium, Visium HD, Stereo-seq</span>
+- Single-cell methods break the tissue apart, so **where each cell was** is lost. Here the tissue stays whole
+- Every gene is measured, at spots 55 µm across (a few cells each); newer slides go down to 2 µm
 </div>
-<div class="card plum" markdown="1">
-### Image in place
-
-- Fluorescent probes bind RNA **inside the tissue**; many rounds of imaging spell out a barcode for each gene
-- A microscope, not a sequencer
-- **Single molecules, subcellular** resolution
-- A chosen panel of hundreds to a few thousand genes
-
-<span class="small">MERFISH, Xenium, CosMx</span>
-</div>
-</div>
-
 <div class="why" markdown="1">
-Single-cell methods lose the tissue's layout; spatial methods keep it. Day 1's functional tissue units are ~100 µm across: one or two 55 µm spots, or thousands of 2 µm bins. The data are counts **plus coordinates plus an image**.
+The same trick a third time: a barcode for the **sample** (index), for the **cell** (droplet), and now for the **position**.
+</div>
 </div>
 
 Note:
-The trade-off is resolution × number of genes × area × cost. Sequencing-based spots are often deconvolved into cell-type mixtures using a matched single-cell reference. Analysis belongs to MET998; the point here is what the assay samples and what files it produces (FASTQ plus an image and a barcode-to-position table).
+Platforms that work this way: Visium, Visium HD, Stereo-seq. A second family (MERFISH, Xenium, CosMx) uses a microscope instead of a sequencer: fluorescent probes bind RNA inside the tissue and rounds of imaging identify each molecule, for a chosen panel of genes. The files from a sequencing-based run are FASTQ plus an image of the tissue and a table of barcode positions. Analysis belongs to MET998.
 
 ---
 
@@ -857,64 +866,12 @@ The trade-off is resolution × number of genes × area × cost. Sequencing-based
 - Grouping spots by their **whole expression profile**, with no knowledge of position, redraws the brain's anatomy
 </div>
 <div class="why" markdown="1">
-Each dot is a sequencing library of its own, told apart by a barcode: the same trick as sample indexes, used for **position**.
+Each dot is one spot from the previous slide: its own set of reads, placed back on the tissue by its barcode.
 </div>
 </div>
 
 Note:
 The grouping is a simple one (k-means on the main axes of variation of 2,000 variable genes); the methods used in practice are covered in MET998. The picture is made by `src/figures/spatial_visium.py`.
-
----
-
-## ChIP-seq and ATAC-seq: reading the state of chromatin
-
-<div class="svgfile" data-file="figures/chip_atac.svg"></div>
-
-<div class="cols small" markdown="1">
-<div markdown="1">
-
-**ChIP-seq**: where does one protein sit?
-
-- Fix proteins to the DNA they are touching, fragment the chromatin
-- An **antibody** pulls out one chosen protein, and the DNA stuck to it
-- Sequence that DNA: reads pile up where the protein was bound
-</div>
-<div markdown="1">
-
-**ATAC-seq**: where is the DNA accessible?
-
-- Add a **transposase** carrying sequencing adapters to intact nuclei
-- It can only cut and paste where DNA is not wrapped up
-- Sequence what it tagged: reads pile up at active promoters and enhancers (Day 1)
-</div>
-</div>
-
-Note:
-Neither assay finds variants: the sequence of the reads is only used to place them on the genome, and the result is the height of the pile at each position. ChIP-seq needs a good antibody and a control ("input") library to show what the pile-up looks like without one; CUT&Tag is a newer variant that works on far fewer cells. The same antibody approach with an antibody to a histone mark (Day 1: H3K27ac, H3K4me3, H3K27me3) maps active and silenced regions. ATAC-seq works from about 50,000 cells, or on single cells. Analysing these data is MET998.
-
----
-
-## The library decides what a read means
-
-<div class="small" markdown="1">
-
-| Assay | What is put into the library | A pile of reads means |
-|---|---|---|
-| **WGS, exome, panel** | the DNA itself | sequence and variants |
-| **RNA-seq** | RNA, as cDNA | this gene is expressed |
-| **ChIP-seq, CUT&Tag** | DNA attached to one chosen protein | a transcription factor binds here, or a histone carries this mark |
-| **ATAC-seq** | DNA a transposase can reach | chromatin is open here |
-| **Hi-C** | pairs of DNA segments that were touching in the nucleus, joined together | these two places are close in 3D: loops and TADs (Day 1) |
-| **Bisulfite, EM-seq** | DNA with unmethylated C converted | this C was methylated (Session 1) |
-
-</div>
-
-<div class="why" markdown="1">
-The sequencer and the files are the same every time. What changes is the experiment done **before** the library is made. Analysing these is MET998; here the point is that "sequencing" is a way of **counting DNA molecules**, whatever they stand for.
-</div>
-
-Note:
-Hi-C read pairs also carry long-range information about the genome itself: they are used to order assembled contigs into chromosomes, to phase variants, and to find large rearrangements (a translocation shows up as contact between two chromosomes). HG008 has Hi-C data for exactly this reason.
 
 ---
 
@@ -952,39 +909,46 @@ One haploid genome weighs ~3.3 pg, so 1 ng ≈ 300 copies. Healthy plasma holds 
 
 ## MRD: one mutant molecule in ten thousand
 
-<div class="cols three" markdown="1">
-<div class="card teal small" markdown="1">
-### 1 · Suppress errors
-A sequencer's error rate (~0.1%) is **louder than the signal**.
+<div class="svgfile" data-file="figures/umi_consensus.svg" data-style="max-height:300px"></div>
 
-Tag each original molecule with a **UMI** before PCR and build a consensus from its copies. **Duplex** methods also require both strands to agree.
-</div>
-<div class="card coral small" markdown="1">
-### 2 · Track many mutations
-**Tumour-informed**: sequence the tumour first (exome or genome), then follow tens to thousands of *its* mutations in plasma.
+<div class="cols small" markdown="1">
+<div markdown="1">
 
-Any one site may have no mutant molecule in the tube; many sites together rarely all miss.
+- After surgery, tumour DNA may be **0.01%** of the cell-free DNA: one molecule in 10,000
+- A sequencer gets about one base in 1,000 wrong: **errors outnumber the signal ten to one**
+- **UMIs** remove them: a change only counts if every copy of a tagged molecule carries it
 </div>
-<div class="card plum small" markdown="1">
-### 3 · Or use no tumour at all
-**Tumour-agnostic**: a fixed gene panel, plus **methylation** and fragment-size patterns.
-
-Faster, no tissue needed, usually less sensitive.
-</div>
-</div>
-
-<div class="cols" markdown="1">
-<div class="q small" markdown="1">
-ctDNA is 0.01% of 10,000 genome copies. How many mutant molecules do you expect at one site? And the chance of none?
-<span class="fragment"><br>→ one on average; ~37% chance of zero. Across 16 tracked sites, the chance that all are missing is about 1 in 10 million.</span>
-</div>
-<div class="why small" markdown="1">
-**Clonal haematopoiesis** (Day 2) puts mutations from blood-cell clones into cfDNA. Sequencing the white cells from the same tube tells them apart from tumour.
+<div class="why" markdown="1">
+Even with no errors, a tube of blood may hold **no** mutant molecule at one particular site. So the tumour is sequenced first, and then **many of its mutations** are looked for in the blood at once.
 </div>
 </div>
 
 Note:
-Poisson: P(0) = e^−1 ≈ 0.37 for a mean of 1; for 16 independent sites e^−16 ≈ 1e−7. Real assays need two or more sites positive to call MRD. Tumour-informed panels: 16–50 variants (bespoke PCR panels) up to thousands (whole-genome tumour-informed methods). Duplex consensus reaches error rates around 1 in 10 million bases.
+UMI = unique molecular identifier: a short random sequence added to each DNA molecule before any copying. The numbers: with tumour DNA at 0.01% and about 10,000 genome copies in the tube, one mutant molecule is expected at any one site, and the chance of finding none is about 37%. Following 16 sites, the chance that all are missing is about 1 in 10 million. Tests that sequence the tumour first are called tumour-informed and follow tens to thousands of its mutations; tumour-agnostic tests use a fixed gene panel plus methylation patterns, need no tissue, and are usually less sensitive. Mutations from blood-cell clones (clonal haematopoiesis, Day 2) also appear in cell-free DNA; sequencing the white cells from the same tube tells them apart from tumour.
+
+---
+
+## The library decides what a read means
+
+<div class="small" markdown="1">
+
+| Assay | What is put into the library | A pile of reads means |
+|---|---|---|
+| **WGS, exome, panel** | the DNA itself | sequence and variants |
+| **RNA-seq** | RNA, as cDNA | this gene is expressed |
+| **ChIP-seq** (extra reading) | DNA attached to one chosen protein | a transcription factor binds here, or a histone carries this mark |
+| **ATAC-seq** (extra reading) | DNA a transposase can reach | chromatin is open here |
+| **Hi-C** | pairs of DNA segments that were touching in the nucleus, joined together | these two places are close in 3D: loops and TADs (Day 1) |
+| **Bisulfite, EM-seq** | DNA with unmethylated C converted | this C was methylated (Session 1) |
+
+</div>
+
+<div class="why" markdown="1">
+The sequencer and the files are the same every time. What changes is the experiment done **before** the library is made. Analysing these is MET998; here the point is that "sequencing" is a way of **counting DNA molecules**, whatever they stand for.
+</div>
+
+Note:
+Hi-C read pairs also carry long-range information about the genome itself: they are used to order assembled contigs into chromosomes, to phase variants, and to find large rearrangements (a translocation shows up as contact between two chromosomes). HG008 has Hi-C data for exactly this reason.
 
 ---
 
@@ -1006,7 +970,7 @@ A variant call is a claim about a sample. The reads are the evidence.
 
 - The **tumour** is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture
 - The **normal** is duodenal tissue from the same patient: a mixture of cell types
-- Both were sequenced on many platforms. We use Illumina (short reads) and PacBio HiFi (long reads); this morning's practical was the tumour
+- Both were sequenced on many platforms. We use Illumina (short reads) and PacBio HiFi (long reads)
 </div>
 <div markdown="1">
 <div class="card teal" markdown="1">
@@ -1015,9 +979,6 @@ A variant call is a claim about a sample. The reads are the evidence.
 - In **both** samples: **germline**, inherited
 - In the tumour only: **somatic**, it arose in the cancer
 - A real variant is a **column** of reads that disagree with the reference; a single odd base is an error
-</div>
-<div class="why small" markdown="1">
-Expect allele fractions other than 50% and 100% in the tumour: its chromosomes are gained and lost (Day 1).
 </div>
 </div>
 </div>
@@ -1064,24 +1025,16 @@ Read each panel top to bottom: reference above, this sample's chromosome below, 
 
 ## How reads give an SV away
 
-<div class="cols wide-left" markdown="1">
-<div class="svgfile" data-file="figures/sv_clues.svg"></div>
-<div class="small" markdown="1">
+<div class="svgfile" data-file="figures/sv_clues.svg" data-style="max-height:400px"></div>
 
-Three kinds of evidence:
-
-1. **Discordant pairs**: the two mates align at a distance or in an orientation the library cannot produce
-2. **Soft-clipped (split) reads**: a read crosses a breakpoint, so only part of it matches here. The aligner **clips** the rest: the bases are kept but marked as not aligned. If the clipped part matches somewhere else, that is recorded as a second alignment of the same read
-3. **Depth**: more or fewer reads than the neighbours
-
-<div class="why" markdown="1">
-Long reads usually cross the whole event, so one read shows it directly.
-</div>
-</div>
+<div class="cols three small" markdown="1">
+<div markdown="1">**Discordant pairs**: R1 and R2 align at a distance, or facing a direction, that the library cannot produce.</div>
+<div markdown="1">**Soft-clipped (split) reads**: a read crosses a breakpoint, so only part of it matches here. The rest is kept but marked as not aligned.</div>
+<div markdown="1">**Depth**: more or fewer reads than the neighbours. **Long reads** usually cross the whole event, so one read shows it.</div>
 </div>
 
 Note:
-A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement. Day 4 shows how the alignment file records each of these: the clip in the CIGAR string, the second alignment as a "supplementary" record, the pair's distance and orientation in the mate fields.
+R1 and R2 are the two reads of a pair (read 1 and read 2). A soft clip is not an error message: the bases are real and kept in the BAM, the aligner is just saying "this part of the read does not belong at this position". A genome browser draws clipped bases as coloured mismatches, as in the picture. Clips that all start at exactly the same base, in many reads, mark a breakpoint. Clips scattered at random are usually adapter or low-quality tails. If the clipped part matches somewhere else, that is recorded as a second alignment of the same read. Insert size for an Illumina library is ~300–500 bp, so a pair mapping 20 kb apart cannot come from the reference arrangement. Day 4 shows how the alignment file records each of these: the clip in the CIGAR string, the second alignment as a "supplementary" record, the pair's distance and orientation in the mate fields.
 
 ---
 
@@ -1179,40 +1132,11 @@ Only one of the two rearranged chromosomes is drawn; in a balanced translocation
 <div class="why" markdown="1">
 Short reads see SVs only indirectly, through these signals. Long reads usually **span** them, which is why SV calling is where long reads shine.
 </div>
-<div class="q small" markdown="1">
-Which of these would a method that only measures depth miss?
-<span class="fragment"><br>→ insertions, inversions and balanced translocations</span>
-</div>
 </div>
 </div>
 
 Note:
-Keep this slide in mind for the next two: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.
-
----
-
-## Structural variants in paired-end reads
-
-<div class="gw-embed" data-views="del,del-bp,dup,inv,tra"></div>
-
-Note:
-What each button shows:
-
-- Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.
-- Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.
-- Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.
-- Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.
-
-A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.
-
----
-
-## The same variants in long reads
-
-<div class="gw-embed" data-views="kras-hifi,smad4-hifi,del-hifi,dup-hifi,inv-hifi,tra-hifi"></div>
-
-Note:
-The same loci as the previous slide, now in PacBio HiFi reads (15–25 kb, >99.9% accurate). SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.
+Keep this slide open for the practical: the same deletion, duplication, inversion and translocation in real HG008 reads, first Illumina, then PacBio HiFi. SV callers (Manta, Delly, dysgu, Sniffles) automate exactly this reasoning.
 
 ---
 
@@ -1228,10 +1152,10 @@ Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina r
 ## Checkpoint
 
 <div class="tasks" markdown="1">
-<div class="task fragment" markdown="1">Depth falls to about half over 8 kb, and pairs at its edges align 8 kb apart. What is it? <span class="fragment">→ a deletion on one of the two chromosome copies</span></div>
-<div class="task fragment" markdown="1">A 3 kb inversion with flat coverage. Which data would show it most directly? <span class="fragment">→ long reads that contain the inverted segment; short reads only through odd pairs at the breakpoints</span></div>
-<div class="task fragment" markdown="1">You have frozen brain tissue from a biobank and want expression per cell type. Which assay? <span class="fragment">→ single-nucleus RNA-seq: intact cells cannot be recovered from frozen brain</span></div>
-<div class="task fragment" markdown="1">Why can't MRD be solved by sequencing one hotspot ever more deeply? <span class="fragment">→ the tube may hold no mutant molecule at that site, and errors swamp it: track many sites, with error suppression</span></div>
+<div class="task fragment" markdown="1">A variant is in the tumour reads and not in the normal. Germline or somatic? <span class="fragment">→ somatic: it arose in the tumour</span></div>
+<div class="task fragment" markdown="1">A stretch of the tumour has no reads at all; the normal is covered as usual. What happened? <span class="fragment">→ a deletion, on both chromosome copies</span></div>
+<div class="task fragment" markdown="1">Half of a read matches the reference; a browser draws the other half in colour. What is that, and what does it mark? <span class="fragment">→ a soft clip: the read crosses a breakpoint</span></div>
+<div class="task fragment" markdown="1">A read is on chr12, its mate is on chr15, and thirty other pairs at the same place do the same. What does that suggest? <span class="fragment">→ a translocation joining chr12 to chr15</span></div>
 </div>
 
 ---
@@ -1239,77 +1163,90 @@ Normal tissue only (germline). Measured in these slices: ~65–95% of Illumina r
 <!-- .slide: class="divider practical" data-background-color="#c4553a" -->
 <div class="kicker">Session 2 · Practical · 30 min</div>
 
-## Design a sequencing strategy
+## Find the structural variants
 
-You are the genomics core. Eight requests have arrived. Choose, justify, cost.
+Four rearrangements in the HG008 tumour. The lecture showed the cartoons; now find the evidence in real reads.
+
+<a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?set=short" target="_blank">Open the short reads in GW</a>
 
 ---
 
-## The requests <span class="timer" data-min="18"></span>
+## Your turn <span class="timer" data-min="20"></span>
 
-<div class="cols four" markdown="1">
-<div class="card teal small" markdown="1">
-### 1 · Rare disease
-A child with developmental delay and seizures; parents unaffected. Previous gene panel negative.
+<div class="cols wide-left" markdown="1">
+<div class="tasks small" markdown="1">
+<div class="task" markdown="1">**Discordant pairs.** For the deletion, duplication, inversion and translocation: click a read next to a breakpoint. Where is its mate, and which way does it face?</div>
+<div class="task" markdown="1">**Soft clips.** Find reads whose ends turn to colour at the same base. Write down the position of each breakpoint.</div>
+<div class="task" markdown="1">**Depth.** Compare tumour with normal. Which variants change the coverage, and which leave it flat?</div>
+<div class="task" markdown="1">**Mapping quality.** Click reads at the breakpoints. What is their MAPQ? Can their position be trusted?</div>
+<div class="task" markdown="1">**Genes.** Which gene does each variant hit, and which part of it: exons, an intron, or nothing?</div>
+<div class="task" markdown="1">**Repeats.** Press **+ RepeatMasker**. Does any breakpoint sit inside a repeat? What kind?</div>
+<div class="task" markdown="1">**Long reads.** Open the long-read views. How does a single read show each variant?</div>
 </div>
-<div class="card coral small" markdown="1">
-### 2 · Tumour
-Lung adenocarcinoma biopsy: small, formalin-fixed, little DNA. Treatable variants needed in **10 days**.
-</div>
-<div class="card plum small" markdown="1">
-### 3 · Repeat disorder
-Adult with suspected hereditary ataxia; a repeat expansion is suspected but the gene is unknown.
-</div>
-<div class="card gold small" markdown="1">
-### 4 · Intensive care
-Critically ill newborn. Result needed in **under 3 days** to guide treatment.
-</div>
-<div class="card teal small" markdown="1">
-### 5 · After surgery
-Bowel cancer removed three weeks ago; tumour tissue is stored. Is any cancer left?
-</div>
-<div class="card coral small" markdown="1">
-### 6 · Brain bank
-Frozen cortex from donors with and without Alzheimer's. Which cell types change, and where in the tissue?
-</div>
-<div class="card plum small" markdown="1">
-### 7 · The missing second hit
-A recessive disease. The exome found **one** pathogenic variant in the right gene; the second copy looks normal.
-</div>
-<div class="card gold small" markdown="1">
-### 8 · Normal sequence
-A child with overgrowth; an imprinting disorder is suspected. Sequencing of the region found no variant.
-</div>
-</div>
+<div markdown="1">
+<a class="btn" href="genome-explorer.html?set=short" target="_blank">Short reads in GW</a>
+<a class="btn" href="genome-explorer.html?set=long" target="_blank">Long reads in GW</a>
 
-<p class="small">For your request: <strong>assay</strong> · <strong>platform</strong> · <strong>depth / read length</strong> · <strong>samples</strong> (trio? tumour plus normal?) · <strong>relative cost</strong> (£ → ££££) · <strong>what it will miss</strong> · <strong>one question for the requester</strong>.</p>
+<div class="card teal small" markdown="1">
+### In GW
+
+- Buttons along the top switch variant
+- Click a read: its position, MAPQ and where its mate aligned
+- The gene track is under the reads; **+ RepeatMasker** adds the repeat track
+- Scroll or drag to pan; arrow keys up and down to zoom
+</div>
+</div>
+</div>
 
 Note:
-Suggested answers (there are several defensible ones):
-
-1. Trio exome or, better, trio genome (new mutations absent from both parents, copy-number changes, non-coding variants); the NHS uses genome sequencing for this indication.
-2. Targeted DNA + RNA panel (fusions) on Illumina, deep; amplicon or capture designed for fixed tissue; tumour plus normal, or tumour-only with a germline filter; formalin damage causes C>T artefacts; fast turnaround favours panels.
-3. Long-read genome (PacBio HiFi or Nanopore) to size expansions and find the gene; or Nanopore adaptive sampling over known ataxia loci. Methylation comes free.
-4. Rapid trio genome (Illumina rapid run or Nanopore); the bottleneck is analysis and interpretation, not sequencing.
-5. Tumour-informed ctDNA MRD: exome or genome of the stored tumour plus a blood normal, then a personalised panel on plasma at very high depth with UMIs, repeated every few months. White cells sequenced to exclude clonal haematopoiesis. Tumour-agnostic panel if tissue were unavailable.
-6. Single-nucleus RNA-seq (frozen brain; cells cannot be dissociated) for cell types, plus spatial transcriptomics on sections for location. Bulk RNA-seq would confound cell composition with expression.
-7. The second variant is probably one an exome cannot see: a structural variant (a deleted exon, an inversion), a deep intronic variant that changes splicing, or a variant in a region where short reads cannot be placed. Short-read genome first (pairs, split reads and depth across the gene), or a long-read genome, which also phases the two variants onto different copies. RNA-seq from a relevant tissue shows whether the second copy is spliced or expressed abnormally.
-8. The sequence is normal because the fault is in methylation, not sequence (Session 1: H19/IGF2). Long reads give methylation per parental copy from one library; a targeted methylation test or a methylation array is the cheaper routine choice. Ask which tissue is available: methylation changes can be mosaic.
+The four variants are the ones drawn in the lecture. Work through the short-read views first, then the long-read views. The next two slides hold the same views, with answers in their notes: try it before you look.
 
 ---
 
-## Debrief: two minutes per group <span class="timer" data-min="12"></span>
+## Structural variants in paired-end reads
+
+<div class="gw-embed" data-views="del,del-bp,dup,inv,tra" data-addtracks="repeats"></div>
+
+Note:
+What each button shows:
+
+- Deletion (CDKN2A, ~19.9 kb, homozygous): tumour coverage drops to zero; normal untouched. "Breakpoints" shows both edges in two panes: soft-clipped split reads and pairs ~20 kb apart. Reads are drawn unlinked; click one to see where its mate aligned.
+- Duplication (15 kb, tandem): coverage doubles (~43× vs ~22× around it), and the pairs crossing the junction point outwards.
+- Inversion (~2.7 kb): coverage flat. Only the pairs give it away: both mates on the same strand across each breakpoint.
+- Translocation t(12;15), balanced: clipped reads at both breakpoints, mates mapping to the other chromosome.
+
+A CNV or read-depth caller would miss two of these: the inversion and the balanced translocation.
+
+Answers, measured from these reads:
+
+- Pairs and clips. Deletion: pairs about 20 kb apart, clips at chr9:21,952,492 and 21,972,343. Duplication: pairs facing outwards, clips at chr12:106,703,367 and 106,718,427. Inversion: both mates on the same strand, clips at chr3:184,714,592 and 184,717,315. Translocation: about forty pairs with one mate on chr12 and the other on chr15, clips at chr12:121,442,781 and chr15:40,450,789. The normal has none of these.
+- Mapping quality: 60 for every read at all eight breakpoints. These reads are placed with confidence, which is part of why the calls can be believed. Compare "Hard places for short reads".
+- Genes. Deletion: removes exons 2 and 3 of CDKN2A (the gene is read right to left, so these are its last two exons); exon 1 is left behind. Duplication: inside RFX4, copying exons 9 to 11; both breakpoints are in introns. Inversion: no gene in the track. Translocation: breaks inside an exon of KDM2B on chr12, and in the first intron of BAHD1 on chr15.
+- Repeats. Deletion: the left edge is where an old LTR element (MSTA) meets a LINE (L1MC3), the right edge is in another LTR element (MLT1D). Duplication: left edge in a LINE fragment (L1ME4a), right edge in a SINE (MIR). Inversion and translocation: no repeat at either breakpoint. These are old, worn copies, different enough from their relatives for reads to map uniquely, which is why MAPQ is still 60.
+
+---
+
+## The same variants in long reads
+
+<div class="gw-embed" data-views="del-hifi,dup-hifi,inv-hifi,tra-hifi,kras-hifi,smad4-hifi" data-addtracks="repeats"></div>
+
+Note:
+The same loci as the previous slide, now in PacBio HiFi reads (15–25 kb, >99.9% accurate). SNV and indel look the same as in Illumina. The SVs look completely different: single reads cross the deletion (split around a 20 kb gap), run through the duplication and jump back, contain the inverted segment, or start on chr12 and finish on chr15. The HP tag (haplotype) comes from phasing heterozygous SNPs along each long read.
+
+---
+
+## Debrief <span class="timer" data-min="8"></span>
 
 <div class="cols" markdown="1">
 <div markdown="1">
 
-- What did you choose, and **why not** the alternatives?
-- Where did **sample type** (fixed, frozen, plasma) change your plan?
-- Where did **time** beat cost?
-- What would you need to **validate** a finding? (Sanger? orthogonal platform?)
+- Which variant was **easiest** to see in short reads, and which was hardest?
+- Coverage was flat over the inversion and the translocation. What would a method that only counts depth have reported?
+- Every breakpoint read had MAPQ 60. How would your confidence change if they were MAPQ 0?
+- Which of the four is most likely to **matter** to the tumour, and what did you use to decide?
 </div>
 <div class="why" markdown="1">
-There's rarely one right answer. Real decisions balance **question, sample, time, money, and what's already been done**, and that is the reasoning your coursework report should show.
+This is the reasoning your coursework asks for: a call is believed because of **evidence you can point to** in the reads (pairs, clips, depth, mapping quality) and understood through **what it overlaps** (genes, repeats).
 </div>
 </div>
 
@@ -1324,7 +1261,7 @@ There's rarely one right answer. Real decisions balance **question, sample, time
 - **Short reads**: cheap, accurate, the default for small variants
 - **Long reads** span SVs and repeats, phase haplotypes, read methylation
 - **Random** errors fade with depth; **systematic** ones do not
-- The **library** decides what a read means; **depth** follows from the lowest allele fraction you must detect
+- The **library** decides what a read means; **barcodes** label the sample, the cell or the position
 - Structural variants show up as **pairs, split reads and depth** that do not fit the reference
 </div>
 <div markdown="1">
@@ -1336,3 +1273,40 @@ There's rarely one right answer. Real decisions balance **question, sample, time
 </div>
 </div>
 </div>
+
+---
+
+<!-- .slide: class="divider" data-background-color="#264653" -->
+<div class="kicker">Additional reading</div>
+
+## Extra: reading the state of chromatin
+
+Not covered in the session. Two more assays that use a sequencer to count something other than variants.
+
+---
+
+## ChIP-seq and ATAC-seq: reading the state of chromatin
+
+<div class="svgfile" data-file="figures/chip_atac.svg"></div>
+
+<div class="cols small" markdown="1">
+<div markdown="1">
+
+**ChIP-seq**: where does one protein sit?
+
+- Fix proteins to the DNA they are touching, fragment the chromatin
+- An **antibody** pulls out one chosen protein, and the DNA stuck to it
+- Sequence that DNA: reads pile up where the protein was bound
+</div>
+<div markdown="1">
+
+**ATAC-seq**: where is the DNA accessible?
+
+- Add a **transposase** carrying sequencing adapters to intact nuclei
+- It can only cut and paste where DNA is not wrapped up
+- Sequence what it tagged: reads pile up at active promoters and enhancers (Day 1)
+</div>
+</div>
+
+Note:
+Neither assay finds variants: the sequence of the reads is only used to place them on the genome, and the result is the height of the pile at each position. ChIP-seq needs a good antibody and a control ("input") library to show what the pile-up looks like without one; CUT&Tag is a newer variant that works on far fewer cells. The same antibody approach with an antibody to a histone mark (Day 1: H3K27ac, H3K4me3, H3K27me3) maps active and silenced regions. ATAC-seq works from about 50,000 cells, or on single cells. Analysing these data is MET998.

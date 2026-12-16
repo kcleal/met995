@@ -3,6 +3,9 @@
  *
  * In a slide:  <div class="gw-embed" data-set="short"></div>
  *              <div class="gw-embed" data-views="kras,smad4" data-view="kras"></div>
+ *              <div class="gw-embed" data-set="short" data-addtracks="repeats"></div>
+ * data-addtracks puts a "+ track" button in the bar for each named track of views.json, so a
+ * student can switch an annotation track on for themselves.
  * The viewer starts when its slide is shown and is destroyed when the slide is left, so a
  * deck holds at most one GW (~13 MB of WebAssembly, plus memory) at a time.
  * Files come from the course site; once fetched with "Fetch bundle" (index.html) the
@@ -81,7 +84,7 @@ export function makeResizable(el, grip, frame) {
 }
 
 /** Mount a GW with a row of view buttons inside el. Returns {destroy, show(id)}. */
-export async function mountGw(el, { views, initial, onNote } = {}) {
+export async function mountGw(el, { views, initial, onNote, addTracks } = {}) {
   const config = await loadViews();
   const ids = views || config.sets[el.dataset.set] || Object.keys(config.views);
   el.classList.add("gw-mounted");
@@ -90,6 +93,14 @@ export async function mountGw(el, { views, initial, onNote } = {}) {
   const buttons = ids.map((id) => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = config.views[id].label; b.dataset.view = id;
+    bar.append(b);
+    return b;
+  });
+  // Optional annotation tracks the student can add: loaded once, then kept across views
+  const trackButtons = (addTracks || []).filter((key) => config.tracks[key]).map((key) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "gw-track"; b.dataset.track = key; b.textContent = "+ " + config.tracks[key].name;
+    b.title = "Add the " + config.tracks[key].name + " track";
     bar.append(b);
     return b;
   });
@@ -118,11 +129,33 @@ export async function mountGw(el, { views, initial, onNote } = {}) {
     });
     return busy;
   }
-  bar.addEventListener("click", (e) => { const id = e.target.closest("button")?.dataset.view; if (id) show(id); });
+  async function addTrack(key) {
+    const track = config.tracks[key];
+    busy = busy.then(async () => {
+      if (destroyed) return;
+      try {
+        await viewer.ready;
+        const state = (await viewer.snapshot())?.shared || {};
+        if (!(state.tracks || []).includes(track.name)) await viewer.loadTrack(abs(track.file), { name: track.name });
+      } catch (error) { if (!destroyed) { status.textContent = error.message; status.hidden = false; } }
+    });
+    return busy;
+  }
+  // A track button shows as on while its track is open (a view may also open it)
+  const syncTracks = async () => {
+    if (!trackButtons.length || destroyed) return;
+    const state = (await viewer.snapshot().catch(() => null))?.shared || {};
+    trackButtons.forEach((b) => { const on = (state.tracks || []).includes(config.tracks[b.dataset.track].name); b.classList.toggle("active", on); b.textContent = (on ? "✓ " : "+ ") + config.tracks[b.dataset.track].name; });
+  };
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.view) show(b.dataset.view).then(syncTracks);
+    else if (b.dataset.track) addTrack(b.dataset.track).then(syncTracks);
+  });
   // Keys typed in the bar must not turn the slide
   bar.addEventListener("keydown", (e) => e.stopPropagation());
   viewer.ready.catch((error) => { status.textContent = error.message; });
-  show(initial && ids.includes(initial) ? initial : ids[0]);
+  show(initial && ids.includes(initial) ? initial : ids[0]).then(syncTracks);
   return {
     show,
     async destroy() { destroyed = true; window.removeEventListener("met995-theme", onTheme); await viewer.destroy(); el.innerHTML = ""; el.classList.remove("gw-mounted"); },
@@ -136,7 +169,8 @@ function revealIntegration() {
     slide?.querySelectorAll(".gw-embed").forEach((el) => {
       if (live.has(el)) return;
       const ids = el.dataset.views ? el.dataset.views.split(",").map((s) => s.trim()) : undefined;
-      live.set(el, mountGw(el, { views: ids, initial: el.dataset.view }).catch((error) => {
+      const addTracks = el.dataset.addtracks ? el.dataset.addtracks.split(",").map((s) => s.trim()) : undefined;
+      live.set(el, mountGw(el, { views: ids, initial: el.dataset.view, addTracks }).catch((error) => {
         el.innerHTML = `<div class="gw-status">GW could not start: ${error.message}</div>`;
       }));
     });

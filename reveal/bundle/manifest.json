@@ -1,6 +1,6 @@
 {
- "version": "ce90a3d2f2bc",
- "total": 209833524,
+ "version": "a1bf7e88eca7",
+ "total": 212702292,
  "files": [
   {
    "path": "gw/embed.js",
@@ -9,22 +9,22 @@
   },
   {
    "path": "gw/gw.data",
-   "size": 412083,
+   "size": 2860189,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/gw.js",
-   "size": 277257,
+   "size": 279853,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/gw.wasm",
-   "size": 14126841,
+   "size": 14537165,
    "group": "GW genome viewer"
   },
   {
    "path": "gw/index.html",
-   "size": 36830,
+   "size": 36869,
    "group": "GW genome viewer"
   },
   {
@@ -34,7 +34,7 @@
   },
   {
    "path": "gw/online-files.js",
-   "size": 18008,
+   "size": 25270,
    "group": "GW genome viewer"
   },
   {
@@ -619,7 +619,7 @@
   },
   {
    "path": "bundle/views.json",
-   "size": 27162,
+   "size": 27603,
    "group": "View definitions"
   }
  ]

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hybrid capture in four steps (day3). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1210 326" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<circle cx="25" cy="24" r="13" fill="#cfe3ea"/>
+<text x="25" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >1</text>
+<text x="46" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >A library of the whole genome</text>
+<circle cx="325" cy="24" r="13" fill="#cfe3ea"/>
+<text x="325" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >2</text>
+<text x="346" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Add baits</text>
+<circle cx="625" cy="24" r="13" fill="#cfe3ea"/>
+<text x="625" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >3</text>
+<text x="646" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Pull the baits out with a magnet</text>
+<circle cx="925" cy="24" r="13" fill="#cfe3ea"/>
+<text x="925" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >4</text>
+<text x="946" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Sequence what is left</text>
+<rect x="84" y="56" width="89" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="50" y="71" width="95" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="146" y="86" width="79" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="47" y="101" width="74" height="8" rx="3" fill="#6f7f8a"/><rect x="67" y="101" width="46" height="8" fill="#e9a23b"/>
+<rect x="29" y="116" width="95" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="164" y="131" width="88" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="39" y="146" width="84" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="157" y="161" width="104" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="116" y="176" width="87" height="8" rx="3" fill="#6f7f8a"/><rect x="136" y="176" width="46" height="8" fill="#e9a23b"/>
+<rect x="68" y="191" width="76" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="91" y="206" width="83" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="30" y="221" width="86" height="8" rx="3" fill="#6f7f8a"/><rect x="50" y="221" width="46" height="8" fill="#e9a23b"/>
+<rect x="93" y="236" width="82" height="8" rx="3" fill="#6f7f8a"/>
+<text x="24" y="272" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Every fragment of the genome.</text>
+<text x="24" y="291" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Only a few contain the</text>
+<text x="24" y="310" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >exon we want (gold).</text>
+<rect x="360" y="70" width="70" height="8" rx="3" fill="#b3a4e6"/>
+<circle cx="356" cy="74" r="7" fill="#e76f51"/>
+<text x="442" y="79" font-size="14" font-weight="600" fill="#b3a4e6" text-anchor="start" >a bait</text>
+<text x="324" y="108" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >A short piece of DNA, made to</text>
+<text x="324" y="127" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >order, that matches the exon.</text>
+<text x="324" y="146" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Each carries a tag (coral) that</text>
+<text x="324" y="165" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >a magnetic bead can grip.</text>
+<rect x="340" y="200" width="100" height="8" rx="3" fill="#6f7f8a"/><rect x="362" y="200" width="46" height="8" fill="#e9a23b"/>
+<rect x="356" y="190" width="58" height="8" rx="3" fill="#b3a4e6"/>
+<circle cx="352" cy="194" r="6" fill="#e76f51"/>
+<rect x="366" y="228" width="100" height="8" rx="3" fill="#6f7f8a"/><rect x="388" y="228" width="46" height="8" fill="#e9a23b"/>
+<rect x="382" y="218" width="58" height="8" rx="3" fill="#b3a4e6"/>
+<circle cx="378" cy="222" r="6" fill="#e76f51"/>
+<rect x="392" y="256" width="100" height="8" rx="3" fill="#6f7f8a"/><rect x="414" y="256" width="46" height="8" fill="#e9a23b"/>
+<rect x="408" y="246" width="58" height="8" rx="3" fill="#b3a4e6"/>
+<circle cx="404" cy="250" r="6" fill="#e76f51"/>
+<rect x="490" y="206" width="80" height="8" rx="3" fill="#6f7f8a"/>
+<rect x="510" y="262" width="70" height="8" rx="3" fill="#6f7f8a"/>
+<text x="324" y="296" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >Baits pair with matching fragments</text>
+<text x="324" y="314" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >(base pairing: Day 1)</text>
+<path d="M660,56 V214 a50,50 0 0,0 100,0 V56" fill="none" stroke="#cfe3ea" stroke-width="2.5"/>
+<rect x="770" y="134" width="34" height="96" rx="4" fill="#e76f51"/>
+<text x="814" y="186" font-size="14" font-weight="600" fill="#e76f51" text-anchor="start" >magnet</text>
+<circle cx="746" cy="150" r="10" fill="#55646f" stroke="#cfe3ea" stroke-width="1.5"/>
+<line x1="690" y1="150" x2="736" y2="150" stroke="#e9a23b" stroke-width="6"/>
+<line x1="700" y1="143" x2="734" y2="143" stroke="#b3a4e6" stroke-width="5"/>
+<circle cx="746" cy="180" r="10" fill="#55646f" stroke="#cfe3ea" stroke-width="1.5"/>
+<line x1="690" y1="180" x2="736" y2="180" stroke="#e9a23b" stroke-width="6"/>
+<line x1="700" y1="173" x2="734" y2="173" stroke="#b3a4e6" stroke-width="5"/>
+<circle cx="746" cy="210" r="10" fill="#55646f" stroke="#cfe3ea" stroke-width="1.5"/>
+<line x1="690" y1="210" x2="736" y2="210" stroke="#e9a23b" stroke-width="6"/>
+<line x1="700" y1="203" x2="734" y2="203" stroke="#b3a4e6" stroke-width="5"/>
+<rect x="672" y="66" width="46" height="6" rx="3" fill="#6f7f8a"/>
+<rect x="696" y="79" width="46" height="6" rx="3" fill="#6f7f8a"/>
+<rect x="672" y="92" width="46" height="6" rx="3" fill="#6f7f8a"/>
+<rect x="696" y="105" width="46" height="6" rx="3" fill="#6f7f8a"/>
+<rect x="672" y="118" width="46" height="6" rx="3" fill="#6f7f8a"/>
+<line x1="710" y1="62" x2="710" y2="40" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="820" y="76" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >everything</text>
+<text x="820" y="94" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >else is</text>
+<text x="820" y="112" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >washed away</text>
+<text x="624" y="296" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >Bead grips tag, bait holds fragment,</text>
+<text x="624" y="314" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >magnet holds bead</text>
+<path d="M930,170 L930,169.5 L933,169.1 L936,168.9 L939,168.1 L942,167.4 L945,166.5 L948,165.4 L951,163.6 L954,161.9 L957,160.5 L960,159.0 L963,157.6 L966,156.7 L969,155.6 L972,154.1 L975,152.7 L978,151.5 L981,150.4 L984,149.2 L987,147.8 L990,146.3 L993,144.3 L996,142.3 L999,140.0 L1002,137.4 L1005,134.8 L1008,131.3 L1011,127.8 L1014,124.4 L1017,120.9 L1020,118.3 L1023,116.0 L1026,114.8 L1029,114.2 L1032,114.2 L1035,114.8 L1038,114.8 L1041,115.1 L1044,115.1 L1047,114.8 L1050,114.2 L1053,113.1 L1056,111.9 L1059,110.5 L1062,109.3 L1065,109.9 L1068,110.2 L1071,111.4 L1074,112.8 L1077,114.8 L1080,117.1 L1083,119.2 L1086,121.8 L1089,123.8 L1092,124.6 L1095,126.1 L1098,127.2 L1101,128.1 L1104,129.3 L1107,130.4 L1110,131.9 L1113,133.0 L1116,134.8 L1119,136.5 L1122,138.2 L1125,139.7 L1128,141.1 L1131,142.8 L1134,144.6 L1137,146.6 L1140,148.3 L1143,150.1 L1146,151.8 L1149,153.5 L1152,155.3 L1155,157.0 L1158,158.4 L1161,159.6 L1164,160.8 L1167,161.9 L1170,163.4 L1173,164.8 L1176,166.0 L1179,166.8 L1182,167.8 L1185,168.3 L1188,169.0 L1190,170 z" fill="#5cc4be" opacity="0.6"/>
+<text x="930" y="66" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >coverage</text>
+<line x1="930" y1="190" x2="1190" y2="190" stroke="#6f7f8a" stroke-width="4"/>
+<rect x="1010" y="181" width="100" height="18" fill="#e9a23b"/>
+<text x="1060" y="195" font-size="14" font-weight="700" fill="#12191f" text-anchor="middle" >exon</text>
+<text x="924" y="232" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Reads pile up over the exon,</text>
+<text x="924" y="251" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >highest in the middle and</text>
+<text x="924" y="270" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >spilling past its edges.</text>
+<text x="924" y="289" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Coverage is uneven.</text>
+<line x1="304" y1="46" x2="304" y2="320" stroke="#3a4650" stroke-width="1.5"/>
+<line x1="604" y1="46" x2="604" y2="320" stroke="#3a4650" stroke-width="1.5"/>
+<line x1="904" y1="46" x2="904" y2="320" stroke="#3a4650" stroke-width="1.5"/>
+</svg>
