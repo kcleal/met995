@@ -17,6 +17,14 @@
   "gaps": {
    "file": "bundle/annotations/hg38_gaps.bed.gz",
    "name": "Assembly gaps (N)"
+  },
+  "krasbed": {
+   "file": "bundle/practice/kras_exons.bed",
+   "name": "kras_exons.bed"
+  },
+  "krasgff": {
+   "file": "bundle/practice/kras.gff3",
+   "name": "kras.gff3"
   }
  },
  "views": {
@@ -1018,6 +1026,18 @@
     ]
    ],
    "note": "chr12:25,249,592, in an intron of KRAS. The reference has a run of seventeen A's here. Purple marks are bases inserted in a read; click one to see how many."
+  },
+  "bedgff": {
+   "label": "KRAS · BED and GFF tracks",
+   "tracks": [
+    "krasbed",
+    "krasgff"
+   ],
+   "regions": [
+    "chr12:25204000-25252500"
+   ],
+   "bams": [],
+   "note": "The two files from the slide, drawn as tracks: kras_exons.bed (five exons) and kras.gff3 (the MANE Select transcript). Zoom in on exon 2 (chr12:25,245,250-25,245,420) to compare where each file says it starts."
   }
  },
  "sets": {
@@ -1096,6 +1116,9 @@
   "family": [
    "fam-snv",
    "fam-del"
+  ],
+  "formats": [
+   "bedgff"
   ]
  },
  "theme": "dark"

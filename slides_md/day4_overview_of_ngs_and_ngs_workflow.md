@@ -50,7 +50,7 @@ A reminder of Day 3. The labels are hidden on purpose: what does each picture sh
 
 - The workflow as a chain of files
 - FASTA, FASTQ and base quality
-- samtools; SAM, BAM, CRAM: header, records, FLAG, CIGAR
+- Lanes; samtools; SAM and BAM: header, records, FLAG, CIGAR, index
 - BED, GFF and VCF
 - Practical: *samtools in your browser*
 </div>
@@ -58,9 +58,9 @@ A reminder of Day 3. The labels are hidden on purpose: what does each picture sh
 ### Session 2
 **The NGS workflow**
 
-- QC, alignment, duplicates
-- Day 3's variant signals, in file terms
-- How variant callers think; benchmarks
+- QC, adapter trimming, alignment, duplicates
+- Variant calling: how you decide, how software decides
+- Benchmarks
 - Reproducibility, Nextflow
 - Practical: *Read the evidence*
 </div>
@@ -153,6 +153,26 @@ Note:
 Day 2 covered why there are several builds and how liftover converts coordinates between them. It also introduced pangenome graphs, which have their own formats (GFA for the graph, GAF for reads aligned to it); their results are usually projected back to GRCh38, so BAM and VCF still apply. This slide is the practical side: before you use any file, find out which reference it was made with.
 Common GRCh38 flavours: the "no-alt analysis set" (primary chromosomes, unplaced contigs, decoys, EBV; recommended for most short-read pipelines), and the full set with alt contigs and HLA alleles, which needs an alt-aware aligner. GRCh37 flavours: hg19 (`chr1`, `chrM`), b37 and hs37d5 (`1`, `MT`, with decoys). The mitochondrial sequence also differs between hg19 (an older sequence) and b37/GRCh38 (rCRS, 16,569 bp).
 CRAM stores each read as its differences from the reference, so you need the exact FASTA to read it back; the header's `M5` tag (a checksum of each sequence) lets tools check.
+
+---
+
+## What is a lane?
+
+<div class="svgfile" data-file="figures/flowcell_lanes.svg" data-style="max-height:400px"></div>
+
+<div class="cols" markdown="1">
+<div class="small" markdown="1">
+
+- A flow cell (Day 3) is split into separate channels called **lanes**. Each lane is loaded and imaged on its own
+- One sample is often read in **several lanes**, to get enough reads
+</div>
+<div class="why small" markdown="1">
+A lane is a **batch**. You will meet it three times today: in every read's name, in the FASTQ file names, and as a read group in the BAM header.
+</div>
+</div>
+
+Note:
+The number of lanes depends on the machine and flow cell: one on a MiSeq, two or four on a NovaSeq 6000, eight on the largest NovaSeq X flow cell. Several samples share a lane because each library carries its own index (Day 3); sorting reads by index is called demultiplexing. Lanes are kept apart in the files because problems are often lane-wide: a bubble, a loading error, or a poor run affects every read in that lane and none in the others.
 
 ---
 
@@ -361,6 +381,34 @@ If binary numbers are new to you: start from all zeros, click 1, then 2, then bo
 
 ---
 
+## samtools flagstat: the FLAGs, counted
+
+<div class="cols" markdown="1">
+<div markdown="1">
+<pre class="filebox tall" data-file="examples/flagstat.txt" data-label="samtools flagstat tumour.bam"></pre>
+</div>
+<div class="small" markdown="1">
+
+`flagstat` reads every record's FLAG and **counts how many reads have each bit set**. It is the quickest health check of a BAM.
+
+| Line | FLAG bit | Here |
+|---|---|---|
+| in total | every record | 515 |
+| mapped | 4 is **off** | 515, 100% |
+| properly paired | 2 | 508, 98.6% |
+| read1 / read2 | 64 / 128 | 252 / 263 |
+| duplicates | 1024 | 0: not marked yet |
+| supplementary | 2048 | 0 |
+
+Each line is written `passed + failed`: the second number counts reads with the "failed QC" bit (512).
+</div>
+</div>
+
+Note:
+This is the small practice BAM you will use in the sandbox, so the numbers are tiny; a whole genome has around a billion records. What to expect from a good human short-read BAM: more than 99% mapped and more than 95% properly paired. A low mapped percentage suggests contamination or the wrong reference; a low properly-paired percentage suggests a library problem. "Singletons" are reads whose mate did not map. "Mate mapped to a different chr" is normally a small number; these pairs are one of the structural variant clues from Day 3.
+
+---
+
 ## CIGAR and tags
 
 <div class="cols" markdown="1">
@@ -394,35 +442,83 @@ The PacBio record is one 32,891-base read; its CIGAR alone is 960 characters, us
 
 ---
 
-## BAM, CRAM and the index
+## Decode a CIGAR
 
-<div class="cols" markdown="1">
-<div markdown="1">
-
-- **SAM**: text. Readable, huge
-- **BAM**: the same records, binary and compressed in small blocks
-- **CRAM**: stores only each read's **differences from the reference**. Smallest, but unreadable without that exact reference
-- **Sorted by coordinate + index** (`.bai`, `.crai`): a tool can fetch the reads over one gene from a 100 GB file in a moment. That is how a browser streams reads over the internet
-</div>
-<div markdown="1">
+<div class="cols wide-left" markdown="1">
+<div class="widget widget-cigar"></div>
 <div class="small" markdown="1">
 
-| One 30× genome | Size |
-|---|---|
-| FASTQ (gzipped) | ~50–100 GB |
-| BAM | ~50–100 GB |
-| CRAM | ~15–30 GB |
-| VCF (gzipped) | ~0.1–1 GB |
+Read the CIGAR, fill in the boxes, then press **Check**. The picture shows the read against the reference.
 
-</div>
-<div class="why small" markdown="1">
-Reads leave the aligner in FASTQ order, not genome order. **Sort, then index** before anything can look up a region: you will do exactly that in the practical.
+| Operation | Uses up bases of the… |
+|---|---|
+| `M` `=` `X` | read **and** reference |
+| `I` `S` | read only |
+| `D` `N` | reference only |
+
+<div class="why" markdown="1">
+**Next one** gives six examples, easy to hard. You can also type your own CIGAR in the box.
 </div>
 </div>
 </div>
 
 Note:
-BAM blocks are BGZF: gzip in 64 kb chunks, so the index can point at a chunk and decompress only that. The same trick (bgzip + tabix) indexes VCF, BED and GFF. Storage and compute now cost more than sequencing in many projects, hence CRAM.
+Length of the read = add up M, I, S, = and X. Reference bases covered = add up M, D, N, = and X. An `M` means "aligned", not "matches": a CIGAR written with M cannot tell you how many mismatches there are (the `NM` tag can), so that box is switched off. The last example uses `=` and `X`, where mismatches can be counted. Answers for the six examples (clipped, inserted, deleted, mismatches, read length, reference covered): 151M → 0, 0, 0, –, 151, 151. 30S121M → 30, 0, 0, –, 151, 121. 60M2I89M → 0, 2, 0, –, 151, 149. 70M3D81M → 0, 0, 3, –, 151, 154. 10S50M1I40M2D50M → 10, 1, 2, –, 151, 142. 42=1X31=2I20=1X54= → 0, 2, 0, 2, 151, 149.
+
+---
+
+## SAM and BAM: the same reads, two forms
+
+<div class="cols" markdown="1">
+<div markdown="1">
+
+| | **SAM** | **BAM** |
+|---|---|---|
+| What it is | plain text | the same text, **compressed** |
+| Can you read it? | yes, in any text tool | no: it is binary |
+| Size | very large | about 4–5× smaller |
+| Look inside with | `less`, `head` | `samtools view` |
+| Used for | looking, teaching | almost everything |
+
+</div>
+<div markdown="1">
+
+- Nothing is lost or added: `samtools view` turns one into the other
+  - `samtools view -b reads.sam > reads.bam`
+  - `samtools view -h reads.bam` prints it as SAM
+- Everything on the last five slides (header, eleven columns, FLAG, CIGAR, tags) is inside a BAM, exactly as you saw it
+
+<div class="why small" markdown="1">
+So far we have been reading SAM text that `samtools view` printed from a BAM. On disk you will almost always have the **BAM**.
+</div>
+</div>
+</div>
+
+Note:
+**CRAM** is a third form: it stores only each read's differences from the reference, so it is smaller again (a 30× genome is ~50–100 GB as BAM, ~15–30 GB as CRAM), but it cannot be read back without that exact reference FASTA. samtools reads and writes all three. A BAM is compressed in small blocks (BGZF: gzip in chunks of up to 64 kb), which is what makes the index on the next slide possible.
+
+---
+
+## Sorting and the index: `.bam` and `.bam.bai`
+
+<div class="svgfile" data-file="figures/sam_bam_index.svg" data-style="max-height:330px"></div>
+
+<div class="cols" markdown="1">
+<div class="small" markdown="1">
+
+- **Sort** first: the index only works when reads are in genome order
+- **`samtools index tumour.bam`** writes `tumour.bam.bai`, a small second file
+- With it, a tool reads only the part of the BAM it needs: one gene out of 100 GB, in a moment
+</div>
+<div class="small" markdown="1">
+<div class="why" markdown="1">
+Keep the two files **together, with matching names**: `tumour.bam` and `tumour.bam.bai`. Genome browsers will not open a BAM without its index. If you change or re-sort the BAM, make the index again.
+</div>
+</div>
+</div>
+
+Note:
+The index is like the index at the back of a book: it does not hold the reads, only where to find them. That is also how a browser shows reads from a file on the internet: it downloads the small `.bai`, then asks the server for just the bytes covering the region on screen. The numbers in the drawing are made up. The same idea indexes other formats: `.fai` for FASTA (earlier today), `.crai` for CRAM, and `.tbi` or `.csi` (made by tabix) for compressed VCF, BED and GFF. You sort and index a BAM yourself in the practical.
 
 ---
 
@@ -430,7 +526,7 @@ BAM blocks are BGZF: gzip in 64 kb chunks, so the index can point at a chunk and
 
 <div class="cols" markdown="1">
 <div markdown="1">
-<pre class="filebox short" data-file="examples/bed.txt" data-label="kras_exons.bed"></pre>
+<pre class="filebox xshort" data-file="examples/bed.txt" data-label="kras_exons.bed"></pre>
 
 <div class="small" markdown="1">
 
@@ -438,7 +534,7 @@ BAM blocks are BGZF: gzip in 64 kb chunks, so the index can point at a chunk and
 </div>
 </div>
 <div markdown="1">
-<pre class="filebox short" data-file="examples/gff3.txt" data-label="kras.gff3  (MANE Select transcript)"></pre>
+<pre class="filebox xshort" data-file="examples/gff3.txt" data-label="kras.gff3  (MANE Select transcript)"></pre>
 
 <div class="small" markdown="1">
 
@@ -447,12 +543,10 @@ BAM blocks are BGZF: gzip in 64 kb chunks, so the index can point at a chunk and
 </div>
 </div>
 
-<div class="q small" markdown="1">
-Find *KRAS* exon 2 in both boxes. What are its start coordinates?
-<span class="fragment">→ BED 25245273, GFF 25245274: the same exon. The off-by-one from Day 2, in real files.</span>
-</div>
+<div class="gw-embed short" data-views="bedgff"></div>
 
 Note:
+The viewer shows these two files as tracks (no reads here): `kras_exons.bed` (five boxes, one per exon) and `kras.gff3` (the transcript, with exons joined by introns and the coding part drawn thicker). Zoom in on exon 2 and compare its start in the two boxes above: BED says 25245273, GFF says 25245274. It is the same exon: the off-by-one from Day 2, in real files.
 KRAS is on the minus strand, so exon 1 has the highest coordinates. GTF is an older dialect of GFF with a different attribute syntax (gene_id "…"; transcript_id "…";); most tools read both. Phase (column 8) says where the first complete codon starts in a CDS feature.
 
 ---
@@ -500,17 +594,45 @@ Real header from the NIST HG008 somatic benchmark (draft v0.4), two sample colum
 </div>
 <div markdown="1">
 <div class="q small" markdown="1">
-Which line is the **somatic** variant, and how do you know?
-<span class="fragment"><br>→ chr12:25245350 C>A (*KRAS* G12V): `0|0` in the normal, `1|0` in the tumour.</span>
+How many samples are in this file, and what are they called?
+<span class="fragment"><br>→ two: the last two names on the `#CHROM` line, `HG008-N` (normal) and `HG008-T` (tumour).</span>
 </div>
 <div class="why small" markdown="1">
-**TCN 3, TAC 2** (defined in the header): three copies in the tumour, two mutated.
+Each sample column starts with its **genotype** (GT). The next slide shows how to read one.
 </div>
 </div>
 </div>
 
 Note:
+The line at chr12:25245350 is *KRAS* G12V; in its tumour column, TCN 3 and TAC 2 (both defined in the header) say the tumour has three copies of this region and two carry the variant.
 Indels are written with the base before them: `C → CAAAAAAAAAAAAA` inserts thirteen A's after that C. Fixed columns: CHROM POS ID REF ALT QUAL FILTER INFO. Scroll right for the sample columns. Phased genotypes say which haplotype (Day 1) carries the ALT allele. chr12:25249591 C→CAAAAAAAAAAAAA is a 13-base insertion in a homopolymer, homozygous in both: germline, and exactly the kind of site where indel calls are least reliable. The trio view of genotypes (child, mother, father columns) works the same way: one column per sample.
+
+---
+
+## Genotypes: reading the GT field
+
+<div class="svgfile" data-file="figures/genotypes_gt.svg" data-style="max-height:400px"></div>
+
+<div class="cols" markdown="1">
+<div class="small" markdown="1">
+
+Two samples, one site, from the file on the last slide:
+
+| | Normal | Tumour |
+|---|---|---|
+| chr12:25245350 C>A | `0|0` | `1|0` |
+
+</div>
+<div markdown="1">
+<div class="q small" markdown="1">
+Which sample carries the A? What do we call a variant like that?
+<span class="fragment"><br>→ only the tumour, on one copy. In the tumour but not the normal = **somatic**. In both = **germline**.</span>
+</div>
+</div>
+</div>
+
+Note:
+You have two copies of each chromosome (Day 1), so a genotype has two numbers. 0 always means the REF allele and 1 the ALT allele on that line. A `.` means the caller could not tell. The read fractions under each drawing are what you expect in a normal diploid sample; a tumour can show other fractions, because it may have more or fewer than two copies and is mixed with normal cells (Day 1). Day 1's haplotype slide introduced the same notation.
 
 ---
 
@@ -539,7 +661,7 @@ Three habits: **read the header**, **check the reference and chromosome names ma
 
 <div class="tasks" markdown="1">
 <div class="task fragment" markdown="1">A FASTQ has 2,060 lines. How many reads? <span class="fragment">→ 515</span></div>
-<div class="task fragment" markdown="1">A read has FLAG 99 and CIGAR `30S121M`. Describe it. <span class="fragment">→ read 1 of a proper pair, forward strand; its first 30 bases did not align (soft clip)</span></div>
+<div class="task fragment" markdown="1">A read has CIGAR `30S121M`. How many of its bases were soft-clipped, and how long is the read? <span class="fragment">→ 30 clipped; 30 + 121 = 151 bases</span></div>
 <div class="task fragment" markdown="1">`samtools view reads.bam chr12:25245350-25245350` fails with "random alignment retrieval only works for indexed files". Fix? <span class="fragment">→ sort by coordinate if needed, then `samtools index`</span></div>
 <div class="task fragment" markdown="1">Three samples have genotypes `0/0`, `0/1` and `1/1` at one site. Who carries the ALT allele, and on how many chromosomes? <span class="fragment">→ nobody (homozygous REF); one copy (heterozygous); both copies (homozygous ALT)</span></div>
 </div>
@@ -622,19 +744,41 @@ You know the files. Now the steps that turn one into the next, and how to check 
 - **GC** distribution (contamination, bias)
 - **Duplication** level (low input, over-amplified)
 
-**fastp / Trimmomatic** trim adapters and low-quality tails.
 </div>
 </div>
 
 <p class="links">Real reports, HG008 tumour and normal: <a href="reports/multiqc_report.html" target="_blank">MultiQC (all four files)</a> <a href="reports/HG008-T_R1_fastqc.html" target="_blank">FastQC tumour R1</a> <a href="reports/HG008-T_R2_fastqc.html" target="_blank">tumour R2</a> <a href="reports/HG008-N_R1_fastqc.html" target="_blank">normal R1</a> <a href="reports/HG008-N_R2_fastqc.html" target="_blank">normal R2</a></p>
 
 <div class="why small" markdown="1">
-QC failures should trigger **explanation**, not just trimming. Over-trimming throws away real signal; under-trimming leaves adapters that misalign.
+A QC warning is a prompt to **ask why**, before you change anything. The most common fix, trimming, is next.
 </div>
 
 Note:
 The chart is an illustrative per-position quality profile. In the MultiQC report, look at: General Statistics (reads, %GC, % duplicates), Sequence Quality Histograms (R2 is a little worse than R1, as usual), Per Sequence GC Content, Adapter Content. Read the four FastQC reports in your own time: each module has a pass / warn / fail mark, and a "fail" is a prompt to think, not a verdict.
 A caveat: these reports are made from the read pairs in our teaching bundle (about 200,000 tumour and 350,000 normal pairs from the teaching loci), not from the whole 195x and 169x runs, and only from reads that aligned. Quality, GC and adapter plots are representative; duplication and over-represented-sequence figures are not, because we sampled a few regions.
+
+---
+
+## Adapter trimming
+
+<div class="svgfile" data-file="figures/adapter_trimming.svg" data-style="max-height:345px"></div>
+
+<div class="cols" markdown="1">
+<div class="small" markdown="1">
+
+- A trimmer knows the adapter sequence, finds it in each read and **cuts from there to the end**
+- It can also cut **low-quality tails**, and drops reads that end up too short
+- Tools: **fastp**, **cutadapt**, Trim Galore, Trimmomatic
+</div>
+<div class="small" markdown="1">
+<div class="why" markdown="1">
+Give the trimmer **both files of a pair together**, so R1 and R2 stay in step. Then run FastQC again: the adapter-content plot should now be flat.
+</div>
+</div>
+</div>
+
+Note:
+The usual Illumina adapter starts AGATCGGAAGAGC; FastQC's "Adapter Content" plot shows the share of reads containing it at each position. Read-through is common when fragments are short: cell-free DNA (~167 bp), FFPE and ancient DNA, small RNA, and amplicon panels. For whole-genome libraries with ~400 bp inserts only a few percent of reads reach the adapter, and aligners such as BWA-MEM soft-clip what does not match, so some pipelines skip trimming. Trim too hard (a high quality cut-off) and you throw away good bases; do not trim at all and short-insert reads carry adapter into the alignment.
 
 ---
 
@@ -657,100 +801,122 @@ A caveat: these reports are made from the read pairs in our teaching bundle (abo
 
 ---
 
-## After alignment: sort, mark duplicates, check
+## Marking duplicates
+
+<div class="svgfile" data-file="figures/duplicates.svg" data-style="max-height:390px"></div>
 
 <div class="cols" markdown="1">
-<div markdown="1">
-
-- **Sort** by coordinate and **index** (the practical you just did)
-- **Mark duplicates**: PCR copies of one fragment align to the **same start and end**. They are flagged (FLAG 1024), not deleted; callers skip them
-
-Then check the BAM before calling anything:
-
-- % of reads **mapped** and **properly paired**; **duplication** rate
-- **Mean depth**, and % of the target above 20×
-- Does the sample's **sex** match the paperwork?
-</div>
-<div markdown="1">
-<pre class="filebox mid" data-file="examples/flagstat.txt" data-label="samtools flagstat tumour.bam"></pre>
-<div class="why small" markdown="1">
-A duplicate is one molecule counted twice. Without marking, ten copies of one PCR error look like ten reads supporting a variant.
-</div>
-</div>
-</div>
-
-Note:
-GATK pipelines add base quality score recalibration (BQSR) here, correcting systematic errors in reported qualities (exome block). Tools: samtools sort/index/markdup, Picard or GATK MarkDuplicates, GATK BaseRecalibrator; mosdepth for coverage; MultiQC to gather it all. UMIs (Day 3, ctDNA) are the stronger way to recognise copies of one molecule. Sample swaps are common enough that sex and genotype-fingerprint checks are standard in clinical pipelines.
-
----
-
-## Yesterday's signals, in today's files
-
-<div class="cols wide-left" markdown="1">
 <div class="small" markdown="1">
 
-| What you saw in the reads (Day 3) | Where the BAM records it |
-|---|---|
-| A column of mismatches (SNV) | the read's bases in `SEQ`, their confidence in `QUAL` |
-| A small gap or extra bases (indel) | `D` or `I` in the **CIGAR** |
-| A pair too far apart, facing the wrong way, or on two chromosomes | **FLAG** (proper-pair bit off; strand bits), mate position `RNEXT` `PNEXT`, template length `TLEN` |
-| A clipped read | `S` in the **CIGAR** |
-| The rest of a split read, aligned elsewhere | a **supplementary** record (FLAG 2048) and the `SA` tag |
-| A pale read that fits in several places | **MAPQ 0** |
-| A copy of another fragment | duplicate bit (FLAG 1024) |
-| Depth | how many records cover the position |
-
+- **Duplicates** are reads made from copies of the **same original fragment**
+- A tool finds pairs with the same start, end and strand, keeps the best one and sets **FLAG 1024** on the rest
+- Marked reads stay in the file. Callers and browsers **skip** them
 </div>
-<div markdown="1">
+<div class="small" markdown="1">
 <div class="why" markdown="1">
-A variant caller sees only these fields. Each picture from Day 3 is a pattern in columns you can now read.
-</div>
-<a class="btn" href="genome-explorer.html?set=short" target="_blank">The Day 3 variants in GW</a>
-<div class="q small" markdown="1">
-Which fields would you check for a tandem duplication?
-<span class="fragment"><br>→ pairs facing outwards (strand bits in FLAG, negative-looking `TLEN`), clipped reads with an `SA` tag pointing back to the start of the copy, and higher depth</span>
+We want to count **molecules**, not reads. A high duplicate rate means few different molecules went into the library: low input, or too many PCR cycles.
 </div>
 </div>
 </div>
 
 Note:
-The Day 3 slides on what each variant type looks like (deletion, insertion, duplication, inversion, translocation, and the hard regions) are the reference for the practical at the end of this session. Day 3 also has the depth simulator: at 10× with a 3-read minimum about 5% of true heterozygotes are missed, which is why a caller also needs to know the depth before it can say a variant is absent.
+Tools: `samtools markdup`, Picard or GATK MarkDuplicates. After marking, `samtools flagstat` reports the number on its "duplicates" line. Two different fragments can start and end at the same bases by chance, but at 30× over a 3 Gb genome that is rare. Typical rates: a few percent for PCR-free whole genomes, 10–30% for exomes and low-input libraries. There are also optical duplicates: one cluster read twice by the camera, or copied to a neighbouring well on patterned flow cells. Do **not** mark duplicates in amplicon data, where every read from one amplicon starts and ends at the same place by design. UMIs (Day 3) are the stronger way to recognise copies of one molecule.
 
 ---
 
-## How a variant caller thinks
+## After alignment: the order of steps
 
 <div class="cols" markdown="1">
 <div markdown="1">
 
-At each position, weigh the **evidence**:
+1. **Sort** by coordinate
+2. **Mark duplicates**
+3. **Index**
+4. **Check the BAM** before calling anything
 
-- How many reads support REF and ALT (**allele depth**, `AD`)?
-- **Base qualities** of those bases
-- **Mapping qualities** of those reads
-- Both **strands**? Spread along the reads, or only at their ends?
-- What fractions does the **sample** predict? 0, 50, 100% for a diploid germline; anything for a tumour (Day 1)
-
-→ a likelihood for each genotype → the best genotype and its confidence (**GQ**), written to the VCF
 </div>
 <div markdown="1">
-<div class="card coral" markdown="1">
-### Classic artefacts
+<div class="card teal small" markdown="1">
+### What to check
 
-- **Strand bias**: ALT only on forward reads
-- **Low MAPQ**: repeats and near-identical genes
-- **Homopolymers** and short repeats: indel errors
-- **Fixation / oxidation damage**: C>T, G>T
-- **PCR duplicates** inflating support
+- `samtools flagstat`: % **mapped**, % **properly paired**, % **duplicates**
+- **Mean depth**: did we get the 30× we paid for?
+- Does the sample's **sex** match the paperwork?
 </div>
 <div class="why small" markdown="1">
-**Somatic** callers compare tumour with normal and must call variants at a few percent. **Germline** callers assume a ploidy. Choosing the right kind of caller is a "what is this sample?" decision.
+Sample swaps happen. A male sample with no reads on chrY is the cheapest warning you will get.
 </div>
 </div>
 </div>
 
 Note:
-Germline: GATK HaplotypeCaller, DeepVariant (which turns read pile-ups into images for a neural network), bcftools. Somatic: Mutect2, Strelka2, ClairS/DeepSomatic for long reads. SV callers (Manta, Delly, dysgu, Sniffles) use the depth, pair and split-read signals from Day 3.
+Tools: samtools sort / markdup / index / flagstat / coverage; mosdepth for depth; MultiQC gathers every report into one page. GATK pipelines add base quality score recalibration (BQSR) at this point, which corrects systematic errors in the reported base qualities (exome block). Clinical pipelines also compare a small genotype fingerprint against an independent test of the same sample.
+
+---
+
+## How did *you* decide what was a variant?
+
+<div class="cols" markdown="1">
+<div markdown="1">
+
+On Days 2 and 3 you looked at reads and said "that is a variant" or "that is noise". **What did you look at?**
+
+<div class="tasks small" markdown="1">
+<div class="task fragment" markdown="1">**How many** reads show the change: one, or many?</div>
+<div class="task fragment" markdown="1">Are those bases **good quality**, and the reads **well mapped** (not pale)?</div>
+<div class="task fragment" markdown="1">Is it on reads from **both strands**?</div>
+<div class="task fragment" markdown="1">Does the **fraction** make sense: about half, or all? Tumour only?</div>
+<div class="task fragment" markdown="1">What is **around it**: a run of one base, a repeat?</div>
+</div>
+</div>
+<div markdown="1">
+<a class="btn" href="genome-explorer.html?set=short" target="_blank">Look again: the Day 3 variants in GW</a>
+
+<div class="why" markdown="1">
+**Variant calling** is the same decision, written as a program, so it can be made the same way at every one of 3 billion positions.
+</div>
+<div class="card coral small" markdown="1">
+### What fools you also fools the program
+
+- Reads in the **wrong place** (repeats, low MAPQ)
+- **Runs of one base**: indel errors
+- **Duplicates** counted as separate evidence
+- The change on **one strand** only
+</div>
+</div>
+</div>
+
+Note:
+Take a minute to write your own list before the points appear. Every item on it has a number in the files from session 1: the count of reads is the allele depth (`AD` in a VCF), base quality is the QUAL string of the read, "pale" is MAPQ, strand is FLAG bit 16, and duplicates are FLAG bit 1024. A caller reads those numbers where you looked at a picture. Other well-known sources of false calls are DNA damage from formalin fixation (C>T) and oxidation (G>T).
+
+---
+
+## Variant calling: two ways to write the program
+
+<div class="svgfile" data-file="figures/calling_two_ways.svg" data-style="max-height:330px"></div>
+
+<div class="cols" markdown="1">
+<div class="card teal small" markdown="1">
+### Rules written by people
+**GATK HaplotypeCaller**, bcftools, Mutect2
+
+For each possible genotype, work out how likely the reads are, using base and mapping qualities. Report the most likely one.
+</div>
+<div class="card plum small" markdown="1">
+### Rules learned from examples
+**DeepVariant**, Clair3
+
+Show a neural network millions of read pile-ups from genomes where the true genotype is known. It learns what real variants look like.
+</div>
+</div>
+
+<div class="why small" markdown="1">
+Both write the same thing: a **VCF** line with a genotype and a confidence. Both struggle in the same places: repeats, homopolymers and low depth.
+</div>
+
+Note:
+The first kind is a statistical model: its assumptions are written down, so you can see why it made a call and tune it, but it is only as good as those assumptions. The second kind (deep learning) is usually more accurate, above all for indels and for new sequencing platforms, but it needs trustworthy training genomes (the benchmarks on the next slide) and a model trained for your kind of data. GATK HaplotypeCaller first rebuilds the reads around a site into candidate haplotypes, which helps with indels. The truth genomes used for training are the benchmark samples on the next slide.
+Germline callers (HaplotypeCaller, DeepVariant, bcftools) assume a fixed number of copies, so expect 0, 50 or 100% of reads. Somatic callers (Mutect2, Strelka2, DeepSomatic, ClairS) compare a tumour with its normal and must find variants in a few percent of reads. Structural variant callers (Manta, Delly, dysgu, Sniffles) use the pair, split-read and depth clues from Day 3. Picking the right kind of caller is a "what is this sample?" decision.
 
 ---
 
@@ -836,9 +1002,10 @@ process ALIGN {
 ## Checkpoint
 
 <div class="tasks" markdown="1">
-<div class="task fragment" markdown="1">Paired-end reads across a locus have normal depth, but mates align on the **same strand** (`→ →` or `← ←`). What SV is this? <span class="fragment">→ an **inversion**</span></div>
-<div class="task fragment" markdown="1">Why might a variant call marked `PASS` with `QUAL 50` still be a false positive? <span class="fragment">→ misalignment near an indel, homopolymer slippage, strand bias, or very low depth: always inspect the reads</span></div>
-<div class="task fragment" markdown="1">What is the difference between **precision** and **recall** when benchmarking against a GIAB truth set? <span class="fragment">→ precision = fraction of your calls that are true; recall = fraction of true variants that you found</span></div>
+<div class="task fragment" markdown="1">Which comes first: **sort** or **index**? <span class="fragment">→ sort. An index only works on a sorted BAM</span></div>
+<div class="task fragment" markdown="1">Three read pairs start and end at exactly the same positions. What are they likely to be? <span class="fragment">→ duplicates: copies of one fragment. Two of them get FLAG 1024</span></div>
+<div class="task fragment" markdown="1">A genotype is `0/1`. About what share of reads should show the variant? <span class="fragment">→ about half</span></div>
+<div class="task fragment" markdown="1">"Of the variants I called, how many are real?" Is that precision or recall? <span class="fragment">→ precision. Recall asks: of the real variants, how many did I find?</span></div>
 </div>
 
 ---
@@ -966,45 +1133,6 @@ The VCF box scrolls: header first, then six records. All six passed a caller's f
 - sv6, "inversion" on chr20: a real somatic rearrangement, but not a simple inversion. An inversion has two junctions, one at each end; here only one exists (the same-strand pairs all point the same way). Tumour coverage steps up at the breakpoint instead of staying flat, and 500 bp further on (chr20:38,430,138) another set of clipped reads has mates on chr2. Several breaks joined together in one event: a complex rearrangement that the caller reported as the nearest simple type.
 
 Take-home: count molecules, not reads; check mapping quality and the repeat track before believing a pair; and treat the SV type in a VCF as the caller's best guess at a simple label.
-
----
-
-## Coursework part 1: read the evidence
-
-<div class="cols three" markdown="1">
-<div class="card teal" markdown="1">
-### What you get
-
-- **`coursework.vcf`**, on **Learning Central**: twelve new calls, ten small variants and two SVs. **Not** today's files
-- **BAM** files for HG008, tumour and matched normal, around each call
-- Open them in GW or IGV with the **hg38** reference; the bundle has a README
-</div>
-<div class="card gold" markdown="1">
-### What you hand in
-For **each call**:
-
-- A verdict: **germline**, **somatic** or **false**, and how sure you are
-- A **genome browser view** (GW or IGV) of tumour and normal at the site
-- A short discussion of what that view shows
-</div>
-<div class="card coral" markdown="1">
-### What to discuss
-
-- **Context**: homopolymer, repeat, a nearby indel, the gene and exon
-- **Read evidence**: depth, ALT reads in each sample, both strands, base and mapping quality
-- **Read pairs**: orientation, insert size, soft clips, mates mapped elsewhere
-</div>
-</div>
-
-<div class="card plum small" markdown="1">
-**Marks go to the reasoning**, not the verdict alone: point at what you see in the browser, back the numbers with `samtools` or `bcftools` commands, and say what extra data would settle a call you are unsure of. Today's practical (Parts B and C) was the rehearsal, with answers in the notes; the coursework is the same task on **different calls that you have not seen**, in about 1,000 words. Be ready to open any of them at your presentation on **Fri 5 Feb**. Report and slides are due **Thu 4 Feb 2027, 1 pm**.
-</div>
-
-Note:
-This is part 1 of the single module report, worth 20% of the module, about 1,000 of its 4,000 words. The calls you checked in class today are not the coursework: they were practice, and their answers are in the notes of those slides. The coursework VCF holds different calls from the same HG008 tumour and normal. It tests what Day 4 taught: reading FASTQ/SAM/BAM/VCF fields, using a genome browser and samtools to pull out evidence, and knowing the classic artefacts (low depth, strand bias, homopolymers, misalignment next to an indel, low MAPQ). Learning outcomes: MLO-1 (apply tools and formats to handle NGS data) and MLO-3 (manipulate SAM/BAM/VCF with command-line tools).
-The browser view is the centre of each answer. A good answer reads like the Part B answers: "0 of 43 normal reads and 44 of 66 tumour reads carry A, on both strands, MAPQ 60, not in a repeat: real, somatic". A weak one repeats QUAL and FILTER from the VCF. Show tumour and normal together, zoomed in far enough to see bases, and annotate or caption the screenshot so the marker knows where to look. The coursework has twelve calls, `cw1` to `cw12`: ten small variants (nine substitutions and one indel) and two structural variant calls (`cw11` and `cw12`, both written as `<DEL>` with `END` and `SVLEN`, and `PE` and `SR` counts in place of `AD`). For the structural calls the read-pair signals from the SV slides apply: insert size, orientation, split and soft-clipped reads, and depth across the call. Depth across the region, soft clips and what the two samples show together matter at several of the small variants too.
-FILTER and QUAL are hints, as Part B showed. A wrong verdict with careful, checkable reasoning scores better than a right one with none. Expect to be asked about one of your calls on the Friday.
-Parts 2 and 3 (alignment; exome pre-processing, calling and annotation) are briefed in their own blocks and go into the same report.
 
 ---
 

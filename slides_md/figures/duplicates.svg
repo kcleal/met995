@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PCR duplicates: copies of one fragment align to the same start and end (day4). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 980 334" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<circle cx="33" cy="24" r="13" fill="#cfe3ea"/>
+<text x="33" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >1</text>
+<text x="54" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >PCR copies fragments</text>
+<rect x="40" y="58" width="150" height="12" rx="4" fill="#5cc4be"/>
+<rect x="40" y="84" width="110" height="12" rx="4" fill="#e9a23b"/>
+<rect x="40" y="110" width="180" height="12" rx="4" fill="#b3a4e6"/>
+<line x1="130" y1="140" x2="130" y2="176" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="142" y="164" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >PCR</text>
+<rect x="40" y="190" width="150" height="12" rx="4" fill="#5cc4be" stroke="#12191f" stroke-width="1"/>
+<rect x="40" y="216" width="110" height="12" rx="4" fill="#e9a23b" stroke="#12191f" stroke-width="1"/>
+<rect x="45" y="234" width="110" height="12" rx="4" fill="#e9a23b" stroke="#12191f" stroke-width="1"/>
+<rect x="50" y="252" width="110" height="12" rx="4" fill="#e9a23b" stroke="#12191f" stroke-width="1"/>
+<rect x="40" y="278" width="180" height="12" rx="4" fill="#b3a4e6" stroke="#12191f" stroke-width="1"/>
+<text x="20" y="322" font-size="13.5" font-weight="400" fill="#9aa8b2" text-anchor="start" >The gold fragment was read three times.</text>
+<circle cx="343" cy="24" r="13" fill="#cfe3ea"/>
+<text x="343" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >2</text>
+<text x="364" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >After alignment, copies sit at exactly the same place</text>
+<rect x="340" y="62" width="620" height="8" rx="3" fill="#6f7f8a"/>
+<text x="960" y="56" font-size="12.5" font-weight="400" fill="#9aa8b2" text-anchor="end" >reference</text>
+<line x1="450" y1="97" x2="520" y2="97" stroke="#5cc4be" stroke-width="1.5" opacity="0.7"/>
+<rect x="360" y="92" width="90" height="10" rx="2.5" fill="#5cc4be" opacity="1"/>
+<rect x="520" y="92" width="90" height="10" rx="2.5" fill="#5cc4be" opacity="1"/>
+<line x1="560" y1="117" x2="610" y2="117" stroke="#b3a4e6" stroke-width="1.5" opacity="0.7"/>
+<rect x="470" y="112" width="90" height="10" rx="2.5" fill="#b3a4e6" opacity="1"/>
+<rect x="610" y="112" width="90" height="10" rx="2.5" fill="#b3a4e6" opacity="1"/>
+<line x1="650" y1="153" x2="730" y2="153" stroke="#e9a23b" stroke-width="1.5" opacity="0.7"/>
+<rect x="560" y="148" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="1"/>
+<rect x="730" y="148" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="1"/>
+<rect x="600" y="147" width="8" height="12" rx="1.5" fill="#e76f51"/>
+<line x1="650" y1="171" x2="730" y2="171" stroke="#e9a23b" stroke-width="1.5" opacity="0.26599999999999996"/>
+<rect x="560" y="166" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="0.38"/>
+<rect x="730" y="166" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="0.38"/>
+<rect x="600" y="165" width="8" height="12" rx="1.5" fill="#e76f51"/>
+<line x1="650" y1="189" x2="730" y2="189" stroke="#e9a23b" stroke-width="1.5" opacity="0.26599999999999996"/>
+<rect x="560" y="184" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="0.38"/>
+<rect x="730" y="184" width="90" height="10" rx="2.5" fill="#e9a23b" opacity="0.38"/>
+<rect x="600" y="183" width="8" height="12" rx="1.5" fill="#e76f51"/>
+<line x1="740" y1="219" x2="820" y2="219" stroke="#7fa8d8" stroke-width="1.5" opacity="0.7"/>
+<rect x="650" y="214" width="90" height="10" rx="2.5" fill="#7fa8d8" opacity="1"/>
+<rect x="820" y="214" width="90" height="10" rx="2.5" fill="#7fa8d8" opacity="1"/>
+<line x1="790" y1="239" x2="860" y2="239" stroke="#9bc47f" stroke-width="1.5" opacity="0.7"/>
+<rect x="700" y="234" width="90" height="10" rx="2.5" fill="#9bc47f" opacity="1"/>
+<rect x="860" y="234" width="90" height="10" rx="2.5" fill="#9bc47f" opacity="1"/>
+<line x1="560" y1="80" x2="560" y2="262" stroke="#e9a23b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="820" y1="80" x2="820" y2="204" stroke="#e9a23b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="828" y="158" font-size="13.5" font-weight="700" fill="#e9a23b" text-anchor="start" >kept</text>
+<text x="828" y="185" font-size="13.5" font-weight="400" fill="#9aa8b2" text-anchor="start" >flagged 1024</text>
+<text x="340" y="290" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >Same start <tspan font-weight='700'>and</tspan> same end: almost certainly copies of one molecule.</text>
+<text x="340" y="311" font-size="14" font-weight="400" fill="#e6ecef" text-anchor="start" >The red mark is one PCR error. Counted three times, it would look like three reads of support.</text>
+</svg>

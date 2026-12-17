@@ -184,6 +184,81 @@
     draw(Number(n.value));
   }
 
+  // ---------- CIGAR widget: decode a CIGAR, count the bases of each kind, then see it drawn ----------
+  function initCigar(el) {
+    const LIST = (el.dataset.cigars || "151M,30S121M,60M2I89M,70M3D81M,10S50M1I40M2D50M,42=1X31=2I20=1X54=").split(",").map((c) => c.trim());
+    const Q = [["clip", "Soft-clipped bases"], ["ins", "Inserted bases"], ["del", "Deleted bases"], ["mis", "Mismatches (X)"], ["read", "Length of the read"], ["ref", "Reference bases covered"]];
+    el.innerHTML = `<div class="row cg-top"><span class="lbl">CIGAR</span><input type="text" class="cg-in" spellcheck="false" aria-label="CIGAR string">
+        <button type="button" data-a="next">Next one</button></div>
+      <div class="cg-q">${Q.map(([k, t]) => `<label>${t}<input type="number" min="0" data-k="${k}" inputmode="numeric"></label>`).join("")}</div>
+      <div class="row cg-act"><button type="button" data-a="check">Check</button><button type="button" data-a="show">Show the answer</button><span class="cg-msg" aria-live="polite"></span></div>
+      <div class="cg-pic"></div>`;
+    const input = el.querySelector(".cg-in"), msg = el.querySelector(".cg-msg"), pic = el.querySelector(".cg-pic");
+    const fields = Object.fromEntries([...el.querySelectorAll(".cg-q input")].map((i) => [i.dataset.k, i]));
+    let idx = 0, ops = [], answer = {};
+    const parse = (text) => {
+      const t = text.trim().toUpperCase();
+      if (!/^(\d+[MIDNSHP=X])+$/.test(t)) return null;
+      return [...t.matchAll(/(\d+)([MIDNSHP=X])/g)].map((m) => [Number(m[1]), m[2]]);
+    };
+    const sum = (set) => ops.filter(([, o]) => set.includes(o)).reduce((a, [n]) => a + n, 0);
+    const COL = { M: "#2a8c8c", "=": "#2a8c8c", X: "#e76f51", S: "#6f7f8a", I: "#b3a4e6", D: "#e9a23b", N: "#e9a23b", H: "#3a4650", P: "#3a4650" };
+    const draw = () => {
+      // widths: proportional to length, but short operations stay wide enough to see
+      const shown = ops.filter(([, o]) => o !== "P" && o !== "H");
+      const total = shown.reduce((a, [n, o]) => a + (o === "I" ? 0 : n), 0) || 1;
+      let w = shown.map(([n, o]) => (o === "I" ? 0 : Math.max(26, (n / total) * 640)));
+      const scale = 640 / w.reduce((a, b) => a + b, 0); w = w.map((x) => x * scale);
+      let x = 20, read = "", ref = "", labels = "";
+      shown.forEach(([n, o], i) => {
+        const mid = x + w[i] / 2;
+        if (o === "I") {
+          read += `<path d="M${x - 9},44 L${x + 9},44 L${x},62 z" fill="${COL.I}"/>`;
+          labels += `<text x="${x}" y="36" text-anchor="middle" fill="${COL.I}">${n}I</text>`;
+          return;
+        }
+        if (o === "S") read += `<rect x="${x}" y="64" width="${w[i]}" height="18" rx="3" fill="none" stroke="${COL.S}" stroke-width="2" stroke-dasharray="5 4"/>`;
+        else if (o === "D" || o === "N") { read += `<line x1="${x}" y1="73" x2="${x + w[i]}" y2="73" stroke="${COL[o]}" stroke-width="3"/>`; ref += `<rect x="${x}" y="104" width="${w[i]}" height="12" fill="#9aa8b2"/>`; }
+        else { read += `<rect x="${x}" y="64" width="${w[i]}" height="18" rx="3" fill="${COL[o]}"/>`; ref += `<rect x="${x}" y="104" width="${w[i]}" height="12" fill="#9aa8b2"/>`; }
+        labels += `<text x="${mid}" y="${o === "S" || o === "D" || o === "N" ? 58 : 77}" text-anchor="middle" fill="${o === "S" ? "#9aa8b2" : o === "D" || o === "N" ? COL[o] : "#fff"}">${n}${o}</text>`;
+        x += w[i];
+      });
+      pic.innerHTML = `<svg viewBox="0 0 680 158" role="img" aria-label="The read drawn against the reference"><g font-family="var(--mono)" font-size="14" font-weight="600">${read}${ref}${labels}</g>
+        <g font-size="12.5" fill="#9aa8b2"><text x="20" y="18">read</text><text x="20" y="132">reference</text>
+        <text x="20" y="152">dashed = clipped · line = bases missing from the read · ▼ = extra bases in the read</text></g></svg>`;
+    };
+    const set = (text) => {
+      const p = parse(text);
+      Object.values(fields).forEach((f) => { f.value = ""; f.classList.remove("ok", "bad"); f.disabled = false; f.placeholder = ""; });
+      pic.innerHTML = ""; msg.textContent = "";
+      if (!p) { ops = []; msg.textContent = "Not a CIGAR: write a number then a letter, e.g. 30S121M"; return; }
+      ops = p;
+      const hasM = ops.some(([, o]) => o === "M");
+      answer = { clip: sum("S"), ins: sum("I"), del: sum("D"), mis: hasM ? null : sum("X"), read: sum("MIS=X"), ref: sum("MDN=X") };
+      if (hasM) { fields.mis.disabled = true; fields.mis.placeholder = "M hides them"; }
+    };
+    const check = (reveal) => {
+      if (!ops.length) return;
+      let right = 0, asked = 0;
+      for (const [k, f] of Object.entries(fields)) {
+        if (answer[k] === null) continue;
+        asked++;
+        if (reveal) f.value = answer[k];
+        const ok = f.value !== "" && Number(f.value) === answer[k];
+        f.classList.toggle("ok", ok); f.classList.toggle("bad", !ok && f.value !== "");
+        if (ok) right++;
+      }
+      msg.textContent = reveal ? "" : right === asked ? "All correct." : `${right} of ${asked} correct. Fix the red ones, or look at the picture.`;
+      draw();
+    };
+    el.querySelector('[data-a="next"]').addEventListener("click", () => { idx = (idx + 1) % LIST.length; input.value = LIST[idx]; set(input.value); });
+    el.querySelector('[data-a="check"]').addEventListener("click", () => check(false));
+    el.querySelector('[data-a="show"]').addEventListener("click", () => check(true));
+    input.addEventListener("input", () => set(input.value));
+    el.querySelectorAll("input").forEach((i) => i.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") check(false); }));
+    input.value = LIST[0]; set(LIST[0]);
+  }
+
   // ---------- depth widget: binomial read sampling at a heterozygous site ----------
   function binom(n, k, p) { let c = 1; for (let i = 0; i < k; i++) c = (c * (n - i)) / (i + 1); return c * Math.pow(p, k) * Math.pow(1 - p, n - k); }
   function initDepth(el) {
@@ -536,6 +611,7 @@
     slide.querySelectorAll(".widget-codons:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initCodonTable(el); });
     slide.querySelectorAll(".widget-hwe:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initHwe(el); });
     slide.querySelectorAll(".widget-flag:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initFlag(el); });
+    slide.querySelectorAll(".widget-cigar:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initCigar(el); });
     slide.querySelectorAll(".widget-depth:not([data-ready])").forEach((el) => { el.dataset.ready = "1"; initDepth(el); });
     slide.querySelectorAll(".widget-repl").forEach((el) => {
       if (!el.dataset.ready) { el.dataset.ready = "1"; initReplWidget(el); }

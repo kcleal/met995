@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Adapter read-through and trimming (day4). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 980 290" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<circle cx="33" cy="24" r="13" fill="#cfe3ea"/>
+<text x="33" y="29" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >A</text>
+<text x="54" y="30" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Fragment longer than the read: nothing to trim</text>
+<rect x="60" y="62" width="70" height="16" rx="4" fill="#6f7f8a"/>
+<rect x="130" y="62" width="420" height="16" fill="#5cc4be"/>
+<rect x="550" y="62" width="70" height="16" rx="4" fill="#6f7f8a"/>
+<text x="95.0" y="56" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="middle" >adapter</text>
+<text x="585.0" y="56" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="middle" >adapter</text>
+<text x="340" y="75" font-size="12.5" font-weight="700" fill="#12191f" text-anchor="middle" >your DNA, 280 bases</text>
+<rect x="130" y="92" width="225" height="12" rx="3" fill="#cfe3ea"/>
+<line x1="355" y1="98" x2="377" y2="98" stroke="#cfe3ea" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="130" y="124" font-size="13.5" font-weight="400" fill="#9aa8b2" text-anchor="start" >read 1, 150 bases: all of it is sample</text>
+<circle cx="33" cy="170" r="13" fill="#cfe3ea"/>
+<text x="33" y="175" font-size="15" font-weight="700" fill="#12191f" text-anchor="middle" >B</text>
+<text x="54" y="176" font-size="17" font-weight="600" fill="#cfe3ea" text-anchor="start" >Fragment shorter than the read: the read runs on into the adapter</text>
+<rect x="60" y="208" width="70" height="16" rx="4" fill="#6f7f8a"/>
+<rect x="130" y="208" width="150" height="16" fill="#5cc4be"/>
+<rect x="280" y="208" width="70" height="16" rx="4" fill="#6f7f8a"/>
+<text x="95.0" y="202" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="middle" >adapter</text>
+<text x="315.0" y="202" font-size="12" font-weight="400" fill="#9aa8b2" text-anchor="middle" >adapter</text>
+<text x="205" y="221" font-size="12.5" font-weight="700" fill="#12191f" text-anchor="middle" >100 bases</text>
+<rect x="130" y="238" width="150" height="12" rx="3" fill="#cfe3ea"/>
+<rect x="280" y="238" width="75" height="12" rx="3" fill="#e76f51"/>
+<line x1="355" y1="244" x2="377" y2="244" stroke="#e76f51" stroke-width="2.5" marker-end="url(#ahc)"/>
+<text x="130" y="270" font-size="13.5" font-weight="400" fill="#9aa8b2" text-anchor="start" >100 bases of sample</text>
+<text x="284" y="270" font-size="13.5" font-weight="600" fill="#e76f51" text-anchor="start" >+ 50 of adapter</text>
+<line x1="560" y1="244" x2="640" y2="244" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="600" y="230" font-size="14" font-weight="600" fill="#e6ecef" text-anchor="middle" >trim</text>
+<line x1="806" y1="222" x2="806" y2="266" stroke="#e76f51" stroke-width="2.5" stroke-dasharray="5 4"/>
+<rect x="656" y="238" width="150" height="12" rx="3" fill="#cfe3ea"/>
+<rect x="812" y="238" width="75" height="12" rx="3" fill="#e76f51" opacity="0.3"/>
+<text x="656" y="270" font-size="13.5" font-weight="400" fill="#9aa8b2" text-anchor="start" >100 bases kept</text>
+<text x="812" y="270" font-size="13.5" font-weight="400" fill="#e76f51" text-anchor="start" >removed</text>
+<rect x="640" y="96" width="326" height="92" rx="8" fill="#1b252d" stroke="#3a4650" stroke-width="1.5" />
+<text x="656" y="122" font-size="14.5" font-weight="400" fill="#e6ecef" text-anchor="start" >The adapter is not in the genome.</text>
+<text x="656" y="144" font-size="14.5" font-weight="400" fill="#e6ecef" text-anchor="start" >Left on, those 50 bases mismatch or</text>
+<text x="656" y="166" font-size="14.5" font-weight="400" fill="#e6ecef" text-anchor="start" >are soft-clipped: false variants.</text>
+</svg>

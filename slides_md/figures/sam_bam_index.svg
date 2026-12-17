@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAM, BAM, sorting and the .bai index (day4). Drawn for the dark slide background (#12191f); edit freely in Inkscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 980 326" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<text x="20" y="28" font-size="19" font-weight="700" fill="#cfe3ea" text-anchor="start" >SAM</text>
+<text x="68" y="28" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start" >text: one alignment per line</text>
+<rect x="20" y="40" width="300" height="100" rx="8" fill="#1b252d" stroke="#3a4650" stroke-width="1.5" />
+<text x="30" y="62" font-size="12.5" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">r1  99   chr12  25245202  60  151M …</text>
+<text x="30" y="83" font-size="12.5" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">r2  163  chr3   1840221   60  151M …</text>
+<text x="30" y="104" font-size="12.5" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">r3  83   chr1   9911507   60  151M …</text>
+<text x="30" y="125" font-size="12.5" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">r4  99   chr12  1022054   60  151M …</text>
+<line x1="330" y1="90" x2="398" y2="90" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="364" y="76" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="middle" >compress</text>
+<text x="410" y="28" font-size="19" font-weight="700" fill="#cfe3ea" text-anchor="start" >BAM</text>
+<text x="462" y="28" font-size="15" font-weight="400" fill="#9aa8b2" text-anchor="start" >the same lines, packed into compressed blocks</text>
+<rect x="410" y="62" width="70" height="56" rx="5" fill="#e9a23b" opacity="0.9"/>
+<text x="445" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr12</text>
+<rect x="488" y="62" width="70" height="56" rx="5" fill="#8f7a3f" opacity="0.9"/>
+<text x="523" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr3</text>
+<rect x="566" y="62" width="70" height="56" rx="5" fill="#3f6f8f" opacity="0.9"/>
+<text x="601" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr1</text>
+<rect x="644" y="62" width="70" height="56" rx="5" fill="#7d5f9f" opacity="0.9"/>
+<text x="679" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chrX</text>
+<rect x="722" y="62" width="70" height="56" rx="5" fill="#4f8f86" opacity="0.9"/>
+<text x="757" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr2</text>
+<rect x="800" y="62" width="70" height="56" rx="5" fill="#e9a23b" opacity="0.9"/>
+<text x="835" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr12</text>
+<rect x="878" y="62" width="70" height="56" rx="5" fill="#3f6f8f" opacity="0.9"/>
+<text x="913" y="95" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr1</text>
+<text x="410" y="138" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >straight from the aligner: reads in the order the machine made them</text>
+<line x1="682" y1="146" x2="682" y2="186" stroke="#9aa8b2" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="694" y="172" font-size="13" font-weight="600" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace">samtools sort</text>
+<rect x="410" y="196" width="70" height="56" rx="5" fill="#3f6f8f" opacity="0.9"/>
+<text x="445" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr1</text>
+<rect x="488" y="196" width="70" height="56" rx="5" fill="#4f8f86" opacity="0.9"/>
+<text x="523" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr2</text>
+<rect x="566" y="196" width="70" height="56" rx="5" fill="#8f7a3f" opacity="0.9"/>
+<text x="601" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr3</text>
+<rect x="644" y="196" width="70" height="56" rx="5" fill="#555f66" opacity="0.9"/>
+<text x="679" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >…</text>
+<rect x="722" y="196" width="70" height="56" rx="5" fill="#e9a23b" opacity="0.9"/>
+<text x="757" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chr12</text>
+<rect x="800" y="196" width="70" height="56" rx="5" fill="#555f66" opacity="0.9"/>
+<text x="835" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >…</text>
+<rect x="878" y="196" width="70" height="56" rx="5" fill="#7d5f9f" opacity="0.9"/>
+<text x="913" y="229" font-size="13" font-weight="700" fill="#0e1418" text-anchor="middle" >chrX</text>
+<text x="410" y="272" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >sorted BAM: reads in genome order</text>
+<text x="20" y="186" font-size="17" font-weight="700" fill="#cfe3ea" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace">tumour.bam.bai</text>
+<rect x="20" y="196" width="300" height="96" rx="8" fill="#1b252d" stroke="#e9a23b" stroke-width="1.5" />
+<text x="34" y="219" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >region</text>
+<text x="196" y="219" font-size="13" font-weight="400" fill="#9aa8b2" text-anchor="start" >starts at byte</text>
+<text x="34" y="241" font-size="13" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">chr11: 134 Mb</text>
+<text x="196" y="241" font-size="13" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace">4,812,330,112</text>
+<text x="34" y="261" font-size="13" font-weight="700" fill="#e9a23b" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">chr12:  25 Mb</text>
+<text x="196" y="261" font-size="13" font-weight="700" fill="#e9a23b" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace">4,907,518,004</text>
+<text x="34" y="281" font-size="13" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace" xml:space="preserve">chr12:  26 Mb</text>
+<text x="196" y="281" font-size="13" font-weight="400" fill="#e6ecef" text-anchor="start" font-family="JetBrains Mono, Menlo, monospace">4,910,002,771</text>
+<path d="M320,236 C360,236 372,224 404,224" fill="none" stroke="#e9a23b" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="719" y="193" width="76" height="62" rx="7" fill="none" stroke="#e9a23b" stroke-width="3"/>
+<text x="20" y="314" font-size="14" font-weight="400" fill="#9aa8b2" text-anchor="start" >The index is a small second file: a table of where each region sits inside the BAM.</text>
+</svg>

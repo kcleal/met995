@@ -286,6 +286,7 @@ body, .reveal-viewport { background: var(--bg); }
 }
 .reveal .filebox-wrap:not(:has(.filebox-label)) pre.filebox { border-radius: 10px; }
 .reveal pre.filebox.short { max-height: 170px; }
+.reveal pre.filebox.xshort { max-height: 92px; }
 .reveal pre.filebox.mid { max-height: 230px; }
 .reveal pre.filebox.tall { max-height: 400px; }
 .reveal pre.filebox .k { color: #8fd3cf; font-weight: 600; }
@@ -310,6 +311,23 @@ body, .reveal-viewport { background: var(--bg); }
 .reveal .widget-flag .bits label.on { color: var(--ink); font-weight: 600; }
 .reveal .widget-flag .bits code { min-width: 3.2em; text-align: right; }
 .reveal .widget-flag input[type=number] { width: 7em; display: inline-block; font-size: 1.1em; }
+.reveal .widget-cigar .cg-top { display: flex; align-items: center; gap: 0.7em; }
+.reveal .widget-cigar .cg-in { flex: 1; font-size: 1.5em; font-weight: 600; letter-spacing: 0.04em; color: var(--gold-text); }
+.reveal .widget-cigar button { font: 600 0.85em var(--sans); color: var(--ink); background: var(--inset); border: 1px solid var(--line); border-radius: 8px; padding: 0.45em 0.9em; cursor: pointer; white-space: nowrap; }
+.reveal .widget-cigar button:hover { border-color: var(--teal-text); }
+.reveal .widget-cigar button[data-a=check] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.reveal .widget-cigar .cg-q { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em 0.9em; margin: 0.7em 0 0.6em; }
+.reveal .widget-cigar .cg-q label { display: flex; flex-direction: column; gap: 0.2em; font-weight: 500; color: var(--ink); }
+.reveal .widget-cigar .cg-q input { font-size: 1.15em; box-sizing: border-box; min-width: 0; }
+.reveal .widget-cigar .cg-q label { justify-content: flex-end; }
+.reveal .widget-cigar .cg-in { min-width: 0; box-sizing: border-box; }
+.reveal .widget-cigar .cg-q input.ok { border-color: #5cc46a; background: #14301c; }
+.reveal .widget-cigar .cg-q input.bad { border-color: var(--coral); background: var(--coral-soft); }
+.reveal .widget-cigar .cg-q input:disabled { opacity: 0.55; }
+.reveal .widget-cigar .cg-act { display: flex; align-items: center; gap: 0.6em; }
+.reveal .widget-cigar .cg-msg { color: var(--muted); font-size: 0.9em; }
+.reveal .widget-cigar .cg-pic { min-height: 150px; margin-top: 0.4em; }
+.reveal .widget-cigar .cg-pic svg { width: 100%; height: auto; display: block; }
 /* long lines scroll inside the box instead of widening the column */
 .reveal .cols > * { min-width: 0; }
 .reveal .filebox-wrap { min-width: 0; max-width: 100%; }
