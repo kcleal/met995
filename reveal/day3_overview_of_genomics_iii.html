@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/highlight/monokai.min.css">
 <script>try{if(localStorage.getItem("met995-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/theme.css?v=1797431791">
-<link rel="stylesheet" href="assets/gw-views.css?v=1797431791">
+<link rel="stylesheet" href="assets/theme.css?v=1797498200">
+<link rel="stylesheet" href="assets/gw-views.css?v=1797498200">
 </head>
 <body>
 <div class="reveal">
@@ -350,9 +350,6 @@
 <li>With unique dual indexes a hopped read has a pair of indexes that matches no sample, so it is <strong>thrown away</strong> instead of landing in the wrong file</li>
 </ul>
 </div>
-<div class="why small">
-<p>A read filed under the wrong sample looks like low-level contamination. It matters most where the real signal is small: tumours, mosaics, cell-free DNA.</p>
-</div>
 </div>
 </div>
 <aside class="notes"><p>NovaSeq X 25B flow cell: about 26 billion clusters, up to 8 Tb of 2 × 150 bp data. Demultiplexing software: Illumina BCL Convert (formerly bcl2fastq). The output is the pair of FASTQ files per sample that Day 4 starts from. Single-cell and spatial methods (Session 2) use the same trick at a second level: a barcode per cell or per position, inside the read.</p></aside>
@@ -393,31 +390,6 @@
 <aside class="notes"><p>The chemistry is called reversible-terminator sequencing: each nucleotide carries a dye and a blocking group, and both can be removed. Everything in the animation happens to all ~1,000 strands of a cluster together; the camera sees the cluster as one coloured spot. A NovaSeq X run yields up to ~16 Tb.</p></aside>
 </section>
 <section>
-<h2>Illumina: what limits a read</h2>
-<div class="cols three">
-<div class="card teal small">
-<h3>Copying</h3>
-<p>Library PCR and cluster growth copy some sequences better than others. Very <strong>GC-rich or AT-rich</strong> DNA ends up with low coverage.</p>
-<p>A mistake made in an early copy is in every later copy of that molecule.</p>
-</div>
-<div class="card gold small">
-<h3>Colours</h3>
-<p>Four dyes, one per base, need four images per cycle. Most current machines use <strong>two colours</strong>: each base is a combination, and <strong>G is "no signal"</strong>.</p>
-<p>A cluster that has died also gives no signal, so it reads as <strong>GGGGGG…</strong> with high quality.</p>
-</div>
-<div class="card coral small">
-<h3>Staying in step</h3>
-<p>In each cycle a few copies in a cluster fail to extend, or extend twice. The cluster drifts <strong>out of phase</strong> and the colours mix.</p>
-<p>This sets the limit of about <strong>150–300 bases</strong>, and is why read 2 is usually a little worse than read 1.</p>
-</div>
-</div>
-<div class="q small">
-<p>Many reads in a FASTQ end in a long run of G with good quality scores. A real sequence?
-<span class="fragment"><br>→ almost certainly dark clusters on a two-colour machine. Trimming tools have a "poly-G" option for exactly this.</span></p>
-</div>
-<aside class="notes"><p>Two-colour chemistry: NextSeq, NovaSeq 6000 and NovaSeq X; MiSeq and HiSeq were four-colour. The newest MiSeq i100 and some iSeq models use one dye with chemistry steps between images. Errors are also more common after particular motifs (e.g. GGC); these are systematic, which matters later in this session.</p></aside>
-</section>
-<section>
 <h2>Paired-end reads</h2>
 <div class="widget-anim" data-anim="paired"></div>
 
@@ -433,6 +405,59 @@
 </div>
 </div>
 <aside class="notes"><p>The fragment (insert) is roughly 300–500 bp, so the two 150-base reads should align about that far apart, facing each other, with unread DNA between them. A 30× genome is roughly 300 million read pairs. Day 4 shows where the pairing is recorded in the alignment file (FLAG, mate position, template length).</p></aside>
+</section>
+<section>
+<h2>Illumina: what limits a read</h2>
+<div class="cols three">
+<div class="card teal small">
+<h3>Copying</h3>
+<p>Library PCR and cluster growth copy some sequences better than others. Very <strong>GC-rich or AT-rich</strong> DNA ends up with low coverage.</p>
+<p>A mistake made in an early copy is in every later copy of that molecule.</p>
+</div>
+<div class="card gold small">
+<h3>Colours</h3>
+<p>Four dyes need four images per cycle. Most current machines take <strong>two</strong>: each base is a combination, and <strong>G is "no signal"</strong>.</p>
+<div><svg style="max-height:195px" xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 420 232" fill="#e6ecef" font-family="Inter, system-ui, sans-serif" font-size="15">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa8b2"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76f51"/></marker>
+</defs>
+<text x="96" y="30" font-size="17" font-weight="400" fill="#9aa8b2" text-anchor="end" >cluster</text>
+<text x="150" y="30" font-size="17" font-weight="400" fill="#9aa8b2" text-anchor="middle" >1</text>
+<text x="220" y="30" font-size="17" font-weight="400" fill="#9aa8b2" text-anchor="middle" >2</text>
+<text x="290" y="30" font-size="17" font-weight="400" fill="#9aa8b2" text-anchor="middle" >3</text>
+<text x="360" y="30" font-size="17" font-weight="400" fill="#9aa8b2" text-anchor="middle" >4</text>
+<text x="96" y="76" font-size="19" font-weight="600" fill="#e76f51" text-anchor="end" >image 1</text>
+<circle cx="150" cy="70" r="18" fill="#e76f51"/>
+<circle cx="220" cy="70" r="18" fill="#e76f51"/>
+<circle cx="290" cy="70" r="18" fill="none" stroke="#6f7f8a" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="360" cy="70" r="18" fill="none" stroke="#6f7f8a" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="96" y="132" font-size="19" font-weight="600" fill="#5cc4be" text-anchor="end" >image 2</text>
+<circle cx="150" cy="126" r="18" fill="#5cc4be"/>
+<circle cx="220" cy="126" r="18" fill="none" stroke="#6f7f8a" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="290" cy="126" r="18" fill="#5cc4be"/>
+<circle cx="360" cy="126" r="18" fill="none" stroke="#6f7f8a" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="20" y1="158" x2="400" y2="158" stroke="#3a4650" stroke-width="1.5"/>
+<text x="96" y="194" font-size="19" font-weight="600" fill="#e6ecef" text-anchor="end" >base</text>
+<text x="150" y="196" font-size="26" font-weight="700" fill="#e6ecef" text-anchor="middle" >A</text>
+<text x="220" y="196" font-size="26" font-weight="700" fill="#e6ecef" text-anchor="middle" >C</text>
+<text x="290" y="196" font-size="26" font-weight="700" fill="#e6ecef" text-anchor="middle" >T</text>
+<text x="360" y="196" font-size="26" font-weight="700" fill="#e9a23b" text-anchor="middle" >G</text>
+<text x="360" y="222" font-size="15" font-weight="400" fill="#e9a23b" text-anchor="middle" >dark in both</text>
+</svg></div>
+<p>A dead cluster is also dark in both, so it reads as <strong>GGGG…</strong> with high quality.</p>
+</div>
+<div class="card coral small">
+<h3>Staying in step</h3>
+<p>In each cycle a few copies in a cluster fail to extend, or extend twice. The cluster drifts <strong>out of phase</strong> and the colours mix.</p>
+<p>This sets the limit of about <strong>150–300 bases</strong>, and is why read 2 is usually a little worse than read 1.</p>
+</div>
+</div>
+<div class="q small">
+<p>Many reads in a FASTQ end in a long run of G with good quality scores. A real sequence?
+<span class="fragment"><br>→ almost certainly dark clusters on a two-colour machine. Trimming tools have a "poly-G" option for exactly this.</span></p>
+</div>
+<aside class="notes"><p>Two-colour chemistry: NextSeq, NovaSeq 6000 and NovaSeq X; MiSeq and HiSeq were four-colour. The newest MiSeq i100 and some iSeq models use one dye with chemistry steps between images. Errors are also more common after particular motifs (e.g. GGC); these are systematic, which matters later in this session.</p></aside>
 </section>
 <section>
 <h2>Other short-read platforms</h2>
@@ -495,7 +520,7 @@
 </ul>
 </div>
 <div class="why">
-<p>Because the loop has no end, the polymerase reads the forward strand, a hairpin, the reverse strand, the other hairpin, and round again. The next slide shows why that matters.</p>
+<p>Because the loop has no end, the polymerase reads the forward strand, a hairpin, the reverse strand, the other hairpin, and round again.</p>
 </div>
 </div>
 <aside class="notes"><p>The loop is called a SMRTbell. Preparation takes a few micrograms of high-molecular-weight DNA: shear, repair the ends, ligate the hairpin adapters, digest anything that did not become a closed loop, and select for size. Samples can be given barcodes in the adapters, as with Illumina indexes. Because nothing is copied by PCR, chemical modifications on the bases are still there when the molecule is sequenced (later this session).</p></aside>
@@ -722,10 +747,16 @@
 <td>Low → very high (MinION → PromethION)</td>
 </tr>
 <tr>
-<td>Cost per Gb</td>
-<td>Lowest</td>
-<td>Higher</td>
-<td>Moderate</td>
+<td>Rough cost of a 30× human genome (reagents only)</td>
+<td>~$200</td>
+<td>~$500–1,000</td>
+<td>~$1,000</td>
+</tr>
+<tr>
+<td>Rough price of the machine</td>
+<td>~$1 million (NovaSeq X)</td>
+<td>~$0.8 million (Revio)</td>
+<td>~$5,000 (MinION) to ~$0.5 million (PromethION)</td>
 </tr>
 <tr>
 <td>Sweet spot</td>
@@ -739,6 +770,7 @@
 <div class="why">
 <p>This module focuses on <strong>Illumina short-read exomes</strong>, still the workhorse of clinical genomics. But you should be able to argue <em>when</em> you'd switch.</p>
 </div>
+<aside class="notes"><p>The costs are rough list prices in US dollars for the largest machines run full, and they fall every year. They leave out library preparation, staff, storage and analysis, which together often cost more than the sequencing. A small machine or a part-filled run costs several times more per genome. As a rule of thumb: short reads about $2 per gigabase, long reads about $5 to $10.</p></aside>
 </section>
 <section>
 <h2>Beyond A, C, G, T: base modifications</h2>
@@ -934,7 +966,8 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 </div>
 </div>
 <div>
-<p><a class="btn" href="genome-explorer.html?view=mystery-reads" target="_blank">Open GW</a></p>
+<p><a class="btn" href="genome-explorer.html?view=mystery-reads" target="_blank">Open GW</a>
+<a class="btn ghost" href="downloads/met995_day3_practical.zip" download>Download the data for IGV · 16 MB</a></p>
 <div class="card teal small">
 <h3>Moving around in GW</h3>
 <ul>
@@ -2392,7 +2425,8 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 </div>
 <div>
 <p><a class="btn" href="genome-explorer.html?set=short" target="_blank">Short reads in GW</a>
-<a class="btn" href="genome-explorer.html?set=long" target="_blank">Long reads in GW</a></p>
+<a class="btn" href="genome-explorer.html?set=long" target="_blank">Long reads in GW</a>
+<a class="btn ghost" href="downloads/met995_day3_practical.zip" download>Download the data for IGV · 16 MB</a></p>
 <div class="card teal small">
 <h3>In GW</h3>
 <ul>
@@ -2513,9 +2547,9 @@ Normally the paternal H19 control region is methylated (we can't tell which hapl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/search/search.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/igv@3.8.9/dist/igv.min.js"></script>
-<script src="assets/seq-anim.js?v=1797431791"></script>
-<script src="assets/deck.js?v=1797431791"></script>
-<script src="assets/mynotes.js?v=1797431791"></script>
-<script type="module" src="assets/gw-views.js?v=1797431791"></script>
+<script src="assets/seq-anim.js?v=1797498200"></script>
+<script src="assets/deck.js?v=1797498200"></script>
+<script src="assets/mynotes.js?v=1797498200"></script>
+<script type="module" src="assets/gw-views.js?v=1797498200"></script>
 </body>
 </html>

@@ -373,5 +373,27 @@ def umi():
     save("umi_consensus", "UMIs: tag each molecule, then build a consensus from its copies", 1220, 322, o)
 
 
+# ---------------------------------------------------------------- two-colour chemistry
+def two_colour():
+    o = []
+    xs = [150, 220, 290, 360]
+    o.append(T(96, 30, "cluster", MUTED, 17, 400, "end"))
+    for i, x in enumerate(xs):
+        o.append(T(x, 30, str(i + 1), MUTED, 17, 400, "middle"))
+    rows = [("image 1", CORAL, [1, 1, 0, 0]), ("image 2", TEAL, [1, 0, 1, 0])]
+    for k, (lab, col, lit) in enumerate(rows):
+        y = 70 + k * 56
+        o.append(T(96, y + 6, lab, col, 19, 600, "end"))
+        for x, on in zip(xs, lit):
+            if on: o.append(f'<circle cx="{x}" cy="{y}" r="18" fill="{col}"/>')
+            else: o.append(f'<circle cx="{x}" cy="{y}" r="18" fill="none" stroke="{GREY}" stroke-width="2" stroke-dasharray="4 4"/>')
+    o.append(f'<line x1="20" y1="158" x2="400" y2="158" stroke="{LINE}" stroke-width="1.5"/>')
+    o.append(T(96, 194, "base", INK, 19, 600, "end"))
+    for x, b in zip(xs, "ACTG"):
+        o.append(T(x, 196, b, GOLD if b == "G" else INK, 26, 700, "middle"))
+    o.append(T(360, 222, "dark in both", GOLD, 15, 400, "middle"))
+    save("two_colour", "Two-colour sequencing: two images, four bases", 420, 232, o)
+
+
 if __name__ == "__main__":
-    sanger(); cytosine(); capture(); amplicon(); rnaseq(); droplets(); spatial(); umi()
+    sanger(); cytosine(); capture(); amplicon(); rnaseq(); droplets(); spatial(); umi(); two_colour()

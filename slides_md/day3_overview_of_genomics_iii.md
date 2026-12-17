@@ -172,9 +172,6 @@ P5 and P7 are the names of the two short sequences that bind the oligos on an Il
 - On patterned flow cells, a small share of molecules (roughly 0.1–1%) pick up the **index of another sample** in the pool
 - With unique dual indexes a hopped read has a pair of indexes that matches no sample, so it is **thrown away** instead of landing in the wrong file
 </div>
-<div class="why small" markdown="1">
-A read filed under the wrong sample looks like low-level contamination. It matters most where the real signal is small: tumours, mosaics, cell-free DNA.
-</div>
 </div>
 </div>
 
@@ -224,6 +221,21 @@ The chemistry is called reversible-terminator sequencing: each nucleotide carrie
 
 ---
 
+## Paired-end reads
+
+<div class="widget-anim" data-anim="paired"></div>
+
+<div class="cols three small" markdown="1">
+<div markdown="1">**Repeats** (Day 1): if one read falls in an *Alu*, its mate in unique DNA anchors it.</div>
+<div markdown="1">**Structural variants** (Day 2): pairs too far apart, too close, or facing the wrong way. Session 2 goes through each.</div>
+<div markdown="1">**Duplicates**: two pairs with identical positions at both ends are probably copies of one molecule.</div>
+</div>
+
+Note:
+The fragment (insert) is roughly 300–500 bp, so the two 150-base reads should align about that far apart, facing each other, with unread DNA between them. A 30× genome is roughly 300 million read pairs. Day 4 shows where the pairing is recorded in the alignment file (FLAG, mate position, template length).
+
+---
+
 ## Illumina: what limits a read
 
 <div class="cols three" markdown="1">
@@ -235,9 +247,11 @@ A mistake made in an early copy is in every later copy of that molecule.
 </div>
 <div class="card gold small" markdown="1">
 ### Colours
-Four dyes, one per base, need four images per cycle. Most current machines use **two colours**: each base is a combination, and **G is "no signal"**.
+Four dyes need four images per cycle. Most current machines take **two**: each base is a combination, and **G is "no signal"**.
 
-A cluster that has died also gives no signal, so it reads as **GGGGGG…** with high quality.
+<div class="svgfile" data-file="figures/two_colour.svg" data-style="max-height:195px"></div>
+
+A dead cluster is also dark in both, so it reads as **GGGG…** with high quality.
 </div>
 <div class="card coral small" markdown="1">
 ### Staying in step
@@ -254,21 +268,6 @@ Many reads in a FASTQ end in a long run of G with good quality scores. A real se
 
 Note:
 Two-colour chemistry: NextSeq, NovaSeq 6000 and NovaSeq X; MiSeq and HiSeq were four-colour. The newest MiSeq i100 and some iSeq models use one dye with chemistry steps between images. Errors are also more common after particular motifs (e.g. GGC); these are systematic, which matters later in this session.
-
----
-
-## Paired-end reads
-
-<div class="widget-anim" data-anim="paired"></div>
-
-<div class="cols three small" markdown="1">
-<div markdown="1">**Repeats** (Day 1): if one read falls in an *Alu*, its mate in unique DNA anchors it.</div>
-<div markdown="1">**Structural variants** (Day 2): pairs too far apart, too close, or facing the wrong way. Session 2 goes through each.</div>
-<div markdown="1">**Duplicates**: two pairs with identical positions at both ends are probably copies of one molecule.</div>
-</div>
-
-Note:
-The fragment (insert) is roughly 300–500 bp, so the two 150-base reads should align about that far apart, facing each other, with unread DNA between them. A 30× genome is roughly 300 million read pairs. Day 4 shows where the pairing is recorded in the alignment file (FLAG, mate position, template length).
 
 ---
 
@@ -306,7 +305,7 @@ DNA nanoballs are made by rolling-circle amplification: the polymerase goes roun
 - No amplification on the instrument either: no clusters. **One molecule, one well, one read**
 </div>
 <div class="why" markdown="1">
-Because the loop has no end, the polymerase reads the forward strand, a hairpin, the reverse strand, the other hairpin, and round again. The next slide shows why that matters.
+Because the loop has no end, the polymerase reads the forward strand, a hairpin, the reverse strand, the other hairpin, and round again.
 </div>
 </div>
 
@@ -494,7 +493,8 @@ The same sample throughout (the HG008 tumour, introduced in Session 2), in three
 | Per-read accuracy | ~99.9% | >99.9% | >99% simplex (~99.9% duplex) |
 | Main error type | Substitutions | Few; some indels | Indels, homopolymers |
 | Throughput / run | Very high | High | Low → very high (MinION → PromethION) |
-| Cost per Gb | Lowest | Higher | Moderate |
+| Rough cost of a 30× human genome (reagents only) | ~$200 | ~$500–1,000 | ~$1,000 |
+| Rough price of the machine | ~$1 million (NovaSeq X) | ~$0.8 million (Revio) | ~$5,000 (MinION) to ~$0.5 million (PromethION) |
 | Sweet spot | SNVs/indels at scale: **exomes, panels, genomes, RNA-seq, single-cell** | SVs, phasing, assembly, methylation | SVs, speed, field work, methylation, direct RNA |
 
 </div>
@@ -502,6 +502,10 @@ The same sample throughout (the HG008 tumour, introduced in Session 2), in three
 <div class="why" markdown="1">
 This module focuses on **Illumina short-read exomes**, still the workhorse of clinical genomics. But you should be able to argue *when* you'd switch.
 </div>
+
+
+Note:
+The costs are rough list prices in US dollars for the largest machines run full, and they fall every year. They leave out library preparation, staff, storage and analysis, which together often cost more than the sequencing. A small machine or a part-filled run costs several times more per genome. As a rule of thumb: short reads about $2 per gigabase, long reads about $5 to $10.
 
 ---
 
@@ -620,6 +624,7 @@ One tumour, one region, three sequencers. The track names have been removed.
 </div>
 <div markdown="1">
 <a class="btn" href="genome-explorer.html?view=mystery-reads" target="_blank">Open GW</a>
+<a class="btn ghost" href="downloads/met995_day3_practical.zip" download>Download the data for IGV · 16 MB</a>
 
 <div class="card teal small" markdown="1">
 ### Moving around in GW
@@ -1186,6 +1191,7 @@ Four rearrangements in the HG008 tumour. The lecture showed the cartoons; now fi
 <div markdown="1">
 <a class="btn" href="genome-explorer.html?set=short" target="_blank">Short reads in GW</a>
 <a class="btn" href="genome-explorer.html?set=long" target="_blank">Long reads in GW</a>
+<a class="btn ghost" href="downloads/met995_day3_practical.zip" download>Download the data for IGV · 16 MB</a>
 
 <div class="card teal small" markdown="1">
 ### In GW

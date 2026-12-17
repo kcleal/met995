@@ -33,7 +33,8 @@ self.addEventListener("fetch", (event) => {
   // index.html pre-fetches with a query string, which is left alone here
   if (request.method === "GET" && !url.search && REFERENCE.test(url.origin + url.pathname)) { event.respondWith(reference(event, request, url)); return; }
   if (url.origin !== self.location.origin || !CACHED_PATHS.test(url.pathname)) return;
-  event.respondWith(/\/gw\//.test(url.pathname) ? networkFirst(request, url) : fromCache(request, url));
+  // views.json is small and changes between lectures: fetch it fresh when online
+  event.respondWith(/\/gw\/|\/bundle\/views\.json$/.test(url.pathname) ? networkFirst(request, url) : fromCache(request, url));
 });
 
 async function networkFirst(request, url) {
