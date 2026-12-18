@@ -680,7 +680,7 @@ After the break, Session 2: *What to sequence, and what variants look like*.
 
 ## What to sequence, and what variants look like
 
-Choosing the assay comes first. Then the same tumour and normal you will use for coursework, one variant type at a time.
+Choosing the assay comes first. Then the same tumour and normal you will use for Assessment 1, one variant type at a time.
 
 ---
 
@@ -971,7 +971,7 @@ A variant call is a claim about a sample. The reads are the evidence.
 <div class="cols" markdown="1">
 <div markdown="1">
 
-**GIAB HG008**, your coursework dataset. **What is this sample?**
+**GIAB HG008**, the dataset for Assessment 1. **What is this sample?**
 
 - The **tumour** is a cell line grown from a pancreatic cancer: nearly pure cancer cells, after many passages in culture
 - The **normal** is duodenal tissue from the same patient: a mixture of cell types
@@ -1252,7 +1252,7 @@ The same loci as the previous slide, now in PacBio HiFi reads (15–25 kb, >99.9
 - Which of the four is most likely to **matter** to the tumour, and what did you use to decide?
 </div>
 <div class="why" markdown="1">
-This is the reasoning your coursework asks for: a call is believed because of **evidence you can point to** in the reads (pairs, clips, depth, mapping quality) and understood through **what it overlaps** (genes, repeats).
+This is the reasoning Assessment 1 asks for: a call is believed because of **evidence you can point to** in the reads (pairs, clips, depth, mapping quality) and understood through **what it overlaps** (genes, repeats).
 </div>
 </div>
 

@@ -46,7 +46,7 @@ To ask the right questions, you need to think like a biologist **and** a data sc
 </div>
 <div class="card gold" markdown="1">
 ### Assessment link
-One report, built up in parts as the module goes on. Part 1 comes from these four days.
+Three short written assessments, one for each block of the module. Assessment 1 comes from these four days.
 </div>
 </div>
 </div>
@@ -61,31 +61,29 @@ Genetics studies one gene or a few loci at a time; genomics all of the DNA at on
 <div class="cols wide-left" markdown="1">
 <div markdown="1">
 
-| Report | Taught in | Words | Weight |
+| Assessment | Taught in | Words | Weight |
 |---|---|---|---|
-| **Part&nbsp;1** | Lectures&nbsp;1–4 | 1,000 | 20% |
-| **Part&nbsp;2** | Lectures&nbsp;5–8 | 1,500 | 30% |
-| **Part&nbsp;3** | <span style="white-space:nowrap">Lectures 9–12</span> | 1,500 | 30% |
-| **Part&nbsp;4** | <span style="white-space:nowrap">Lectures 13–14</span> | – | – |
+| **Assessment&nbsp;1** | Lectures&nbsp;1–4 | 500 | 20% |
+| **Assessment&nbsp;2** | Lectures&nbsp;5–8 | 1,250 | 30% |
+| **Assessment&nbsp;3** | <span style="white-space:nowrap">Lectures 9–12</span> | 1,250 | 30% |
 | **Talk** | Whole module | – | 20% |
 
-<div class="small muted">Parts 1–3 are handed in together as <strong>one report of up to 4,000 words</strong>. Part 1 is briefed on Day 4; its data are on Learning Central.</div>
+<div class="small muted">Three <strong>separate short answers</strong>, about 3,000 words in total. The brief for each is on Learning Central. The data for Assessment 1 are on the course front page.</div>
 </div>
 <div markdown="1">
 <div class="stats">
-<div class="stat"><b>Thu 4 Feb</b><span>2027, 1 pm. Report and presentation slides, both on Learning Central</span></div>
+<div class="stat"><b>Thu 4 Feb</b><span>2027, 1 pm. Written answers and presentation slides, both on Learning Central</span></div>
 <div class="stat coral"><b>Fri 5 Feb</b><span>2027. Presentations, in person and one-to-one: 10 min + 5 min of questions</span></div>
 </div>
 <div class="card plum small" markdown="1">
-**Nextflow** is taught last, so it is not expected in the report. However, you may still be questioned on it during the presentation.
+**Nextflow** is taught last, so it is not part of the written assessments. However, you may still be questioned on it during the presentation.
 </div>
 </div>
 </div>
 
 Note:
-One report, three aligned parts, one deadline. Each part is set by the people teaching that block, so you can finish part 1 while these four days are fresh and before the alignment block starts. The full brief for part 1 is the last content slide of Day 4, after you have practised the same task in class.
-The module description still applies: the report documents the design, implementation and critical evaluation of a complete NGS workflow. Part 1 is the "can you read the data and judge a result" end of that. Parts 2 and 3 are briefed in their own blocks.
-Presentation: slides go in with the report on the Thursday; you present them one-to-one on the Friday.
+Three separate short answers, each set and marked by the people teaching that block. Assessment 1 asks you to review a set of variant calls in a tumour and its matched normal, using a genome browser and samtools: the skills of these four days. You practise the same kind of task in class on Days 3 and 4. Assessments 2 and 3 are briefed in their own blocks.
+Presentation: slides go in with the written answers on the Thursday; you present them one-to-one on the Friday.
 
 ---
 
@@ -337,7 +335,7 @@ A mutation sits on one copy in **every** cancer cell. The biopsy is **60%** canc
 <span class="fragment">→ 0.6 × 1 ÷ 2 = **30%**. In a 20%-pure sample, just 10%: easy to dismiss as noise</span>
 </div>
 <div class="why" markdown="1">
-On Day 4 you'll look at **HG008**, a pancreatic tumour cell line, beside normal tissue from the same patient: your coursework dataset.
+On Day 4 you'll look at **HG008**, a pancreatic tumour cell line, beside normal tissue from the same patient: the dataset for Assessment 1.
 </div>
 </div>
 </div>
@@ -1023,7 +1021,7 @@ Image: PDB 1KX5 (Davey et al. 2002), rendered in PyMOL.
 Note:
 Enhancers were found in SV40 (Banerji, Rusconi & Schaffner 1981). ENCODE's registry lists ~1 million human candidate cis-regulatory elements. GWAS: Maurano et al. 2012 (Science). The *SHH* enhancer is the ZRS, in an intron of *LMBR1* (Lettice et al. 2003). Silencers: the classic repressor is REST (NRSF), which keeps neuronal genes off in non-neuronal cells by recruiting histone deacetylases; Polycomb response elements are another class. Insulators (CTCF sites) come on the 3D slide; Mediator (how an enhancer talks to Pol II) is in the **Extras**.
 β-globin thread: BCL11A switches off fetal haemoglobin (*HBG1/2*) after birth. Exa-cel (Casgevy; first approved by the UK MHRA, November 2023) disrupts the erythroid-specific enhancer of *BCL11A* in the patient's own stem cells, so fetal haemoglobin comes back and compensates for sickle *HBB*. The gene itself is untouched, and so is BCL11A in other tissues.
-Exomes capture almost none of this; it is one argument for genomes over exomes in the coursework.
+Exomes capture almost none of this; it is one argument for genomes over exomes.
 
 ---
 

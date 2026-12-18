@@ -937,7 +937,7 @@ Germline callers (HaplotypeCaller, DeepVariant, bcftools) assume a fixed number 
 <div class="stat coral"><b>Recall</b><span>TP / (TP + FN): "did I find them all?"</span></div>
 </div>
 <div class="why small" markdown="1">
-Your coursework asks you to **evaluate** a pipeline. Benchmarking against GIAB truth sets is exactly how professional labs validate.
+Benchmarking against GIAB truth sets is how professional labs **validate** a pipeline, and how new variant callers are trained and compared.
 </div>
 </div>
 </div>
@@ -1015,7 +1015,7 @@ process ALIGN {
 
 ## Read the evidence
 
-A variant call is a claim. Check it against the reads. This is **practice** for coursework part 1: the answers are in the notes.
+A variant call is a claim. Check it against the reads. This is **practice** for Assessment 1: the answers are in the notes. The assessment uses different calls.
 
 <a class="btn ghost" style="color:white !important;border-color:white" href="genome-explorer.html?view=challenge" target="_blank">Open the reads in GW</a>
 
