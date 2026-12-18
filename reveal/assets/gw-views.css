@@ -3,6 +3,8 @@
 .gw-embed { display: flex; flex-direction: column; gap: 6px; height: 566px; }
 .gw-embed.tall { height: 566px; }
 .gw-embed.short { height: 330px; }
+.gw-embed.mini { height: 240px; }
+.gw-embed.mini .gw-note { display: none; }
 .gw-embed .gw-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .gw-embed .gw-bar button {
   font: 600 15px/1 var(--sans, system-ui, sans-serif); color: var(--teal-dark, #1f6468);

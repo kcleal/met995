@@ -1,5 +1,5 @@
 """Day 4 drawings added 2026-12-17 (dark palette, hand-editable afterwards):
-flowcell_lanes, sam_bam_index, genotypes_gt, adapter_trimming, duplicates, calling_two_ways.
+flowcell_lanes, sam_bam_index, genotypes_gt, phasing, adapter_trimming, duplicates, calling_two_ways.
 
     python3 src/figures/day4_extra.py
 
@@ -161,22 +161,83 @@ def trimming():
     o.append(f'<rect x="130" y="92" width="{R}" height="12" rx="3" fill="{HEAD}"/>'); o.append(arrow(130 + R, 98, 130 + R + 22, 98, HEAD))
     o.append(T(130, 124, "read 1, 150 bases: all of it is sample", MUTED, 13.5))
 
-    o += step(20, 176, "B", "Fragment shorter than the read: the read runs on into the adapter")
+    o += step(20, 176, "B", "Fragment shorter than the reads: both reads run on into the far adapter")
     frag(o, 60, 208, 150)
     o.append(T(60 + 70 + 75, 221, "100 bases", BG, 12.5, 700, "middle"))
     o.append(f'<rect x="130" y="238" width="150" height="12" rx="3" fill="{HEAD}"/>')
     o.append(f'<rect x="280" y="238" width="{R - 150}" height="12" rx="3" fill="{CORAL}"/>'); o.append(arrow(130 + R, 244, 130 + R + 22, 244, CORAL))
-    o.append(T(130, 270, "100 bases of sample", MUTED, 13.5)); o.append(T(284, 270, "+ 50 of adapter", CORAL, 13.5, 600))
+    o.append(T(390, 249, "read 1", MUTED, 13.5))
+    o.append(f'<rect x="130" y="260" width="150" height="12" rx="3" fill="{HEAD}"/>')
+    o.append(f'<rect x="{280 - R}" y="260" width="{R - 150}" height="12" rx="3" fill="{CORAL}"/>'); o.append(arrow(280 - R, 266, 280 - R - 22, 266, CORAL))
+    o.append(T(390, 271, "read 2", MUTED, 13.5))
+    o.append(T(60, 298, "Each read: 100 bases of sample, then", MUTED, 13.5)); o.append(T(306, 298, "50 of adapter at its end", CORAL, 13.5, 600))
 
     # result
-    o.append(arrow(560, 244, 640, 244)); o.append(T(600, 230, "trim", INK, 14, 600, "middle"))
-    o.append(f'<line x1="806" y1="222" x2="806" y2="266" stroke="{CORAL}" stroke-width="2.5" stroke-dasharray="5 4"/>')
-    o.append(f'<rect x="656" y="238" width="150" height="12" rx="3" fill="{HEAD}"/>')
-    o.append(f'<rect x="812" y="238" width="{R - 150}" height="12" rx="3" fill="{CORAL}" opacity="0.3"/>')
-    o.append(T(656, 270, "100 bases kept", MUTED, 13.5)); o.append(T(812, 270, "removed", CORAL, 13.5))
+    o.append(arrow(560, 254, 640, 254)); o.append(T(600, 240, "trim", INK, 14, 600, "middle"))
+    for y in (238, 260):
+        o.append(f'<rect x="716" y="{y}" width="150" height="12" rx="3" fill="{HEAD}"/>')
+    o.append(f'<rect x="872" y="238" width="{R - 150}" height="12" rx="3" fill="{CORAL}" opacity="0.3"/>')
+    o.append(f'<rect x="{710 - (R - 150)}" y="260" width="{R - 150}" height="12" rx="3" fill="{CORAL}" opacity="0.3"/>')
+    o.append(f'<line x1="869" y1="228" x2="869" y2="256" stroke="{CORAL}" stroke-width="2.5" stroke-dasharray="5 4"/>')
+    o.append(f'<line x1="713" y1="254" x2="713" y2="282" stroke="{CORAL}" stroke-width="2.5" stroke-dasharray="5 4"/>')
+    o.append(T(791, 298, "100 bases kept from each read", MUTED, 13.5, 400, "middle"))
     o.append(box(640, 96, 326, 92))
     o += lines(656, 122, ["The adapter is not in the genome.", "Left on, those 50 bases mismatch or", "are soft-clipped: false variants."], INK, 14.5, 22)
-    save("adapter_trimming", "Adapter read-through and trimming", 980, 290, o)
+    save("adapter_trimming", "Adapter read-through and trimming", 980, 312, o)
+
+
+# ───────────────────────── phasing ─────────────────────────
+def phasing():
+    o = []
+    C1, C2, REFC = "#4b6f96", "#8a5f86", "#9aa8b2"
+    o.append(T(20, 26, "Heterozygous sites along one stretch of a chromosome", HEAD, 17, 600))
+    sites = [70, 150, 230, 310, 470, 550, 630]
+    hap1 = [1, 0, 0, 1, 0, 1, 1]          # copy 1: 1 = variant
+    # reads that link neighbouring sites
+    o.append(T(20, 52, "long reads", MUTED, 13))
+    reads = [(40, 260, 0), (120, 340, 1), (40, 180, 1), (200, 340, 0), (440, 660, 0), (440, 580, 1), (520, 660, 1)]
+    rows = [62, 62 + 16, 62 + 32, 62 + 48, 62, 62 + 16, 62 + 32]
+    for (a, b, cp), y in zip(reads, rows):
+        o.append(f'<rect x="{a}" y="{y}" width="{b - a}" height="9" rx="3" fill="{C1 if cp == 0 else C2}" opacity="0.85"/>')
+        for x, h in zip(sites, hap1):
+            if a < x < b:
+                alt = h if cp == 0 else 1 - h
+                o.append(f'<rect x="{x - 5}" y="{y - 2}" width="10" height="13" rx="2" fill="{CORAL if alt else REFC}"/>')
+    # two copies
+    for k, (col, name) in enumerate([(C1, "copy 1"), (C2, "copy 2")]):
+        y = 150 + k * 34
+        o.append(f'<rect x="40" y="{y}" width="640" height="14" rx="7" fill="{col}"/>')
+        o.append(T(690, y + 12, name, MUTED, 13))
+        for x, h in zip(sites, hap1):
+            alt = h if k == 0 else 1 - h
+            o.append(f'<rect x="{x - 9}" y="{y - 4}" width="18" height="22" rx="4" fill="{CORAL if alt else REFC}"/>')
+            o.append(T(x, y + 12, "1" if alt else "0", BG, 13, 700, "middle"))
+    # genotypes
+    for x, h in zip(sites, hap1):
+        o.append(T(x, 222, f"{h}|{1 - h}", INK, 13.5, 700, "middle", MONO))
+    o.append(T(20, 222, "GT", MUTED, 13))
+    # blocks
+    for a, b, lab in [(52, 328, "phase block 1"), (452, 648, "phase block 2")]:
+        o.append(f'<path d="M{a},236 L{a},246 L{b},246 L{b},236" fill="none" stroke="{GOLD}" stroke-width="2"/>')
+        o.append(T((a + b) / 2, 266, lab, GOLD, 14.5, 700, "middle"))
+    o.append(T(390, 100, "no read", MUTED, 13, 400, "middle")); o.append(T(390, 116, "links these", MUTED, 13, 400, "middle"))
+    o.append(f'<line x1="390" y1="126" x2="390" y2="250" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="4 4"/>')
+    o += lines(20, 296, ["Inside a block we know which variants share a copy.",
+                        "Between blocks we do not: block 2 could be the other way up."], INK, 14, 20)
+    # why it matters
+    x0 = 760
+    o.append(box(x0, 14, 206, 314, CARD, PLUM))
+    o.append(T(x0 + 103, 38, "Two variants in one gene", PLUM, 14.5, 700, "middle"))
+    for m, (ttl, a, cap1, cap2) in enumerate([("same copy (cis)", [(1, 1), (0, 0)], "one working copy:", "carrier"), ("different copies (trans)", [(1, 0), (0, 1)], "no working copy:", "disease")]):
+        y = 62 + m * 136
+        o.append(T(x0 + 103, y, ttl, INK, 13.5, 600, "middle"))
+        for k, alle in enumerate(a):
+            yy = y + 14 + k * 24
+            o.append(f'<rect x="{x0 + 24}" y="{yy}" width="158" height="12" rx="6" fill="{C1 if k == 0 else C2}"/>')
+            for q, v in enumerate(alle):
+                if v: o.append(f'<path d="M{x0 + 64 + q * 70},{yy - 4} l10,10 l-10,10 l-10,-10 z" fill="{CORAL}"/>')
+        o.append(T(x0 + 103, y + 82, cap1, MUTED, 13, 400, "middle")); o.append(T(x0 + 103, y + 100, cap2, CORAL if m else TEAL, 14.5, 700, "middle"))
+    save("phasing", "Phasing: reads link heterozygous sites into phase blocks; cis and trans", 980, 340, o)
 
 
 # ───────────────────────── duplicates ─────────────────────────
@@ -267,4 +328,4 @@ def calling():
 
 
 if __name__ == "__main__":
-    lanes(); sam_bam_index(); genotypes(); trimming(); duplicates(); calling()
+    lanes(); sam_bam_index(); genotypes(); phasing(); trimming(); duplicates(); calling()

@@ -286,7 +286,10 @@ body, .reveal-viewport { background: var(--bg); }
 }
 .reveal .filebox-wrap:not(:has(.filebox-label)) pre.filebox { border-radius: 10px; }
 .reveal pre.filebox.short { max-height: 170px; }
-.reveal pre.filebox.xshort { max-height: 92px; }
+.reveal pre.filebox.h112 { max-height: 112px; }
+.reveal pre.filebox.h150 { max-height: 112px; }
+.reveal pre.filebox.h270 { max-height: 270px; }
+.reveal pre.filebox.h300 { max-height: 300px; }
 .reveal pre.filebox.mid { max-height: 230px; }
 .reveal pre.filebox.tall { max-height: 400px; }
 .reveal pre.filebox .k { color: #8fd3cf; font-weight: 600; }

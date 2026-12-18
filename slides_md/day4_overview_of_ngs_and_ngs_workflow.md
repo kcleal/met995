@@ -95,7 +95,7 @@ This is the map for the day: session 1 opens each file in turn, session 2 covers
 <div class="cols" markdown="1">
 <div markdown="1">
 
-<pre class="filebox short" data-file="examples/fasta.txt" data-label="kras_exon2.fa"></pre>
+<pre class="filebox mid" data-file="examples/fasta.txt" data-label="kras_exon2.fa"></pre>
 
 - A `>` line names the sequence; the lines after it are the sequence, wrapped at a fixed width
 - A genome FASTA has one record per chromosome, plus unplaced pieces: ~3 GB
@@ -103,7 +103,7 @@ This is the map for the day: session 1 opens each file in turn, session 2 covers
 </div>
 <div markdown="1">
 
-<pre class="filebox short" data-file="examples/fai.txt" data-label="kras_exon2.fa.fai  (made by: samtools faidx kras_exon2.fa)"></pre>
+<pre class="filebox mid" data-file="examples/fai.txt" data-label="kras_exon2.fa.fai  (made by: samtools faidx kras_exon2.fa)"></pre>
 
 - The **index** (`.fai`) lists each sequence's name, length and where it starts in the file
 - With it, a tool jumps straight to any region instead of reading 3 GB
@@ -239,8 +239,8 @@ In the FASTQ on the previous slide a comma means Q11: about a 1 in 13 chance the
 ## Paired reads: two files, same order
 
 <div class="cols" markdown="1">
-<pre class="filebox short" data-file="examples/fastq_r1.txt" data-label="sample_R1.fastq"></pre>
-<pre class="filebox short" data-file="examples/fastq_r2.txt" data-label="sample_R2.fastq"></pre>
+<pre class="filebox mid" data-file="examples/fastq_r1.txt" data-label="sample_R1.fastq"></pre>
+<pre class="filebox mid" data-file="examples/fastq_r2.txt" data-label="sample_R2.fastq"></pre>
 </div>
 
 <div class="cols" markdown="1">
@@ -431,7 +431,7 @@ A soft clip often marks the edge of a structural variant, or leftover adapter.
 
 **Tags** (`name:type:value`) carry everything else. One PacBio read, one field per line:
 
-<pre class="filebox mid" data-file="examples/hifi_record.txt" data-label="samtools view hifi.bam | head -1"></pre>
+<pre class="filebox h300" data-file="examples/hifi_record.txt" data-label="samtools view hifi.bam | head -1"></pre>
 
 `NM` edit distance · `RG` read group · `SA` where the rest of a split read aligned · `MM`/`ML` modified bases and their probabilities (Day 3) · `HP` haplotype
 </div>
@@ -524,30 +524,19 @@ The index is like the index at the back of a book: it does not hold the reads, o
 
 ## BED and GFF: intervals and gene models
 
-<div class="cols" markdown="1">
-<div markdown="1">
-<pre class="filebox xshort" data-file="examples/bed.txt" data-label="kras_exons.bed"></pre>
+<pre class="filebox h112" data-file="examples/bed.txt" data-label="kras_exons.bed"></pre>
 
-<div class="small" markdown="1">
+<p class="small" markdown="1">**BED**: chromosome, start, end, then optional name, score, strand. **0-based, end excluded** (Day 2).</p>
 
-**BED**: chromosome, start, end, then optional name, score, strand. **0-based, end excluded** (Day 2). Exome target lists and "regions to analyse" are BED files.
-</div>
-</div>
-<div markdown="1">
-<pre class="filebox xshort" data-file="examples/gff3.txt" data-label="kras.gff3  (MANE Select transcript)"></pre>
+<pre class="filebox h150" data-file="examples/gff3.txt" data-label="kras.gff3  (MANE Select transcript)"></pre>
 
-<div class="small" markdown="1">
+<p class="small" markdown="1">**GFF3 / GTF**: a **type** for each line (mRNA, exon, CDS); `Parent=` links exons to their transcript. **1-based, end included**.</p>
 
-**GFF3 / GTF**: nine columns: sequence, source, **type**, start, end, score, strand, phase, **attributes**. **1-based, end included**. The `Parent=` attribute links exons to their transcript.
-</div>
-</div>
-</div>
-
-<div class="gw-embed short" data-views="bedgff"></div>
+<div class="gw-embed mini" data-views="bedgff"></div>
 
 Note:
 The viewer shows these two files as tracks (no reads here): `kras_exons.bed` (five boxes, one per exon) and `kras.gff3` (the transcript, with exons joined by introns and the coding part drawn thicker). Zoom in on exon 2 and compare its start in the two boxes above: BED says 25245273, GFF says 25245274. It is the same exon: the off-by-one from Day 2, in real files.
-KRAS is on the minus strand, so exon 1 has the highest coordinates. GTF is an older dialect of GFF with a different attribute syntax (gene_id "…"; transcript_id "…";); most tools read both. Phase (column 8) says where the first complete codon starts in a CDS feature.
+BED files are also used for exome target lists and "regions to analyse". GFF has nine columns: sequence, source, type, start, end, score, strand, phase, attributes. KRAS is on the minus strand, so exon 1 has the highest coordinates. GTF is an older dialect of GFF with a different attribute syntax (gene_id "…"; transcript_id "…";); most tools read both. Phase (column 8) says where the first complete codon starts in a CDS feature.
 
 ---
 
@@ -584,7 +573,7 @@ Real header from the NIST HG008 somatic benchmark (draft v0.4), two sample colum
 
 ## VCF: one variant per line
 
-<pre class="filebox short t12" data-file="examples/vcf_with_header.txt" data-label="variants near KRAS: part of the header, then the records  (normal and tumour columns)"></pre>
+<pre class="filebox h270 t12" data-file="examples/vcf_with_header.txt" data-label="variants near KRAS: part of the header, then the records  (normal and tumour columns)"></pre>
 
 <div class="cols" markdown="1">
 <div class="small" markdown="1">
@@ -597,9 +586,6 @@ Real header from the NIST HG008 somatic benchmark (draft v0.4), two sample colum
 How many samples are in this file, and what are they called?
 <span class="fragment"><br>→ two: the last two names on the `#CHROM` line, `HG008-N` (normal) and `HG008-T` (tumour).</span>
 </div>
-<div class="why small" markdown="1">
-Each sample column starts with its **genotype** (GT). The next slide shows how to read one.
-</div>
 </div>
 </div>
 
@@ -611,28 +597,31 @@ Indels are written with the base before them: `C → CAAAAAAAAAAAAA` inserts thi
 
 ## Genotypes: reading the GT field
 
-<div class="svgfile" data-file="figures/genotypes_gt.svg" data-style="max-height:400px"></div>
+<div class="svgfile" data-file="figures/genotypes_gt.svg" data-style="max-height:470px"></div>
+
+Note:
+You have two copies of each chromosome (Day 1), so a genotype has two numbers. 0 always means the REF allele and 1 the ALT allele on that line. A `.` means the caller could not tell. The read fractions under each drawing are what you expect in a normal diploid sample; a tumour can show other fractions, because it may have more or fewer than two copies and is mixed with normal cells (Day 1). Day 1's haplotype slide introduced the same notation.
+
+---
+
+## Phasing: which variants sit on the same copy?
+
+<div class="svgfile" data-file="figures/phasing.svg" data-style="max-height:400px"></div>
 
 <div class="cols" markdown="1">
 <div class="small" markdown="1">
 
-Two samples, one site, from the file on the last slide:
-
-| | Normal | Tumour |
-|---|---|---|
-| chr12:25245350 C>A | `0|0` | `1|0` |
-
+- **Phasing** joins the variants along one chromosome copy into a **haplotype** (Day 1)
+- A read that covers two heterozygous sites shows which alleles travel together. Chains of such reads build a **phase block**
+- Blocks end where no read links the next site. `0|1` is only meaningful **within** a block (the `PS` tag names it)
 </div>
-<div markdown="1">
-<div class="q small" markdown="1">
-Which sample carries the A? What do we call a variant like that?
-<span class="fragment"><br>→ only the tumour, on one copy. In the tumour but not the normal = **somatic**. In both = **germline**.</span>
-</div>
+<div class="why small" markdown="1">
+**Cystic fibrosis** needs both copies of *CFTR* broken. Two harmful variants on **different** copies: affected. Both on the **same** copy: a healthy carrier. Same genotypes, different phase.
 </div>
 </div>
 
 Note:
-You have two copies of each chromosome (Day 1), so a genotype has two numbers. 0 always means the REF allele and 1 the ALT allele on that line. A `.` means the caller could not tell. The read fractions under each drawing are what you expect in a normal diploid sample; a tumour can show other fractions, because it may have more or fewer than two copies and is mixed with normal cells (Day 1). Day 1's haplotype slide introduced the same notation.
+Long reads phase far better than short reads, because one 15 kb read covers many heterozygous sites; short reads only link sites a few hundred bases apart. Phase blocks from PacBio or Nanopore data are typically hundreds of kilobases to megabases long. Two variants on the same copy are "in cis"; on different copies, "in trans". Two different harmful variants in trans in one gene is called compound heterozygosity, the usual pattern in recessive diseases such as cystic fibrosis. Phase can also be worked out from parents (a trio), or estimated statistically from large reference panels. The `HP` tag you saw on the PacBio read says which haplotype that read belongs to; GW and IGV can sort reads by it, as on the H19 slide on Day 3.
 
 ---
 
@@ -660,7 +649,7 @@ Three habits: **read the header**, **check the reference and chromosome names ma
 ## Checkpoint
 
 <div class="tasks" markdown="1">
-<div class="task fragment" markdown="1">A FASTQ has 2,060 lines. How many reads? <span class="fragment">→ 515</span></div>
+<div class="task fragment" markdown="1">A FASTQ has 2,000 lines. How many reads? <span class="fragment">→ 500: four lines per read</span></div>
 <div class="task fragment" markdown="1">A read has CIGAR `30S121M`. How many of its bases were soft-clipped, and how long is the read? <span class="fragment">→ 30 clipped; 30 + 121 = 151 bases</span></div>
 <div class="task fragment" markdown="1">`samtools view reads.bam chr12:25245350-25245350` fails with "random alignment retrieval only works for indexed files". Fix? <span class="fragment">→ sort by coordinate if needed, then `samtools index`</span></div>
 <div class="task fragment" markdown="1">Three samples have genotypes `0/0`, `0/1` and `1/1` at one site. Who carries the ALT allele, and on how many chromosomes? <span class="fragment">→ nobody (homozygous REF); one copy (heterozygous); both copies (homozygous ALT)</span></div>
@@ -766,9 +755,9 @@ A caveat: these reports are made from the read pairs in our teaching bundle (abo
 <div class="cols" markdown="1">
 <div class="small" markdown="1">
 
+- Every fragment has an adapter at **both ends**. A read starts just inside one and, if the fragment is short, runs into the other: so adapter shows up at the **end** of read 1 and of read 2
 - A trimmer knows the adapter sequence, finds it in each read and **cuts from there to the end**
-- It can also cut **low-quality tails**, and drops reads that end up too short
-- Tools: **fastp**, **cutadapt**, Trim Galore, Trimmomatic
+- It can also cut **low-quality tails**. Tools: **fastp**, **cutadapt**
 </div>
 <div class="small" markdown="1">
 <div class="why" markdown="1">
@@ -778,7 +767,7 @@ Give the trimmer **both files of a pair together**, so R1 and R2 stay in step. T
 </div>
 
 Note:
-The usual Illumina adapter starts AGATCGGAAGAGC; FastQC's "Adapter Content" plot shows the share of reads containing it at each position. Read-through is common when fragments are short: cell-free DNA (~167 bp), FFPE and ancient DNA, small RNA, and amplicon panels. For whole-genome libraries with ~400 bp inserts only a few percent of reads reach the adapter, and aligners such as BWA-MEM soft-clip what does not match, so some pipelines skip trimming. Trim too hard (a high quality cut-off) and you throw away good bases; do not trim at all and short-insert reads carry adapter into the alignment.
+Why not at the start of a read? Sequencing begins from a primer that sits at the inner edge of the adapter, so the first base read is already the sample. Trimmers also drop reads that end up too short; Trim Galore and Trimmomatic are other common tools. Long reads are different: a Nanopore read is the whole molecule, so it can carry adapter at both ends, and its basecaller removes them. The usual Illumina adapter starts AGATCGGAAGAGC; FastQC's "Adapter Content" plot shows the share of reads containing it at each position. Read-through is common when fragments are short: cell-free DNA (~167 bp), FFPE and ancient DNA, small RNA, and amplicon panels. For whole-genome libraries with ~400 bp inserts only a few percent of reads reach the adapter, and aligners such as BWA-MEM soft-clip what does not match, so some pipelines skip trimming. Trim too hard (a high quality cut-off) and you throw away good bases; do not trim at all and short-insert reads carry adapter into the alignment.
 
 ---
 
@@ -803,13 +792,14 @@ The usual Illumina adapter starts AGATCGGAAGAGC; FastQC's "Adapter Content" plot
 
 ## Marking duplicates
 
-<div class="svgfile" data-file="figures/duplicates.svg" data-style="max-height:390px"></div>
+<div class="svgfile" data-file="figures/duplicates.svg" data-style="max-height:350px"></div>
 
 <div class="cols" markdown="1">
 <div class="small" markdown="1">
 
-- **Duplicates** are reads made from copies of the **same original fragment**
+- **PCR duplicates** are reads made from copies of the **same original fragment**
 - A tool finds pairs with the same start, end and strand, keeps the best one and sets **FLAG 1024** on the rest
+- **Optical duplicates**: one cluster on the flow cell read as two. Same fragment, and the read names give neighbouring x:y positions
 - Marked reads stay in the file. Callers and browsers **skip** them
 </div>
 <div class="small" markdown="1">
@@ -820,7 +810,7 @@ We want to count **molecules**, not reads. A high duplicate rate means few diffe
 </div>
 
 Note:
-Tools: `samtools markdup`, Picard or GATK MarkDuplicates. After marking, `samtools flagstat` reports the number on its "duplicates" line. Two different fragments can start and end at the same bases by chance, but at 30× over a 3 Gb genome that is rare. Typical rates: a few percent for PCR-free whole genomes, 10–30% for exomes and low-input libraries. There are also optical duplicates: one cluster read twice by the camera, or copied to a neighbouring well on patterned flow cells. Do **not** mark duplicates in amplicon data, where every read from one amplicon starts and ends at the same place by design. UMIs (Day 3) are the stronger way to recognise copies of one molecule.
+Tools: `samtools markdup`, Picard or GATK MarkDuplicates. After marking, `samtools flagstat` reports the number on its "duplicates" line. Two different fragments can start and end at the same bases by chance, but at 30× over a 3 Gb genome that is rare. Typical rates: a few percent for PCR-free whole genomes, 10–30% for exomes and low-input libraries. Optical duplicates come from the instrument, not the library: the camera splits one large cluster into two, or on patterned flow cells a molecule seeds a neighbouring well as well as its own. Tools tell them from PCR duplicates by the tile and x:y coordinates in the read name (session 1): optical duplicates sit a few pixels apart, PCR duplicates anywhere on the flow cell. Do **not** mark duplicates in amplicon data, where every read from one amplicon starts and ends at the same place by design. UMIs (Day 3) are the stronger way to recognise copies of one molecule.
 
 ---
 
